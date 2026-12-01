@@ -212,10 +212,7 @@
 
 .second-thread-workspace {
   display: grid;
-  grid-template-columns: minmax(250px, 0.72fr) minmax(430px, 1.36fr) minmax(
-      330px,
-      0.92fr
-    );
+  grid-template-columns: minmax(250px, 0.62fr) minmax(430px, 1.38fr);
   gap: 1rem;
   min-height: calc(100dvh - 88px);
   padding: 1rem;
@@ -1007,8 +1004,7 @@
     grid-template-columns: minmax(220px, 0.75fr) minmax(430px, 1.25fr);
   }
 
-  .cookie-tools,
-  .second-thread-devtools {
+  .cookie-tools {
     grid-column: 1 / -1;
   }
 }

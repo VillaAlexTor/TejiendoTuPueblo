@@ -105,7 +105,10 @@ export function FirstThreadMission({
         mission.querySelectorAll<HTMLElement>(
           'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
-      ).filter((element) => element.getClientRects().length > 0);
+      ).filter(
+        (element) =>
+          !element.closest("[inert]") && element.getClientRects().length > 0,
+      );
       if (focusable.length === 0) {
         event.preventDefault();
         mission.focus({ preventScroll: true });
@@ -178,11 +181,7 @@ export function FirstThreadMission({
             <FragmentTray content={content} state={state} />
           </aside>
 
-          <div
-            className={`first-thread-stage ${
-              state.inspectorOpen ? "first-thread-stage--devtools-open" : ""
-            }`}
-          >
+          <div className="first-thread-stage">
             <section
               ref={browserRef}
               className="mission-browser"
@@ -245,7 +244,6 @@ export function FirstThreadMission({
               open={state.inspectorOpen}
               activeTab={state.activeDevToolsTab}
               targetTab="sources"
-              closedMessage={content.inspectInstruction}
               inactiveMessage={content.devToolsPlaceholder}
               accentColor="#6de58a"
               onTabChange={(tab) =>
@@ -295,13 +293,18 @@ export function FirstThreadMission({
             </div>
           ) : null}
 
-          <MissionTutorPanel
-            key={language}
-            content={content}
-            language={language}
-            nextFragment={nextFragment}
-            state={state}
-          />
+          <div
+            className="first-thread-tutor-region"
+            inert={state.inspectorOpen ? true : undefined}
+          >
+            <MissionTutorPanel
+              key={language}
+              content={content}
+              language={language}
+              nextFragment={nextFragment}
+              state={state}
+            />
+          </div>
         </main>
       )}
     </section>

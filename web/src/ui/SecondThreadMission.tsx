@@ -366,7 +366,6 @@ function SecondThreadWorkspace({
         open={state.devToolsOpen}
         activeTab={state.activeDevToolsTab}
         targetTab="application"
-        closedMessage={content.inspectInstruction}
         inactiveMessage={content.devToolsPlaceholder}
         accentColor="#70e88c"
         onTabChange={(tab) => dispatch({ type: "select-devtools-tab", tab })}

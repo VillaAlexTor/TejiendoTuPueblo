@@ -137,6 +137,10 @@ async function completeFirstThread(page, suffix) {
   if (!inspectFocus) {
     throw new Error(`Inspect did not focus DevTools at ${suffix}`);
   }
+  const tutorRegion = page.locator(".first-thread-tutor-region");
+  if (!(await tutorRegion.evaluate((element) => element.inert))) {
+    throw new Error(`Covered tutor controls remained interactive at ${suffix}`);
+  }
   if ((await page.getByRole("button", { name: "index.html" }).count()) !== 0) {
     throw new Error(`Source files appeared before Sources at ${suffix}`);
   }
@@ -147,10 +151,12 @@ async function completeFirstThread(page, suffix) {
   if (!closeFocus) {
     throw new Error(`Closing DevTools did not restore page focus at ${suffix}`);
   }
-  await page
-    .locator(".developer-tools--closed")
-    .getByRole("heading", { name: "Developer Tools" })
-    .waitFor();
+  if (await tutorRegion.evaluate((element) => element.inert)) {
+    throw new Error(`Tutor controls stayed inert after closing at ${suffix}`);
+  }
+  if ((await page.locator(".developer-tools").count()) !== 0) {
+    throw new Error(`Closed DevTools remained visible at ${suffix}`);
+  }
   await page.keyboard.press("Shift+F10");
   await inspectMenu.waitFor();
   await page.keyboard.press("Enter");

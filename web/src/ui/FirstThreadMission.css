@@ -414,14 +414,13 @@
 
 .first-thread-stage {
   display: grid;
-  grid-template-rows: minmax(24rem, 1fr) auto;
-  gap: 0.75rem;
+  grid-template-rows: minmax(24rem, 1fr);
   min-width: 0;
   min-height: 0;
 }
 
-.first-thread-stage--devtools-open {
-  grid-template-rows: minmax(15rem, 0.78fr) minmax(22rem, 1.22fr);
+.first-thread-tutor-region {
+  display: contents;
 }
 
 .mission-brief-panel,
@@ -1598,13 +1597,8 @@
   }
 
   .first-thread-stage {
-    grid-template-rows: 30rem auto;
-    min-height: 35.75rem;
-  }
-
-  .first-thread-stage--devtools-open {
-    grid-template-rows: 30rem 34rem;
-    min-height: 64.75rem;
+    grid-template-rows: 34rem;
+    min-height: 34rem;
   }
 
   .mission-brief-panel,
@@ -1729,13 +1723,8 @@
   }
 
   .first-thread-stage {
-    grid-template-rows: 31rem auto;
-    min-height: 36.75rem;
-  }
-
-  .first-thread-stage--devtools-open {
-    grid-template-rows: 31rem 38rem;
-    min-height: 69.75rem;
+    grid-template-rows: 36rem;
+    min-height: 36rem;
   }
 
   .first-thread-sources {

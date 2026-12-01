@@ -9,7 +9,6 @@ type DeveloperToolsShellProps = {
   open: boolean;
   activeTab: DevToolsTab;
   targetTab: DevToolsTab;
-  closedMessage: string;
   inactiveMessage?: string;
   onTabChange: (tab: DevToolsTab) => void;
   onClose: () => void;
@@ -24,7 +23,6 @@ export function DeveloperToolsShell({
   open,
   activeTab,
   targetTab,
-  closedMessage,
   inactiveMessage,
   onTabChange,
   onClose,
@@ -60,20 +58,7 @@ export function DeveloperToolsShell({
   };
 
   if (!open) {
-    return (
-      <aside
-        className={`developer-tools developer-tools--closed ${className}`}
-        style={style}
-      >
-        <div className="developer-tools__closed-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M8 5H5v14h3M16 5h3v14h-3M10 9l4 3-4 3" />
-          </svg>
-        </div>
-        <h2>{copy.title}</h2>
-        <p>{closedMessage}</p>
-      </aside>
-    );
+    return null;
   }
 
   return (
