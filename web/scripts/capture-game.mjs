@@ -54,6 +54,9 @@ async function completeFirstThread(page, suffix) {
   if (!workspaceFocus) {
     throw new Error(`Workspace focus did not move to the page at ${suffix}`);
   }
+  if ((await page.locator(".developer-tools").count()) !== 0) {
+    throw new Error(`DevTools opened before Inspect at ${suffix}`);
+  }
   await page.screenshot({
     path: path.join(outputDir, `thread-workspace-${suffix}.png`),
     fullPage: true,

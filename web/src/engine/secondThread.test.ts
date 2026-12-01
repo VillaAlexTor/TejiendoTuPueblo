@@ -102,11 +102,16 @@ describe("second thread challenge", () => {
     expect(saved.cookieValue).toBe(decoded.cookieValue);
   });
 
-  it("round-trips progress and safely resets corrupt saves", () => {
+  it("restores progress with transient DevTools state closed", () => {
     const state = inspectCookie();
-    expect(parseSecondThreadState(serializeSecondThreadState(state))).toEqual(
-      state,
-    );
+    expect(parseSecondThreadState(serializeSecondThreadState(state))).toEqual({
+      ...state,
+      devToolsOpen: false,
+      activeDevToolsTab: "elements",
+    });
+  });
+
+  it("safely resets corrupt saves", () => {
     expect(parseSecondThreadState("not-json")).toEqual(
       createSecondThreadState(),
     );
@@ -122,8 +127,8 @@ describe("second thread challenge", () => {
       },
     });
     const migrated = parseSecondThreadState(legacy);
-    expect(migrated.devToolsOpen).toBe(true);
-    expect(migrated.activeDevToolsTab).toBe("application");
+    expect(migrated.devToolsOpen).toBe(false);
+    expect(migrated.activeDevToolsTab).toBe("elements");
     expect(migrated.cookiesExpanded).toBe(true);
     expect(migrated.cookieOriginSelected).toBe(true);
     expect(migrated.cookieInspected).toBe(true);

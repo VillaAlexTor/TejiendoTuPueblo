@@ -72,6 +72,9 @@ async function completeSecondThread(page, suffix) {
   });
   await page.getByRole("button", { name: "Open the pantry page" }).click();
   const pantryPage = page.locator(".pantry-page");
+  if ((await page.locator(".developer-tools").count()) !== 0) {
+    throw new Error(`DevTools opened before Inspect at ${suffix}`);
+  }
   await pantryPage.click({ button: "right" });
   await page.getByRole("menuitem", { name: "Inspect" }).click();
   const elementsTab = page.getByRole("tab", { name: "Elements" });

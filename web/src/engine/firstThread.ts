@@ -1,4 +1,4 @@
-import { isDevToolsTab, type DevToolsTab } from "./devTools";
+import type { DevToolsTab } from "./devTools";
 
 export const FIRST_THREAD_SAVE_VERSION = 4;
 export const FIRST_THREAD_PUBLIC_PATH = "/drafts/";
@@ -205,7 +205,14 @@ export function getNextFirstThreadFragment(
 }
 
 export function serializeFirstThreadState(state: FirstThreadState): string {
-  return JSON.stringify({ version: FIRST_THREAD_SAVE_VERSION, state });
+  return JSON.stringify({
+    version: FIRST_THREAD_SAVE_VERSION,
+    state: {
+      ...state,
+      inspectorOpen: false,
+      activeDevToolsTab: "elements",
+    },
+  });
 }
 
 function isFileId(value: unknown): value is FirstThreadFileId {
@@ -247,21 +254,11 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
     );
     const completed =
       collectedFragments.length === FIRST_THREAD_FRAGMENT_IDS.length;
-    const inspectorOpen =
-      typeof parsed.state.inspectorOpen === "boolean"
-        ? parsed.state.inspectorOpen
-        : openedFiles.some((fileId) => fileId !== "page") ||
-          collectedFragments.length > 0;
+    const inspectorOpen = false;
     const activeFile = isFileId(parsed.state.activeFile)
       ? parsed.state.activeFile
       : "page";
-    const activeDevToolsTab =
-      parsed.version === FIRST_THREAD_SAVE_VERSION &&
-      isDevToolsTab(parsed.state.activeDevToolsTab)
-        ? parsed.state.activeDevToolsTab
-        : inspectorOpen && activeFile !== "page"
-          ? "sources"
-          : "elements";
+    const activeDevToolsTab: DevToolsTab = "elements";
     const accessState = {
       ...createFirstThreadState(),
       openedFiles,

@@ -1,4 +1,4 @@
-import { isDevToolsTab, type DevToolsTab } from "./devTools";
+import type { DevToolsTab } from "./devTools";
 
 export const SECOND_THREAD_SAVE_VERSION = 2;
 export const SECOND_THREAD_INITIAL_SESSION = Object.freeze({
@@ -216,7 +216,14 @@ export function secondThreadReducer(
 }
 
 export function serializeSecondThreadState(state: SecondThreadState): string {
-  return JSON.stringify({ version: SECOND_THREAD_SAVE_VERSION, state });
+  return JSON.stringify({
+    version: SECOND_THREAD_SAVE_VERSION,
+    state: {
+      ...state,
+      devToolsOpen: false,
+      activeDevToolsTab: "elements",
+    },
+  });
 }
 
 export function parseSecondThreadState(
@@ -235,20 +242,12 @@ export function parseSecondThreadState(
       return createSecondThreadState();
     }
     const legacyInspected = parsed.state.cookieInspected === true;
-    const devToolsOpen =
-      parsed.version === 1
-        ? legacyInspected
-        : parsed.state.devToolsOpen === true;
-    const activeDevToolsTab: DevToolsTab =
-      parsed.version === 1 && legacyInspected
-        ? "application"
-        : isDevToolsTab(parsed.state.activeDevToolsTab)
-          ? parsed.state.activeDevToolsTab
-          : "elements";
+    const devToolsOpen = false;
+    const activeDevToolsTab: DevToolsTab = "elements";
     const cookiesExpanded =
       parsed.version === 1
         ? legacyInspected
-        : devToolsOpen && parsed.state.cookiesExpanded === true;
+        : parsed.state.cookiesExpanded === true;
     const cookieOriginSelected =
       parsed.version === 1
         ? legacyInspected

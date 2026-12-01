@@ -166,14 +166,17 @@ describe("first thread mission", () => {
     expect(state.collectedFragments).toEqual(["client", "side", "public"]);
   });
 
-  it("round-trips a valid local save", () => {
+  it("restores progress with transient DevTools state closed", () => {
     const state = firstThreadReducer(openSources(), {
       type: "open-file",
       fileId: "index.html",
     });
-    expect(parseFirstThreadState(serializeFirstThreadState(state))).toEqual(
-      state,
-    );
+    expect(parseFirstThreadState(serializeFirstThreadState(state))).toEqual({
+      ...state,
+      activeFile: "page",
+      inspectorOpen: false,
+      activeDevToolsTab: "elements",
+    });
   });
 
   it("recovers safely from corrupt or unsupported saves", () => {
@@ -197,7 +200,7 @@ describe("first thread mission", () => {
     expect(migrated.phase).toBe("inspect");
   });
 
-  it("migrates inspected version 2 progress with the inspector revealed", () => {
+  it("migrates version 2 progress with DevTools closed", () => {
     const legacyState = {
       ...openInspector(),
       activeFile: "style.css",
@@ -208,12 +211,13 @@ describe("first thread mission", () => {
       JSON.stringify({ version: 2, state: legacyState }),
     );
 
-    expect(migrated.inspectorOpen).toBe(true);
-    expect(migrated.activeDevToolsTab).toBe("sources");
-    expect(migrated.activeFile).toBe("style.css");
+    expect(migrated.inspectorOpen).toBe(false);
+    expect(migrated.activeDevToolsTab).toBe("elements");
+    expect(migrated.activeFile).toBe("page");
+    expect(migrated.openedFiles).toContain("style.css");
   });
 
-  it("migrates version 3 inspector progress into the shared DevTools tab", () => {
+  it("migrates version 3 evidence without reopening DevTools", () => {
     const legacyState = {
       ...openInspector(),
       activeFile: "robots.txt",
@@ -224,7 +228,9 @@ describe("first thread mission", () => {
       JSON.stringify({ version: 3, state: legacyState }),
     );
 
-    expect(migrated.activeDevToolsTab).toBe("sources");
-    expect(migrated.activeFile).toBe("robots.txt");
+    expect(migrated.inspectorOpen).toBe(false);
+    expect(migrated.activeDevToolsTab).toBe("elements");
+    expect(migrated.activeFile).toBe("page");
+    expect(migrated.openedFiles).toContain("robots.txt");
   });
 });

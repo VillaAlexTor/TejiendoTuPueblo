@@ -293,7 +293,11 @@ function GamePreview() {
       ? ["second-thread"]
       : [];
   const openMission = useCallback((missionId: string) => {
-    if (missionId === "first-thread" || missionId === "second-thread") {
+    if (missionId === "first-thread") {
+      dispatchFirstThread({ type: "close-inspector" });
+      setActiveMissionId(missionId);
+    } else if (missionId === "second-thread") {
+      dispatchSecondThread({ type: "close-devtools" });
       setActiveMissionId(missionId);
     }
   }, []);
