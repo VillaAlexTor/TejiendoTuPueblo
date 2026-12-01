@@ -47,6 +47,37 @@ async function completeFirstThread(page, suffix) {
     path: path.join(outputDir, `thread-workspace-${suffix}.png`),
     fullPage: true,
   });
+  if ((await page.getByText("Show next hint", { exact: true }).count()) !== 0) {
+    throw new Error(`Legacy hint control is still visible at ${suffix}`);
+  }
+  const tutorQuestion = mission.getByLabel(
+    "Your question for the Thread Guide",
+  );
+  await tutorQuestion.fill("What should I inspect first?");
+  await mission.getByRole("button", { name: "Send question" }).click();
+  await mission.getByText("Offline guide", { exact: true }).waitFor();
+  await mission
+    .locator(".mission-tutor__thinking")
+    .waitFor({ state: "detached" });
+  await page.screenshot({
+    path: path.join(outputDir, `thread-tutor-${suffix}.png`),
+    fullPage: true,
+  });
+  await mission.getByRole("button", { name: "ES", exact: true }).click();
+  const spanishQuestion = mission.getByLabel(
+    "Tu pregunta para la Guía del Hilo",
+  );
+  await spanishQuestion.fill("¿Qué debería inspeccionar primero?");
+  await mission.getByRole("button", { name: "Enviar pregunta" }).click();
+  await mission.getByText("Guía sin conexión", { exact: true }).waitFor();
+  await mission
+    .locator(".mission-tutor__thinking")
+    .waitFor({ state: "detached" });
+  await page.screenshot({
+    path: path.join(outputDir, `thread-tutor-${suffix}-es.png`),
+    fullPage: true,
+  });
+  await mission.getByRole("button", { name: "EN", exact: true }).click();
   if ((await page.getByRole("button", { name: "index.html" }).count()) !== 0) {
     throw new Error(`Source files appeared before inspection at ${suffix}`);
   }
@@ -103,7 +134,9 @@ async function completeFirstThread(page, suffix) {
   await publicPath.focus();
   await page.keyboard.type("/wasd/");
   if ((await publicPath.inputValue()) !== "/wasd/") {
-    throw new Error(`Movement keys were captured inside the path input at ${suffix}`);
+    throw new Error(
+      `Movement keys were captured inside the path input at ${suffix}`,
+    );
   }
   await publicPath.fill("/private/");
   await page.getByRole("button", { name: "Open route" }).click();
@@ -210,10 +243,7 @@ for (const target of targets) {
   }
 
   await walkToGreenHouse(page);
-  await completeFirstThread(
-    page,
-    target.suffix,
-  );
+  await completeFirstThread(page, target.suffix);
   await page.close();
 }
 

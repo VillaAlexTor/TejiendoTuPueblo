@@ -17,6 +17,7 @@ import {
 } from "../engine/firstThread";
 import type { Language } from "../i18n/translate";
 import "./FirstThreadMission.css";
+import { MissionTutorPanel } from "./MissionTutorPanel";
 
 type FirstThreadMissionProps = {
   language: Language;
@@ -67,10 +68,7 @@ export function FirstThreadMission({
     return () => document.removeEventListener("pointerdown", dismissMenu);
   }, [inspectMenu]);
 
-  useEffect(
-    () => () => window.clearTimeout(longPressTimerRef.current),
-    [],
-  );
+  useEffect(() => () => window.clearTimeout(longPressTimerRef.current), []);
 
   const showInspectMenu = (x: number, y: number) => {
     const menuWidth = 176;
@@ -303,33 +301,13 @@ export function FirstThreadMission({
             </div>
           ) : null}
 
-          <aside className="mission-help-panel">
-            <div>
-              <h2>{content.hintTitle}</h2>
-              {nextFragment && state.hintLevel > 0 ? (
-                <ol className="mission-hints">
-                  {content.hints[nextFragment]
-                    .slice(0, state.hintLevel)
-                    .map((hint) => (
-                      <li key={hint}>{hint}</li>
-                    ))}
-                </ol>
-              ) : (
-                <p>{content.principleBody}</p>
-              )}
-            </div>
-            {state.hintLevel < 3 ? (
-              <button
-                className="mission-hint-action"
-                type="button"
-                onClick={() => dispatch({ type: "request-hint" })}
-              >
-                {content.hintAction}
-              </button>
-            ) : (
-              <p className="mission-hint-limit">{content.hintLimit}</p>
-            )}
-          </aside>
+          <MissionTutorPanel
+            key={language}
+            content={content}
+            language={language}
+            nextFragment={nextFragment}
+            state={state}
+          />
         </main>
       )}
     </section>
@@ -418,7 +396,10 @@ function FragmentTray({
         {FIRST_THREAD_FRAGMENT_IDS.map((fragmentId, index) => {
           const found = state.collectedFragments.includes(fragmentId);
           return (
-            <li key={fragmentId} className={found ? "fragment-slot--found" : undefined}>
+            <li
+              key={fragmentId}
+              className={found ? "fragment-slot--found" : undefined}
+            >
               <span aria-hidden="true">{found ? index + 1 : "?"}</span>
               <code>{found ? content.fragmentLabels[fragmentId] : "••••"}</code>
             </li>
@@ -536,9 +517,7 @@ function SourceViewer({
                       type="text"
                       value={pathEntry}
                       aria-describedby={
-                        state.pathStatus === "invalid"
-                          ? pathErrorId
-                          : undefined
+                        state.pathStatus === "invalid" ? pathErrorId : undefined
                       }
                       aria-invalid={state.pathStatus === "invalid"}
                       autoComplete="off"

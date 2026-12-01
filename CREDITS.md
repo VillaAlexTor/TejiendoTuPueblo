@@ -42,4 +42,5 @@ No third-party brand marks or external stock assets are included in these files.
 
 ## Runtime AI providers
 
-None in Sprint 0. Runtime AI remains optional and the game must continue to work offline.
+- **GroqCloud** — optional hosted inference for the bilingual Thread Guide through Groq's OpenAI-compatible API. The configured model ID is supplied through `GROQ_MODEL`; no provider credential is included in the repository or client bundle.
+- Runtime AI is optional. Curated offline guidance remains available whenever the proxy or provider is unavailable, sleeping, or rate-limited.

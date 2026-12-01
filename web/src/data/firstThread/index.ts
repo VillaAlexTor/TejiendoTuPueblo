@@ -33,9 +33,20 @@ export type FirstThreadContent = Readonly<{
   inspectInstruction: string;
   inspectAction: string;
   inspectTargetLabel: string;
-  hintTitle: string;
-  hintAction: string;
-  hintLimit: string;
+  tutor: Readonly<{
+    title: string;
+    status: string;
+    welcome: string;
+    thinking: string;
+    inputLabel: string;
+    placeholder: string;
+    sendAction: string;
+    disclosure: string;
+    offlineAnswer: string;
+    suggestionsLabel: string;
+    suggestions: readonly string[];
+    sources: Readonly<Record<"ai" | "offline" | "cache", string>>;
+  }>;
   browserAddress: string;
   page: Readonly<{
     title: string;

@@ -8,7 +8,7 @@ English is the default language, with Spanish available at any time. Progress wi
 
 ## Current state
 
-Sprint 0 foundation is complete. The repository contains a responsive bilingual title screen, a visual Phaser scene, the documented design system, local fonts, and a minimal optional Go health service. Gameplay simulation starts in the next vertical slice.
+The first playable security thread is complete: players cross the village, enter the green house, inspect browser-delivered files, recover three fragments, and restore the thread. Its bilingual Thread Guide accepts free-text questions through an optional hosted AI service and automatically falls back to curated offline guidance.
 
 ## Run locally
 
@@ -34,15 +34,21 @@ npm run build
 
 Requirements: Go 1.22+.
 
+Create a free Groq API key and export the variables shown in `server/.env.example` before running the server. Environment files are ignored by Git. The server still runs without a key and returns offline guidance.
+
 ```bash
 cd server
 go run ./cmd/server
 go test ./...
 ```
 
-`GET http://localhost:8080/api/health` returns `{ "status": "ok" }`.
+`GET http://localhost:8080/api/health` reports whether Groq is configured. `POST /api/hint` is the rate-limited tutor endpoint. The development server proxies `/api` to Go automatically; set `VITE_API_BASE_URL` to the deployed backend URL for a production web build.
 
 The web experience does not require the server or any AI provider.
+
+### Free hosted setup
+
+The prepared `railway.toml` and `server/Dockerfile` deploy the Go proxy on Railway's free plan. Add `GROQ_API_KEY`, `GROQ_MODEL`, and the deployed frontend URL as `ALLOWED_ORIGIN` in Railway. No provider key is ever sent to the browser.
 
 ## Architecture
 
@@ -51,7 +57,7 @@ The web experience does not require the server or any AI provider.
 - `web/src/ui`: React interface components as the project grows.
 - `web/src/store`: Zustand UI and bridge state.
 - `web/src/i18n`: all player-facing interface text in Spanish and English.
-- `server`: optional Go proxy, beginning with a health endpoint.
+- `server`: optional Go AI proxy with rate limits, daily budgets, response caching, grounded prompts, output guards, and offline fallback.
 
 ## Accessibility and resilience
 

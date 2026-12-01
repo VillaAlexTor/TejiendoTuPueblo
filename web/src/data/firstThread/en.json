@@ -6,7 +6,11 @@
   "principleBody": "If a file reaches your browser, you can inspect it. A hidden comment is not a safe place for a password, key, or secret.",
   "lessonTitle": "What does a browser download?",
   "lessonBody": "A web page starts as text. The browser receives HTML, follows its links to other files, and turns everything into the page you see.",
-  "requestFlow": ["You request a page", "The server sends files", "The browser draws the result"],
+  "requestFlow": [
+    "You request a page",
+    "The server sends files",
+    "The browser draws the result"
+  ],
   "fileRoles": [
     { "label": "HTML", "description": "Structure and content" },
     { "label": "CSS", "description": "Colour, type, and layout" },
@@ -23,9 +27,27 @@
   "inspectInstruction": "Right-click this page and choose Inspect. On touch, press and hold. Keyboard: focus the page and press Shift + F10.",
   "inspectAction": "Inspect",
   "inspectTargetLabel": "Village Noticeboard page. Right-click to inspect.",
-  "hintTitle": "Need a nudge?",
-  "hintAction": "Show next hint",
-  "hintLimit": "All guided hints are visible.",
+  "tutor": {
+    "title": "Thread Guide AI",
+    "status": "Ask about what you see or what to try next.",
+    "welcome": "I can reason through this challenge with you. Tell me what you have tried or what feels unclear.",
+    "thinking": "The Thread Guide is thinking.",
+    "inputLabel": "Your question for the Thread Guide",
+    "placeholder": "What should I inspect next?",
+    "sendAction": "Send question",
+    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
+    "offlineAnswer": "Start from the files the browser received and compare them with what the visible page shows.",
+    "suggestionsLabel": "Suggested questions",
+    "suggestions": [
+      "What should I inspect first?",
+      "Why can browser files be read?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Offline guide",
+      "cache": "Saved AI answer"
+    }
+  },
   "browserAddress": "https://noticeboard.village/",
   "page": {
     "title": "Village Noticeboard",
@@ -49,7 +71,10 @@
         { "text": "    <script src=\"noticeboard.js\" defer></script>" },
         { "text": "  </head>" },
         { "text": "  <body>" },
-        { "text": "    <!-- green-thread: CLIENT_ -->", "fragmentId": "client" },
+        {
+          "text": "    <!-- green-thread: CLIENT_ -->",
+          "fragmentId": "client"
+        },
         { "text": "    <main id=\"notices\"></main>" },
         { "text": "  </body>" },
         { "text": "</html>" }

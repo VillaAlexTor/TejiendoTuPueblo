@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T23:39:28.8942012-04:00",
+  "generatedAt": "2026-12-01T00:53:12.8214372-04:00",
   "title": "Design System: Tejiendo tu Pueblo",
   "extensions": {
     "colorMeta": {
@@ -300,6 +300,11 @@
         "name": "pixel-villager-stride",
         "value": "210ms steps(1, end)",
         "purpose": "Alternates villager walk textures during ambient routes; disabled for reduced motion."
+      },
+      {
+        "name": "tutor-thinking",
+        "value": "900ms ease-in-out infinite alternate, staggered by 150ms",
+        "purpose": "Moves three Thread Guide stitches while an answer is pending; becomes static under reduced motion."
       }
     ],
     "breakpoints": [
@@ -335,12 +340,12 @@
       "css": ".ds-sound-toggle { display:grid; width:3.25rem; aspect-ratio:1; place-items:center; border:0; border-radius:14px; color:var(--lana, #F6F3FF); background:rgba(27,31,75,.82); box-shadow:0 .6rem 1.5rem rgba(14,18,60,.24); cursor:pointer; transition:transform 180ms ease-out, background-color 180ms ease-out; } .ds-sound-toggle svg { width:1.65rem; fill:currentColor; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; } .ds-sound-toggle:hover { transform:translateY(-.12rem); background:var(--indigo-noche, #1B1F4B); } .ds-sound-toggle:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; } .ds-sound-toggle:active { transform:translateY(.08rem); }"
     },
     {
-      "name": "Secondary Action",
-      "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "A quiet wool-white action used inside dark panels.",
-      "html": "<button class=\"ds-secondary-action\" type=\"button\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m15 6-6 6 6 6\"/></svg><span>Back to title</span></button>",
-      "css": ".ds-secondary-action { display:inline-flex; align-items:center; gap:.45rem; padding:.75rem 1rem; border:0; border-radius:12px; color:var(--indigo-noche, #1B1F4B); background:var(--lana, #F6F3FF); font:700 1rem/1 var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); cursor:pointer; transition:transform 180ms ease-out, filter 180ms ease-out; } .ds-secondary-action svg { width:1.25rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; } .ds-secondary-action:hover { transform:translateY(-.12rem); filter:brightness(1.04); } .ds-secondary-action:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; } .ds-secondary-action:active { transform:translateY(.06rem); }"
+      "name": "Thread Guide",
+      "kind": "custom",
+      "refersTo": "thread-guide",
+      "description": "A bounded conversational mission guide with an independently scrolling log and persistent composer.",
+      "html": "<aside class=\"ds-thread-guide\" aria-label=\"Thread Guide\"><header class=\"ds-guide-heading\"><span class=\"ds-guide-knot\" aria-hidden=\"true\"><i></i></span><div><h2>Thread Guide</h2><p>Ask about the current evidence.</p></div></header><div class=\"ds-guide-log\" role=\"log\"><article class=\"ds-guide-message\"><p>Assistant response.</p><span class=\"ds-guide-source\">Hosted</span></article><article class=\"ds-guide-message ds-guide-message-user\"><p>Player question.</p></article><article class=\"ds-guide-message\"><p>Cached response.</p><span class=\"ds-guide-source\">Cached</span></article><article class=\"ds-guide-message\"><p>Fallback response.</p><span class=\"ds-guide-source ds-guide-source-offline\">Offline</span></article><div class=\"ds-guide-thinking\" role=\"status\" aria-label=\"Thinking\"><span></span><span></span><span></span></div></div><div class=\"ds-guide-actions\"><div class=\"ds-guide-suggestions\"><button type=\"button\">Suggested question</button></div><div class=\"ds-guide-composer\"><textarea rows=\"2\" aria-label=\"Question\" placeholder=\"Ask a question\"></textarea><button type=\"button\" aria-label=\"Send\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m4 5 16 7-16 7 3-7-3-7Z\"/><path d=\"M7 12h8\"/></svg></button></div><p class=\"ds-guide-disclosure\">Conversation disclosure.</p></div></aside>",
+      "css": ".ds-thread-guide { display:grid; grid-template-rows:auto minmax(7rem,1fr) auto; gap:.75rem; width:17rem; height:31rem; overflow:hidden; padding:.85rem; border:4px solid var(--indigo-noche, #1B1F4B); border-radius:7px; color:var(--lana, #F6F3FF); background:#202657; box-shadow:0 6px 0 #080B27; font-family:var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-guide-heading { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.65rem; padding-bottom:.7rem; border-bottom:2px solid #4D568E; } .ds-guide-heading h2,.ds-guide-heading p { margin:0; } .ds-guide-heading h2 { font-size:1.15rem; } .ds-guide-heading p { margin-top:.2rem; color:#C7CFF8; font-size:.75rem; line-height:1.3; } .ds-guide-knot { display:grid; width:2.35rem; aspect-ratio:1; place-items:center; border:3px solid var(--hilo-inicial, #35BD63); background:#10163B; box-shadow:0 4px 0 #080B27; transform:rotate(45deg); } .ds-guide-knot i { width:.72rem; aspect-ratio:1; border:3px solid var(--lana, #F6F3FF); transform:rotate(-45deg); } .ds-guide-log { display:flex; flex-direction:column; gap:.65rem; min-height:0; overflow-y:auto; padding:.15rem .25rem .45rem 0; overscroll-behavior:contain; scrollbar-color:var(--hilo-inicial, #35BD63) #10163B; } .ds-guide-message { max-width:94%; padding:.65rem .7rem; border:2px solid #4D568E; border-radius:4px; background:#151A43; } .ds-guide-message-user { align-self:end; border-color:#348F57; background:#143A32; } .ds-guide-message p { margin:0; color:var(--lana, #F6F3FF); font-size:.8rem; line-height:1.4; } .ds-guide-source { display:inline-flex; align-items:center; gap:.3rem; margin-top:.45rem; color:#8BECA2; font-size:.75rem; font-weight:700; } .ds-guide-source::before { width:.42rem; aspect-ratio:1; background:currentColor; content:''; transform:rotate(45deg); } .ds-guide-source-offline { color:#FFD37A; } .ds-guide-thinking { display:flex; align-items:center; gap:.3rem; width:fit-content; min-height:2.15rem; padding:.65rem .75rem; border:2px solid #4D568E; border-radius:4px; background:#151A43; } .ds-guide-thinking span { width:.38rem; aspect-ratio:1; background:#8BECA2; animation:ds-guide-thinking 900ms ease-in-out infinite alternate; } .ds-guide-thinking span:nth-child(2) { animation-delay:150ms; } .ds-guide-thinking span:nth-child(3) { animation-delay:300ms; } .ds-guide-actions { display:grid; gap:.55rem; } .ds-guide-suggestions { display:flex; gap:.35rem; overflow-x:auto; } .ds-guide-suggestions button { flex:0 0 auto; max-width:10rem; min-height:2rem; padding:.4rem .55rem; border:2px solid #59639D; border-radius:999px; color:#E1E6FF; background:#151A43; font:700 .75rem/1.2 var(--font-body, 'Atkinson Hyperlegible', sans-serif); } .ds-guide-composer { display:grid; grid-template-columns:minmax(0,1fr) 2.55rem; align-items:end; gap:.4rem; } .ds-guide-composer textarea { min-height:3.4rem; max-height:6.5rem; resize:vertical; padding:.58rem .62rem; border:2px solid #59639D; border-radius:4px; color:var(--lana, #F6F3FF); background:#10163B; font:400 .78rem/1.35 var(--font-body, 'Atkinson Hyperlegible', sans-serif); } .ds-guide-composer button { display:grid; width:2.55rem; min-height:2.55rem; place-items:center; border:3px solid var(--indigo-noche, #1B1F4B); border-radius:4px; color:var(--indigo-noche, #1B1F4B); background:#8BECA2; box-shadow:0 3px 0 #080B27; } .ds-guide-composer svg { width:1.2rem; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; } .ds-guide-disclosure { margin:0; color:#AEB6E5; font-size:.75rem; line-height:1.3; } .ds-thread-guide button:focus-visible,.ds-thread-guide textarea:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:3px; } @keyframes ds-guide-thinking { to { opacity:.35; transform:translateY(-.2rem); } } @media (prefers-reduced-motion: reduce) { .ds-guide-thinking span { animation:none; } }"
     },
     {
       "name": "Pixel Game HUD",
@@ -405,6 +410,7 @@
       "A full-screen 3200 × 2800 pixel village built from 16px and 32px units.",
       "Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.",
       "Contained security workstations that move from lesson to source inspection to restored-thread success.",
+      "A conversational Thread Guide with a persistent composer, localized source labels, and a stitched knot identity.",
       "Chunky display type paired with highly legible interface type.",
       "Responsive, keyboard-operable controls with motion that yields to user preferences."
     ],
@@ -430,6 +436,11 @@
         "section": "typography"
       },
       {
+        "name": "The Microtype Floor Rule",
+        "body": "Conversational metadata, source labels, disclosures, and suggestion controls never render below 12px; small text remains bold or comfortably spaced against the dark workstation.",
+        "section": "typography"
+      },
+      {
         "name": "The Intact Silhouette Rule",
         "body": "The generated floating-home cutout uses containment, never cover cropping; reposition and scale the whole asset instead of cutting through the house, links, lock, or rock.",
         "section": "layout"
@@ -452,6 +463,11 @@
       {
         "name": "The Contained Mission Rule",
         "body": "A challenge may cover the world only as an accessible workstation: pause and inert the game, contain focus, preserve a visible exit, announce completion, and restore game focus on close.",
+        "section": "layout"
+      },
+      {
+        "name": "The Reachable Composer Rule",
+        "body": "Conversation history may grow and scroll independently, but it never pushes the suggestions, question field, send action, or disclosure outside the guide panel.",
         "section": "layout"
       },
       {
@@ -483,7 +499,11 @@
       "Do pair safe, risk, and compromised colors with the diamond, triangle, and X geometries.",
       "Do preserve keyboard and click/tap movement and keep the responsive HUD clear of the playable center.",
       "Do progress guided security challenges from lesson to hands-on workspace to an announced restored-thread success state.",
-      "Do keep source actions beside the line they affect and pair recoverable green progress with shapes, labels, or readable state."
+      "Do keep source actions beside the line they affect and pair recoverable green progress with shapes, labels, or readable state.",
+      "Do keep the Thread Guide transcript independently scrollable and its composer, disclosure, and suggested questions reachable.",
+      "Do identify hosted, cached, and offline answers with localized source text plus the stitch marker; use saffron as support, never as the only offline signal.",
+      "Do reset conversational UI state when the interface language changes so one transcript never mixes languages.",
+      "Do keep tutor metadata and disclosures at or above the 12px microtype floor and preserve static thinking feedback under reduced motion."
     ],
     "donts": [
       "Don't introduce rural, national, or other culture-coded markers into the house, world, typography, or ornament.",
@@ -496,7 +516,9 @@
       "Don't smooth pixel textures, mix arbitrary resolutions, or replace textured terrain with large flat primitive fields.",
       "Don't draw intersecting threads as an undifferentiated overlap; crossings must show over/under order or resolve into a node.",
       "Don't use pills for ordinary actions, stack multiple outlined-and-shadowed surfaces, or let scenery compete with the thread network.",
-      "Don't let a challenge overlay leave the covered game interactive, leak keyboard focus, or communicate evidence through color alone."
+      "Don't let a challenge overlay leave the covered game interactive, leak keyboard focus, or communicate evidence through color alone.",
+      "Don't let transcript growth push the question composer out of reach or make the entire workstation scroll just to send a message.",
+      "Don't let movement shortcuts escape from the tutor textarea or use animated thinking stitches when reduced motion is requested."
     ]
   }
 }

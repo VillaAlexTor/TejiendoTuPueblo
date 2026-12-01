@@ -89,6 +89,12 @@ components:
     typography: "{typography.body}"
     rounded: "{rounded.pixel-panel}"
     padding: "0.85rem 1rem 0.95rem"
+  thread-guide:
+    backgroundColor: "#202657"
+    textColor: "{colors.wool-white}"
+    typography: "{typography.body}"
+    rounded: "7px"
+    padding: "0.85rem"
 ---
 
 # Design System: Tejiendo tu Pueblo
@@ -113,6 +119,7 @@ The playable village translates that same identity into an original top-down pix
 - A full-screen 3200 × 2800 pixel village built from 16px and 32px units.
 - Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.
 - Contained security workstations that move from lesson to source inspection to restored-thread success.
+- A conversational Thread Guide with a persistent composer, localized source labels, and a stitched knot identity.
 - Chunky display type paired with highly legible interface type.
 - Responsive, keyboard-operable controls with motion that yields to user preferences.
 
@@ -172,6 +179,8 @@ A restrained sky-and-indigo foundation lets the three woven thread colors carry 
 
 **The Two-Voice Rule.** Use Lilita One only for identity, headings, and decisive actions; all instructional, status, and control copy stays in Atkinson Hyperlegible.
 
+**The Microtype Floor Rule.** Conversational metadata, source labels, disclosures, and suggestion controls never render below 12px; small text remains bold or comfortably spaced against the dark workstation.
+
 ## Layout
 
 The canvas is full bleed and always fills the small viewport height. Desktop uses a two-column title composition inside a centered wide container: compact copy and action on the left, the intact floating-world cutout at center-right, and utility controls at the upper-right. The logo and rock deliberately occupy less area than the sky.
@@ -184,6 +193,8 @@ The playable scene is a continuous 3200 × 2800 top-down world that extends far 
 
 Security challenges open above the paused game as full-screen contained workstations. Wide viewports keep the evidence workspace dominant with mission context and optional help nearby; narrow viewports stack the same hierarchy, retain a persistent exit and utility header, and keep each source action directly adjacent to the line it affects. The covered world is inert, focus remains inside the challenge, completion is announced, and focus returns to the game when the overlay closes.
 
+Inside the workstation, the right column is a conversational Thread Guide rather than a static hint card. Its header and composer stay fixed within the panel while only the message history scrolls. Suggestions may scroll horizontally, but the question field, send action, and disclosure remain reachable. At narrow widths the guide becomes a bounded stacked panel with enough minimum height for a usable transcript and composer.
+
 **The Intact Silhouette Rule.** The generated floating-home cutout uses containment, never cover cropping; reposition and scale the whole asset instead of cutting through the house, links, lock, or rock.
 
 **The Open-Sky Rule.** Preserve broad negative space around the focal objects. Open sky is responsive structure, not a gap to fill with panels or ornament.
@@ -193,6 +204,8 @@ Security challenges open above the paused game as full-screen contained workstat
 **The World-Leads Rule.** In playable scenes, the map remains the full-screen primary surface. HUD elements hug the edges and never reorganize the world into cards.
 
 **The Contained Mission Rule.** A challenge may cover the world only as an accessible workstation: pause and inert the game, contain focus, preserve a visible exit, announce completion, and restore game focus on close.
+
+**The Reachable Composer Rule.** Conversation history may grow and scroll independently, but it never pushes the suggestions, question field, send action, or disclosure outside the guide panel.
 
 ## Elevation & Depth
 
@@ -276,6 +289,16 @@ Full-screen security challenges use a three-stage learning rhythm: a short lesso
 
 At narrow widths, panels stack without changing their semantic order. Source lines may scroll, but their collect or open action stays adjacent to the relevant line rather than moving into a detached action bar. Treat the overlay as a modal workstation: contain keyboard focus, keep an explicit exit, inert the covered world, announce completion, and restore focus to the paused game surface when closed.
 
+### Thread Guide
+
+The workstation's right column is a compact conversation panel identified by a green outlined knot containing a wool-white inner diamond. Assistant messages align to the start on deep indigo; player messages align to the end on a darker green surface. The transcript is an announced polite log that scrolls to new messages, while the composer remains in a fixed lower row.
+
+Suggested questions use compact horizontal chips above a two-row textarea and square send action. Enter sends, Shift + Enter preserves a line break, and movement keys stop at the textarea so typing never moves the paused game. The send action exposes a clear disabled state until a usable question exists.
+
+Every assistant response carries a readable source label for hosted, cached, or offline content. A small diamond stitch reinforces the label; offline uses saffron, but the text remains the authoritative distinction. Changing language remounts the guide so welcome text, suggestions, transcript, and accessible names cannot mix languages.
+
+The thinking state uses three green stitches with a short staggered cadence plus screen-reader status text. Reduced-motion mode keeps the stitches static while retaining the status announcement.
+
 ### Thread Logo
 
 Localized semantic text sits above three authored SVG loops with round caps in magenta, turquoise, and saffron. The loops weave on once with staggered timing; reduced-motion mode renders them immediately. The title-screen logo is prominent but must remain balanced with the floating world and open sky.
@@ -307,6 +330,10 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** preserve keyboard and click/tap movement and keep the responsive HUD clear of the playable center.
 - **Do** progress guided security challenges from lesson to hands-on workspace to an announced restored-thread success state.
 - **Do** keep source actions beside the line they affect and pair recoverable green progress with shapes, labels, or readable state.
+- **Do** keep the Thread Guide transcript independently scrollable and its composer, disclosure, and suggested questions reachable.
+- **Do** identify hosted, cached, and offline answers with localized source text plus the stitch marker; use saffron as support, never as the only offline signal.
+- **Do** reset conversational UI state when the interface language changes so one transcript never mixes languages.
+- **Do** keep tutor metadata and disclosures at or above the 12px microtype floor and preserve static thinking feedback under reduced motion.
 
 ### Don't:
 
@@ -321,3 +348,5 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** draw intersecting threads as an undifferentiated overlap; crossings must show over/under order or resolve into a node.
 - **Don't** use pills for ordinary actions, stack multiple outlined-and-shadowed surfaces, or let scenery compete with the thread network.
 - **Don't** let a challenge overlay leave the covered game interactive, leak keyboard focus, or communicate evidence through color alone.
+- **Don't** let transcript growth push the question composer out of reach or make the entire workstation scroll just to send a message.
+- **Don't** let movement shortcuts escape from the tutor textarea or use animated thinking stitches when reduced motion is requested.

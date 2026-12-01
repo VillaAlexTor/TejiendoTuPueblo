@@ -6,7 +6,11 @@
   "principleBody": "Si un archivo llega a tu navegador, puedes inspeccionarlo. Un comentario oculto no es un lugar seguro para una contraseña, llave o secreto.",
   "lessonTitle": "¿Qué descarga un navegador?",
   "lessonBody": "Una página web comienza como texto. El navegador recibe HTML, sigue sus enlaces hacia otros archivos y convierte todo en la página que ves.",
-  "requestFlow": ["Solicitas una página", "El servidor envía archivos", "El navegador dibuja el resultado"],
+  "requestFlow": [
+    "Solicitas una página",
+    "El servidor envía archivos",
+    "El navegador dibuja el resultado"
+  ],
   "fileRoles": [
     { "label": "HTML", "description": "Estructura y contenido" },
     { "label": "CSS", "description": "Color, tipografía y diseño" },
@@ -23,9 +27,27 @@
   "inspectInstruction": "Haz clic derecho sobre esta página y elige Inspeccionar. En pantalla táctil, mantén pulsado. Con teclado: enfoca la página y presiona Mayús + F10.",
   "inspectAction": "Inspeccionar",
   "inspectTargetLabel": "Página del tablón del pueblo. Haz clic derecho para inspeccionarla.",
-  "hintTitle": "¿Necesitas una pista?",
-  "hintAction": "Mostrar la siguiente pista",
-  "hintLimit": "Ya están visibles todas las pistas guiadas.",
+  "tutor": {
+    "title": "Guía del Hilo IA",
+    "status": "Pregunta sobre lo que ves o qué podrías intentar.",
+    "welcome": "Puedo razonar este reto contigo. Cuéntame qué intentaste o qué parte no está clara.",
+    "thinking": "La Guía del Hilo está pensando.",
+    "inputLabel": "Tu pregunta para la Guía del Hilo",
+    "placeholder": "¿Qué debería revisar ahora?",
+    "sendAction": "Enviar pregunta",
+    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
+    "offlineAnswer": "Comienza por los archivos que recibió el navegador y compáralos con lo que muestra la página visible.",
+    "suggestionsLabel": "Preguntas sugeridas",
+    "suggestions": [
+      "¿Qué debería inspeccionar primero?",
+      "¿Por qué se pueden leer estos archivos?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía sin conexión",
+      "cache": "Respuesta de IA guardada"
+    }
+  },
   "browserAddress": "https://tablon.pueblo/",
   "page": {
     "title": "Tablón del pueblo",
