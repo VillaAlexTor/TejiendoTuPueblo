@@ -14,6 +14,7 @@ import {
   getNextFirstThreadFragment,
   type FirstThreadAction,
   type FirstThreadFileId,
+  type FirstThreadFragmentId,
   type FirstThreadState,
 } from "../engine/firstThread";
 import type { Language } from "../i18n/translate";
@@ -178,7 +179,7 @@ export function FirstThreadMission({
               {content.workspaceTitle}
             </h2>
             <p>{content.missionBrief}</p>
-            <FragmentTray content={content} state={state} />
+            <FragmentTray content={content} state={state} dispatch={dispatch} />
           </aside>
 
           <div className="first-thread-stage">
@@ -379,26 +380,98 @@ function FirstThreadLesson({
 function FragmentTray({
   content,
   state,
+  dispatch,
 }: {
   content: Content;
   state: FirstThreadState;
+  dispatch: Dispatch<FirstThreadAction>;
 }) {
+  const [entries, setEntries] = useState<Record<FirstThreadFragmentId, string>>(
+    {
+      client: "",
+      side: "",
+      public: "",
+    },
+  );
+
   return (
     <div className="fragment-tray" aria-label={content.progressLabel}>
       <h3>
         {content.progressLabel}
         <span>{state.collectedFragments.length}/3</span>
       </h3>
+      <p>{content.fragmentInstructions}</p>
       <ol>
         {FIRST_THREAD_FRAGMENT_IDS.map((fragmentId, index) => {
           const found = state.collectedFragments.includes(fragmentId);
+          const errorId = `first-thread-fragment-${fragmentId}-error`;
+          const inputId = `first-thread-fragment-${fragmentId}`;
           return (
             <li
               key={fragmentId}
               className={found ? "fragment-slot--found" : undefined}
             >
               <span aria-hidden="true">{found ? index + 1 : "?"}</span>
-              <code>{found ? content.fragmentLabels[fragmentId] : "••••"}</code>
+              {found ? (
+                <div className="fragment-slot__remembered">
+                  <code>{content.fragmentLabels[fragmentId]}</code>
+                  <small>{content.rememberedAction}</small>
+                </div>
+              ) : (
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    dispatch({
+                      type: "submit-fragment",
+                      fragmentId,
+                      value: entries[fragmentId],
+                    });
+                  }}
+                >
+                  <label htmlFor={inputId}>
+                    {content.fragmentInputLabel} {index + 1}
+                  </label>
+                  <div>
+                    <input
+                      id={inputId}
+                      type="text"
+                      value={entries[fragmentId]}
+                      aria-describedby={
+                        state.fragmentEntryStatus[fragmentId] === "invalid"
+                          ? errorId
+                          : undefined
+                      }
+                      aria-invalid={
+                        state.fragmentEntryStatus[fragmentId] === "invalid"
+                      }
+                      autoComplete="off"
+                      placeholder={content.fragmentPlaceholder}
+                      spellCheck={false}
+                      onChange={(event) => {
+                        setEntries((current) => ({
+                          ...current,
+                          [fragmentId]: event.target.value,
+                        }));
+                        dispatch({
+                          type: "clear-fragment-error",
+                          fragmentId,
+                        });
+                      }}
+                    />
+                    <button
+                      type="submit"
+                      disabled={!entries[fragmentId].trim()}
+                    >
+                      {content.rememberAction}
+                    </button>
+                  </div>
+                  {state.fragmentEntryStatus[fragmentId] === "invalid" ? (
+                    <small id={errorId} role="alert">
+                      {content.fragmentError}
+                    </small>
+                  ) : null}
+                </form>
+              )}
             </li>
           );
         })}
@@ -571,20 +644,7 @@ function SourceViewer({
             >
               <span>{index + 1}</span>
               <code>{line.text}</code>
-              {line.fragmentId ? (
-                <button
-                  type="button"
-                  disabled={collected}
-                  onClick={() =>
-                    dispatch({
-                      type: "collect-fragment",
-                      fragmentId: line.fragmentId!,
-                    })
-                  }
-                >
-                  {collected ? content.collectedAction : content.collectAction}
-                </button>
-              ) : line.path ? (
+              {line.path ? (
                 <form
                   className="source-path"
                   onSubmit={(event) => {

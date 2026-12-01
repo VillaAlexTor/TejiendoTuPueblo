@@ -1,6 +1,6 @@
 import type { DevToolsTab } from "./devTools";
 
-export const FIRST_THREAD_SAVE_VERSION = 4;
+export const FIRST_THREAD_SAVE_VERSION = 5;
 export const FIRST_THREAD_PUBLIC_PATH = "/drafts/";
 
 export const FIRST_THREAD_FILE_IDS = [
@@ -17,14 +17,26 @@ export type FirstThreadFileId = (typeof FIRST_THREAD_FILE_IDS)[number];
 export const FIRST_THREAD_FRAGMENT_IDS = ["client", "side", "public"] as const;
 export type FirstThreadFragmentId = (typeof FIRST_THREAD_FRAGMENT_IDS)[number];
 
+export const FIRST_THREAD_FRAGMENT_VALUES: Readonly<
+  Record<FirstThreadFragmentId, string>
+> = {
+  client: "CLIENT_",
+  side: "SIDE_IS_",
+  public: "PUBLIC",
+};
+
 export type FirstThreadPhase = "lesson" | "inspect" | "complete";
 export type FirstThreadPathStatus = "idle" | "invalid";
+export type FirstThreadFragmentEntryStatus = "idle" | "invalid";
 
 export type FirstThreadState = Readonly<{
   phase: FirstThreadPhase;
   activeFile: FirstThreadFileId;
   openedFiles: readonly FirstThreadFileId[];
   collectedFragments: readonly FirstThreadFragmentId[];
+  fragmentEntryStatus: Readonly<
+    Record<FirstThreadFragmentId, FirstThreadFragmentEntryStatus>
+  >;
   hintLevel: number;
   pathStatus: FirstThreadPathStatus;
   inspectorOpen: boolean;
@@ -38,7 +50,15 @@ export type FirstThreadAction =
   | Readonly<{ type: "select-devtools-tab"; tab: DevToolsTab }>
   | Readonly<{ type: "open-file"; fileId: FirstThreadFileId }>
   | Readonly<{ type: "open-public-path"; path: string }>
-  | Readonly<{ type: "collect-fragment"; fragmentId: FirstThreadFragmentId }>
+  | Readonly<{
+      type: "submit-fragment";
+      fragmentId: FirstThreadFragmentId;
+      value: string;
+    }>
+  | Readonly<{
+      type: "clear-fragment-error";
+      fragmentId: FirstThreadFragmentId;
+    }>
   | Readonly<{ type: "request-hint" }>
   | Readonly<{ type: "restart" }>;
 
@@ -56,10 +76,22 @@ export function createFirstThreadState(): FirstThreadState {
     activeFile: "page",
     openedFiles: ["page"],
     collectedFragments: [],
+    fragmentEntryStatus: createFragmentEntryStatus(),
     hintLevel: 0,
     pathStatus: "idle",
     inspectorOpen: false,
     activeDevToolsTab: "elements",
+  };
+}
+
+function createFragmentEntryStatus(): Record<
+  FirstThreadFragmentId,
+  FirstThreadFragmentEntryStatus
+> {
+  return {
+    client: "idle",
+    side: "idle",
+    public: "idle",
   };
 }
 
@@ -171,13 +203,33 @@ export function firstThreadReducer(
     return { ...state, hintLevel: Math.min(3, state.hintLevel + 1) };
   }
 
+  if (action.type === "clear-fragment-error") {
+    if (state.fragmentEntryStatus[action.fragmentId] === "idle") return state;
+    return {
+      ...state,
+      fragmentEntryStatus: {
+        ...state.fragmentEntryStatus,
+        [action.fragmentId]: "idle",
+      },
+    };
+  }
+
   const expectedFile = FRAGMENT_SOURCES[action.fragmentId];
-  if (
-    state.activeDevToolsTab !== "sources" ||
-    state.activeFile !== expectedFile ||
-    state.collectedFragments.includes(action.fragmentId)
-  ) {
+  if (state.collectedFragments.includes(action.fragmentId)) {
     return state;
+  }
+
+  if (
+    !state.openedFiles.includes(expectedFile) ||
+    action.value.trim() !== FIRST_THREAD_FRAGMENT_VALUES[action.fragmentId]
+  ) {
+    return {
+      ...state,
+      fragmentEntryStatus: {
+        ...state.fragmentEntryStatus,
+        [action.fragmentId]: "invalid",
+      },
+    };
   }
 
   const collectedFragments = unique([
@@ -187,6 +239,10 @@ export function firstThreadReducer(
   return {
     ...state,
     collectedFragments,
+    fragmentEntryStatus: {
+      ...state.fragmentEntryStatus,
+      [action.fragmentId]: "idle",
+    },
     phase:
       collectedFragments.length === FIRST_THREAD_FRAGMENT_IDS.length
         ? "complete"
@@ -211,6 +267,7 @@ export function serializeFirstThreadState(state: FirstThreadState): string {
       ...state,
       inspectorOpen: false,
       activeDevToolsTab: "elements",
+      fragmentEntryStatus: createFragmentEntryStatus(),
     },
   });
 }
@@ -235,6 +292,7 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
       (parsed.version !== 1 &&
         parsed.version !== 2 &&
         parsed.version !== 3 &&
+        parsed.version !== 4 &&
         parsed.version !== FIRST_THREAD_SAVE_VERSION) ||
       !parsed.state
     ) {
@@ -277,6 +335,7 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
         : "page",
       openedFiles,
       collectedFragments,
+      fragmentEntryStatus: createFragmentEntryStatus(),
       hintLevel:
         typeof parsed.state.hintLevel === "number"
           ? Math.max(0, Math.min(3, Math.floor(parsed.state.hintLevel)))

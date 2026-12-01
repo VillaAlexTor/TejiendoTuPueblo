@@ -19,7 +19,7 @@
   "startAction": "Inspeccionar el tablón",
   "exitAction": "Volver al pueblo",
   "workspaceTitle": "Computadora de la casa verde",
-  "missionBrief": "Recupera los tres fragmentos verdes. Primero inspecciona el tablón, luego busca en sus archivos y usa robots.txt para descubrir una ruta pública.",
+  "missionBrief": "Encuentra los tres fragmentos verdes en los archivos, memoriza cada código y escríbelo abajo. Usa robots.txt para descubrir la ruta pública.",
   "progressLabel": "Fragmentos del hilo",
   "inspectInstruction": "Haz clic derecho sobre esta página y elige Inspeccionar. En pantalla táctil, mantén pulsado. Con teclado: enfoca la página y presiona Mayús + F10.",
   "inspectAction": "Inspeccionar",
@@ -76,7 +76,10 @@
         { "text": "    <script src=\"noticeboard.js\" defer></script>" },
         { "text": "  </head>" },
         { "text": "  <body>" },
-        { "text": "    <!-- hilo-verde: CLIENT_ -->", "fragmentId": "client" },
+        {
+          "text": "    <!-- Esto parece un hilo: CLIENT_ -->",
+          "fragmentId": "client"
+        },
         { "text": "    <main id=\"avisos\"></main>" },
         { "text": "  </body>" },
         { "text": "</html>" }
@@ -88,7 +91,10 @@
         { "text": ":root { --hilo: #35bd63; }" },
         { "text": "body { background: #f6f3ff; color: #1b1f4b; }" },
         { "text": ".tablon { max-width: 64rem; margin: auto; }" },
-        { "text": "/* hilo-verde: SIDE_IS_ */", "fragmentId": "side" },
+        {
+          "text": "/* Esto parece un hilo: SIDE_IS_ */",
+          "fragmentId": "side"
+        },
         { "text": ".aviso { border: 3px solid var(--hilo); }" }
       ]
     },
@@ -113,7 +119,7 @@
       "lines": [
         { "text": "Notas de mantenimiento de la casa verde" },
         { "text": "No guardes secretos en borradores públicos." },
-        { "text": "hilo-verde: PUBLIC", "fragmentId": "public" }
+        { "text": "Esto parece un hilo: PUBLIC", "fragmentId": "public" }
       ]
     }
   },
@@ -122,8 +128,12 @@
     "side": "SIDE_IS_",
     "public": "PUBLIC"
   },
-  "collectAction": "Recoger fragmento",
-  "collectedAction": "Fragmento recogido",
+  "fragmentInputLabel": "Fragmento del hilo",
+  "fragmentPlaceholder": "Escribe el código",
+  "rememberAction": "Memorizar fragmento",
+  "rememberedAction": "Memorizado",
+  "fragmentError": "Ese fragmento no coincide. Revisa el comentario de su archivo.",
+  "fragmentInstructions": "Encuentra cada código en Fuentes y escríbelo aquí.",
   "openPathAction": "Abrir ruta",
   "pathLabel": "Ingresa la ruta pública revelada por robots.txt",
   "pathPlaceholder": "/ruta/",

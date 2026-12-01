@@ -400,19 +400,27 @@
 }
 
 .first-thread-workspace {
+  --first-thread-brief-width: clamp(13rem, 20vw, 17rem);
+
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(13rem, 17rem) minmax(28rem, 1fr) minmax(
-      17rem,
-      21rem
-    );
+  grid-template-columns: var(--first-thread-brief-width) minmax(
+      28rem,
+      1fr
+    ) minmax(17rem, 21rem);
   gap: 0.9rem;
   min-height: 0;
   padding: 1rem;
 }
 
+.first-thread-devtools {
+  left: calc(1rem + var(--first-thread-brief-width) + 0.9rem);
+  width: auto;
+}
+
 .first-thread-stage {
+  position: relative;
   display: grid;
   grid-template-rows: minmax(24rem, 1fr);
   min-width: 0;
@@ -476,6 +484,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+.fragment-tray > p {
+  margin: -0.25rem 0 0.75rem;
+  color: #aeb6e5;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
 .fragment-tray ol {
   display: grid;
   gap: 0.42rem;
@@ -487,10 +502,10 @@
 .fragment-tray li {
   display: grid;
   grid-template-columns: 1.7rem minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: 0.5rem;
-  min-height: 2.2rem;
-  padding: 0.3rem 0.45rem;
+  min-height: 2.7rem;
+  padding: 0.45rem;
   border: 2px dashed #4d568e;
   color: #8f98c6;
   background: #101537;
@@ -499,6 +514,7 @@
 .fragment-tray li > span {
   display: grid;
   width: 1.4rem;
+  margin-top: 1.18rem;
   aspect-ratio: 1;
   place-items: center;
   border: 2px solid currentColor;
@@ -507,6 +523,79 @@
 
 .fragment-tray li > span::first-line {
   transform: rotate(-45deg);
+}
+
+.fragment-tray form {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.fragment-tray form > label {
+  color: #c7cdf1;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.fragment-tray form > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fragment-tray input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0.42rem 0.5rem;
+  border: 2px solid #4d568e;
+  border-radius: 2px;
+  color: var(--lana);
+  caret-color: var(--hilo-inicial-claro);
+  background: #0b102d;
+  font:
+    700 0.78rem/1 Consolas,
+    monospace;
+  text-transform: uppercase;
+}
+
+.fragment-tray input::placeholder {
+  color: #8f98c6;
+  opacity: 1;
+  text-transform: none;
+}
+
+.fragment-tray input:focus-visible,
+.fragment-tray button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.fragment-tray input[aria-invalid="true"] {
+  border-color: var(--bermellon-alerta);
+}
+
+.fragment-tray button {
+  min-height: 2.2rem;
+  padding: 0.45rem 0.5rem;
+  border: 2px solid var(--hilo-inicial-claro);
+  border-radius: 2px;
+  color: #0b102d;
+  background: var(--hilo-inicial-claro);
+  font: 700 0.7rem/1.15 var(--font-body);
+  cursor: pointer;
+}
+
+.fragment-tray button:disabled,
+.fragment-tray input:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.fragment-tray form > small {
+  color: #ffb7a8;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .fragment-tray code {
@@ -523,6 +612,23 @@
   border-color: var(--hilo-inicial);
   color: var(--hilo-inicial-claro);
   background: #123b35;
+}
+
+.fragment-tray .fragment-slot--found > span {
+  margin-top: 0.2rem;
+}
+
+.fragment-slot__remembered {
+  display: grid;
+  gap: 0.2rem;
+  align-self: center;
+  min-width: 0;
+}
+
+.fragment-slot__remembered small {
+  color: #d1f5da;
+  font-size: 0.65rem;
+  font-weight: 700;
 }
 
 .mission-file-icon {
@@ -672,11 +778,6 @@
   display: block;
   min-width: 0;
   overflow-x: auto;
-}
-
-.sources-editor .source-viewer li > button {
-  grid-column: 2;
-  justify-self: start;
 }
 
 .sources-editor .source-path {
@@ -962,8 +1063,7 @@
 
 .source-viewer .source-line--clue {
   scroll-margin-block: 4rem;
-  background: rgba(53, 189, 99, 0.13);
-  box-shadow: inset 0 0 0 2px rgba(109, 229, 138, 0.62);
+  background: rgba(53, 189, 99, 0.08);
 }
 
 .source-viewer .source-line--clue::after {
@@ -1597,6 +1697,16 @@
     overflow: visible;
   }
 
+  .first-thread-devtools {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   .first-thread-stage {
     grid-template-rows: 34rem;
     min-height: 34rem;
@@ -1721,6 +1831,14 @@
   .first-thread-workspace {
     grid-template-rows: auto auto auto;
     padding: 0.65rem;
+  }
+
+  .fragment-tray ol {
+    grid-template-columns: 1fr;
+  }
+
+  .fragment-tray input {
+    font-size: 1rem;
   }
 
   .first-thread-stage {

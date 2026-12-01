@@ -28,11 +28,12 @@ describe("first thread mission", () => {
     expect(state.collectedFragments).toEqual([]);
   });
 
-  it("collects a fragment only from its source file", () => {
+  it("accepts a fragment only after its source file was opened", () => {
     const state = startMission();
     const blocked = firstThreadReducer(state, {
-      type: "collect-fragment",
+      type: "submit-fragment",
       fragmentId: "client",
+      value: "CLIENT_",
     });
     const hiddenSource = firstThreadReducer(state, {
       type: "open-file",
@@ -48,14 +49,43 @@ describe("first thread mission", () => {
       fileId: "index.html",
     });
     const collected = firstThreadReducer(opened, {
-      type: "collect-fragment",
+      type: "submit-fragment",
       fragmentId: "client",
+      value: "CLIENT_",
     });
 
     expect(blocked.collectedFragments).toEqual([]);
+    expect(blocked.fragmentEntryStatus.client).toBe("invalid");
     expect(hiddenSource.activeFile).toBe("page");
     expect(inspected.inspectorOpen).toBe(true);
     expect(collected.collectedFragments).toEqual(["client"]);
+  });
+
+  it("rejects an incorrect fragment and clears the error while editing", () => {
+    const sources = openSources();
+    const opened = firstThreadReducer(sources, {
+      type: "open-file",
+      fileId: "style.css",
+    });
+    const invalid = firstThreadReducer(opened, {
+      type: "submit-fragment",
+      fragmentId: "side",
+      value: "SIDE_IS",
+    });
+    const editing = firstThreadReducer(invalid, {
+      type: "clear-fragment-error",
+      fragmentId: "side",
+    });
+    const collected = firstThreadReducer(editing, {
+      type: "submit-fragment",
+      fragmentId: "side",
+      value: "  SIDE_IS_  ",
+    });
+
+    expect(invalid.collectedFragments).toEqual([]);
+    expect(invalid.fragmentEntryStatus.side).toBe("invalid");
+    expect(editing.fragmentEntryStatus.side).toBe("idle");
+    expect(collected.collectedFragments).toEqual(["side"]);
   });
 
   it("requires Sources before files can be opened", () => {
@@ -85,8 +115,9 @@ describe("first thread mission", () => {
       fileId: "index.html",
     });
     const collected = firstThreadReducer(opened, {
-      type: "collect-fragment",
+      type: "submit-fragment",
       fragmentId: "client",
+      value: "CLIENT_",
     });
     const closed = firstThreadReducer(collected, {
       type: "close-inspector",
@@ -136,7 +167,7 @@ describe("first thread mission", () => {
   });
 
   it("restores the thread after all three fragments", () => {
-    let state = openSources();
+    let state = startMission();
     const steps = [
       ["index.html", "client"],
       ["style.css", "side"],
@@ -144,11 +175,17 @@ describe("first thread mission", () => {
     ] as const;
 
     for (const [fileId, fragmentId] of steps) {
+      state = firstThreadReducer(state, { type: "open-inspector" });
+      state = firstThreadReducer(state, {
+        type: "select-devtools-tab",
+        tab: "sources",
+      });
       state = firstThreadReducer(state, { type: "open-file", fileId });
       if (fragmentId) {
         state = firstThreadReducer(state, {
-          type: "collect-fragment",
+          type: "submit-fragment",
           fragmentId,
+          value: fragmentId === "client" ? "CLIENT_" : "SIDE_IS_",
         });
       }
     }
@@ -158,8 +195,9 @@ describe("first thread mission", () => {
       path: "/drafts/",
     });
     state = firstThreadReducer(state, {
-      type: "collect-fragment",
+      type: "submit-fragment",
       fragmentId: "public",
+      value: "PUBLIC",
     });
 
     expect(state.phase).toBe("complete");
@@ -176,6 +214,11 @@ describe("first thread mission", () => {
       activeFile: "page",
       inspectorOpen: false,
       activeDevToolsTab: "elements",
+      fragmentEntryStatus: {
+        client: "idle",
+        side: "idle",
+        public: "idle",
+      },
     });
   });
 
@@ -232,5 +275,24 @@ describe("first thread mission", () => {
     expect(migrated.activeDevToolsTab).toBe("elements");
     expect(migrated.activeFile).toBe("page");
     expect(migrated.openedFiles).toContain("robots.txt");
+  });
+
+  it("migrates version 4 progress with idle fragment entries", () => {
+    const legacyState = {
+      ...startMission(),
+      fragmentEntryStatus: undefined,
+      collectedFragments: ["client"],
+      openedFiles: ["page", "index.html"],
+    };
+    const migrated = parseFirstThreadState(
+      JSON.stringify({ version: 4, state: legacyState }),
+    );
+
+    expect(migrated.collectedFragments).toEqual(["client"]);
+    expect(migrated.fragmentEntryStatus).toEqual({
+      client: "idle",
+      side: "idle",
+      public: "idle",
+    });
   });
 });

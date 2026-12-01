@@ -67,8 +67,12 @@ export type FirstThreadContent = Readonly<{
     >
   >;
   fragmentLabels: Readonly<Record<FirstThreadFragmentId, string>>;
-  collectAction: string;
-  collectedAction: string;
+  fragmentInputLabel: string;
+  fragmentPlaceholder: string;
+  rememberAction: string;
+  rememberedAction: string;
+  fragmentError: string;
+  fragmentInstructions: string;
   openPathAction: string;
   pathLabel: string;
   pathPlaceholder: string;

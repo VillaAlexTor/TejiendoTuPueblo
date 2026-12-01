@@ -19,7 +19,7 @@
   "startAction": "Inspect the noticeboard",
   "exitAction": "Return to the village",
   "workspaceTitle": "Green House workstation",
-  "missionBrief": "Recover the three green fragments. First inspect the noticeboard, then search its files and use robots.txt to discover a public route.",
+  "missionBrief": "Find the three green fragments in the files, remember each code, and type it below. Use robots.txt to discover the public route.",
   "progressLabel": "Thread fragments",
   "inspectInstruction": "Right-click this page and choose Inspect. On touch, press and hold. Keyboard: focus the page and press Shift + F10.",
   "inspectAction": "Inspect",
@@ -77,7 +77,7 @@
         { "text": "  </head>" },
         { "text": "  <body>" },
         {
-          "text": "    <!-- green-thread: CLIENT_ -->",
+          "text": "    <!-- This looks like a thread: CLIENT_ -->",
           "fragmentId": "client"
         },
         { "text": "    <main id=\"notices\"></main>" },
@@ -91,7 +91,10 @@
         { "text": ":root { --thread: #35bd63; }" },
         { "text": "body { background: #f6f3ff; color: #1b1f4b; }" },
         { "text": ".noticeboard { max-width: 64rem; margin: auto; }" },
-        { "text": "/* green-thread: SIDE_IS_ */", "fragmentId": "side" },
+        {
+          "text": "/* This looks like a thread: SIDE_IS_ */",
+          "fragmentId": "side"
+        },
         { "text": ".notice { border: 3px solid var(--thread); }" }
       ]
     },
@@ -116,7 +119,7 @@
       "lines": [
         { "text": "Green house maintenance notes" },
         { "text": "Do not store secrets in public drafts." },
-        { "text": "green-thread: PUBLIC", "fragmentId": "public" }
+        { "text": "This looks like a thread: PUBLIC", "fragmentId": "public" }
       ]
     }
   },
@@ -125,8 +128,12 @@
     "side": "SIDE_IS_",
     "public": "PUBLIC"
   },
-  "collectAction": "Collect fragment",
-  "collectedAction": "Fragment collected",
+  "fragmentInputLabel": "Thread fragment",
+  "fragmentPlaceholder": "Type the code",
+  "rememberAction": "Remember fragment",
+  "rememberedAction": "Remembered",
+  "fragmentError": "That fragment does not match. Check the comment in its source file.",
+  "fragmentInstructions": "Find each code in Sources, then type it here.",
   "openPathAction": "Open route",
   "pathLabel": "Enter the public route revealed by robots.txt",
   "pathPlaceholder": "/path/",

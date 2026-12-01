@@ -178,43 +178,63 @@ async function completeFirstThread(page, suffix) {
   }
   await page.getByRole("button", { name: "index.html" }).waitFor();
   await page.getByRole("button", { name: "index.html" }).click();
-  const assertSourceActionFits = async (action, language) => {
-    const bounds = await action.boundingBox();
-    const viewport = page.viewportSize();
-    if (
-      !bounds ||
-      !viewport ||
-      bounds.x < 0 ||
-      bounds.x + bounds.width > viewport.width ||
-      bounds.y < 0 ||
-      bounds.y + bounds.height > viewport.height
-    ) {
-      throw new Error(
-        `Source action escaped the viewport in ${language} at ${suffix}`,
-      );
-    }
-  };
   await mission.getByRole("button", { name: "ES", exact: true }).click();
-  const spanishCollectAction = page.getByRole("button", {
-    name: "Recoger fragmento",
-  });
-  await spanishCollectAction.waitFor();
-  await assertSourceActionFits(spanishCollectAction, "es");
+  await page
+    .getByText("Esto parece un hilo: CLIENT_", { exact: false })
+    .waitFor();
+  if (
+    (await page.getByRole("button", { name: "Recoger fragmento" }).count()) !==
+    0
+  ) {
+    throw new Error(
+      `Automatic fragment collection remained in Spanish at ${suffix}`,
+    );
+  }
   await page.screenshot({
     path: path.join(outputDir, `thread-index-${suffix}-es.png`),
     fullPage: true,
   });
   await mission.getByRole("button", { name: "EN", exact: true }).click();
-  const collectAction = page.getByRole("button", { name: "Collect fragment" });
-  await collectAction.waitFor();
+  await page
+    .getByText("This looks like a thread: CLIENT_", { exact: false })
+    .waitFor();
+  if (
+    (await page.getByRole("button", { name: "Collect fragment" }).count()) !== 0
+  ) {
+    throw new Error(
+      `Automatic fragment collection remained in English at ${suffix}`,
+    );
+  }
   await page.screenshot({
     path: path.join(outputDir, `thread-index-${suffix}.png`),
     fullPage: true,
   });
-  await assertSourceActionFits(collectAction, "en");
-  await collectAction.click();
+
+  const firstFragment = mission.getByLabel("Thread fragment 1");
+  await firstFragment.fill("CLIENT");
+  await firstFragment.press("Enter");
+  await mission
+    .getByText(
+      "That fragment does not match. Check the comment in its source file.",
+    )
+    .waitFor();
+  await firstFragment.fill("CLIENT_");
+  await firstFragment.press("Enter");
+  await mission.getByText("1/3", { exact: true }).waitFor();
+  await page.screenshot({
+    path: path.join(outputDir, `thread-entry-${suffix}.png`),
+    fullPage: true,
+  });
+
   await page.getByRole("button", { name: "style.css" }).click();
-  await page.getByRole("button", { name: "Collect fragment" }).click();
+  await page
+    .getByText("This looks like a thread: SIDE_IS_", { exact: false })
+    .waitFor();
+  const secondFragment = mission.getByLabel("Thread fragment 2");
+  await secondFragment.fill("SIDE_IS_");
+  await secondFragment.press("Enter");
+  await mission.getByText("2/3", { exact: true }).waitFor();
+
   await page.getByRole("button", { name: "robots.txt" }).click();
   const publicPath = page.getByLabel(
     "Enter the public route revealed by robots.txt",
@@ -235,7 +255,12 @@ async function completeFirstThread(page, suffix) {
   });
   await publicPath.fill("/drafts/");
   await page.getByRole("button", { name: "Open route" }).click();
-  await page.getByRole("button", { name: "Collect fragment" }).click();
+  await page
+    .getByText("This looks like a thread: PUBLIC", { exact: false })
+    .waitFor();
+  const thirdFragment = mission.getByLabel("Thread fragment 3");
+  await thirdFragment.fill("PUBLIC");
+  await thirdFragment.press("Enter");
   await page
     .locator(".first-thread-success")
     .getByRole("heading", { name: "First thread restored" })
