@@ -6,12 +6,9 @@ import {
   type KeyboardEvent,
 } from "react";
 import { askHintTutor, type HintTutorSource } from "../api/hintTutor";
-import type { FirstThreadContent } from "../data/firstThread";
-import type {
-  FirstThreadFragmentId,
-  FirstThreadState,
-} from "../engine/firstThread";
+import type { MissionTutorCopy } from "../data/tutor";
 import type { Language } from "../i18n/translate";
+import "./MissionTutorPanel.css";
 
 type TutorMessage = Readonly<{
   id: string;
@@ -21,18 +18,18 @@ type TutorMessage = Readonly<{
 }>;
 
 type MissionTutorPanelProps = Readonly<{
-  content: FirstThreadContent;
+  attackId: string;
+  className?: string;
   language: Language;
-  nextFragment?: FirstThreadFragmentId;
-  state: FirstThreadState;
+  offlineAnswers: readonly string[];
+  situation: Readonly<Record<string, unknown>>;
+  tutor: MissionTutorCopy;
 }>;
 
 const TUTOR_QUESTION_LIMIT = 6;
-const TUTOR_COUNT_KEY = "weave-your-village:first-thread-tutor-count";
-
-function readQuestionCount() {
+function readQuestionCount(storageKey: string) {
   try {
-    const stored = Number(window.sessionStorage.getItem(TUTOR_COUNT_KEY));
+    const stored = Number(window.sessionStorage.getItem(storageKey));
     return Number.isInteger(stored)
       ? Math.min(Math.max(stored, 0), TUTOR_QUESTION_LIMIT)
       : 0;
@@ -41,9 +38,9 @@ function readQuestionCount() {
   }
 }
 
-function storeQuestionCount(count: number) {
+function storeQuestionCount(storageKey: string, count: number) {
   try {
-    window.sessionStorage.setItem(TUTOR_COUNT_KEY, String(count));
+    window.sessionStorage.setItem(storageKey, String(count));
   } catch {
     // The tutor remains usable when browser storage is unavailable.
   }
@@ -67,20 +64,25 @@ function stopMovementKey(event: KeyboardEvent<HTMLElement>) {
 }
 
 export function MissionTutorPanel({
-  content,
+  attackId,
+  className = "",
   language,
-  nextFragment,
-  state,
+  offlineAnswers,
+  situation,
+  tutor,
 }: MissionTutorPanelProps) {
+  const storageKey = `weave-your-village:${attackId}-tutor-count`;
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<readonly TutorMessage[]>([
-    { id: "welcome", role: "assistant", text: content.tutor.welcome },
+    { id: "welcome", role: "assistant", text: tutor.welcome },
   ]);
   const [followUps, setFollowUps] = useState<readonly string[]>(
-    content.tutor.suggestions,
+    tutor.suggestions,
   );
-  const [questionCount, setQuestionCount] = useState(readQuestionCount);
+  const [questionCount, setQuestionCount] = useState(() =>
+    readQuestionCount(storageKey),
+  );
   const abortRef = useRef<AbortController | undefined>(undefined);
   const logRef = useRef<HTMLDivElement>(null);
 
@@ -94,20 +96,19 @@ export function MissionTutorPanel({
   const reachedQuestionLimit = questionCount >= TUTOR_QUESTION_LIMIT;
 
   const offlineAnswer = () => {
-    const hints = nextFragment ? content.hints[nextFragment] : undefined;
-    return hints?.[Math.min(questionCount, 2)] ?? content.tutor.offlineAnswer;
+    return (
+      offlineAnswers[Math.min(questionCount, offlineAnswers.length - 1)] ??
+      tutor.offlineAnswer
+    );
   };
 
   const submitQuestion = async (question: string) => {
     const normalized = question.trim();
     if (normalized.length < 2 || pending || reachedQuestionLimit) return;
 
-    const nextQuestionCount = Math.min(
-      questionCount + 1,
-      TUTOR_QUESTION_LIMIT,
-    );
+    const nextQuestionCount = Math.min(questionCount + 1, TUTOR_QUESTION_LIMIT);
     setQuestionCount(nextQuestionCount);
-    storeQuestionCount(nextQuestionCount);
+    storeQuestionCount(storageKey, nextQuestionCount);
 
     const userMessage: TutorMessage = {
       id: `user-${Date.now()}`,
@@ -126,15 +127,11 @@ export function MissionTutorPanel({
 
     try {
       const response = await askHintTutor({
+        attackId,
         language,
         level: Math.min(3, nextQuestionCount),
         question: normalized,
-        situation: {
-          activeFile: state.activeFile,
-          collectedFragments: state.collectedFragments,
-          inspectorOpen: state.inspectorOpen,
-          nextFragment,
-        },
+        situation,
         signal: controller.signal,
       });
       setMessages((current) => [
@@ -147,9 +144,7 @@ export function MissionTutorPanel({
         },
       ]);
       setFollowUps(
-        response.followUps.length > 0
-          ? response.followUps
-          : content.tutor.suggestions,
+        response.followUps.length > 0 ? response.followUps : tutor.suggestions,
       );
     } catch {
       setMessages((current) => [
@@ -161,7 +156,7 @@ export function MissionTutorPanel({
           source: "offline",
         },
       ]);
-      setFollowUps(content.tutor.suggestions);
+      setFollowUps(tutor.suggestions);
     } finally {
       window.clearTimeout(timeout);
       setPending(false);
@@ -175,23 +170,22 @@ export function MissionTutorPanel({
 
   return (
     <aside
-      className="mission-help-panel mission-tutor"
-      aria-labelledby="mission-tutor-title"
+      className={`mission-help-panel mission-tutor ${className}`}
+      aria-labelledby={`${attackId}-mission-tutor-title`}
     >
       <header className="mission-tutor__heading">
         <span className="mission-tutor__knot" aria-hidden="true">
           <i />
         </span>
         <div>
-          <h2 id="mission-tutor-title">{content.tutor.title}</h2>
-          <p>{content.tutor.status}</p>
+          <h2 id={`${attackId}-mission-tutor-title`}>{tutor.title}</h2>
+          <p>{tutor.status}</p>
         </div>
         <span
           className="mission-tutor__budget"
-          aria-label={`${content.tutor.questionBudgetLabel}: ${questionCount}/${TUTOR_QUESTION_LIMIT}`}
+          aria-label={`${tutor.questionBudgetLabel}: ${questionCount}/${TUTOR_QUESTION_LIMIT}`}
         >
-          {content.tutor.questionBudgetLabel} {questionCount}/
-          {TUTOR_QUESTION_LIMIT}
+          {tutor.questionBudgetLabel} {questionCount}/{TUTOR_QUESTION_LIMIT}
         </span>
       </header>
 
@@ -212,7 +206,7 @@ export function MissionTutorPanel({
               <span
                 className={`mission-tutor__source mission-tutor__source--${message.source}`}
               >
-                {content.tutor.sources[message.source]}
+                {tutor.sources[message.source]}
               </span>
             ) : null}
           </article>
@@ -222,7 +216,7 @@ export function MissionTutorPanel({
             <span aria-hidden="true" />
             <span aria-hidden="true" />
             <span aria-hidden="true" />
-            <span className="sr-only">{content.tutor.thinking}</span>
+            <span className="sr-only">{tutor.thinking}</span>
           </div>
         ) : null}
       </div>
@@ -231,7 +225,7 @@ export function MissionTutorPanel({
         {followUps.length > 0 && !reachedQuestionLimit ? (
           <div
             className="mission-tutor__suggestions"
-            aria-label={content.tutor.suggestionsLabel}
+            aria-label={tutor.suggestionsLabel}
           >
             {followUps.slice(0, 2).map((question) => (
               <button
@@ -245,12 +239,12 @@ export function MissionTutorPanel({
           </div>
         ) : null}
         <form onSubmit={handleSubmit}>
-          <label className="sr-only" htmlFor="mission-tutor-question">
-            {content.tutor.inputLabel}
+          <label className="sr-only" htmlFor={`${attackId}-tutor-question`}>
+            {tutor.inputLabel}
           </label>
           <div className="mission-tutor__composer">
             <textarea
-              id="mission-tutor-question"
+              id={`${attackId}-tutor-question`}
               disabled={reachedQuestionLimit}
               maxLength={360}
               onChange={(event) => setDraft(event.target.value)}
@@ -264,8 +258,8 @@ export function MissionTutorPanel({
               onKeyUp={stopMovementKey}
               placeholder={
                 reachedQuestionLimit
-                  ? content.tutor.questionLimitReached
-                  : content.tutor.placeholder
+                  ? tutor.questionLimitReached
+                  : tutor.placeholder
               }
               rows={2}
               value={draft}
@@ -275,7 +269,7 @@ export function MissionTutorPanel({
                 pending || reachedQuestionLimit || draft.trim().length < 2
               }
               type="submit"
-              aria-label={content.tutor.sendAction}
+              aria-label={tutor.sendAction}
             >
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="m4 5 16 7-16 7 3-7-3-7Z" />
@@ -285,12 +279,10 @@ export function MissionTutorPanel({
           </div>
           {reachedQuestionLimit ? (
             <p className="mission-tutor__limit" role="status">
-              {content.tutor.questionLimitReached}
+              {tutor.questionLimitReached}
             </p>
           ) : null}
-          <p className="mission-tutor__disclosure">
-            {content.tutor.disclosure}
-          </p>
+          <p className="mission-tutor__disclosure">{tutor.disclosure}</p>
         </form>
       </div>
     </aside>

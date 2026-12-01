@@ -1,4 +1,5 @@
 import type { Language } from "../../i18n/translate";
+import type { MissionTutorCopy } from "../tutor";
 import en from "./en.json";
 import es from "./es.json";
 
@@ -17,6 +18,7 @@ export type SecondThreadContent = Readonly<{
   missionBrief: string;
   progressLabel: string;
   steps: readonly string[];
+  tutor: MissionTutorCopy;
   browserAddress: string;
   pageTitle: string;
   pageHeading: string;
@@ -55,11 +57,28 @@ export type SecondThreadContent = Readonly<{
   cookieSecure: string;
   cookieSameSite: string;
   cookiePriority: string;
+  copyCookieAction: string;
+  copiedMessage: string;
+  openDecoderAction: string;
+  decoderAddress: string;
+  decoderPageTitle: string;
+  decoderHeading: string;
+  decoderBody: string;
+  decoderInputLabel: string;
+  decoderInputPlaceholder: string;
   decodeAction: string;
+  invalidBase64: string;
   decodedTitle: string;
   decodedDescription: string;
   editorLabel: string;
   editorHint: string;
+  encodeAction: string;
+  encodedLabel: string;
+  copyEncodedAction: string;
+  copiedEncodedMessage: string;
+  returnToPantryAction: string;
+  cookieDraftLabel: string;
+  cookieDraftHint: string;
   saveAction: string;
   refreshAction: string;
   invalidJSON: string;

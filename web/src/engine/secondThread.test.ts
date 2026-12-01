@@ -31,12 +31,23 @@ function inspectCookie() {
 
 function completeChallenge() {
   const inspected = inspectCookie();
-  const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });
+  const lab = secondThreadReducer(inspected, { type: "open-decoder" });
+  const pasted = secondThreadReducer(lab, {
+    type: "edit-decoder-input",
+    value: inspected.cookieValue,
+  });
+  const decoded = secondThreadReducer(pasted, { type: "decode-cookie" });
   const edited = secondThreadReducer(decoded, {
     type: "edit-cookie",
     value: '{"user":"weaver","role":"admin"}',
   });
-  const saved = secondThreadReducer(edited, { type: "save-cookie" });
+  const encoded = secondThreadReducer(edited, { type: "encode-cookie" });
+  const returned = secondThreadReducer(encoded, { type: "close-decoder" });
+  const pastedBack = secondThreadReducer(returned, {
+    type: "edit-cookie-draft",
+    value: encoded.encodedValue,
+  });
+  const saved = secondThreadReducer(pastedBack, { type: "save-cookie" });
   return secondThreadReducer(saved, { type: "refresh" });
 }
 
@@ -51,6 +62,20 @@ describe("second thread challenge", () => {
       type: "decode-cookie",
     });
     expect(state.decodedValue).toBe("");
+  });
+
+  it("requires the player to paste the inspected value into the decoder", () => {
+    const inspected = inspectCookie();
+    const lab = secondThreadReducer(inspected, { type: "open-decoder" });
+    const empty = secondThreadReducer(lab, { type: "decode-cookie" });
+    const pasted = secondThreadReducer(lab, {
+      type: "edit-decoder-input",
+      value: inspected.cookieValue,
+    });
+    const decoded = secondThreadReducer(pasted, { type: "decode-cookie" });
+
+    expect(empty.status).toBe("invalid-base64");
+    expect(decoded.decodedValue).toContain('"role":"guest"');
   });
 
   it("requires the real DevTools order before exposing the cookie", () => {
@@ -82,8 +107,19 @@ describe("second thread challenge", () => {
 
   it("keeps the pantry closed for the guest role", () => {
     const inspected = inspectCookie();
-    const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });
-    const saved = secondThreadReducer(decoded, { type: "save-cookie" });
+    const lab = secondThreadReducer(inspected, { type: "open-decoder" });
+    const pasted = secondThreadReducer(lab, {
+      type: "edit-decoder-input",
+      value: inspected.cookieValue,
+    });
+    const decoded = secondThreadReducer(pasted, { type: "decode-cookie" });
+    const encoded = secondThreadReducer(decoded, { type: "encode-cookie" });
+    const returned = secondThreadReducer(encoded, { type: "close-decoder" });
+    const pastedBack = secondThreadReducer(returned, {
+      type: "edit-cookie-draft",
+      value: encoded.encodedValue,
+    });
+    const saved = secondThreadReducer(pastedBack, { type: "save-cookie" });
     const refreshed = secondThreadReducer(saved, { type: "refresh" });
     expect(refreshed.phase).toBe("workspace");
     expect(refreshed.status).toBe("denied");
@@ -95,14 +131,19 @@ describe("second thread challenge", () => {
 
   it("rejects invalid JSON without overwriting the cookie", () => {
     const inspected = inspectCookie();
-    const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });
+    const lab = secondThreadReducer(inspected, { type: "open-decoder" });
+    const pasted = secondThreadReducer(lab, {
+      type: "edit-decoder-input",
+      value: inspected.cookieValue,
+    });
+    const decoded = secondThreadReducer(pasted, { type: "decode-cookie" });
     const edited = secondThreadReducer(decoded, {
       type: "edit-cookie",
       value: "{'role':'admin'}",
     });
-    const saved = secondThreadReducer(edited, { type: "save-cookie" });
-    expect(saved.status).toBe("invalid-json");
-    expect(saved.cookieValue).toBe(decoded.cookieValue);
+    const encoded = secondThreadReducer(edited, { type: "encode-cookie" });
+    expect(encoded.status).toBe("invalid-json");
+    expect(encoded.encodedValue).toBe("");
   });
 
   it("restores progress with transient DevTools state closed", () => {
@@ -110,6 +151,7 @@ describe("second thread challenge", () => {
     expect(parseSecondThreadState(serializeSecondThreadState(state))).toEqual({
       ...state,
       devToolsOpen: false,
+      decoderOpen: false,
       activeDevToolsTab: "elements",
     });
   });

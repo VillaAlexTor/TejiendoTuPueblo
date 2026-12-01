@@ -1,6 +1,6 @@
 import type { DevToolsTab } from "./devTools";
 
-export const SECOND_THREAD_SAVE_VERSION = 3;
+export const SECOND_THREAD_SAVE_VERSION = 4;
 const SECOND_THREAD_PROGRESSION_VERSION = 1;
 export const SECOND_THREAD_INITIAL_SESSION = Object.freeze({
   user: "weaver",
@@ -12,17 +12,27 @@ const BASE64_ALPHABET =
 
 export type SecondThreadPhase = "lesson" | "workspace" | "complete";
 export type SecondThreadStatus =
-  "idle" | "decoded" | "invalid-json" | "saved" | "denied";
+  | "idle"
+  | "decoded"
+  | "encoded"
+  | "invalid-base64"
+  | "invalid-json"
+  | "saved"
+  | "denied";
 export type SecondThreadState = Readonly<{
   phase: SecondThreadPhase;
   devToolsOpen: boolean;
+  decoderOpen: boolean;
   activeDevToolsTab: DevToolsTab;
   cookiesExpanded: boolean;
   cookieOriginSelected: boolean;
   cookieInspected: boolean;
   cookieValue: string;
+  cookieDraft: string;
+  decoderInput: string;
   decodedValue: string;
   editorValue: string;
+  encodedValue: string;
   status: SecondThreadStatus;
 }>;
 
@@ -34,8 +44,13 @@ export type SecondThreadAction =
   | Readonly<{ type: "toggle-cookies" }>
   | Readonly<{ type: "select-cookie-origin" }>
   | Readonly<{ type: "select-cookie" }>
+  | Readonly<{ type: "open-decoder" }>
+  | Readonly<{ type: "close-decoder" }>
+  | Readonly<{ type: "edit-decoder-input"; value: string }>
   | Readonly<{ type: "decode-cookie" }>
   | Readonly<{ type: "edit-cookie"; value: string }>
+  | Readonly<{ type: "encode-cookie" }>
+  | Readonly<{ type: "edit-cookie-draft"; value: string }>
   | Readonly<{ type: "save-cookie" }>
   | Readonly<{ type: "refresh" }>
   | Readonly<{ type: "restart" }>;
@@ -108,13 +123,17 @@ export function createSecondThreadState(): SecondThreadState {
   return {
     phase: "lesson",
     devToolsOpen: false,
+    decoderOpen: false,
     activeDevToolsTab: "elements",
     cookiesExpanded: false,
     cookieOriginSelected: false,
     cookieInspected: false,
     cookieValue: encodeBase64(initialJSON),
+    cookieDraft: encodeBase64(initialJSON),
+    decoderInput: "",
     decodedValue: "",
     editorValue: "",
+    encodedValue: "",
     status: "idle",
   };
 }
@@ -135,6 +154,7 @@ export function secondThreadReducer(
     return {
       ...state,
       devToolsOpen: true,
+      decoderOpen: false,
       activeDevToolsTab: "elements",
       status: "idle",
     };
@@ -144,6 +164,7 @@ export function secondThreadReducer(
     return {
       ...state,
       devToolsOpen: false,
+      decoderOpen: false,
       activeDevToolsTab: "elements",
     };
   }
@@ -174,14 +195,50 @@ export function secondThreadReducer(
 
   if (action.type === "select-cookie") {
     if (!state.cookieOriginSelected) return state;
-    return { ...state, cookieInspected: true, status: "idle" };
+    return {
+      ...state,
+      cookieInspected: true,
+      cookieDraft: state.cookieValue,
+      status: "idle",
+    };
+  }
+
+  if (action.type === "open-decoder") {
+    if (!state.cookieInspected) return state;
+    return {
+      ...state,
+      devToolsOpen: false,
+      decoderOpen: true,
+      status: "idle",
+    };
+  }
+
+  if (action.type === "close-decoder") {
+    return {
+      ...state,
+      decoderOpen: false,
+      devToolsOpen: true,
+      activeDevToolsTab: "application",
+    };
+  }
+
+  if (action.type === "edit-decoder-input") {
+    if (!state.decoderOpen) return state;
+    return {
+      ...state,
+      decoderInput: action.value,
+      decodedValue: "",
+      editorValue: "",
+      encodedValue: "",
+      status: "idle",
+    };
   }
 
   if (action.type === "decode-cookie") {
-    if (!state.cookieInspected) return state;
-    const decodedValue = decodeBase64(state.cookieValue);
+    if (!state.decoderOpen) return state;
+    const decodedValue = decodeBase64(state.decoderInput);
     if (!decodedValue || !parseSession(decodedValue)) {
-      return { ...state, status: "invalid-json" };
+      return { ...state, status: "invalid-base64" };
     }
     return {
       ...state,
@@ -192,17 +249,39 @@ export function secondThreadReducer(
   }
 
   if (action.type === "edit-cookie") {
-    if (!state.decodedValue) return state;
-    return { ...state, editorValue: action.value, status: "decoded" };
+    if (!state.decoderOpen || !state.decodedValue) return state;
+    return {
+      ...state,
+      editorValue: action.value,
+      encodedValue: "",
+      status: "decoded",
+    };
   }
 
-  if (action.type === "save-cookie") {
-    if (!parseSession(state.editorValue)) {
+  if (action.type === "encode-cookie") {
+    if (!state.decoderOpen || !parseSession(state.editorValue)) {
       return { ...state, status: "invalid-json" };
     }
     return {
       ...state,
-      cookieValue: encodeBase64(state.editorValue),
+      encodedValue: encodeBase64(state.editorValue),
+      status: "encoded",
+    };
+  }
+
+  if (action.type === "edit-cookie-draft") {
+    if (!state.cookieInspected) return state;
+    return { ...state, cookieDraft: action.value, status: "idle" };
+  }
+
+  if (action.type === "save-cookie") {
+    const decodedDraft = decodeBase64(state.cookieDraft);
+    if (!state.encodedValue || !decodedDraft || !parseSession(decodedDraft)) {
+      return { ...state, status: "invalid-base64" };
+    }
+    return {
+      ...state,
+      cookieValue: state.cookieDraft,
       status: "saved",
     };
   }
@@ -239,7 +318,7 @@ export function parseSecondThreadState(
       state?: Partial<SecondThreadState>;
     };
     if (
-      ![1, 2, SECOND_THREAD_SAVE_VERSION].includes(Number(parsed.version)) ||
+      ![1, 2, 3, SECOND_THREAD_SAVE_VERSION].includes(Number(parsed.version)) ||
       !parsed.state
     ) {
       return createSecondThreadState();
@@ -252,6 +331,7 @@ export function parseSecondThreadState(
     }
     const legacyInspected = parsed.state.cookieInspected === true;
     const devToolsOpen = false;
+    const decoderOpen = false;
     const activeDevToolsTab: DevToolsTab = "elements";
     const cookiesExpanded =
       parsed.version === 1
@@ -268,6 +348,14 @@ export function parseSecondThreadState(
       decodeBase64(parsed.state.cookieValue)
         ? parsed.state.cookieValue
         : createSecondThreadState().cookieValue;
+    const cookieDraft =
+      typeof parsed.state.cookieDraft === "string"
+        ? parsed.state.cookieDraft
+        : cookieValue;
+    const decoderInput =
+      typeof parsed.state.decoderInput === "string"
+        ? parsed.state.decoderInput
+        : "";
     const decodedValue =
       typeof parsed.state.decodedValue === "string"
         ? parsed.state.decodedValue
@@ -276,6 +364,11 @@ export function parseSecondThreadState(
       typeof parsed.state.editorValue === "string"
         ? parsed.state.editorValue
         : decodedValue;
+    const encodedValue =
+      typeof parsed.state.encodedValue === "string" &&
+      decodeBase64(parsed.state.encodedValue)
+        ? parsed.state.encodedValue
+        : "";
     const completed =
       parsed.state.phase === "complete" &&
       parseSession(decodeBase64(cookieValue) ?? "")?.role === "admin";
@@ -287,16 +380,25 @@ export function parseSecondThreadState(
           ? "workspace"
           : "lesson",
       devToolsOpen,
+      decoderOpen,
       activeDevToolsTab,
       cookiesExpanded,
       cookieOriginSelected,
       cookieInspected,
       cookieValue,
+      cookieDraft,
+      decoderInput,
       decodedValue,
       editorValue,
-      status: ["decoded", "invalid-json", "saved", "denied"].includes(
-        parsed.state.status ?? "",
-      )
+      encodedValue,
+      status: [
+        "decoded",
+        "encoded",
+        "invalid-base64",
+        "invalid-json",
+        "saved",
+        "denied",
+      ].includes(parsed.state.status ?? "")
         ? (parsed.state.status as SecondThreadStatus)
         : "idle",
     };

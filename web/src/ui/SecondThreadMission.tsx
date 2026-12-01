@@ -16,6 +16,7 @@ import type {
 } from "../engine/secondThread";
 import type { Language } from "../i18n/translate";
 import { DeveloperToolsShell } from "./DeveloperToolsShell";
+import { MissionTutorPanel } from "./MissionTutorPanel";
 import "./SecondThreadMission.css";
 
 type SecondThreadMissionProps = {
@@ -29,7 +30,17 @@ type SecondThreadMissionProps = {
 function investigationStep(state: SecondThreadState): number {
   if (!state.cookieInspected) return 0;
   if (!state.decodedValue) return 1;
-  return 2;
+  if (!state.encodedValue) return 2;
+  return 3;
+}
+
+async function copyText(value: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function SecondThreadMission({
@@ -49,7 +60,7 @@ export function SecondThreadMission({
         ?.querySelector<HTMLElement>("[data-phase-focus]")
         ?.focus({ preventScroll: true });
     });
-  }, [state.phase]);
+  }, [state.decoderOpen, state.phase]);
 
   useEffect(() => {
     const mission = missionRef.current;
@@ -110,8 +121,15 @@ export function SecondThreadMission({
         <SecondThreadLesson content={content} dispatch={dispatch} />
       ) : state.phase === "complete" ? (
         <SecondThreadSuccess content={content} onExit={onExit} />
+      ) : state.decoderOpen ? (
+        <SecondThreadDecoder
+          content={content}
+          dispatch={dispatch}
+          state={state}
+        />
       ) : (
         <SecondThreadWorkspace
+          language={language}
           content={content}
           devTools={devTools}
           dispatch={dispatch}
@@ -183,11 +201,13 @@ function SecondThreadLesson({
 }
 
 function SecondThreadWorkspace({
+  language,
   content,
   devTools,
   state,
   dispatch,
 }: {
+  language: Language;
   content: SecondThreadContent;
   devTools: DevToolsContent;
   state: SecondThreadState;
@@ -267,117 +287,146 @@ function SecondThreadWorkspace({
         </aside>
       </aside>
 
-      <section className="pantry-browser" aria-live="polite">
-        <div className="pantry-browser__chrome">
-          <span aria-hidden="true" />
-          <span aria-hidden="true" />
-          <span aria-hidden="true" />
-          <div>{content.browserAddress}</div>
-          <button
-            type="button"
-            disabled={state.status !== "saved"}
-            onClick={() => dispatch({ type: "refresh" })}
+      <div className="second-thread-stage">
+        <section className="pantry-browser" aria-live="polite">
+          <div className="pantry-browser__chrome">
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <div>{content.browserAddress}</div>
+            <button
+              type="button"
+              disabled={state.status !== "saved"}
+              onClick={() => dispatch({ type: "refresh" })}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
+              </svg>
+              <span>{content.refreshAction}</span>
+            </button>
+          </div>
+          <article
+            ref={pantryPageRef}
+            className="pantry-page"
+            aria-label={content.inspectInstruction}
+            tabIndex={0}
+            onContextMenu={(event) => {
+              event.preventDefault();
+              showInspectMenu(event.clientX, event.clientY);
+            }}
+            onPointerDown={(event) => {
+              if (event.pointerType !== "touch") return;
+              window.clearTimeout(longPressTimerRef.current);
+              longPressTimerRef.current = window.setTimeout(
+                () => showInspectMenu(event.clientX, event.clientY),
+                550,
+              );
+            }}
+            onPointerMove={() => window.clearTimeout(longPressTimerRef.current)}
+            onPointerUp={() => window.clearTimeout(longPressTimerRef.current)}
+            onPointerCancel={() =>
+              window.clearTimeout(longPressTimerRef.current)
+            }
+            onKeyDown={(event) => {
+              const requestsContextMenu =
+                event.key === "ContextMenu" ||
+                (event.shiftKey && event.key === "F10");
+              if (!requestsContextMenu) return;
+              event.preventDefault();
+              const bounds = event.currentTarget.getBoundingClientRect();
+              showInspectMenu(bounds.left + bounds.width / 2, bounds.top + 96);
+            }}
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
-            </svg>
-            <span>{content.refreshAction}</span>
-          </button>
-        </div>
-        <article
-          ref={pantryPageRef}
-          className="pantry-page"
-          aria-label={content.inspectInstruction}
-          tabIndex={0}
-          onContextMenu={(event) => {
-            event.preventDefault();
-            showInspectMenu(event.clientX, event.clientY);
-          }}
-          onPointerDown={(event) => {
-            if (event.pointerType !== "touch") return;
-            window.clearTimeout(longPressTimerRef.current);
-            longPressTimerRef.current = window.setTimeout(
-              () => showInspectMenu(event.clientX, event.clientY),
-              550,
+            <header>
+              <span className="pantry-page__mark" aria-hidden="true" />
+              <strong>{content.pageTitle}</strong>
+            </header>
+            <div className="pantry-page__cabinet" aria-hidden="true">
+              <span className="cabinet-door cabinet-door--left" />
+              <span className="cabinet-door cabinet-door--right" />
+              <span className="cabinet-lock">
+                <i />
+              </span>
+            </div>
+            <h2>{content.pageHeading}</h2>
+            <p>{content.pageBody}</p>
+            <dl>
+              <div>
+                <dt>{content.roleLabel}</dt>
+                <dd>{content.guestRole}</dd>
+              </div>
+              <div>
+                <dt>{content.lockedLabel}</dt>
+                <dd aria-label={content.lockedLabel}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <rect x="5" y="10" width="14" height="10" rx="2" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                  </svg>
+                </dd>
+              </div>
+            </dl>
+            {!state.devToolsOpen ? (
+              <p className="pantry-inspection-tip">
+                {content.inspectInstruction}
+              </p>
+            ) : null}
+            {state.status === "saved" ? (
+              <p className="cookie-status cookie-status--saved" role="status">
+                {content.savedMessage}
+              </p>
+            ) : state.status === "denied" ? (
+              <p className="cookie-status cookie-status--error" role="alert">
+                {content.deniedMessage}
+              </p>
+            ) : null}
+          </article>
+        </section>
+
+        <DeveloperToolsShell
+          idPrefix="second-thread-devtools"
+          className="second-thread-devtools"
+          copy={devTools}
+          open={state.devToolsOpen}
+          activeTab={state.activeDevToolsTab}
+          targetTab="application"
+          inactiveMessage={content.devToolsPlaceholder}
+          accentColor="#70e88c"
+          onTabChange={(tab) => dispatch({ type: "select-devtools-tab", tab })}
+          onClose={() => {
+            dispatch({ type: "close-devtools" });
+            window.requestAnimationFrame(() =>
+              pantryPageRef.current?.focus({ preventScroll: true }),
             );
           }}
-          onPointerMove={() => window.clearTimeout(longPressTimerRef.current)}
-          onPointerUp={() => window.clearTimeout(longPressTimerRef.current)}
-          onPointerCancel={() => window.clearTimeout(longPressTimerRef.current)}
-          onKeyDown={(event) => {
-            const requestsContextMenu =
-              event.key === "ContextMenu" ||
-              (event.shiftKey && event.key === "F10");
-            if (!requestsContextMenu) return;
-            event.preventDefault();
-            const bounds = event.currentTarget.getBoundingClientRect();
-            showInspectMenu(bounds.left + bounds.width / 2, bounds.top + 96);
-          }}
         >
-          <header>
-            <span className="pantry-page__mark" aria-hidden="true" />
-            <strong>{content.pageTitle}</strong>
-          </header>
-          <div className="pantry-page__cabinet" aria-hidden="true">
-            <span className="cabinet-door cabinet-door--left" />
-            <span className="cabinet-door cabinet-door--right" />
-            <span className="cabinet-lock">
-              <i />
-            </span>
-          </div>
-          <h2>{content.pageHeading}</h2>
-          <p>{content.pageBody}</p>
-          <dl>
-            <div>
-              <dt>{content.roleLabel}</dt>
-              <dd>{content.guestRole}</dd>
-            </div>
-            <div>
-              <dt>{content.lockedLabel}</dt>
-              <dd aria-label={content.lockedLabel}>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <rect x="5" y="10" width="14" height="10" rx="2" />
-                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                </svg>
-              </dd>
-            </div>
-          </dl>
-          {!state.devToolsOpen ? (
-            <p className="pantry-inspection-tip">
-              {content.inspectInstruction}
-            </p>
-          ) : null}
-          {state.status === "saved" ? (
-            <p className="cookie-status cookie-status--saved" role="status">
-              {content.savedMessage}
-            </p>
-          ) : state.status === "denied" ? (
-            <p className="cookie-status cookie-status--error" role="alert">
-              {content.deniedMessage}
-            </p>
-          ) : null}
-        </article>
-      </section>
+          <ApplicationPanel
+            content={content}
+            dispatch={dispatch}
+            state={state}
+          />
+        </DeveloperToolsShell>
+      </div>
 
-      <DeveloperToolsShell
-        idPrefix="second-thread-devtools"
-        className="second-thread-devtools"
-        copy={devTools}
-        open={state.devToolsOpen}
-        activeTab={state.activeDevToolsTab}
-        targetTab="application"
-        inactiveMessage={content.devToolsPlaceholder}
-        accentColor="#70e88c"
-        onTabChange={(tab) => dispatch({ type: "select-devtools-tab", tab })}
-        onClose={() => {
-          dispatch({ type: "close-devtools" });
-          window.requestAnimationFrame(() =>
-            pantryPageRef.current?.focus({ preventScroll: true }),
-          );
-        }}
+      <div
+        className="second-thread-tutor-region"
+        inert={state.devToolsOpen ? true : undefined}
       >
-        <ApplicationPanel content={content} dispatch={dispatch} state={state} />
-      </DeveloperToolsShell>
+        <MissionTutorPanel
+          key={language}
+          attackId="second_thread_cookie"
+          className="second-thread-tutor"
+          language={language}
+          offlineAnswers={content.hints}
+          situation={{
+            stage: ["cookie", "decode", "encode", "paste"][step],
+            cookieInspected: state.cookieInspected,
+            decoded: Boolean(state.decodedValue),
+            encoded: Boolean(state.encodedValue),
+            saved: state.status === "saved",
+          }}
+          tutor={content.tutor}
+        />
+      </div>
 
       {inspectMenu ? (
         <div
@@ -503,7 +552,7 @@ function ApplicationPanel({
               </table>
             </div>
             {state.cookieInspected ? (
-              <CookieDecoder
+              <CookieTransferPanel
                 content={content}
                 dispatch={dispatch}
                 state={state}
@@ -524,7 +573,7 @@ function ApplicationPanel({
   );
 }
 
-function CookieDecoder({
+function CookieTransferPanel({
   content,
   state,
   dispatch,
@@ -533,55 +582,233 @@ function CookieDecoder({
   state: SecondThreadState;
   dispatch: Dispatch<SecondThreadAction>;
 }) {
-  if (!state.decodedValue) {
-    return (
-      <div className="cookie-detail">
-        <div>
-          <span>{content.cookieValueLabel}</span>
-          <code>{state.cookieValue}</code>
-        </div>
+  const [copied, setCopied] = useState(false);
+
+  return (
+    <div className="cookie-detail">
+      <div>
+        <label htmlFor="second-thread-cookie-source">
+          {content.cookieValueLabel}
+        </label>
+        <textarea
+          id="second-thread-cookie-source"
+          readOnly
+          rows={2}
+          value={state.cookieValue}
+          onFocus={(event) => event.currentTarget.select()}
+        />
+      </div>
+      <div className="cookie-detail__actions">
         <button
           className="cookie-tool-action"
           type="button"
-          onClick={() => dispatch({ type: "decode-cookie" })}
+          onClick={() => {
+            void copyText(state.cookieValue).then(setCopied);
+          }}
         >
-          {content.decodeAction}
+          {content.copyCookieAction}
+        </button>
+        <button
+          className="cookie-tool-action cookie-tool-action--secondary"
+          type="button"
+          onClick={() => dispatch({ type: "open-decoder" })}
+        >
+          {content.openDecoderAction}
         </button>
       </div>
-    );
-  }
-
-  return (
-    <div className="cookie-decoder">
-      <div>
-        <h3>{content.decodedTitle}</h3>
-        <p>{content.decodedDescription}</p>
-      </div>
-      <label htmlFor="second-thread-cookie-editor">{content.editorLabel}</label>
-      <textarea
-        id="second-thread-cookie-editor"
-        value={state.editorValue}
-        rows={4}
-        spellCheck={false}
-        aria-invalid={state.status === "invalid-json"}
-        onChange={(event) =>
-          dispatch({ type: "edit-cookie", value: event.target.value })
-        }
-      />
-      <p>{content.editorHint}</p>
-      {state.status === "invalid-json" ? (
-        <p className="cookie-decoder__error" role="alert">
-          {content.invalidJSON}
+      {copied ? (
+        <p className="cookie-copy-status" role="status">
+          {content.copiedMessage}
         </p>
       ) : null}
-      <button
-        className="cookie-tool-action"
-        type="button"
-        onClick={() => dispatch({ type: "save-cookie" })}
-      >
-        {content.saveAction}
-      </button>
+      {state.encodedValue ? (
+        <div className="cookie-paste-back">
+          <label htmlFor="second-thread-cookie-draft">
+            {content.cookieDraftLabel}
+          </label>
+          <textarea
+            id="second-thread-cookie-draft"
+            rows={3}
+            spellCheck={false}
+            value={state.cookieDraft}
+            aria-invalid={state.status === "invalid-base64"}
+            onChange={(event) =>
+              dispatch({
+                type: "edit-cookie-draft",
+                value: event.target.value,
+              })
+            }
+          />
+          <p>{content.cookieDraftHint}</p>
+          {state.status === "invalid-base64" ? (
+            <p className="cookie-decoder__error" role="alert">
+              {content.invalidBase64}
+            </p>
+          ) : null}
+          <button
+            className="cookie-tool-action"
+            type="button"
+            onClick={() => dispatch({ type: "save-cookie" })}
+          >
+            {content.saveAction}
+          </button>
+        </div>
+      ) : null}
     </div>
+  );
+}
+
+function SecondThreadDecoder({
+  content,
+  state,
+  dispatch,
+}: {
+  content: SecondThreadContent;
+  state: SecondThreadState;
+  dispatch: Dispatch<SecondThreadAction>;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  return (
+    <main className="second-thread-decoder">
+      <section className="decoder-browser" aria-labelledby="decoder-title">
+        <div className="decoder-browser__chrome">
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <div>{content.decoderAddress}</div>
+          <button
+            type="button"
+            onClick={() => dispatch({ type: "close-decoder" })}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m15 6-6 6 6 6" />
+            </svg>
+            {content.returnToPantryAction}
+          </button>
+        </div>
+
+        <header className="decoder-intro">
+          <span className="decoder-intro__mark" aria-hidden="true">
+            64
+          </span>
+          <div>
+            <p>{content.decoderPageTitle}</p>
+            <h2 id="decoder-title" data-phase-focus tabIndex={-1}>
+              {content.decoderHeading}
+            </h2>
+            <p>{content.decoderBody}</p>
+          </div>
+        </header>
+
+        <div className="decoder-workbench">
+          <section>
+            <label htmlFor="second-thread-decoder-input">
+              {content.decoderInputLabel}
+            </label>
+            <textarea
+              id="second-thread-decoder-input"
+              rows={6}
+              spellCheck={false}
+              placeholder={content.decoderInputPlaceholder}
+              value={state.decoderInput}
+              aria-invalid={state.status === "invalid-base64"}
+              onChange={(event) =>
+                dispatch({
+                  type: "edit-decoder-input",
+                  value: event.target.value,
+                })
+              }
+            />
+            {state.status === "invalid-base64" ? (
+              <p className="decoder-error" role="alert">
+                {content.invalidBase64}
+              </p>
+            ) : null}
+            <button
+              className="cookie-tool-action"
+              type="button"
+              onClick={() => dispatch({ type: "decode-cookie" })}
+            >
+              {content.decodeAction}
+            </button>
+          </section>
+
+          <section>
+            <div>
+              <h3>{content.decodedTitle}</h3>
+              <p>{content.decodedDescription}</p>
+            </div>
+            <label htmlFor="second-thread-cookie-editor">
+              {content.editorLabel}
+            </label>
+            <textarea
+              id="second-thread-cookie-editor"
+              value={state.editorValue}
+              rows={6}
+              spellCheck={false}
+              disabled={!state.decodedValue}
+              aria-invalid={state.status === "invalid-json"}
+              onChange={(event) =>
+                dispatch({ type: "edit-cookie", value: event.target.value })
+              }
+            />
+            <p>{content.editorHint}</p>
+            {state.status === "invalid-json" ? (
+              <p className="decoder-error" role="alert">
+                {content.invalidJSON}
+              </p>
+            ) : null}
+            <button
+              className="cookie-tool-action"
+              type="button"
+              disabled={!state.decodedValue}
+              onClick={() => dispatch({ type: "encode-cookie" })}
+            >
+              {content.encodeAction}
+            </button>
+          </section>
+        </div>
+
+        {state.encodedValue ? (
+          <section className="decoder-result" aria-live="polite">
+            <label htmlFor="second-thread-encoded-result">
+              {content.encodedLabel}
+            </label>
+            <textarea
+              id="second-thread-encoded-result"
+              readOnly
+              rows={3}
+              value={state.encodedValue}
+              onFocus={(event) => event.currentTarget.select()}
+            />
+            <div>
+              <button
+                className="cookie-tool-action"
+                type="button"
+                onClick={() => {
+                  void copyText(state.encodedValue).then(setCopied);
+                }}
+              >
+                {content.copyEncodedAction}
+              </button>
+              <button
+                className="cookie-tool-action cookie-tool-action--secondary"
+                type="button"
+                onClick={() => dispatch({ type: "close-decoder" })}
+              >
+                {content.returnToPantryAction}
+              </button>
+            </div>
+            {copied ? (
+              <p className="cookie-copy-status" role="status">
+                {content.copiedEncodedMessage}
+              </p>
+            ) : null}
+          </section>
+        ) : null}
+      </section>
+    </main>
   );
 }
 

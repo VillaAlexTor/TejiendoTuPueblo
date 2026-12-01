@@ -88,11 +88,11 @@ func (service *Service) Answer(ctx context.Context, request Request) Response {
 	}
 	answer := cleanText(completion.Answer, maxAnswerRunes)
 	if !*completion.Relevant && !containsChallengeMarker(normalizeQuestion(answer)) {
-		nextFragment, _ := request.Situation["nextFragment"].(string)
+		nextFragment := missionStep(request)
 		if request.Lang == "es" {
-			answer = cleanText(answer+" Volvamos al reto: "+missionNextStep(request.Lang, nextFragment), maxAnswerRunes)
+			answer = cleanText(answer+" Volvamos al reto: "+missionNextStep(request.Lang, request.AttackID, nextFragment), maxAnswerRunes)
 		} else {
-			answer = cleanText(answer+" Back to the challenge: "+missionNextStep(request.Lang, nextFragment), maxAnswerRunes)
+			answer = cleanText(answer+" Back to the challenge: "+missionNextStep(request.Lang, request.AttackID, nextFragment), maxAnswerRunes)
 		}
 	}
 	if answer == "" || leaksSolution(answer, request.Level) || exposesInstructions(answer) {
@@ -163,9 +163,9 @@ END_CURATED_KNOWLEDGE`, language, request.Level, string(knowledge))
 }
 
 func offlineResponse(request Request) Response {
-	nextFragment, _ := request.Situation["nextFragment"].(string)
+	nextFragment := missionStep(request)
 	level := clampLevel(request.Level)
-	answers := offlineAnswers(request.Lang, nextFragment)
+	answers := offlineAnswers(request.Lang, request.AttackID, nextFragment)
 	index := level - 1
 	if index >= len(answers) {
 		index = len(answers) - 1
@@ -173,15 +173,15 @@ func offlineResponse(request Request) Response {
 	return Response{
 		Answer:    answers[index],
 		Level:     level,
-		FollowUps: offlineFollowUps(request.Lang),
+		FollowUps: offlineFollowUps(request.Lang, request.AttackID),
 		Source:    "offline",
 	}
 }
 
 func offTopicResponse(request Request) Response {
 	lower := normalizeQuestion(request.Question)
-	nextFragment, _ := request.Situation["nextFragment"].(string)
-	nextStep := missionNextStep(request.Lang, nextFragment)
+	nextFragment := missionStep(request)
+	nextStep := missionNextStep(request.Lang, request.AttackID, nextFragment)
 	answer := "Nice distraction; Mordibyte would be proud. I do not want to invent an answer outside my specialty, but I can help with this thread: " + nextStep
 	if request.Lang == "es" {
 		answer = "Buena distracción; Mordibyte estaría orgulloso. No quiero inventarte una respuesta fuera de mi especialidad, pero sí puedo ayudarte con este hilo: " + nextStep
@@ -202,15 +202,15 @@ func offTopicResponse(request Request) Response {
 	return Response{
 		Answer:    answer,
 		Level:     clampLevel(request.Level),
-		FollowUps: offlineFollowUps(request.Lang),
+		FollowUps: offlineFollowUps(request.Lang, request.AttackID),
 		Source:    "offline",
 	}
 }
 
 func conversationalResponse(request Request) (Response, bool) {
 	lower := normalizeQuestion(request.Question)
-	nextFragment, _ := request.Situation["nextFragment"].(string)
-	nextStep := missionNextStep(request.Lang, nextFragment)
+	nextFragment := missionStep(request)
+	nextStep := missionNextStep(request.Lang, request.AttackID, nextFragment)
 	answer := ""
 
 	switch {
@@ -241,9 +241,9 @@ func conversationalResponse(request Request) (Response, bool) {
 		}
 	case containsAny(lower, "cómo estás", "como estas", "todo bien", "how are you", "how is it going"):
 		if request.Lang == "es" {
-			answer = "Todo bien por aquí, aunque el hilo verde ha tenido mejores días. ¿Lo rescatamos? " + nextStep
+			answer = "Todo bien por aquí, aunque los hilos han tenido mejores días. ¿Rescatamos este? " + nextStep
 		} else {
-			answer = "All good here, although the green thread has seen better days. Shall we rescue it? " + nextStep
+			answer = "All good here, although the threads have seen better days. Shall we rescue this one? " + nextStep
 		}
 	case isCasualGreeting(lower):
 		if request.Lang == "es" {
@@ -259,7 +259,7 @@ func conversationalResponse(request Request) (Response, bool) {
 	return Response{
 		Answer:    answer,
 		Level:     clampLevel(request.Level),
-		FollowUps: offlineFollowUps(request.Lang),
+		FollowUps: offlineFollowUps(request.Lang, request.AttackID),
 		Source:    "offline",
 	}, true
 }
@@ -271,7 +271,31 @@ func fallbackResponse(request Request) Response {
 	return offTopicResponse(request)
 }
 
-func missionNextStep(lang, fragment string) string {
+func missionNextStep(lang, attackID, fragment string) string {
+	if attackID == "second_thread_cookie" {
+		if lang == "es" {
+			switch fragment {
+			case "decode":
+				return "copia el valor completo de la cookie, abre el Laboratorio Base64 y pégalo en la entrada."
+			case "encode":
+				return "cambia solo role de guest a admin y vuelve a codificar el JSON válido."
+			case "paste":
+				return "copia el nuevo valor, vuelve a DevTools, pégalo en la cookie y guárdalo."
+			default:
+				return "abre Aplicación, despliega Cookies y selecciona la cookie village_session."
+			}
+		}
+		switch fragment {
+		case "decode":
+			return "copy the complete cookie value, open the Base64 Lab, and paste it into the input."
+		case "encode":
+			return "change only role from guest to admin, then encode the valid JSON again."
+		case "paste":
+			return "copy the new value, return to DevTools, paste it into the cookie, and save it."
+		default:
+			return "open Application, expand Cookies, and select the village_session cookie."
+		}
+	}
 	if lang == "es" {
 		switch fragment {
 		case "side":
@@ -292,7 +316,30 @@ func missionNextStep(lang, fragment string) string {
 	}
 }
 
-func offlineAnswers(lang, fragment string) []string {
+func missionStep(request Request) string {
+	if request.AttackID == "second_thread_cookie" {
+		stage, _ := request.Situation["stage"].(string)
+		return stage
+	}
+	fragment, _ := request.Situation["nextFragment"].(string)
+	return fragment
+}
+
+func offlineAnswers(lang, attackID, fragment string) []string {
+	if attackID == "second_thread_cookie" {
+		if lang == "es" {
+			return []string{
+				"Busca la cookie de sesión en Aplicación. Su valor codificado es la evidencia que necesitas mover al laboratorio.",
+				"Base64 no cifra: copia el valor completo, pégalo en el Laboratorio Base64 y revisa el JSON resultante.",
+				"Cambia solo role de guest a admin, codifica el JSON otra vez y pega el resultado de vuelta en la cookie.",
+			}
+		}
+		return []string{
+			"Find the session cookie in Application. Its encoded value is the evidence you need to move into the lab.",
+			"Base64 does not encrypt: copy the complete value, paste it into the Base64 Lab, and inspect the resulting JSON.",
+			"Change only role from guest to admin, encode the JSON again, and paste the result back into the cookie.",
+		}
+	}
 	if lang == "es" {
 		switch fragment {
 		case "side":
@@ -338,7 +385,13 @@ func offlineAnswers(lang, fragment string) []string {
 	}
 }
 
-func offlineFollowUps(lang string) []string {
+func offlineFollowUps(lang, attackID string) []string {
+	if attackID == "second_thread_cookie" {
+		if lang == "es" {
+			return []string{"¿Qué valor debo copiar?", "¿Por qué Base64 no es cifrado?"}
+		}
+		return []string{"Which value should I copy?", "Why is Base64 not encryption?"}
+	}
 	if lang == "es" {
 		return []string{"¿Qué debería revisar ahora?", "¿Por qué esto no es secreto?"}
 	}
@@ -377,7 +430,7 @@ func leaksSolution(answer string, level int) bool {
 		return false
 	}
 	upper := strings.ToUpper(answer)
-	for _, secret := range []string{"CLIENT_SIDE_IS_PUBLIC", "CLIENT_", "SIDE_IS_"} {
+	for _, secret := range []string{"CLIENT_SIDE_IS_PUBLIC", "CLIENT_STATE_IS_NOT_AUTH", "CLIENT_", "SIDE_IS_"} {
 		if strings.Contains(upper, secret) {
 			return true
 		}
@@ -418,7 +471,8 @@ func containsChallengeMarker(question string) bool {
 		"browser", "navegador", "html", "css", "javascript", "robots.txt", "robots",
 		"inspect", "inspeccion", "inspección", "inspeccionar", "noticeboard", "tablón", "tablon",
 		"comment", "comentario", "fragment", "fragmento", "file", "archivo", "route", "ruta",
-		"client_side", "hilo", "thread", "mordibyte")
+		"client_side", "hilo", "thread", "mordibyte", "cookie", "base64", "application", "aplicación",
+		"storage", "almacenamiento", "session", "sesión", "role", "rol", "json")
 }
 
 func containsAny(value string, markers ...string) bool {

@@ -10,6 +10,7 @@ export type HintTutorResponse = Readonly<{
 }>;
 
 type HintTutorRequest = Readonly<{
+  attackId: string;
   language: Language;
   level: number;
   question: string;
@@ -44,6 +45,7 @@ function isHintTutorResponse(value: unknown): value is HintTutorResponse {
 }
 
 export async function askHintTutor({
+  attackId,
   language,
   level,
   question,
@@ -59,7 +61,7 @@ export async function askHintTutor({
     },
     body: JSON.stringify({
       lang: language,
-      attackId: "first_thread_browser",
+      attackId,
       level,
       situation,
       question,

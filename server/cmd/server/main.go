@@ -100,7 +100,7 @@ func validateHintRequest(request tutor.Request) error {
 	if request.Lang != "en" && request.Lang != "es" {
 		return errors.New("Language must be en or es.")
 	}
-	if request.AttackID != "first_thread_browser" {
+	if request.AttackID != "first_thread_browser" && request.AttackID != "second_thread_cookie" {
 		return errors.New("Unknown challenge.")
 	}
 	questionLength := len([]rune(strings.TrimSpace(request.Question)))

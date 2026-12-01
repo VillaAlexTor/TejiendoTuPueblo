@@ -68,6 +68,22 @@ func TestServiceFallsBackWhenProviderFails(t *testing.T) {
 	}
 }
 
+func TestServiceUsesCookieSpecificOfflineGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "second_thread_cookie"
+	request.Level = 2
+	request.Situation = map[string]any{"stage": "decode"}
+	request.Question = "¿Qué hago con este valor Base64?"
+
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "offline" || !strings.Contains(response.Answer, "Base64") || strings.Contains(response.Answer, "robots.txt") {
+		t.Fatalf("expected cookie-specific offline guidance, got %#v", response)
+	}
+}
+
 func TestServiceBlocksEarlySolutionLeak(t *testing.T) {
 	service := NewService(fakeProvider{completion: Completion{
 		Relevant: boolPointer(true),

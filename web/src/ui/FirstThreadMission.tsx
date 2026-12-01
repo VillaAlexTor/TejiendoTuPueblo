@@ -300,10 +300,16 @@ export function FirstThreadMission({
           >
             <MissionTutorPanel
               key={language}
-              content={content}
+              attackId="first_thread_browser"
               language={language}
-              nextFragment={nextFragment}
-              state={state}
+              offlineAnswers={nextFragment ? content.hints[nextFragment] : []}
+              situation={{
+                activeFile: state.activeFile,
+                collectedFragments: state.collectedFragments,
+                inspectorOpen: state.inspectorOpen,
+                nextFragment,
+              }}
+              tutor={content.tutor}
             />
           </div>
         </main>

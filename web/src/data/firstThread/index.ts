@@ -1,4 +1,5 @@
 import type { Language } from "../../i18n/translate";
+import type { MissionTutorCopy } from "../tutor";
 import type {
   FirstThreadFileId,
   FirstThreadFragmentId,
@@ -36,22 +37,7 @@ export type FirstThreadContent = Readonly<{
   sourceOrigin: string;
   selectFileInstruction: string;
   editorLabel: string;
-  tutor: Readonly<{
-    title: string;
-    status: string;
-    welcome: string;
-    thinking: string;
-    inputLabel: string;
-    placeholder: string;
-    sendAction: string;
-    disclosure: string;
-    offlineAnswer: string;
-    suggestionsLabel: string;
-    questionBudgetLabel: string;
-    questionLimitReached: string;
-    suggestions: readonly string[];
-    sources: Readonly<Record<"ai" | "offline" | "cache", string>>;
-  }>;
+  tutor: MissionTutorCopy;
   browserAddress: string;
   page: Readonly<{
     title: string;

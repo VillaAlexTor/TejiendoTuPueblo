@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -63,6 +64,25 @@ func TestHintHandlerReturnsOfflineAnswerWithoutProvider(t *testing.T) {
 	}
 	if response.Source != "offline" || response.Answer == "" {
 		t.Fatalf("unexpected response: %#v", response)
+	}
+}
+
+func TestHintHandlerSupportsSecondThreadCookieTutor(t *testing.T) {
+	payload := []byte(`{"lang":"es","attackId":"second_thread_cookie","level":2,"situation":{"stage":"decode"},"question":"¿Qué hago con esta cookie?"}`)
+	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+	request.Header.Set("X-Game-Session", "second-thread-session")
+	recorder := httptest.NewRecorder()
+	testApp().hintHandler(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d: %s", http.StatusOK, recorder.Code, recorder.Body.String())
+	}
+	var response tutor.Response
+	if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil {
+		t.Fatal(err)
+	}
+	if response.Source != "offline" || !strings.Contains(response.Answer, "Base64") {
+		t.Fatalf("unexpected second-thread response: %#v", response)
 	}
 }
 
