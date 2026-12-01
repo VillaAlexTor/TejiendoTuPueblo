@@ -1,5 +1,6 @@
 {
   "title": "Developer Tools",
+  "closeAction": "Close Developer Tools",
   "tabs": {
     "elements": "Elements",
     "console": "Console",

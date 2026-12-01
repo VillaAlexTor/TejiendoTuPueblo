@@ -34,6 +34,7 @@ export type FirstThreadState = Readonly<{
 export type FirstThreadAction =
   | Readonly<{ type: "start" }>
   | Readonly<{ type: "open-inspector" }>
+  | Readonly<{ type: "close-inspector" }>
   | Readonly<{ type: "select-devtools-tab"; tab: DevToolsTab }>
   | Readonly<{ type: "open-file"; fileId: FirstThreadFileId }>
   | Readonly<{ type: "open-public-path"; path: string }>
@@ -116,6 +117,15 @@ export function firstThreadReducer(
       ...state,
       activeFile: "page",
       inspectorOpen: true,
+      activeDevToolsTab: "elements",
+      pathStatus: "idle",
+    };
+  }
+
+  if (action.type === "close-inspector") {
+    return {
+      ...state,
+      inspectorOpen: false,
       activeDevToolsTab: "elements",
       pathStatus: "idle",
     };

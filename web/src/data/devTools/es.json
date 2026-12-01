@@ -1,5 +1,6 @@
 {
   "title": "Herramientas para desarrolladores",
+  "closeAction": "Cerrar Herramientas para desarrolladores",
   "tabs": {
     "elements": "Elementos",
     "console": "Consola",

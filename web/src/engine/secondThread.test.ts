@@ -55,6 +55,20 @@ describe("second thread challenge", () => {
     expect(inspectCookie().cookieInspected).toBe(true);
   });
 
+  it("closes DevTools without discarding inspected cookie progress", () => {
+    const inspected = inspectCookie();
+    const closed = secondThreadReducer(inspected, {
+      type: "close-devtools",
+    });
+    const reopened = secondThreadReducer(closed, { type: "open-devtools" });
+
+    expect(closed.devToolsOpen).toBe(false);
+    expect(closed.activeDevToolsTab).toBe("elements");
+    expect(closed.cookieInspected).toBe(true);
+    expect(reopened.devToolsOpen).toBe(true);
+    expect(reopened.activeDevToolsTab).toBe("elements");
+  });
+
   it("keeps the pantry closed for the guest role", () => {
     const inspected = inspectCookie();
     const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });

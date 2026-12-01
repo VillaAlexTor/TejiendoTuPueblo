@@ -178,7 +178,11 @@ export function FirstThreadMission({
             <FragmentTray content={content} state={state} />
           </aside>
 
-          <div className="first-thread-stage">
+          <div
+            className={`first-thread-stage ${
+              state.inspectorOpen ? "first-thread-stage--devtools-open" : ""
+            }`}
+          >
             <section
               ref={browserRef}
               className="mission-browser"
@@ -247,6 +251,12 @@ export function FirstThreadMission({
               onTabChange={(tab) =>
                 dispatch({ type: "select-devtools-tab", tab })
               }
+              onClose={() => {
+                dispatch({ type: "close-inspector" });
+                window.requestAnimationFrame(() =>
+                  browserRef.current?.focus({ preventScroll: true }),
+                );
+              }}
             >
               <FirstThreadSourcesPanel
                 content={content}

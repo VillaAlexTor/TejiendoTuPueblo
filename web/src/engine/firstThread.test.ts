@@ -78,6 +78,33 @@ describe("first thread mission", () => {
     expect(opened.activeFile).toBe("index.html");
   });
 
+  it("closes and reopens DevTools without losing discovered evidence", () => {
+    const sources = openSources();
+    const opened = firstThreadReducer(sources, {
+      type: "open-file",
+      fileId: "index.html",
+    });
+    const collected = firstThreadReducer(opened, {
+      type: "collect-fragment",
+      fragmentId: "client",
+    });
+    const closed = firstThreadReducer(collected, {
+      type: "close-inspector",
+    });
+    const blocked = firstThreadReducer(closed, {
+      type: "open-file",
+      fileId: "style.css",
+    });
+    const reopened = firstThreadReducer(closed, { type: "open-inspector" });
+
+    expect(closed.inspectorOpen).toBe(false);
+    expect(closed.activeDevToolsTab).toBe("elements");
+    expect(closed.collectedFragments).toEqual(["client"]);
+    expect(blocked.activeFile).toBe("index.html");
+    expect(reopened.inspectorOpen).toBe(true);
+    expect(reopened.activeDevToolsTab).toBe("elements");
+  });
+
   it("keeps the draft hidden until the robots.txt path is entered", () => {
     const state = openSources();
     const blocked = firstThreadReducer(state, {

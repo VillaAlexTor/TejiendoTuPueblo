@@ -12,6 +12,7 @@ type DeveloperToolsShellProps = {
   closedMessage: string;
   inactiveMessage?: string;
   onTabChange: (tab: DevToolsTab) => void;
+  onClose: () => void;
   children: ReactNode;
   accentColor?: string;
   className?: string;
@@ -26,6 +27,7 @@ export function DeveloperToolsShell({
   closedMessage,
   inactiveMessage,
   onTabChange,
+  onClose,
   children,
   accentColor = "#70e88c",
   className = "",
@@ -85,6 +87,16 @@ export function DeveloperToolsShell({
           <path d="M8 5H5v14h3M16 5h3v14h-3M10 9l4 3-4 3" />
         </svg>
         <strong>{copy.title}</strong>
+        <button
+          type="button"
+          className="developer-tools__close"
+          aria-label={copy.closeAction}
+          onClick={onClose}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
       </div>
 
       <div className="developer-tools__tabs" role="tablist">

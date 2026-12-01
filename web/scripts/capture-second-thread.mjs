@@ -74,6 +74,21 @@ async function completeSecondThread(page, suffix) {
   const pantryPage = page.locator(".pantry-page");
   await pantryPage.click({ button: "right" });
   await page.getByRole("menuitem", { name: "Inspect" }).click();
+  const elementsTab = page.getByRole("tab", { name: "Elements" });
+  await elementsTab.waitFor();
+  await page.getByRole("button", { name: "Close Developer Tools" }).click();
+  const closeFocus = await pantryPage.evaluate(
+    (element) => document.activeElement === element,
+  );
+  if (!closeFocus) {
+    throw new Error(
+      `Closing DevTools did not restore pantry focus at ${suffix}`,
+    );
+  }
+  await page.keyboard.press("Shift+F10");
+  await page.getByRole("menu").waitFor();
+  await page.keyboard.press("Enter");
+  await elementsTab.waitFor();
   await page.getByRole("tab", { name: "Application" }).click();
   await page.getByRole("button", { name: "Cookies", exact: true }).click();
   await page

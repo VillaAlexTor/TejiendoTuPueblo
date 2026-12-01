@@ -140,6 +140,27 @@ async function completeFirstThread(page, suffix) {
   if ((await page.getByRole("button", { name: "index.html" }).count()) !== 0) {
     throw new Error(`Source files appeared before Sources at ${suffix}`);
   }
+  await page.getByRole("button", { name: "Close Developer Tools" }).click();
+  const closeFocus = await browserSurface.evaluate(
+    (element) => document.activeElement === element,
+  );
+  if (!closeFocus) {
+    throw new Error(`Closing DevTools did not restore page focus at ${suffix}`);
+  }
+  await page
+    .locator(".developer-tools--closed")
+    .getByRole("heading", { name: "Developer Tools" })
+    .waitFor();
+  await page.keyboard.press("Shift+F10");
+  await inspectMenu.waitFor();
+  await page.keyboard.press("Enter");
+  await elementsTab.waitFor();
+  const reopenFocus = await elementsTab.evaluate(
+    (element) => document.activeElement === element,
+  );
+  if (!reopenFocus) {
+    throw new Error(`Reopening DevTools did not focus Elements at ${suffix}`);
+  }
   const sourcesTab = page.getByRole("tab", { name: "Sources" });
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");

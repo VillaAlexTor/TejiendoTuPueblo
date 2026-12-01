@@ -370,6 +370,12 @@ function SecondThreadWorkspace({
         inactiveMessage={content.devToolsPlaceholder}
         accentColor="#70e88c"
         onTabChange={(tab) => dispatch({ type: "select-devtools-tab", tab })}
+        onClose={() => {
+          dispatch({ type: "close-devtools" });
+          window.requestAnimationFrame(() =>
+            pantryPageRef.current?.focus({ preventScroll: true }),
+          );
+        }}
       >
         <ApplicationPanel content={content} dispatch={dispatch} state={state} />
       </DeveloperToolsShell>

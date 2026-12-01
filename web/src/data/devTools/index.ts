@@ -5,6 +5,7 @@ import es from "./es.json";
 
 export type DevToolsContent = Readonly<{
   title: string;
+  closeAction: string;
   tabs: Readonly<Record<DevToolsTab, string>>;
   inactivePanel: string;
 }>;

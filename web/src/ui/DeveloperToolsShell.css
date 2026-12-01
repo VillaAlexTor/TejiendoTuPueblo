@@ -13,12 +13,14 @@
 
 .developer-tools--closed {
   display: grid;
-  grid-template-rows: auto;
-  align-content: center;
-  justify-items: center;
-  gap: 0.8rem;
-  padding: 1.4rem;
-  text-align: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-self: start;
+  gap: 0.12rem 0.65rem;
+  width: 100%;
+  min-height: 0;
+  padding: 0.65rem 0.75rem;
+  text-align: left;
 }
 
 .developer-tools--closed h2,
@@ -28,21 +30,23 @@
 
 .developer-tools--closed h2 {
   font:
-    400 1.45rem/1 "Lilita One",
+    400 1rem/1.1 "Lilita One",
     "Trebuchet MS",
     sans-serif;
 }
 
 .developer-tools--closed p {
-  max-width: 34ch;
+  max-width: 68ch;
   color: #c7cce8;
-  line-height: 1.5;
+  font-size: 0.78rem;
+  line-height: 1.3;
 }
 
 .developer-tools__closed-mark {
   display: grid;
-  width: 3.3rem;
-  height: 3.3rem;
+  grid-row: 1 / span 2;
+  width: 2.45rem;
+  height: 2.45rem;
   place-items: center;
   color: var(--devtools-accent);
   background: #292f57;
@@ -59,12 +63,13 @@
 }
 
 .developer-tools__closed-mark svg {
-  width: 1.8rem;
+  width: 1.35rem;
   stroke-width: 1.8;
 }
 
 .developer-tools__titlebar {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0.5rem;
   align-items: center;
   min-height: 2.3rem;
@@ -87,6 +92,30 @@
   font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.developer-tools__close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  place-items: center;
+  color: #c9cde1;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.developer-tools__close:hover {
+  color: #ffffff;
+  background: #303653;
+}
+
+.developer-tools__close svg {
+  width: 1rem;
+  color: currentColor;
+  stroke-width: 2;
 }
 
 .developer-tools__tabs {

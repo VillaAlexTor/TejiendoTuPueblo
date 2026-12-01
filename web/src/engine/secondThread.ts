@@ -28,6 +28,7 @@ export type SecondThreadState = Readonly<{
 export type SecondThreadAction =
   | Readonly<{ type: "start" }>
   | Readonly<{ type: "open-devtools" }>
+  | Readonly<{ type: "close-devtools" }>
   | Readonly<{ type: "select-devtools-tab"; tab: DevToolsTab }>
   | Readonly<{ type: "toggle-cookies" }>
   | Readonly<{ type: "select-cookie-origin" }>
@@ -135,6 +136,14 @@ export function secondThreadReducer(
       devToolsOpen: true,
       activeDevToolsTab: "elements",
       status: "idle",
+    };
+  }
+
+  if (action.type === "close-devtools") {
+    return {
+      ...state,
+      devToolsOpen: false,
+      activeDevToolsTab: "elements",
     };
   }
 
