@@ -11,6 +11,7 @@ An accessible, full-screen pixel workstation reached through the distant green h
 - Corroborated concept-roll seed key: `5856ef42/thread-1-workstation`. This surface is a precise extension of the user-approved top-down world associated with seed `5856ef42`, rather than a new visual direction.
 - Progression is lesson → three-column workstation → restored-knot success.
 - Desktop uses mission brief/files, simulated browser, and offline help columns. The visible page leads first; source files remain hidden until the player opens the authored Inspect menu through right-click, touch hold, or Shift + F10. Narrow viewports stack the same hierarchy and keep source actions adjacent to their lines.
+- The completion composition compacts on short viewports and remains vertically scrollable, keeping the restored lesson and return action reachable in both languages.
 
 ### COLOR
 

@@ -6,8 +6,9 @@ const edgePath =
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const outputDir = path.resolve("..", ".impeccable", "review");
 const targets = [
-  { name: "game-desktop.png", width: 1440, height: 900 },
-  { name: "game-mobile.png", width: 390, height: 844 },
+  { name: "game-desktop.png", suffix: "desktop", width: 1440, height: 900 },
+  { name: "game-compact.png", suffix: "compact", width: 1180, height: 720 },
+  { name: "game-mobile.png", suffix: "mobile", width: 390, height: 844 },
 ];
 
 async function walkToGreenHouse(page) {
@@ -23,6 +24,7 @@ async function walkToGreenHouse(page) {
 }
 
 async function completeFirstThread(page, suffix) {
+  const mission = page.locator(".first-thread-mission");
   await page
     .getByRole("heading", { name: "Thread 1 — What the Browser Knows" })
     .waitFor();
@@ -49,7 +51,7 @@ async function completeFirstThread(page, suffix) {
     throw new Error(`Source files appeared before inspection at ${suffix}`);
   }
   const browserSurface = page.locator(".mission-browser");
-  if (suffix === "desktop") {
+  if (suffix !== "mobile") {
     await browserSurface.click({ button: "right" });
   } else {
     await browserSurface.dispatchEvent("pointerdown", {
@@ -70,7 +72,7 @@ async function completeFirstThread(page, suffix) {
     path: path.join(outputDir, `thread-inspect-${suffix}.png`),
     fullPage: true,
   });
-  if (suffix === "desktop") {
+  if (suffix !== "mobile") {
     await page.keyboard.press("Escape");
     await inspectMenu.waitFor({ state: "hidden" });
     await browserSurface.focus();
@@ -121,7 +123,31 @@ async function completeFirstThread(page, suffix) {
     path: path.join(outputDir, `thread-success-${suffix}.png`),
     fullPage: true,
   });
-  await page
+  const assertSuccessActionFits = async (language) => {
+    const action = mission.getByRole("button", {
+      name:
+        language === "en"
+          ? "Return to the restored village"
+          : "Volver al pueblo restaurado",
+    });
+    const bounds = await action.boundingBox();
+    const viewport = page.viewportSize();
+    if (!bounds || !viewport || bounds.y + bounds.height > viewport.height) {
+      throw new Error(`Success action clipped in ${language} at ${suffix}`);
+    }
+  };
+  await assertSuccessActionFits("en");
+  await mission.getByRole("button", { name: "ES", exact: true }).click();
+  await mission
+    .getByRole("heading", { name: "Primer hilo restaurado" })
+    .waitFor();
+  await assertSuccessActionFits("es");
+  await page.screenshot({
+    path: path.join(outputDir, `thread-success-${suffix}-es.png`),
+    fullPage: true,
+  });
+  await mission.getByRole("button", { name: "EN", exact: true }).click();
+  await mission
     .getByRole("button", { name: "Return to the restored village" })
     .click();
   await page.getByText("1/8", { exact: true }).waitFor();
@@ -186,7 +212,7 @@ for (const target of targets) {
   await walkToGreenHouse(page);
   await completeFirstThread(
     page,
-    target.name === "game-desktop.png" ? "desktop" : "mobile",
+    target.suffix,
   );
   await page.close();
 }
