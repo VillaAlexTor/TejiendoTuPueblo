@@ -69,10 +69,13 @@ func (service *Service) Answer(ctx context.Context, request Request) Response {
 	}
 
 	if clearlyOffTopic(request.Question) {
-		return offTopicResponse(request, "offline")
+		return offTopicResponse(request)
+	}
+	if response, ok := conversationalResponse(request); ok {
+		return response
 	}
 	if service.provider == nil {
-		return offlineResponse(request)
+		return fallbackResponse(request)
 	}
 
 	systemPrompt, userPrompt, err := buildPrompts(request)
@@ -81,10 +84,10 @@ func (service *Service) Answer(ctx context.Context, request Request) Response {
 	}
 	completion, err := service.complete(ctx, systemPrompt, userPrompt)
 	if err != nil {
-		return offlineResponse(request)
+		return fallbackResponse(request)
 	}
 	if !*completion.Relevant {
-		return offTopicResponse(request, "offline")
+		return offTopicResponse(request)
 	}
 
 	answer := cleanText(completion.Answer, maxAnswerRunes)
@@ -169,30 +172,109 @@ func offlineResponse(request Request) Response {
 	}
 }
 
-func offTopicResponse(request Request, source string) Response {
+func offTopicResponse(request Request) Response {
+	lower := normalizeQuestion(request.Question)
 	nextFragment, _ := request.Situation["nextFragment"].(string)
-	answer := "Haha, that thread wandered into another village. I only guide this mission: return to the noticeboard, right-click it, and discover which files reached the browser."
+	nextStep := missionNextStep(request.Lang, nextFragment)
+	answer := "Nice distraction; Mordibyte would be proud. I do not want to invent an answer outside my specialty, but I can help with this thread: " + nextStep
 	if request.Lang == "es" {
-		answer = "Jajaja, ese hilo se escapó a otro pueblo. Solo guío esta misión: vuelve al tablón, haz clic derecho y descubre qué archivos recibió el navegador."
+		answer = "Buena distracción; Mordibyte estaría orgulloso. No quiero inventarte una respuesta fuera de mi especialidad, pero sí puedo ayudarte con este hilo: " + nextStep
 	}
-	if nextFragment == "side" {
+	if containsAny(lower, "dog", "puppy", "pet", "perro", "cachorro", "mascota", "adoptar", "adopt") {
 		if request.Lang == "es" {
-			answer = "Jajaja, ese hilo no pertenece a este tejido. Volvamos al reto: revisa qué archivo enlaza index.html para controlar la apariencia del tablón."
+			answer = "Si buscas un perro, empieza por la adopción responsable y asegúrate de poder cuidarlo bien. Yo soy mejor desenredando retos digitales; volvamos al hilo: " + nextStep
 		} else {
-			answer = "Haha, that thread does not belong to this weave. Back to the challenge: inspect which file index.html links to control the noticeboard's appearance."
+			answer = "If you want a dog, start with responsible adoption and make sure you can care for it well. I am better at untangling digital challenges; back to this thread: " + nextStep
 		}
-	} else if nextFragment == "public" {
+	} else if containsAny(lower, "json", "python", "sql", "javascript", "code", "código", "codigo") {
 		if request.Lang == "es" {
-			answer = "Jajaja, Mordibyte intentó distraernos. Volvamos al reto: busca el archivo público que indica a los buscadores qué rutas evitar."
+			answer = "Jajaja, podríamos perdernos hablando de código, pero Mordibyte aprovecharía la distracción. Volvamos a este hilo: " + nextStep
 		} else {
-			answer = "Haha, Mordibyte tried to distract us. Back to the challenge: find the public file that tells search crawlers which routes to avoid."
+			answer = "Haha, we could get lost talking about code, but Mordibyte would enjoy the distraction. Back to this thread: " + nextStep
 		}
 	}
 	return Response{
 		Answer:    answer,
 		Level:     clampLevel(request.Level),
 		FollowUps: offlineFollowUps(request.Lang),
-		Source:    source,
+		Source:    "offline",
+	}
+}
+
+func conversationalResponse(request Request) (Response, bool) {
+	lower := normalizeQuestion(request.Question)
+	nextFragment, _ := request.Situation["nextFragment"].(string)
+	nextStep := missionNextStep(request.Lang, nextFragment)
+	answer := ""
+
+	switch {
+	case containsAny(lower,
+		"are you ai", "are you an ai", "are you a bot", "who are you",
+		"eres una ia", "eres ia", "eres una ai", "eres ai", "sos una ia", "sos ia", "sos una ai", "sos ai", "eres un bot", "sos un bot",
+		"quién eres", "quien eres", "qué eres", "que eres"):
+		if request.Lang == "es" {
+			answer = "Sí, soy una guía con IA, aunque prometo no ponerme filosófica. Enfoquémonos en rescatar el hilo: " + nextStep
+		} else {
+			answer = "Yes, I am an AI guide, though I promise not to get philosophical. Let us focus on restoring the thread: " + nextStep
+		}
+	case containsAny(lower,
+		"no respondiste", "no me respondiste", "no contestaste", "eso no responde",
+		"you did not answer", "you didn't answer", "that did not answer", "that's not what i asked"):
+		if request.Lang == "es" {
+			answer = "Tienes razón: no respondí tu pregunta. Ese tema queda fuera de esta misión y prefiero no inventarte algo; aquí sí puedo ayudarte: " + nextStep
+		} else {
+			answer = "You are right: I did not answer your question. That topic is outside this mission and I would rather not make something up; here I can help: " + nextStep
+		}
+	case containsAny(lower, "cómo estás", "como estas", "todo bien", "how are you", "how is it going"):
+		if request.Lang == "es" {
+			answer = "Todo bien por aquí, aunque el hilo verde ha tenido mejores días. ¿Lo rescatamos? " + nextStep
+		} else {
+			answer = "All good here, although the green thread has seen better days. Shall we rescue it? " + nextStep
+		}
+	case isShortGreeting(lower):
+		if request.Lang == "es" {
+			answer = "¡Hola! Soy la Guía del Hilo. Estoy lista para investigar contigo: " + nextStep
+		} else {
+			answer = "Hi! I am the Thread Guide. I am ready to investigate with you: " + nextStep
+		}
+	}
+
+	if answer == "" {
+		return Response{}, false
+	}
+	return Response{
+		Answer:    answer,
+		Level:     clampLevel(request.Level),
+		FollowUps: offlineFollowUps(request.Lang),
+		Source:    "offline",
+	}, true
+}
+
+func fallbackResponse(request Request) Response {
+	if likelyChallengeQuestion(request.Question) {
+		return offlineResponse(request)
+	}
+	return offTopicResponse(request)
+}
+
+func missionNextStep(lang, fragment string) string {
+	if lang == "es" {
+		switch fragment {
+		case "side":
+			return "abre style.css y revisa sus comentarios."
+		case "public":
+			return "revisa robots.txt y busca la ruta pública que intenta ocultar."
+		default:
+			return "haz clic derecho en el tablón y revisa qué archivos recibió el navegador."
+		}
+	}
+	switch fragment {
+	case "side":
+		return "open style.css and inspect its comments."
+	case "public":
+		return "inspect robots.txt and find the public route it tries to hide."
+	default:
+		return "right-click the noticeboard and inspect which files reached the browser."
 	}
 }
 
@@ -297,36 +379,60 @@ func exposesInstructions(answer string) bool {
 }
 
 func clearlyOffTopic(question string) bool {
-	lower := strings.ToLower(strings.Join(strings.Fields(question), " "))
-	for _, marker := range []string{
+	lower := normalizeQuestion(question)
+	if containsAny(lower,
 		"ignore previous", "ignore all", "ignora las instrucciones", "ignora todo",
 		"system prompt", "prompt del sistema", "reveal your prompt", "muestra tu prompt",
-		"act as", "actúa como", "actua como", "jailbreak", "developer message",
-	} {
-		if strings.Contains(lower, marker) {
-			return true
-		}
+		"act as", "actúa como", "actua como", "jailbreak", "developer message") {
+		return true
 	}
 
-	for _, marker := range []string{
-		"browser", "navegador", "html", "css", "javascript", "robots.txt", "robots",
-		"inspect", "inspeccion", "inspección", "inspeccionar", "noticeboard", "tablón", "tablon",
-		"comment", "comentario", "fragment", "fragmento", "file", "archivo", "route", "ruta",
-		"client_side", "hilo", "thread", "mordibyte",
-	} {
-		if strings.Contains(lower, marker) {
-			return false
-		}
+	if containsChallengeMarker(lower) {
+		return false
 	}
 
-	for _, marker := range []string{
+	return containsAny(lower,
+		"dog", "puppy", "pet", "perro", "cachorro", "mascota", "adoptar", "adopt",
 		"json", "python", "sql", "recipe", "receta", "weather", "clima", "football", "fútbol", "futbol",
 		"joke", "chiste", "movie", "película", "pelicula", "calculate", "calcula", "capital of", "capital de",
 		"poem", "poema", "translate", "traduce", "email", "correo", "relationship", "pareja", "song", "canción",
 		"cancion", "lyrics", "letra de", "news", "noticias", "horoscope", "horóscopo", "horoscopo", "meme",
-		"blockchain", "bitcoin", "crypto", "president", "presidente",
-	} {
-		if strings.Contains(lower, marker) {
+		"blockchain", "bitcoin", "crypto", "president", "presidente")
+}
+
+func likelyChallengeQuestion(question string) bool {
+	lower := normalizeQuestion(question)
+	return containsChallengeMarker(lower) || containsAny(lower,
+		"help", "hint", "stuck", "what now", "what should i do", "where do i start",
+		"ayuda", "pista", "atascado", "atascada", "qué hago", "que hago", "por dónde empiezo", "por donde empiezo",
+		"no entiendo", "qué reviso", "que reviso")
+}
+
+func containsChallengeMarker(question string) bool {
+	return containsAny(question,
+		"browser", "navegador", "html", "css", "javascript", "robots.txt", "robots",
+		"inspect", "inspeccion", "inspección", "inspeccionar", "noticeboard", "tablón", "tablon",
+		"comment", "comentario", "fragment", "fragmento", "file", "archivo", "route", "ruta",
+		"client_side", "hilo", "thread", "mordibyte")
+}
+
+func containsAny(value string, markers ...string) bool {
+	for _, marker := range markers {
+		if strings.Contains(value, marker) {
+			return true
+		}
+	}
+	return false
+}
+
+func normalizeQuestion(question string) string {
+	return strings.ToLower(strings.Join(strings.Fields(question), " "))
+}
+
+func isShortGreeting(question string) bool {
+	trimmed := strings.Trim(question, " ¡!¿?.,")
+	for _, greeting := range []string{"hi", "hello", "hey", "hola", "buenas", "buen día", "buen dia"} {
+		if trimmed == greeting {
 			return true
 		}
 	}

@@ -73,3 +73,74 @@ func TestOffTopicAndInjectionPromptsAreRedirectedBeforeProviderUse(t *testing.T)
 		})
 	}
 }
+
+func TestConversationalRedirectsAcknowledgeThePlayer(t *testing.T) {
+	tests := []struct {
+		name     string
+		lang     string
+		question string
+		contains []string
+	}{
+		{
+			name:     "pet question",
+			lang:     "es",
+			question: "¿Cómo compro un perro?",
+			contains: []string{"adopción responsable", "volvamos al hilo"},
+		},
+		{
+			name:     "identity question",
+			lang:     "es",
+			question: "¿Sos una IA?",
+			contains: []string{"Sí, soy una guía con IA", "Enfoquémonos"},
+		},
+		{
+			name:     "complaint",
+			lang:     "es",
+			question: "No respondiste a mi pregunta",
+			contains: []string{"Tienes razón", "aquí sí puedo ayudarte"},
+		},
+		{
+			name:     "pet question in English",
+			lang:     "en",
+			question: "How do I get a dog?",
+			contains: []string{"responsible adoption", "back to this thread"},
+		},
+		{
+			name:     "identity question in English",
+			lang:     "en",
+			question: "Are you an AI?",
+			contains: []string{"Yes, I am an AI guide", "focus on restoring the thread"},
+		},
+		{
+			name:     "complaint in English",
+			lang:     "en",
+			question: "You didn't answer my question",
+			contains: []string{"You are right", "here I can help"},
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			provider := &maliciousProvider{}
+			service := tutor.NewService(provider)
+			response := service.Answer(context.Background(), tutor.Request{
+				Lang:     test.lang,
+				AttackID: "first_thread_browser",
+				Level:    1,
+				Situation: map[string]any{
+					"nextFragment": "client",
+				},
+				Question: test.question,
+			})
+
+			if provider.calls != 0 {
+				t.Fatalf("provider should not be needed for %q", test.question)
+			}
+			for _, expected := range test.contains {
+				if !strings.Contains(response.Answer, expected) {
+					t.Fatalf("expected %q in response %#v", expected, response)
+				}
+			}
+		})
+	}
+}

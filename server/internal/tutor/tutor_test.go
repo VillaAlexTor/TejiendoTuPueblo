@@ -95,7 +95,7 @@ func TestServiceRedirectsClearlyOffTopicQuestionWithoutCallingProvider(t *testin
 	if provider.calls != 0 {
 		t.Fatalf("expected the deterministic guard to skip the provider, got %d calls", provider.calls)
 	}
-	if response.Source != "offline" || !strings.Contains(response.Answer, "Jajaja") {
+	if response.Source != "offline" || !strings.Contains(response.Answer, "Mordibyte") {
 		t.Fatalf("expected a playful built-in redirect, got %#v", response)
 	}
 }
@@ -110,7 +110,7 @@ func TestServiceUsesAIClassificationForUnknownOffTopicQuestion(t *testing.T) {
 
 	response := service.Answer(context.Background(), request)
 
-	if response.Source != "offline" || !strings.Contains(response.Answer, "another village") {
+	if response.Source != "offline" || !strings.Contains(response.Answer, "Mordibyte") {
 		t.Fatalf("expected an AI-classified playful redirect, got %#v", response)
 	}
 }
@@ -129,6 +129,65 @@ func TestServiceRetriesInvalidCompletionOnce(t *testing.T) {
 
 	if provider.calls != 2 || response.Source != "ai" {
 		t.Fatalf("expected one retry followed by an AI answer, got %d calls and %#v", provider.calls, response)
+	}
+}
+
+func TestServiceFollowsHarmlessPetQuestionBeforeRedirecting(t *testing.T) {
+	provider := &sequenceProvider{completions: []Completion{{
+		Relevant: boolPointer(true),
+		Answer:   "This should never be used.",
+	}}}
+	service := NewService(provider)
+	request := testRequest()
+	request.Lang = "es"
+	request.Question = "¿Cómo compro un perro?"
+
+	response := service.Answer(context.Background(), request)
+
+	if provider.calls != 0 || !strings.Contains(response.Answer, "adopción responsable") || !strings.Contains(response.Answer, "volvamos al hilo") {
+		t.Fatalf("expected a brief pet acknowledgement followed by a mission redirect, got %#v", response)
+	}
+}
+
+func TestServiceAnswersIdentityQuestionNaturally(t *testing.T) {
+	provider := &sequenceProvider{completions: []Completion{{
+		Relevant: boolPointer(true),
+		Answer:   "This should never be used.",
+	}}}
+	service := NewService(provider)
+	request := testRequest()
+	request.Lang = "es"
+	request.Question = "¿Sos una IA?"
+
+	response := service.Answer(context.Background(), request)
+
+	if provider.calls != 0 || !strings.Contains(response.Answer, "Sí, soy una guía con IA") || !strings.Contains(response.Answer, "Enfoquémonos") {
+		t.Fatalf("expected a direct identity answer and natural redirect, got %#v", response)
+	}
+}
+
+func TestServiceAcknowledgesComplaintBeforeRedirecting(t *testing.T) {
+	service := NewService(fakeProvider{err: errors.New("unavailable")})
+	request := testRequest()
+	request.Lang = "es"
+	request.Question = "No respondiste a mi pregunta"
+
+	response := service.Answer(context.Background(), request)
+
+	if !strings.Contains(response.Answer, "Tienes razón") || !strings.Contains(response.Answer, "aquí sí puedo ayudarte") {
+		t.Fatalf("expected the guide to acknowledge the complaint, got %#v", response)
+	}
+}
+
+func TestServiceUsesOffTopicFallbackWhenProviderFailsForUnrelatedQuestion(t *testing.T) {
+	service := NewService(fakeProvider{err: errors.New("unavailable")})
+	request := testRequest()
+	request.Question = "Can you recommend something for my weekend?"
+
+	response := service.Answer(context.Background(), request)
+
+	if strings.Contains(response.Answer, "files reached the browser. The visible page") || !strings.Contains(response.Answer, "Mordibyte") {
+		t.Fatalf("expected a conversational off-topic fallback instead of a challenge hint, got %#v", response)
 	}
 }
 
