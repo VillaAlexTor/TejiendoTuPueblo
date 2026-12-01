@@ -30,7 +30,7 @@
   "game.objective.second.title": "Restaura el segundo hilo",
   "game.objective.second.body": "Para restaurar el siguiente hilo, vuelve al centro y sigue el hilo verde menta hasta la casa lejana. Toca su puerta para comenzar.",
   "game.objective.second.completed.title": "Dos hilos restaurados",
-  "game.objective.second.completed.body": "Las casas verde y menta están conectadas. Vuelve al centro del pueblo para continuar explorando.",
+  "game.objective.second.completed.body": "Las casas verde y menta están conectadas. Vuelve al centro del pueblo y sigue el hilo amarillo para encontrar la siguiente casa.",
   "game.controls": "Muévete con W, A, S, D o las flechas, o haz clic o toca el mapa.",
   "presentation.back": "Volver al cielo",
   "presentation.progress": "Recorrido de presentación",

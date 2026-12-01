@@ -1,6 +1,7 @@
 import type { DevToolsTab } from "./devTools";
 
-export const SECOND_THREAD_SAVE_VERSION = 2;
+export const SECOND_THREAD_SAVE_VERSION = 3;
+const SECOND_THREAD_PROGRESSION_VERSION = 1;
 export const SECOND_THREAD_INITIAL_SESSION = Object.freeze({
   user: "weaver",
   role: "guest",
@@ -218,6 +219,7 @@ export function secondThreadReducer(
 export function serializeSecondThreadState(state: SecondThreadState): string {
   return JSON.stringify({
     version: SECOND_THREAD_SAVE_VERSION,
+    progressionVersion: SECOND_THREAD_PROGRESSION_VERSION,
     state: {
       ...state,
       devToolsOpen: false,
@@ -233,11 +235,18 @@ export function parseSecondThreadState(
   try {
     const parsed = JSON.parse(value) as {
       version?: unknown;
+      progressionVersion?: unknown;
       state?: Partial<SecondThreadState>;
     };
     if (
-      ![1, SECOND_THREAD_SAVE_VERSION].includes(Number(parsed.version)) ||
+      ![1, 2, SECOND_THREAD_SAVE_VERSION].includes(Number(parsed.version)) ||
       !parsed.state
+    ) {
+      return createSecondThreadState();
+    }
+    if (
+      parsed.state.phase === "complete" &&
+      parsed.progressionVersion !== SECOND_THREAD_PROGRESSION_VERSION
     ) {
       return createSecondThreadState();
     }

@@ -29,6 +29,17 @@ function inspectCookie() {
   return secondThreadReducer(origin, { type: "select-cookie" });
 }
 
+function completeChallenge() {
+  const inspected = inspectCookie();
+  const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });
+  const edited = secondThreadReducer(decoded, {
+    type: "edit-cookie",
+    value: '{"user":"weaver","role":"admin"}',
+  });
+  const saved = secondThreadReducer(edited, { type: "save-cookie" });
+  return secondThreadReducer(saved, { type: "refresh" });
+}
+
 describe("second thread challenge", () => {
   it("round-trips UTF-8 text through the built-in Base64 codec", () => {
     const value = '{"user":"tejedora","role":"guest"}';
@@ -79,15 +90,7 @@ describe("second thread challenge", () => {
   });
 
   it("restores the thread after the client-controlled role becomes admin", () => {
-    const inspected = inspectCookie();
-    const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });
-    const edited = secondThreadReducer(decoded, {
-      type: "edit-cookie",
-      value: '{"user":"weaver","role":"admin"}',
-    });
-    const saved = secondThreadReducer(edited, { type: "save-cookie" });
-    const refreshed = secondThreadReducer(saved, { type: "refresh" });
-    expect(refreshed.phase).toBe("complete");
+    expect(completeChallenge().phase).toBe("complete");
   });
 
   it("rejects invalid JSON without overwriting the cookie", () => {
@@ -132,5 +135,16 @@ describe("second thread challenge", () => {
     expect(migrated.cookiesExpanded).toBe(true);
     expect(migrated.cookieOriginSelected).toBe(true);
     expect(migrated.cookieInspected).toBe(true);
+  });
+
+  it("resets legacy completion saved before ordered thread progression", () => {
+    const legacyCompleted = JSON.stringify({
+      version: 2,
+      state: completeChallenge(),
+    });
+
+    expect(parseSecondThreadState(legacyCompleted)).toEqual(
+      createSecondThreadState(),
+    );
   });
 });

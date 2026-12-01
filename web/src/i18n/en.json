@@ -30,7 +30,7 @@
   "game.objective.second.title": "Restore the second thread",
   "game.objective.second.body": "To restore the next thread, return to the center and follow the mint-green thread to the distant house. Touch its door to begin.",
   "game.objective.second.completed.title": "Two threads restored",
-  "game.objective.second.completed.body": "The green and mint houses are connected. Return to the village center to continue exploring.",
+  "game.objective.second.completed.body": "The green and mint houses are connected. Return to the village center and follow the yellow thread to find the next house.",
   "game.controls": "Move with W, A, S, D, the arrow keys, or click or tap the map.",
   "presentation.back": "Back to the sky",
   "presentation.progress": "Presentation journey",
