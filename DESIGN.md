@@ -11,6 +11,7 @@ colors:
   rock-brown: "#C98B4E"
   leaf-green: "#8FAE4B"
   first-thread-green: "#35BD63"
+  second-thread-mint: "#B8FFB1"
   sky-blue: "#8AD3F5"
   focus-gold: "#FFF3A6"
   grass-base: "#66BD5A"
@@ -141,6 +142,7 @@ A restrained sky-and-indigo foundation lets the three woven thread colors carry 
 - **Alert Vermilion:** Reserved for danger, snapped connections, and attacks.
 - **Rock Brown and Leaf Green:** Supporting world colors for the floating rock and sparse planted details; neither competes with the thread network.
 - **First Thread Green:** Reserved for recoverable progress in the opening route and its early security challenges. Pair it with stitches, clue diamonds, knots, labels, or another explicit signal so the meaning never depends on green alone.
+- **Second Thread Mint:** Reserved for the second route, its southeast destination, staged investigation progress, and restored-thread confirmation. Pair the pale strand with Indigo Night structure, Wool White highlights, alternating stitch diamonds, labels, or another explicit signal.
 - **Grass Base, Shadow, and Highlight:** The low-resolution ground field and its stepped texture variation.
 - **Water Base and Highlight:** The playable map's water tiles and readable shoreline glints.
 - **Path Sand:** The quiet path field beneath buildings, characters, and woven routes.
@@ -203,7 +205,7 @@ Inside the workstation, the right column is a conversational Thread Guide rather
 
 **The World-Leads Rule.** In playable scenes, the map remains the full-screen primary surface. HUD elements hug the edges and never reorganize the world into cards.
 
-**The Contained Mission Rule.** A challenge may cover the world only as an accessible workstation: pause and inert the game, contain focus, preserve a visible exit, announce completion, and restore game focus on close.
+**The Contained Mission Rule.** A challenge may cover the world only as an accessible workstation: pause and inert the game, contain focus, preserve a visible exit, announce completion, and restore game focus on close. When its header becomes sticky, isolate that header inside the mission overlay's stacking context so it cannot merge with or expose the covered world.
 
 **The Reachable Composer Rule.** Conversation history may grow and scroll independently, but it never pushes the suggestions, question field, send action, or disclosure outside the guide panel.
 
@@ -279,15 +281,17 @@ Magenta, turquoise, and saffron routes are drawn as three highlighted strands ov
 
 The opening objective uses one bright green stitched thread from the central plaza to the waterfront home. Its pale square stitches and green endpoint knots distinguish the route in addition to color and establish a clear destination before the broader multicolor network becomes playable.
 
+The second objective extends farther from the plaza to the far southeast mint home. Its route uses a broad Indigo Night outline, a pale mint main strand, a narrow Wool White highlight, alternating outlined stitch diamonds, and diamond endpoint nodes. Preserve all of those layers together: mint identifies the thread, while geometry, contrast, and distance make it readable and distinct from the first objective.
+
 ### Guided Walk
 
 The presentation corridor provides four equivalent movement inputs: A/D keys, arrow keys, touch arrow buttons, and direct knot navigation. The full-body avatar moves on the floor-level woven path, flips only when changing direction, and alternates two transparent stride frames so the feet and arms move while traveling. The current knot changes both scale and color, and every navigation target keeps a visible focus ring. Reduced-motion mode removes the entrance reveal and stride cycle while preserving immediate positional updates.
 
 ### Security Challenge Workstation
 
-Full-screen security challenges use a three-stage learning rhythm: a short lesson establishes the principle, the workstation asks the player to inspect source or code material, and success resolves with a restored-knot signal plus a concise takeaway. The source viewer uses monospace text, numbered lines, explicit file navigation, code-native file icons, and shape-coded clue diamonds; First Thread Green marks recoverable evidence and progress only when a label, shape, or readable state reinforces it.
+Full-screen security challenges use a three-stage learning rhythm: a short lesson establishes the principle, the workstation asks the player to inspect and manipulate evidence, and success resolves with a restored-knot signal plus a concise takeaway. Source viewers use monospace text, numbered lines, explicit file navigation, code-native file icons, and shape-coded clue diamonds. Client-state workstations keep a visible fictional browser beside the relevant storage or transformation tool, reveal controls in task order, validate editable structured text inline, and require a final browser refresh or equivalent verification step before success. Thread-specific accents mark recoverable evidence and progress only when a label, shape, or readable state reinforces them.
 
-At narrow widths, panels stack without changing their semantic order. Source lines may scroll, but their collect or open action stays adjacent to the relevant line rather than moving into a detached action bar. Treat the overlay as a modal workstation: contain keyboard focus, keep an explicit exit, inert the covered world, announce completion, and restore focus to the paused game surface when closed.
+At narrow widths, panels stack without changing their semantic order. Source lines may scroll, but their collect or open action stays adjacent to the relevant line rather than moving into a detached action bar. Sticky mission headers remain isolated above the mission's own scrolling content. Treat the overlay as a modal workstation: contain keyboard focus, keep an explicit exit, inert the covered world, announce completion, and restore focus to the paused game surface when closed.
 
 ### Thread Guide
 
@@ -332,6 +336,9 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** preserve keyboard and click/tap movement and keep the responsive HUD clear of the playable center.
 - **Do** progress guided security challenges from lesson to hands-on workspace to an announced restored-thread success state.
 - **Do** keep source actions beside the line they affect and pair recoverable green progress with shapes, labels, or readable state.
+- **Do** preserve the second route's indigo outline, pale mint strand, Wool White highlight, alternating stitch diamonds, and farther southeast destination as one complete wayfinding system.
+- **Do** keep client-state investigation steps in an inspect, transform, save, and verify sequence with inline validation and reachable keyboard controls.
+- **Do** isolate sticky mission headers inside the overlay so compact layouts never visually collide with the paused game.
 - **Do** keep the Thread Guide transcript independently scrollable and its composer, disclosure, and suggested questions reachable.
 - **Do** identify hosted, cached, and offline answers with localized source text plus the stitch marker; use saffron as support, never as the only offline signal.
 - **Do** reset conversational UI state when the interface language changes so one transcript never mixes languages.
@@ -351,6 +358,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** draw intersecting threads as an undifferentiated overlap; crossings must show over/under order or resolve into a node.
 - **Don't** use pills for ordinary actions, stack multiple outlined-and-shadowed surfaces, or let scenery compete with the thread network.
 - **Don't** let a challenge overlay leave the covered game interactive, leak keyboard focus, or communicate evidence through color alone.
+- **Don't** present encoded or editable client state as proof of authority; the workstation must end with an explicit verification result and concise trust-boundary takeaway.
 - **Don't** let transcript growth push the question composer out of reach or make the entire workstation scroll just to send a message.
 - **Don't** let movement shortcuts escape from the tutor textarea or use animated thinking stitches when reduced motion is requested.
 - **Don't** encode one mission's question allowance as a universal Thread Guide limit; budget values belong to mission policy, while the component owns only their presentation and states.

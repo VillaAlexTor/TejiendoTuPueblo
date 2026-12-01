@@ -1,0 +1,46 @@
+# Second Thread Mission Surface Brief
+
+## Chosen direction
+
+An accessible full-screen pixel workstation reached through the mint home at the far southeast edge of the established village. It teaches one client-trust principle through a fictional pantry session that the player can inspect, decode, edit, save, and verify without a backend or network connection.
+
+## Direction contract
+
+### FORM
+
+- This is a local extension of the established top-down village and contained security-workstation system, not a new visual world.
+- The world route starts at the central plaza and travels farther than the First Thread route to the mint home in the far southeast. The home remains a neutral contemporary building and exposes a separate door-contact zone outside its solid navigation footprint.
+- Mission progression is lesson → workstation → restored-knot success. The lesson explains the browser/server trust boundary; the workstation reveals the fictional pantry session in the order inspect → decode → edit role → encode and save → refresh; success appears only after the refreshed state demonstrates the consequence.
+- Wide workspaces use three columns for the mission brief, fictional browser, and storage/decoder tools. Medium widths keep the browser beside the brief and move the tools below; compact widths stack the same semantic order.
+- The shared mission header remains sticky on compact layouts, but its z-index and isolated stacking context belong to the mission overlay. Mission content scrolls underneath it without visually colliding with the paused village.
+
+### COLOR
+
+- Pale mint (`#B8FFB1`) identifies Thread 2 across the world route, destination home, progress controls, and restored state. Indigo Night supplies structure and outlines; Wool White supplies the route highlight and readable foregrounds.
+- The route is never a color-only signal: it combines a broad indigo outline, pale mint strand, narrow white highlight, alternating outlined stitch diamonds, and diamond endpoint nodes.
+- Stronger and deeper mint tones may support roofs, physical button edges, and local contrast, but they do not replace the pale mint route identity.
+
+### TYPE
+
+- Lilita One carries short mission headings and decisive completion moments; Atkinson Hyperlegible carries instructions, labels, status, and controls in both languages.
+- Monospace is reserved for the fictional cookie name, encoded value, decoded structured text, and other data the player must inspect or edit.
+- All player-facing copy remains in the English and Spanish Thread 2 data files. Status and error messages stay visible and are announced with the appropriate polite or assertive live region.
+
+### MATERIAL
+
+- The workstation reuses the established pixel material: Indigo Night wells, Wool White browser surfaces, hard chrome, stepped shadows, four-pixel controls, and code-native geometry.
+- The pantry browser, storage table, Base64 decoder, JSON editor, refresh control, and success knot are fictional in-game instruments. They must not use real personal data, external sites, real company names, or live browser storage.
+- Controls unlock in task order. The editable state validates structured text inline; saving visibly changes the encoded value; refreshing produces a readable denied or restored result. Color is always reinforced by text, shape, or control state.
+
+### MOTION
+
+- Phase changes and status updates are deterministic and state-driven. The mission remains fully playable offline and persists only its local versioned game state.
+- Keyboard users can reach the exit, lesson action, inspect control, decoder, editor, save action, and refresh action with a visible Focus Gold outline. The modal contains focus, supports Escape, and restores focus to the paused game on close.
+- Reduced-motion mode removes transition and animation timing without hiding state changes, validation, or completion feedback.
+
+## Constraints
+
+- Cookie, Base64, role, pantry, and first-playthrough wording are mission content, not universal design-system primitives.
+- The mint route and mission UI extend the existing neutral village; they do not introduce a new cultural, regional, or rural identity.
+- Game rules and persistence remain in pure deterministic TypeScript. React and Phaser render state but do not redefine the mission rules.
+- The workstation does not imply that encoding is security. Its final verification and takeaway make the client trust failure explicit.
