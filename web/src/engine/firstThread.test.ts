@@ -36,7 +36,7 @@ describe("first thread mission", () => {
     expect(collected.collectedFragments).toEqual(["client"]);
   });
 
-  it("keeps the draft hidden until robots.txt has been inspected", () => {
+  it("keeps the draft hidden until the robots.txt path is entered", () => {
     const state = startMission();
     const blocked = firstThreadReducer(state, {
       type: "open-file",
@@ -46,13 +46,24 @@ describe("first thread mission", () => {
       type: "open-file",
       fileId: "robots.txt",
     });
-    const unlocked = firstThreadReducer(robots, {
+    const stillBlocked = firstThreadReducer(robots, {
       type: "open-file",
       fileId: "drafts/green-thread.txt",
     });
+    const invalid = firstThreadReducer(robots, {
+      type: "open-public-path",
+      path: "/private/",
+    });
+    const unlocked = firstThreadReducer(invalid, {
+      type: "open-public-path",
+      path: " drafts ",
+    });
 
     expect(blocked.activeFile).toBe("page");
+    expect(stillBlocked.activeFile).toBe("robots.txt");
+    expect(invalid.pathStatus).toBe("invalid");
     expect(unlocked.activeFile).toBe("drafts/green-thread.txt");
+    expect(unlocked.pathStatus).toBe("idle");
   });
 
   it("restores the thread after all three fragments", () => {
@@ -61,7 +72,6 @@ describe("first thread mission", () => {
       ["index.html", "client"],
       ["style.css", "side"],
       ["robots.txt", undefined],
-      ["drafts/green-thread.txt", "public"],
     ] as const;
 
     for (const [fileId, fragmentId] of steps) {
@@ -73,6 +83,15 @@ describe("first thread mission", () => {
         });
       }
     }
+
+    state = firstThreadReducer(state, {
+      type: "open-public-path",
+      path: "/drafts/",
+    });
+    state = firstThreadReducer(state, {
+      type: "collect-fragment",
+      fragmentId: "public",
+    });
 
     expect(state.phase).toBe("complete");
     expect(state.collectedFragments).toEqual(["client", "side", "public"]);
@@ -93,5 +112,18 @@ describe("first thread mission", () => {
     expect(
       parseFirstThreadState(JSON.stringify({ version: 999, state: {} })),
     ).toEqual(createFirstThreadState());
+  });
+
+  it("migrates a version 1 save with the new path state", () => {
+    const legacyState = {
+      ...startMission(),
+      pathStatus: undefined,
+    };
+    const migrated = parseFirstThreadState(
+      JSON.stringify({ version: 1, state: legacyState }),
+    );
+
+    expect(migrated.pathStatus).toBe("idle");
+    expect(migrated.phase).toBe("inspect");
   });
 });

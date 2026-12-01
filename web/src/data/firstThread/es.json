@@ -15,7 +15,7 @@
   "startAction": "Inspeccionar el tablón",
   "exitAction": "Volver al pueblo",
   "workspaceTitle": "Computadora de la casa verde",
-  "missionBrief": "Recupera los tres fragmentos verdes. Inspecciona el HTML, revisa los archivos enlazados y sigue la pista pública de robots.txt.",
+  "missionBrief": "Recupera los tres fragmentos verdes. Inspecciona el HTML y sus archivos enlazados; luego usa robots.txt para descubrir e ingresar una ruta pública.",
   "progressLabel": "Fragmentos del hilo",
   "filesLabel": "Archivos recibidos por el navegador",
   "visiblePageLabel": "Página visible",
@@ -74,7 +74,7 @@
       "description": "Una petición pública que indica a los buscadores qué rutas deberían evitar.",
       "lines": [
         { "text": "User-agent: *" },
-        { "text": "Disallow: /borradores/", "path": "drafts/green-thread.txt" },
+        { "text": "Disallow: /drafts/", "path": "drafts/green-thread.txt" },
         { "text": "Allow: /" }
       ]
     },
@@ -94,7 +94,10 @@
   },
   "collectAction": "Recoger fragmento",
   "collectedAction": "Fragmento recogido",
-  "openPathAction": "Seguir la ruta pública",
+  "openPathAction": "Abrir ruta",
+  "pathLabel": "Ingresa la ruta pública revelada por robots.txt",
+  "pathPlaceholder": "/ruta/",
+  "pathError": "No encontramos esa ruta. Copia exactamente la ruta de Disallow.",
   "hints": {
     "client": [
       "Comienza con el archivo que define la estructura de la página.",
@@ -109,7 +112,7 @@
     "public": [
       "Los buscadores reciben una lista pública de rutas que deberían evitar.",
       "Abre robots.txt e inspecciona cada línea Disallow.",
-      "Sigue /borradores/ e inspecciona el borrador del hilo verde."
+      "Ingresa /drafts/ e inspecciona el borrador del hilo verde."
     ]
   },
   "assembledLabel": "Lección recuperada",

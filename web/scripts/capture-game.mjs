@@ -61,7 +61,18 @@ async function completeFirstThread(page, suffix) {
   await page.getByRole("button", { name: "style.css" }).click();
   await page.getByRole("button", { name: "Collect fragment" }).click();
   await page.getByRole("button", { name: "robots.txt" }).click();
-  await page.getByRole("button", { name: "Follow the public path" }).click();
+  const publicPath = page.getByLabel(
+    "Enter the public route revealed by robots.txt",
+  );
+  await publicPath.fill("/private/");
+  await page.getByRole("button", { name: "Open route" }).click();
+  await page.getByRole("alert").waitFor();
+  await page.screenshot({
+    path: path.join(outputDir, `thread-path-${suffix}.png`),
+    fullPage: true,
+  });
+  await publicPath.fill("/drafts/");
+  await page.getByRole("button", { name: "Open route" }).click();
   await page.getByRole("button", { name: "Collect fragment" }).click();
   await page
     .locator(".first-thread-success")

@@ -15,7 +15,7 @@
   "startAction": "Inspect the noticeboard",
   "exitAction": "Return to the village",
   "workspaceTitle": "Green House workstation",
-  "missionBrief": "Recover the three green fragments. Inspect the HTML, check the linked files, then follow the public clue in robots.txt.",
+  "missionBrief": "Recover the three green fragments. Inspect the HTML and linked files, then use robots.txt to discover and enter a public route.",
   "progressLabel": "Thread fragments",
   "filesLabel": "Files received by the browser",
   "visiblePageLabel": "Visible page",
@@ -94,7 +94,10 @@
   },
   "collectAction": "Collect fragment",
   "collectedAction": "Fragment collected",
-  "openPathAction": "Follow the public path",
+  "openPathAction": "Open route",
+  "pathLabel": "Enter the public route revealed by robots.txt",
+  "pathPlaceholder": "/path/",
+  "pathError": "That route was not found. Copy the Disallow path exactly.",
   "hints": {
     "client": [
       "Start with the file that defines the page structure.",

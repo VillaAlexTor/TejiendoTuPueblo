@@ -1,4 +1,10 @@
-import { useEffect, useRef, type Dispatch, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type ReactNode,
+} from "react";
 import { getFirstThreadContent } from "../data/firstThread";
 import {
   FIRST_THREAD_FILE_IDS,
@@ -326,6 +332,16 @@ function SourceViewer({
   dispatch: Dispatch<FirstThreadAction>;
 }) {
   const source = content.files[fileId];
+  const [pathEntry, setPathEntry] = useState("");
+  const pathErrorId = "first-thread-path-error";
+  const pathErrorRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (state.pathStatus === "invalid") {
+      pathErrorRef.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [state.pathStatus]);
+
   return (
     <div className="source-viewer">
       <p>{source.description}</p>
@@ -337,7 +353,12 @@ function SourceViewer({
           return (
             <li
               key={`${index}-${line.text}`}
-              className={line.fragmentId ? "source-line--clue" : undefined}
+              className={[
+                line.fragmentId ? "source-line--clue" : "",
+                line.path ? "source-line--path" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
               <span>{index + 1}</span>
               <code>{line.text}</code>
@@ -355,14 +376,40 @@ function SourceViewer({
                   {collected ? content.collectedAction : content.collectAction}
                 </button>
               ) : line.path ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    dispatch({ type: "open-file", fileId: line.path! })
-                  }
+                <form
+                  className="source-path"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    dispatch({ type: "open-public-path", path: pathEntry });
+                  }}
                 >
-                  {content.openPathAction}
-                </button>
+                  <label htmlFor="first-thread-public-path">
+                    {content.pathLabel}
+                  </label>
+                  <div>
+                    <input
+                      id="first-thread-public-path"
+                      type="text"
+                      value={pathEntry}
+                      aria-describedby={
+                        state.pathStatus === "invalid"
+                          ? pathErrorId
+                          : undefined
+                      }
+                      aria-invalid={state.pathStatus === "invalid"}
+                      autoComplete="off"
+                      placeholder={content.pathPlaceholder}
+                      spellCheck={false}
+                      onChange={(event) => setPathEntry(event.target.value)}
+                    />
+                    <button type="submit">{content.openPathAction}</button>
+                  </div>
+                  {state.pathStatus === "invalid" ? (
+                    <p ref={pathErrorRef} id={pathErrorId} role="alert">
+                      {content.pathError}
+                    </p>
+                  ) : null}
+                </form>
               ) : null}
             </li>
           );
@@ -381,11 +428,22 @@ function FirstThreadSuccess({
 }) {
   return (
     <main className="first-thread-success">
-      <div className="restored-thread" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <i />
+      <div className="restored-emblem" aria-hidden="true">
+        <span className="restored-emblem__thread restored-emblem__thread--top" />
+        <span className="restored-emblem__thread restored-emblem__thread--left" />
+        <span className="restored-emblem__thread restored-emblem__thread--right" />
+        <span className="restored-emblem__fragment restored-emblem__fragment--top">
+          <i />
+        </span>
+        <span className="restored-emblem__fragment restored-emblem__fragment--left">
+          <i />
+        </span>
+        <span className="restored-emblem__fragment restored-emblem__fragment--right">
+          <i />
+        </span>
+        <span className="restored-emblem__knot">
+          <i />
+        </span>
       </div>
       <div>
         <h2>{content.successTitle}</h2>

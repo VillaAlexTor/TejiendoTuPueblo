@@ -51,6 +51,9 @@ export type FirstThreadContent = Readonly<{
   collectAction: string;
   collectedAction: string;
   openPathAction: string;
+  pathLabel: string;
+  pathPlaceholder: string;
+  pathError: string;
   hints: Readonly<Record<FirstThreadFragmentId, readonly string[]>>;
   assembledLabel: string;
   successTitle: string;
