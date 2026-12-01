@@ -16,11 +16,11 @@ The primary players are students and everyday people aged 13 and older learning 
 
 ## Product Purpose
 
-Tejiendo tu Pueblo is a seven-day browser strategy game wrapped in a CTF-inspired rescue story. The village is held captive behind the turquoise lock in the logo. Players solve progressively harder security challenges, collect flags, reconnect its threads, recover the final key, and free the village. Success means understanding general digital security, reasoning through difficult evidence, and leaving with useful real-life habits.
+Tejiendo tu Pueblo is a seven-day browser strategy game wrapped in a CTF-inspired rescue story. Mordibyte, the Unraveler, has captured the village and sealed it behind the turquoise lock in the logo. Players solve progressively harder security challenges, reconnect its threads, recover the final key, defeat the monster, and free the village. Success means understanding general digital security, reasoning through difficult evidence, and leaving with useful real-life habits.
 
 ## Positioning
 
-Unlike quiz-based cyber-awareness games, challenges change a living network of relationships. Every villager is a thread, every completed challenge restores a connection, every flag advances the rescue, and the final key resolves the same lock introduced by the logo.
+Unlike quiz-based cyber-awareness games, challenges change a living network of relationships. Every villager is a thread, every completed challenge restores a connection, and reconnecting the full weave reveals the final key needed to face Mordibyte.
 
 ## Operating Context
 
@@ -30,7 +30,7 @@ The game is played in a browser, must remain fully playable without a backend or
 
 - Pure, deterministic, seeded TypeScript simulation under `web/src/engine`, separate from React and Phaser rendering.
 - Seven-day loop with villagers, trust edges, resources, five attacks, spread, reports, scoring, hints, and lessons.
-- CTF-inspired progression with guided introductory challenges, genuinely difficult final challenges, flags, a final key, and a lock-opening rescue ending.
+- CTF-inspired progression with guided introductory challenges, genuinely difficult final challenges, restored threads, a final key, and a monster confrontation that frees the village.
 - Versioned local save and resume that works without an account, backend, or AI.
 - Optional AI hints and tutor with a complete offline fallback.
 - No secrets in the repository or client bundle.

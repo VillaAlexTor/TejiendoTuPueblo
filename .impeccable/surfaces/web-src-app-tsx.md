@@ -11,14 +11,14 @@ related_targets:
 - Surface: responsive browser title screen, interactive presentation corridor, and the first empty Phaser scene.
 - Visitor mode: Experience.
 - Audience: English- and Spanish-speaking players aged 13+, plus hackathon judges seeing the game for the first time. English loads by default.
-- Job: understand the CTF-inspired rescue premise, meet the creator guide, learn how challenges, flags, threads, the final key, and the logo lock fit together, then enter the playable village.
+- Job: understand the CTF-inspired rescue premise, meet the creator guide, learn how challenges, restored threads, the final key, Mordibyte, and the logo lock fit together, then enter the playable village.
 
 ## Chosen direction
 
 - Title-screen approved comp: `.impeccable/mocks/neutral-realistic-final.png` (`approved: true` in its sidecar).
 - Title direction: a compact neutral floating home held by woven chain-like links in a large realistic-stylized sky.
 - Presentation direction: the door's black frame resolves into a deep-indigo interior corridor where the owner's soft 3D avatar walks between five story stops.
-- Memorable sequence: the door opens, the camera crosses the threshold, Villa appears inside, and each short walk reveals who he is, the progressively harder challenge path, the optional tutor, and the story of collecting flags to find the key that frees the locked village.
+- Memorable sequence: the door opens, the camera crosses the threshold, Villa appears inside, and each short walk reveals who he is, the progressively harder challenge path, the optional tutor, and the story of reconnecting every thread to find the key, defeat Mordibyte, and free the locked village.
 
 ## Composition and component grammar
 

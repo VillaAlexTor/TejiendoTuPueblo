@@ -24,7 +24,7 @@ This document is the single source of truth for the project. Read it fully befor
 
 A top-down 2D strategy game set in a small, culturally neutral village floating on a compact rock in the sky. Every villager is a **thread**; family, neighbors, and customers are the **crossings** that weave the community together. Attackers never hit everyone at once: a fake SMS fools the shopkeeper, her hijacked chat account writes to her customers, and the thread frays and snaps. You play the community's digital guardian (the _Tejedor/a_): talk to neighbors, fix settings, inspect suspicious messages, and keep the fabric from unraveling for 7 days.
 
-The strategy loop sits inside a **CTF-inspired rescue story**. The village is held captive behind the turquoise lock shown in the logo. Completing security challenges earns flags and reconnects the village threads. The earliest challenges teach the idea before asking the player to act; later challenges become genuinely difficult. Collecting every required flag reveals the final key, which opens the lock and frees the village.
+The strategy loop sits inside a **CTF-inspired rescue story**. Mordibyte, the Unraveler, has captured the village and sealed it behind the turquoise lock shown in the logo. Completing security challenges reconnects the village threads. The earliest challenges teach the idea before asking the player to act; later challenges become genuinely difficult. Restoring the full weave reveals the final key, which opens the lock and lets the player confront Mordibyte and free the village.
 
 Two things make it different from existing cyber-awareness games (tower defense, quizzes, company-management sims):
 
@@ -50,7 +50,7 @@ Two things make it different from existing cyber-awareness games (tower defense,
 
 **MUST (core, ships even if everything else slips)**
 
-- CTF-inspired challenge path: introductory teaching, progressively harder security challenges, flags, final key, and lock-opening ending.
+- CTF-inspired challenge path: introductory teaching, progressively harder security challenges, restored threads, final key, monster confrontation, and lock-opening ending.
 - Village map, walking villagers, thread network visualization.
 - 7-day game loop with resources, actions, 5 attacks, spread mechanics, daily report, win/lose, scoring.
 - Offline hints (3 tiers) and "learn more" lessons, ES + EN.
@@ -122,11 +122,11 @@ All providers are called through one **OpenAI-compatible** client so switching i
 
 ### 5.0 Narrative and CTF progression
 
-- The village begins locked and captive. The turquoise padlock in the logo is a real story objective, not decoration.
-- Each completed security challenge awards a fictional **flag** and reconnects one or more visible threads.
+- Mordibyte, the Unraveler, has captured the village and sealed it behind a digital lock. The turquoise padlock in the logo is a real story objective, not decoration.
+- Each completed security challenge reconnects one or more visible threads.
 - Early challenges include short theory and guided practice. Middle challenges reduce guidance. Final challenges must require multi-step reasoning and be substantially harder without becoming unsafe or requiring real-world exploitation.
-- Flags are collected across the full journey. When the required set is complete, the player reaches a final challenge and recovers the key.
-- The key opens the logo's lock in the ending sequence and frees the village.
+- The repaired threads form the full weave. When every required thread is restored, the player reaches a final challenge and recovers the key.
+- The key opens the logo's lock in the ending sequence. The player then defeats Mordibyte and frees the village.
 - Challenge content stays defensive and fictional. It may simulate analysis, configuration, investigation, and secure decision-making, but never ships working malicious payloads or targets real systems.
 
 ### 5.1 Core loop
@@ -246,7 +246,7 @@ After each day: a short plain-language report (what happened, which clue was mis
 
 ### 5.10 Progress persistence
 
-- Save locally after every awarded flag, completed challenge, completed day, settings change, and final-key milestone.
+- Save locally after every restored thread, completed challenge, completed day, settings change, and final-key milestone.
 - The save is a versioned, validated data object. Game rules and save migration live in pure TypeScript under `src/engine`; UI code only requests load, save, reset, and resume actions.
 - Store only game state and preferences. Never store free-text tutor questions, personal data, API responses, secrets, or provider credentials.
 - The game must resume fully offline. AI availability never changes whether progress can be loaded or completed.
@@ -411,15 +411,15 @@ tejiendo-tu-pueblo/
 
 Dates are targets; **feature freeze Dec 20**, submission **Dec 24**.
 
-| Sprint | Dates     | Deliver                                                                                                                           | Done when                                                                                    |
-| ------ | --------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| 0      | Dec 1–2   | New repo, tooling, CI, tokens, fonts, i18n scaffold, empty Phaser scene, deploy skeleton                                          | Public URL shows the placeholder logo and loads in ES/EN                                     |
-| 1      | Dec 2–5   | Tiled village, camera, villagers walking routines, click to select, info panel                                                    | 8 villagers walk without glitches; selecting one shows their data                            |
-| 2      | Dec 5–9   | Engine: villagers, trust edges, thread overlay, day loop, first 2 security challenges, flags, versioned save/resume, daily report | A full day 1 is playable, two flags can be earned, and a refreshed browser resumes correctly |
-| 3      | Dec 10–13 | Remaining attacks and challenges, progressive difficulty, spread, director, balance, final key, lock-opening ending               | Days 1–7 are playable; the final hard challenge can award the key and free the village       |
-| 4      | Dec 12–16 | Go proxy, provider chain, cache, rate limits, offline fallback, hint UI, tutor UI                                                 | With keys: AI answers. With the backend killed: game keeps working                           |
-| 5      | Dec 16–20 | Art pass, sound, accessibility, i18n complete, injection suite, README, playtests                                                 | Axe/Lighthouse issues fixed; injection pass rate documented; 3+ playtests logged             |
-| 6      | Dec 21–24 | Demo video, Devpost page, final QA, submit                                                                                        | Submitted with 2 days spare                                                                  |
+| Sprint | Dates     | Deliver                                                                                                                                      | Done when                                                                                                 |
+| ------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 0      | Dec 1–2   | New repo, tooling, CI, tokens, fonts, i18n scaffold, empty Phaser scene, deploy skeleton                                                     | Public URL shows the placeholder logo and loads in ES/EN                                                  |
+| 1      | Dec 2–5   | Tiled village, camera, villagers walking routines, click to select, info panel                                                               | 8 villagers walk without glitches; selecting one shows their data                                         |
+| 2      | Dec 5–9   | Engine: villagers, trust edges, thread overlay, day loop, first 2 security challenges, restored threads, versioned save/resume, daily report | A full day 1 is playable, two threads can be restored, and a refreshed browser resumes correctly          |
+| 3      | Dec 10–13 | Remaining attacks and challenges, progressive difficulty, spread, director, balance, final key, Mordibyte confrontation, lock-opening ending | Days 1–7 are playable; the final hard challenge can award the key, defeat Mordibyte, and free the village |
+| 4      | Dec 12–16 | Go proxy, provider chain, cache, rate limits, offline fallback, hint UI, tutor UI                                                            | With keys: AI answers. With the backend killed: game keeps working                                        |
+| 5      | Dec 16–20 | Art pass, sound, accessibility, i18n complete, injection suite, README, playtests                                                            | Axe/Lighthouse issues fixed; injection pass rate documented; 3+ playtests logged                          |
+| 6      | Dec 21–24 | Demo video, Devpost page, final QA, submit                                                                                                   | Submitted with 2 days spare                                                                               |
 
 **If behind schedule:** cut in the order listed under COULD in §3. Never cut offline hints, the thread visualization, or the tutorial.
 
