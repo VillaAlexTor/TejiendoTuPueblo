@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAudioDirector } from "./audio/useAudioDirector";
 import { GameCanvas } from "./game/GameCanvas";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
@@ -248,24 +248,102 @@ function TitleScreen({
 function GamePreview() {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
+  const [missionOpen, setMissionOpen] = useState(false);
+  const missionCloseRef = useRef<HTMLButtonElement>(null);
+  const openFirstMission = useCallback(() => setMissionOpen(true), []);
+
+  useEffect(() => {
+    if (!missionOpen) return;
+    missionCloseRef.current?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMissionOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [missionOpen]);
 
   return (
-    <section className="game-preview" aria-labelledby="preview-title">
-      <img className="sky-layer" src={BRAND_ASSETS.sky} alt="" />
-      <div className="sky-wash" aria-hidden="true" />
+    <section className="game-preview" aria-labelledby="game-title">
+      <h1 className="sr-only" id="game-title">
+        {t(language, "game.title")}
+      </h1>
+      <GameCanvas onMissionStart={openFirstMission} />
+      <button className="game-back" type="button" onClick={returnHome}>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m15 6-6 6 6 6" />
+        </svg>
+        <span>{t(language, "game.back")}</span>
+      </button>
       <HeaderControls />
-      <GameCanvas />
-      <div className="preview-panel">
-        <p className="preview-status">{t(language, "preview.status")}</p>
-        <h2 id="preview-title">{t(language, "preview.title")}</h2>
-        <p>{t(language, "preview.body")}</p>
-        <button className="secondary-action" type="button" onClick={returnHome}>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="m15 6-6 6 6 6" />
-          </svg>
-          {t(language, "preview.back")}
-        </button>
+      <div className="game-hud" aria-label={t(language, "game.status")}>
+        <div className="game-clock">
+          <span>{t(language, "game.day")}</span>
+          <strong>1</strong>
+          <time dateTime="06:00">06:00</time>
+        </div>
+        <dl className="game-stats">
+          <div className="game-stat game-stat--attention">
+            <dt>{t(language, "game.attention")}</dt>
+            <dd>5</dd>
+          </div>
+          <div className="game-stat game-stat--trust">
+            <dt>{t(language, "game.trust")}</dt>
+            <dd>100</dd>
+          </div>
+          <div className="game-stat game-stat--fabric">
+            <dt>{t(language, "game.fabric")}</dt>
+            <dd>100%</dd>
+          </div>
+          <div className="game-stat game-stat--threads">
+            <dt>{t(language, "game.threads")}</dt>
+            <dd>0/8</dd>
+          </div>
+        </dl>
       </div>
+      <aside className="game-objective" aria-labelledby="game-objective-title">
+        <span className="game-objective__knot" aria-hidden="true" />
+        <div>
+          <h2 id="game-objective-title">
+            {t(language, "game.objective.title")}
+          </h2>
+          <p>{t(language, "game.objective.body")}</p>
+        </div>
+      </aside>
+      <p className="game-controls-hint" id="game-controls">
+        <span className="game-controls-hint__keys" aria-hidden="true">
+          <kbd>W</kbd>
+          <kbd>A</kbd>
+          <kbd>S</kbd>
+          <kbd>D</kbd>
+        </span>
+        {t(language, "game.controls")}
+      </p>
+      {missionOpen ? (
+        <div className="game-mission-backdrop">
+          <section
+            aria-labelledby="game-mission-title"
+            aria-describedby="game-mission-body"
+            aria-modal="true"
+            className="game-mission"
+            role="dialog"
+          >
+            <span className="game-mission__door" aria-hidden="true">
+              <span />
+            </span>
+            <div>
+              <h2 id="game-mission-title">{t(language, "game.mission.title")}</h2>
+              <p id="game-mission-body">{t(language, "game.mission.body")}</p>
+            </div>
+            <button
+              ref={missionCloseRef}
+              type="button"
+              onClick={() => setMissionOpen(false)}
+            >
+              {t(language, "game.mission.close")}
+            </button>
+          </section>
+        </div>
+      ) : null}
     </section>
   );
 }
