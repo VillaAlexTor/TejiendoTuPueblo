@@ -28,7 +28,7 @@ type app struct {
 	tutor            *tutor.Service
 	guard            *budgetGuard
 	missionQuestions *missionQuestionGuard
-	allowedOrigin    string
+	allowedOrigins   map[string]struct{}
 	aiConfigured     bool
 }
 
@@ -116,14 +116,15 @@ func validateHintRequest(request tutor.Request) error {
 func (application *app) cors(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
-		if origin != "" && origin == application.allowedOrigin {
+		_, originAllowed := application.allowedOrigins[origin]
+		if origin != "" && originAllowed {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Game-Session")
 			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 			w.Header().Set("Vary", "Origin")
 		}
 		if r.Method == http.MethodOptions {
-			if origin != application.allowedOrigin {
+			if !originAllowed {
 				http.Error(w, http.StatusText(http.StatusForbidden), http.StatusForbidden)
 				return
 			}
@@ -152,7 +153,7 @@ func newServer(address string) *http.Server {
 		tutor:            tutor.NewService(provider),
 		guard:            newBudgetGuard(10, 40, envInt("GLOBAL_DAILY_LIMIT", 900)),
 		missionQuestions: newMissionQuestionGuard(6),
-		allowedOrigin:    envString("ALLOWED_ORIGIN", "http://localhost:5173"),
+		allowedOrigins:   allowedOrigins(envString("ALLOWED_ORIGIN", "")),
 		aiConfigured:     provider != nil,
 	}
 	mux := http.NewServeMux()
@@ -167,6 +168,19 @@ func newServer(address string) *http.Server {
 		WriteTimeout:      10 * time.Second,
 		IdleTimeout:       60 * time.Second,
 	}
+}
+
+func allowedOrigins(configured string) map[string]struct{} {
+	origins := map[string]struct{}{
+		"http://localhost:5173": {},
+		"http://127.0.0.1:5173": {},
+	}
+	for _, origin := range strings.Split(configured, ",") {
+		if origin = strings.TrimSpace(origin); origin != "" {
+			origins[strings.TrimRight(origin, "/")] = struct{}{}
+		}
+	}
+	return origins
 }
 
 func writeJSON(w http.ResponseWriter, status int, value any) {

@@ -16,7 +16,7 @@ func testApp() *app {
 		tutor:            tutor.NewService(nil),
 		guard:            newBudgetGuard(10, 40, 900),
 		missionQuestions: newMissionQuestionGuard(6),
-		allowedOrigin:    "http://localhost:5173",
+		allowedOrigins:   allowedOrigins(""),
 	}
 }
 
@@ -110,17 +110,49 @@ func TestHintHandlerEnforcesMissionQuestionLimit(t *testing.T) {
 	}
 }
 
-func TestCORSAllowsOnlyConfiguredOrigin(t *testing.T) {
+func TestCORSAllowsLocalDevelopmentOrigins(t *testing.T) {
 	application := testApp()
 	handler := application.cors(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	}))
-	request := httptest.NewRequest(http.MethodGet, "/", nil)
-	request.Header.Set("Origin", "http://localhost:5173")
+
+	for _, origin := range []string{"http://localhost:5173", "http://127.0.0.1:5173"} {
+		request := httptest.NewRequest(http.MethodOptions, "/", nil)
+		request.Header.Set("Origin", origin)
+		recorder := httptest.NewRecorder()
+		handler.ServeHTTP(recorder, request)
+
+		if recorder.Code != http.StatusNoContent {
+			t.Fatalf("origin %q: expected status %d, got %d", origin, http.StatusNoContent, recorder.Code)
+		}
+		if got := recorder.Header().Get("Access-Control-Allow-Origin"); got != origin {
+			t.Fatalf("origin %q: unexpected allowed origin %q", origin, got)
+		}
+	}
+}
+
+func TestCORSAllowsConfiguredOriginsAndRejectsUnknownOrigins(t *testing.T) {
+	application := testApp()
+	application.allowedOrigins = allowedOrigins("https://game.example, https://preview.example/")
+	handler := application.cors(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	}))
+
+	for _, origin := range []string{"https://game.example", "https://preview.example"} {
+		request := httptest.NewRequest(http.MethodOptions, "/", nil)
+		request.Header.Set("Origin", origin)
+		recorder := httptest.NewRecorder()
+		handler.ServeHTTP(recorder, request)
+		if recorder.Code != http.StatusNoContent {
+			t.Fatalf("origin %q: expected status %d, got %d", origin, http.StatusNoContent, recorder.Code)
+		}
+	}
+
+	request := httptest.NewRequest(http.MethodOptions, "/", nil)
+	request.Header.Set("Origin", "https://unknown.example")
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, request)
-
-	if got := recorder.Header().Get("Access-Control-Allow-Origin"); got != "http://localhost:5173" {
-		t.Fatalf("unexpected allowed origin: %q", got)
+	if recorder.Code != http.StatusForbidden {
+		t.Fatalf("expected status %d, got %d", http.StatusForbidden, recorder.Code)
 	}
 }
