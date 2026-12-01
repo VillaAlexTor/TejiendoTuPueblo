@@ -1,0 +1,39 @@
+# Credits
+
+## Generated visual assets
+
+- `web/public/assets/brand/floating-home-lock.png` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is embedded in the PNG and stored at `.impeccable/assets/floating-home-lock.prompt.txt`.
+- `web/public/assets/brand/floating-home-lock-open.png` — generated with OpenAI's built-in image generation tool on 2026-11-30 as a door-open animation frame derived from `floating-home-lock.png`; resized to the matching 1400 × 1200 canvas. Exact prompt is stored at `.impeccable/assets/floating-home-lock-open.prompt.txt`.
+- `web/public/assets/brand/sky-hero.webp` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is stored in the Impeccable provenance sidecar and at `.impeccable/assets/sky-hero.prompt.txt`.
+
+No third-party brand marks or external stock assets are included in these files.
+
+## Inline social marks
+
+- GitHub, Discord, and TikTok silhouettes are embedded as inline SVG navigation placeholders. Their names and marks remain the property of their respective owners; no personal profile URLs are included yet.
+
+## Audio
+
+- `web/public/audio/runner-corp.mp3` — **Runner Corp** by DSTechnician, downloaded from [Pixabay](https://pixabay.com/music/ambient-runner-corp-110851/) under the Pixabay Content License. Re-encoded from 256 kbps to 96 kbps MP3 for web delivery; the composition is otherwise unchanged.
+- `web/public/audio/door-opening.mp3` — **Door Opening 2** by SoundReality, downloaded from [Pixabay](https://pixabay.com/sound-effects/door-opening-2-455061/) under the Pixabay Content License. Trimmed to 1.25 seconds with a short ending fade and re-encoded to 112 kbps MP3.
+- `web/public/audio/door-zoom-whoosh.mp3` — **Whoosh Transition 5** by SoundReality, downloaded from [Pixabay](https://pixabay.com/sound-effects/film-special-effects-whoosh-transition-5-208026/) under the Pixabay Content License. Time-compressed to the 1.25-second door transition, given a short ending fade, and re-encoded to 112 kbps MP3.
+- Pixabay permits free use, adaptation, and inclusion inside a larger creative work without required attribution. The original audio must not be redistributed on a standalone basis. License summary: [Pixabay Content License](https://pixabay.com/service/license-summary/).
+
+## Fonts
+
+- **Lilita One**, designed by Juan Montoreano, SIL Open Font License 1.1. Self-hosted from Google Fonts in `web/public/fonts/`; used for the logo, headings, and primary actions.
+- **Atkinson Hyperlegible**, designed by the Braille Institute of America, SIL Open Font License 1.1. Self-hosted from Google Fonts in `web/public/fonts/`; used for interface and body text.
+- License texts are stored beside the font files.
+
+## Libraries
+
+- React, React DOM, Vite, TypeScript, Tailwind CSS, Zustand, Phaser 3, Vitest, Playwright, PostCSS, Autoprefixer, Prettier, and Oxlint. Versions and license metadata are pinned in `web/package-lock.json`.
+
+## AI tools used during development
+
+- OpenAI Codex was used for design direction, implementation, testing, and documentation.
+- OpenAI's built-in image generation tool produced the approved title composition and its separated build assets. Exact prompts and provenance are stored under `.impeccable/`.
+
+## Runtime AI providers
+
+None in Sprint 0. Runtime AI remains optional and the game must continue to work offline.

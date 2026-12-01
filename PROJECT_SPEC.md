@@ -12,7 +12,7 @@ This document is the single source of truth for the project. Read it fully befor
 2. **Simulation is separate from rendering.** All game logic lives in pure TypeScript (`src/engine`), deterministic with a seeded RNG, unit-tested. Phaser and React only display state and send player actions.
 3. **The game must be fully playable with no backend and no AI.** AI is an optional layer with a hand-written offline fallback. This is a hard requirement (judges will test it under load).
 4. **No secrets in the repo.** Use `.env` (git-ignored) and `.env.example`.
-5. **Fictional brands only** (Banco Altiplano, TeleAndes, PagoQR Andino). Never real banks, telecoms, or apps in messages, art, or prompts.
+5. **Fictional brands only** (Banco Marea, TeleNodo, PagoQR Nudo). Never real banks, telecoms, or apps in messages, art, or prompts.
 6. **Declare everything not written by us** (assets, fonts, libraries, AI tools) in `CREDITS.md`. The hackathon requires it.
 7. Code, comments, commit messages, and docs in **English**. Player-facing text in `es` and `en` locale files.
 8. Ask before adding a dependency that is not listed here. Prefer fewer dependencies.
@@ -22,7 +22,7 @@ This document is the single source of truth for the project. Read it fully befor
 
 ## 1. Pitch
 
-A top-down 2D strategy game set in a small Andean village. Every villager is a **thread**; family, neighbors, and customers are the **crossings** that weave the community together. Attackers never hit everyone at once: a fake SMS fools the shopkeeper, her hijacked WhatsApp writes to her customers, and the thread frays and snaps. You play the community's digital guardian (the *Tejedor/a*): talk to neighbors, fix settings, inspect suspicious messages, and keep the fabric from unraveling for 7 days.
+A top-down 2D strategy game set in a small, culturally neutral village floating on a compact rock in the sky. Every villager is a **thread**; family, neighbors, and customers are the **crossings** that weave the community together. Attackers never hit everyone at once: a fake SMS fools the shopkeeper, her hijacked chat account writes to her customers, and the thread frays and snaps. You play the community's digital guardian (the *Tejedor/a*): talk to neighbors, fix settings, inspect suspicious messages, and keep the fabric from unraveling for 7 days.
 
 Two things make it different from existing cyber-awareness games (tower defense, quizzes, company-management sims):
 - **Attacks travel through relationships**, and you can see it happen on a living thread network.
@@ -165,10 +165,10 @@ Use fictional brands. ATT&CK ids are for the "Learn more" panel; **verify ids on
 
 | id | Topic | Scenario | Entry vector | Typical clues | Counters | ATT&CK (verify) |
 |---|---|---|---|---|---|---|
-| `sms_phish` | phishing | Fake "Banco Altiplano" SMS: account blocked, tap link | Phone | Urgency, odd domain, unknown sender | Talk, Inspect | T1660 / T1566 |
+| `sms_phish` | phishing | Fake "Banco Marea" SMS: account blocked, tap link | Phone | Urgency, odd domain, unknown sender | Talk, Inspect | T1660 / T1566 |
 | `weak_password` | passwords | Credential stuffing on a reused or weak password | Accounts | (no message; shown in report) | Talk, Configure (strong + unique + 2-step) | T1110.004 |
 | `router_default` | router | Neighbor Wi-Fi with default admin credentials abused | Router | Strange devices, slow network | Configure (change creds, update) | T1078.001 |
-| `qr_payment` | payments | Fake "PagoQR Andino" QR sticker over a real one at a stall | POS/phone | Sticker over sticker, wrong account name on confirm | Talk, Inspect, Configure | T1566 |
+| `qr_payment` | payments | Fake "PagoQR Nudo" QR sticker over a real one at a stall | POS/phone | Sticker over sticker, wrong account name on confirm | Talk, Inspect, Configure | T1566 |
 | `account_takeover` | accounts | Hijacked chat account asks contacts for urgent money | Phone/chat | Familiar name, unusual request, new number | Warn, Help recover, verify by call | T1534 |
 
 ### 5.6 Attack and spread formulas (starting point)
@@ -250,20 +250,20 @@ After each day: a short plain-language report (what happened, which clue was mis
 ## 7. Design system and art direction
 
 ### 7.1 Concept
-**Andean aguayo (woven cloth) meets casual mobile-game charm.** Chunky, friendly, readable shapes; saturated woven stripes as the single bold motif; a calm altiplano world around them. The boldest element is the **thread network** and the woven-stripe panel borders. Everything else stays quiet.
+**A tiny floating village meets tactile woven connections and casual-game charm.** Chunky, friendly, readable shapes; saturated woven strands are the single bold motif around a restrained, culturally neutral miniature world. The boldest element is the **thread network** and its knots, loops, and repaired crossings. Everything else stays quiet and minimal.
 
 ### 7.2 Palette (CSS variables and Tailwind tokens)
 | Token | Hex | Use |
 |---|---|---|
 | `--indigo-noche` | `#1B1F4B` | UI panels, text on light surfaces (instead of pure black) |
-| `--fucsia-aguayo` | `#D6247A` | Primary accent, fraying threads, key buttons (large text only on indigo) |
-| `--turquesa-lago` | `#1FB5A8` | Healthy state, confirmations |
+| `--fucsia-hilo` | `#D6247A` | Primary accent, fraying threads, key buttons (large text only on indigo) |
+| `--turquesa-nodo` | `#1FB5A8` | Healthy state, confirmations |
 | `--azafran` | `#F4A81D` | Warnings, at-risk state, highlights |
 | `--bermellon-alerta` | `#E8452C` | Danger, snapped threads, attacks |
 | `--lana` | `#F6F3FF` | Text on dark, light surfaces |
-| `--tierra` | `#C98B4E` | Map ground, paths |
-| `--ichu` | `#8FAE4B` | Highland grass, terraces |
-| `--cielo` | `#8AD3F5` | Sky, water |
+| `--roca` | `#C98B4E` | Floating-rock ground and paths |
+| `--verde-hoja` | `#8FAE4B` | Small planted areas and confirmations |
+| `--azul-cielo` | `#8AD3F5` | Open sky and water |
 
 Check every text/background pair for WCAG AA and adjust tokens if a pair fails. Avoid generic defaults: no warm-cream-and-terracotta page, no near-black with a single neon accent.
 
@@ -274,24 +274,24 @@ Check every text/background pair for WCAG AA and adjust tokens if a pair fails. 
 
 ### 7.4 Layout and components
 - Full-bleed village canvas; HUD at the top (day, Attention, Trust, Fabric); contextual side panel for the selected villager; bottom action bar; modal day report.
-- Panels: rounded 12–16 px with a **woven stripe border** (repeating gradient of the palette) on the main panel only. Other panels stay plain indigo.
+- Panels: rounded 12–16 px with a **woven strand border** (repeating gradient of the palette) on the main panel only. Other panels stay plain indigo.
 - One orchestrated moment: the intro where the logo is woven thread by thread. Motion elsewhere only answers player actions. Respect reduced motion.
 
 ### 7.5 Logo and icon brief
 Style reference: casual **3D cartoon mobile-game icon** (glossy, soft rounded forms, thick highlights, subtle ambient occlusion). Take only the *style*, never copy an existing icon.
 
-**Concept:** a floating isometric block of Andean highland terrain with green terraces (*andenes*), a tiny adobe house with thatched roof, and a thick woven ribbon in fuchsia, turquoise, saffron, and indigo stripes looping around the block into a shield shape with a glowing turquoise padlock. Sky-to-indigo gradient background; clean silhouette readable at 48 px; rounded-square canvas (512 × 512).
+**Concept:** a small floating isometric rock with one compact, neutral house and a few simple paths. Thick woven strands in fuchsia, turquoise, saffron, and indigo loop around the rock, connect its pieces like a chain, and meet at a glowing turquoise padlock. The rock stays small enough to leave generous open sky. Clean silhouette readable at 48 px; rounded-square canvas (512 × 512).
 
 **Image-generator prompt (final art):**
-> 3D cartoon mobile game app icon, glossy soft-rounded style, centered floating isometric block of Andean highland terrain with green terraces and a tiny adobe house with thatched roof, a thick woven ribbon with magenta, turquoise, saffron and indigo stripes looping around the block and forming a shield with a glowing turquoise padlock, soft sky gradient to deep indigo background, strong rim light, subtle ambient occlusion, clean silhouette readable at small sizes, rounded-square icon canvas, no text, no existing game or brand logos
+> 3D cartoon mobile game app icon, glossy soft-rounded style, centered small floating rock with one compact neutral house and a few simple paths, thick woven strands in magenta, turquoise, saffron and indigo looping around the rock like linked chains and meeting at a glowing turquoise padlock, generous open sky gradient to deep indigo background, strong rim light, subtle ambient occlusion, clean silhouette readable at small sizes, rounded-square icon canvas, no text, no cultural or geographic markers, no existing game or brand logos
 
 Variant with title: "Tejiendo tu Pueblo" in chunky rounded letters, saffron and white fill, thick indigo outline.
 
 **Deliverables:** `assets/brand/icon-512.png`, `logo-title.png`, `favicon.svg`, `og-1200x630.png`. Until final art arrives, create a **flat SVG placeholder** (`assets/brand/logo-placeholder.svg`) using the palette.
 
 ### 7.6 World art and representation
-- Top-down 3/4 view, tile size 32 or 48 px. Start from **CC0 asset packs** (e.g., Kenney) and recolor to the palette; add Andean elements (aguayo cloaks, chullos, bowler hats, terraces, adobe walls, tin roofs) with simple custom overlays. Verify each pack's license and list it in `CREDITS.md`.
-- Represent villagers with **dignity and variety** (ages, roles, clothing), not caricature. Avoid exaggerated features. Villagers are the heroes of the story.
+- Top-down 3/4 view, tile size 32 or 48 px. Start from **CC0 asset packs** (e.g., Kenney) and recolor to the palette. Use compact neutral houses, simple paths, tiny civic buildings, and small planted areas on a floating rock. Avoid culture-specific, regional, rural, or geographic markers. Verify each pack's license and list it in `CREDITS.md`.
+- Represent villagers with **dignity and variety** (ages, roles, contemporary clothing, silhouettes), not caricature. Avoid exaggerated or culture-coded features. Villagers are the heroes of the story.
 - Optional: the creator's own mascot as the player avatar (declare as a pre-existing asset).
 
 ### 7.7 Sound

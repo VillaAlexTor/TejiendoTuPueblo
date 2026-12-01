@@ -7,7 +7,7 @@ Full specification: read `PROJECT_SPEC.md` before any task. It is the source of 
 - Game logic lives in pure TypeScript under `web/src/engine`, deterministic (seeded RNG) and unit-tested. Rendering code never contains game rules.
 - The game must be fully playable without the backend and without AI. AI is an optional layer with offline fallback.
 - No secrets in the repo. Use `.env` and `.env.example`. Never put API keys in client code.
-- Fictional brands only (Banco Altiplano, TeleAndes, PagoQR Andino).
+- Fictional brands only (Banco Marea, TeleNodo, PagoQR Nudo).
 - Declare every external asset, font, library, and AI tool in `CREDITS.md`.
 - Code, comments, commits, and docs in English. Player-facing text only in `web/src/i18n/{es,en}.json` and data files.
 - Ask before adding dependencies not listed in the spec. If the spec conflicts with reality (API changed, license differs), stop and ask.

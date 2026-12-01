@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title description">
+  <title id="title">Tejiendo tu Pueblo</title>
+  <desc id="description">Three colorful woven loops surround the game title.</desc>
+  <path d="M72 162C2 70 52 16 158 64c88 40 120 162 204 192 102 36 210-8 208-96" fill="none" stroke="#D6247A" stroke-width="34" stroke-linecap="round"/>
+  <path d="M84 78c96-76 208-20 182 74-24 82-138 82-162 156" fill="none" stroke="#1FB5A8" stroke-width="34" stroke-linecap="round"/>
+  <path d="M188 274c50-88 152-100 222-42 70 60 158 20 184-46" fill="none" stroke="#F4A81D" stroke-width="34" stroke-linecap="round"/>
+  <g fill="#F6F3FF" stroke="#1B1F4B" stroke-width="9" paint-order="stroke">
+    <text x="320" y="145" text-anchor="middle" font-family="Lilita One, Trebuchet MS, sans-serif" font-size="86">Tejiendo</text>
+    <text x="320" y="220" text-anchor="middle" font-family="Lilita One, Trebuchet MS, sans-serif" font-size="72">tu Pueblo</text>
+  </g>
+</svg>

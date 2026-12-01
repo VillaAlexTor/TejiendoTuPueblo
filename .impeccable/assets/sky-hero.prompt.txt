@@ -1,0 +1,11 @@
+Use case: stylized-concept
+Asset type: responsive web title-screen full-bleed background
+Primary request: Create a clean, realistic-stylized blue daytime sky with naturally volumetric white cumulus clouds that matches the approved comp's premium friendly 3D game atmosphere and lighting. Preserve the approved sky's luminous blue gradient, warm daylight from upper left, soft atmospheric haze, believable cloud volume, and inviting tone, but render ONLY the sky background.
+Input images: Image 1 is the approved sky color, cloud character, lighting, and quality authority; do not copy any foreground or UI from it.
+Scene/backdrop: expansive open blue sky and sparse volumetric clouds, with the clearest quiet negative-space zone around the center-right where a separate foreground subject will be layered.
+Style/medium: premium realistic-stylized cinematic sky for a browser game, approximately 65% realistic and 35% stylized; natural cloud detail without photographic grit.
+Composition/framing: 1920 by 1080 landscape; full bleed; crop-safe across desktop and mobile. Distribute cloud interest near the upper-middle, lower-left, and lower-right edges while keeping broad uninterrupted blue atmosphere across the center and center-right. Ensure the central 45% remains useful under narrow portrait crops and foreground overlays.
+Lighting/mood: physically believable daylight from upper left, subtle warm silver linings, gentle haze, optimistic and calm.
+Color palette: rich azure to light sky-blue gradient, clean whites with very subtle warm highlights and cool shadow depth.
+Constraints: no horizon line, no ground, no foreground subject, no typography, no UI; seamless visual field suitable for cover cropping.
+Avoid: floating rock, house, woven links, padlock, logo, title, Jugar button, language toggle, sound control, any text, interface elements, scenery, people, birds, aircraft, mountains, fields, regional markers, cultural motifs, watermark.

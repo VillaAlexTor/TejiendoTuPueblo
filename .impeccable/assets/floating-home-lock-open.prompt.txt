@@ -1,0 +1,8 @@
+Use case: precise-object-edit
+Asset type: transparent web-game hero animation frame
+Input image: web/public/assets/brand/floating-home-lock.png is the exact edit target.
+Primary request: create a pixel-aligned alternate frame of the exact same floating rock, neutral white house, woven magenta/turquoise/saffron ropes, turquoise lock, vegetation, lighting, perspective, camera, scale, and position, but open the existing double wooden front door inward so both door leaves visibly swing open and reveal a completely dark black interior doorway.
+Style/medium: preserve the existing polished realistic-stylized 3D render exactly.
+Composition/framing: preserve the exact canvas, subject silhouette, proportions, placement, and transparent padding so it can crossfade perfectly over the original in a web animation.
+Constraints: change only the wooden door state; keep every other pixel-level visual relationship as close as possible; genuinely transparent background; no added objects, people, text, glow, portal, or scenery; no cropping; no shadow outside the original subject silhouette.
+Avoid: redesigning the house, moving the camera, changing ropes, lock, rock, plants, colors, lighting, or dimensions.

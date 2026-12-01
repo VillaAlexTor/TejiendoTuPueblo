@@ -1,0 +1,18 @@
+{
+  "app.title": "Weave Your Village",
+  "app.tagline": "Protect the village's digital life, one connection at a time.",
+  "logo.top": "Weave",
+  "logo.bottom": "Your Village",
+  "menu.language": "Language",
+  "language.es.short": "ES",
+  "language.en.short": "EN",
+  "sound.mute": "Mute sound",
+  "sound.unmute": "Turn sound on",
+  "entry.instruction": "To enter, click the door.",
+  "entry.door": "Enter through the door",
+  "social.label": "Social media",
+  "preview.status": "Visual preview · Sprint 0",
+  "preview.title": "The weave is ready",
+  "preview.body": "The game scene is mounted. Villagers, routines, and attacks will arrive in the next playable slices.",
+  "preview.back": "Back to title"
+}

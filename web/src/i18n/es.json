@@ -1,0 +1,18 @@
+{
+  "app.title": "Tejiendo tu Pueblo",
+  "app.tagline": "Protege la vida digital del pueblo, conexión por conexión.",
+  "logo.top": "Tejiendo",
+  "logo.bottom": "tu Pueblo",
+  "menu.language": "Idioma",
+  "language.es.short": "ES",
+  "language.en.short": "EN",
+  "sound.mute": "Silenciar sonido",
+  "sound.unmute": "Activar sonido",
+  "entry.instruction": "Para ingresar, haz clic sobre la puerta.",
+  "entry.door": "Entrar por la puerta",
+  "social.label": "Redes sociales",
+  "preview.status": "Vista visual · Sprint 0",
+  "preview.title": "El tejido está listo",
+  "preview.body": "La escena de juego ya está montada. Los habitantes, las rutinas y los ataques llegarán en los siguientes cortes jugables.",
+  "preview.back": "Volver al inicio"
+}

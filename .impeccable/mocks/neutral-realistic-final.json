@@ -1,0 +1,7 @@
+{
+  "approved": true,
+  "role": "primary title-screen composition",
+  "source": "built-in image generation edit",
+  "reference": ".impeccable/mocks/neutral-realistic-v1.png",
+  "prompt": ".impeccable/mocks/neutral-realistic-final.prompt.txt"
+}

@@ -1,0 +1,11 @@
+Use case: background-extraction
+Asset type: responsive web title-screen foreground cutout
+Primary request: Extract and faithfully recreate ONLY the approved comp's small floating-rock subject as one clean transparent PNG cutout: the compact floating rock, one neutral white plaster house with gray slate roof and natural wood door/window, three thick interlocking woven chain-like links in magenta, turquoise, and saffron, and the turquoise padlock. Preserve the approved subject's proportions, arrangement, materials, colors, camera angle, lighting, silhouette, and premium realistic-stylized 3D quality. The subject must unmistakably be the same world and same approved design.
+Input images: Image 1 is the approved spatial, subject, material, and style authority.
+Scene/backdrop: genuine transparent background with clean alpha; no sky, no clouds, no ground plane.
+Style/medium: premium realistic-stylized 3D game key art, approximately 65% realistic and 35% stylized; PBR-quality stone pores and stratification, subtle plaster microtexture, slate and wood grain, visible woven-fiber separation, realistic contact shadows and ambient occlusion within the subject, glossy translucent turquoise lock.
+Composition/framing: isolated centered subject, approximately 1400 by 1200 landscape-ish canvas with generous transparent crop room on every side; full silhouette entirely visible; no clipping.
+Lighting/mood: physically believable warm daylight from upper left, clean and inviting, matching the approved comp.
+Color palette: preserve approved magenta, turquoise, saffron, neutral white, gray slate, natural stone and wood.
+Constraints: culturally neutral; exactly one house; exactly three woven links; exactly one turquoise lock; clean alpha edges; no cast shadow outside the subject; no additional objects.
+Avoid: logo, title, Jugar button, language toggle, sound control, any text, any UI, sky, clouds, scenery, people, fields, mountains, regional markers, cultural motifs, extra links, extra houses, watermark.

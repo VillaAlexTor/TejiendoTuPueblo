@@ -1,0 +1,9 @@
+Use case: style-transfer
+Asset type: refined responsive web game title-screen composition
+Primary request: Make this exact approved composition moderately more realistic while preserving its clean casual-game identity.
+Input images: Image 1 is the edit target and composition authority.
+Change only: increase realism in the sky gradient, cloud volume, atmospheric light, stone texture, painted house surfaces, wood grain, woven fiber detail, contact shadows, ambient occlusion, rim light, and material depth. Make the floating rock, house, lock and woven strands feel physically present and professionally rendered.
+Preserve exactly: the small scale and center-right position of the floating rock; one compact neutral white house; the three interlocking magenta, turquoise and saffron woven links; the turquoise padlock; compact logo at upper-left; saffron Jugar button below; ES/EN and sound controls at upper-right; generous empty sky; minimal uncluttered layout; all text wording.
+Style/medium: premium semi-realistic 3D casual game render, believable PBR-like materials and natural daylight, still soft-rounded, friendly and readable. Aim between stylized animation film and polished mobile-game key art, not photorealism.
+Constraints: culturally neutral, responsive-web composition, accessible contrast, one obvious primary action.
+Avoid: changing layout, enlarging the rock, enlarging the logo, adding buildings or people, countryside, farms, mountains, regional markers, cultural patterns, photographic realism, gritty textures, cyberpunk, extra text, watermark.

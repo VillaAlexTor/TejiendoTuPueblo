@@ -1,0 +1,9 @@
+Use case: style-transfer
+Asset type: final approved responsive web game title-screen composition
+Primary request: Increase realism one careful step beyond this approved semi-realistic comp, without changing its composition or friendly game identity.
+Input images: Image 1 is the approved edit target and absolute spatial authority.
+Change only: make the open sky and clouds more naturally volumetric; improve physically believable daylight, soft atmospheric haze, stone pores and stratification, plaster microtexture, slate roof and wood grain, woven-fiber separation, metal and translucent glow on the turquoise padlock, realistic contact shadows and ambient occlusion. Keep surfaces clean and inviting.
+Preserve exactly: every object, scale and position; small floating rock at center-right; one compact white neutral house; three magenta, turquoise and saffron woven chain-like links; turquoise padlock; small logo at upper-left; saffron Jugar button; ES/EN and sound controls; generous empty sky; all text.
+Style/medium: premium realistic-stylized 3D game key art with PBR-quality materials, cinematic natural sky and lighting, still soft-rounded and unmistakably a friendly browser game. Approximately 65% realistic, 35% stylized.
+Constraints: culturally neutral; minimal; responsive-web crop-safe; accessible contrast.
+Avoid: photoreal house photography, gritty realism, adding scenery, people, fields, mountains, regional markers, cultural motifs, enlarging any element, altering UI, changing colors, extra text, watermark.
