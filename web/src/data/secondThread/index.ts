@@ -84,7 +84,6 @@ export type SecondThreadContent = Readonly<{
   invalidJSON: string;
   savedMessage: string;
   deniedMessage: string;
-  hintTitle: string;
   hints: readonly string[];
   assembledLabel: string;
   successTitle: string;

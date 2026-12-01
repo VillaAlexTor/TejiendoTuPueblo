@@ -35,7 +35,7 @@ export type BuildingPlacement = Readonly<{
 }>;
 
 export const VILLAGE_WORLD: WorldBounds = Object.freeze({
-  width: 4200,
+  width: 5200,
   height: 2800,
 });
 
@@ -88,9 +88,9 @@ export const VILLAGE_BUILDINGS: readonly BuildingPlacement[] = Object.freeze([
     y: 2190,
     radius: 34,
   }),
-  building("elder-cave", "cave", 3800, 390, 1.65, 330, 238, {
+  building("elder-cave", "cave", 4880, 390, 1.65, 330, 238, {
     missionId: "third-thread",
-    x: 3800,
+    x: 4880,
     y: 565,
     radius: 42,
   }),

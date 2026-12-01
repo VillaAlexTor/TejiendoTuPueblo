@@ -2,16 +2,16 @@
 
 ## Chosen direction
 
-An accessible full-screen pixel lesson reached by following a long saffron thread to Elder Elio's cave. Elio is the only witness who has looked Mordibyte in the eyes; his story leads into a safe synthetic password-hash comparison that awards the third thread and puzzle piece 1 of 8.
+An accessible full-screen pixel lesson reached by following the longest saffron route to Elder Elio's cave. Elio is the only witness who has looked Mordibyte in the eyes; his story leads into a safe two-stage password audit that awards the third thread and puzzle piece 1 of 8.
 
 ## Direction contract
 
 ### FORM
 
 - Extend the established village and workstation language instead of introducing a separate fantasy interface.
-- The third destination is farther from the plaza than both mission homes. A solid cave blocks movement and exposes one contact zone beside the visible elder at its entrance.
-- Mission progression is witness story and theory → candidate comparison workbench → two-part reward.
-- Wide layouts pair the cave story with a structured lesson, then use evidence, candidates, and an attempt log as three distinct workbench regions. Narrow layouts preserve the same semantic order in one column.
+- The village extends to 5200 pixels wide so the third destination sits more than 1400 pixels farther from the plaza than the mint-house mission. A solid cave blocks movement and exposes one contact zone beside the visible elder at its entrance.
+- Mission progression is witness story and theory → manually reconstructed candidate → defensive remediation decision → two-part reward.
+- Wide layouts pair the cave story with a structured lesson, then use evidence, manual input, and an attempt log as three distinct workbench regions. The remediation step asks for exactly two complementary defenses. Narrow layouts preserve the same semantic order in one column.
 
 ### COLOR
 
@@ -28,7 +28,7 @@ An accessible full-screen pixel lesson reached by following a long saffron threa
 
 - The world destination uses repo-authored pixel textures: blocked rock masses, a dark cave mouth, a saffron threshold, and an elderly witness with white hair, beard, staff, and contemporary neutral clothing.
 - The mission uses hard stepped shadows, small corner radii, indigo wells, and code-native pixel geometry consistent with Threads 1 and 2.
-- The laboratory is fictional and offline. It explains the exact synthetic composition `salt:candidate`, shows candidate hashes after an attempt, and closes with defensive guidance for unique passphrases, salts, rate limits, and slow password hashing.
+- The laboratory is fictional and offline. It explains the exact synthetic composition `salt:candidate`, computes SHA-256 through the browser's Web Crypto API, shows hashes only after a typed attempt, and closes with a second decision about unique passphrases, salts, rate limits, and slow password hashing.
 
 ### MOTION
 
@@ -38,7 +38,7 @@ An accessible full-screen pixel lesson reached by following a long saffron threa
 
 ## Constraints
 
-- Never imply that hashes are normally decrypted. The player compares prepared hashes from four synthetic candidates.
+- Never imply that hashes are normally decrypted. The player reconstructs and types one synthetic candidate from evidence, then compares its generated hash.
 - Never use real credentials, brands, accounts, or targets.
-- Completion awards exactly one restored thread and one puzzle piece. The engine validates and persists both together.
+- Completion awards exactly one restored thread and one puzzle piece only after the matching hash and the correct two-part defense plan. The engine validates and persists both together and migrates valid version 1 completion saves.
 - React and Phaser render state; all rules and save validation stay in pure deterministic TypeScript.

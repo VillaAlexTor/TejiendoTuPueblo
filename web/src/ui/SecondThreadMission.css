@@ -317,18 +317,6 @@
   border-color: var(--second-thread);
 }
 
-.cookie-hint {
-  margin-top: auto;
-  padding-top: 1.1rem;
-  border-top: 3px solid #59639c;
-}
-
-.cookie-hint h3 {
-  margin: 0 0 0.55rem;
-  color: var(--second-thread);
-  font-size: 1rem;
-}
-
 .pantry-browser {
   min-width: 0;
   overflow: hidden;

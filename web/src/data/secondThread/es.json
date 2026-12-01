@@ -123,11 +123,10 @@
   "invalidJSON": "Ese JSON de sesión no es válido. Usa comillas dobles y conserva user y role.",
   "savedMessage": "Cookie guardada. Actualiza la página para descubrir en qué confía el servidor.",
   "deniedMessage": "El rol todavía es guest. Decodifica la cookie y busca qué campo controla el acceso.",
-  "hintTitle": "¿Necesitas una pista?",
   "hints": [
     "El valor comienza con eyJ, una señal común de que Base64 contiene JSON.",
-    "Decodifica el valor y busca un campo que decida la autorización.",
-    "Cambia el rol de guest a admin, conserva el JSON válido y guarda la nueva cookie."
+    "Después de decodificar, compara qué campos describen identidad y autorización.",
+    "Modifica únicamente el campo que controla el permiso, conserva el resto del JSON y vuelve a codificarlo."
   ],
   "assembledLabel": "Lección recuperada",
   "successTitle": "Segundo hilo restaurado",

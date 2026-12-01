@@ -278,7 +278,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 			case "decode":
 				return "copia el valor completo de la cookie, abre el Laboratorio Base64 y pégalo en la entrada."
 			case "encode":
-				return "cambia solo role de guest a admin y vuelve a codificar el JSON válido."
+				return "modifica solo el campo que controla el permiso, conserva el resto del JSON y vuelve a codificarlo."
 			case "paste":
 				return "copia el nuevo valor, vuelve a DevTools, pégalo en la cookie y guárdalo."
 			default:
@@ -289,7 +289,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 		case "decode":
 			return "copy the complete cookie value, open the Base64 Lab, and paste it into the input."
 		case "encode":
-			return "change only role from guest to admin, then encode the valid JSON again."
+			return "modify only the field that controls permission, preserve the rest of the JSON, then encode it again."
 		case "paste":
 			return "copy the new value, return to DevTools, paste it into the cookie, and save it."
 		default:
@@ -331,13 +331,13 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 			return []string{
 				"Busca la cookie de sesión en Aplicación. Su valor codificado es la evidencia que necesitas mover al laboratorio.",
 				"Base64 no cifra: copia el valor completo, pégalo en el Laboratorio Base64 y revisa el JSON resultante.",
-				"Cambia solo role de guest a admin, codifica el JSON otra vez y pega el resultado de vuelta en la cookie.",
+				"Modifica solo el campo que controla el permiso, conserva el resto del JSON y pega el valor recodificado en la cookie.",
 			}
 		}
 		return []string{
 			"Find the session cookie in Application. Its encoded value is the evidence you need to move into the lab.",
 			"Base64 does not encrypt: copy the complete value, paste it into the Base64 Lab, and inspect the resulting JSON.",
-			"Change only role from guest to admin, encode the JSON again, and paste the result back into the cookie.",
+			"Modify only the field that controls permission, preserve the rest of the JSON, and paste the re-encoded value back into the cookie.",
 		}
 	}
 	if lang == "es" {

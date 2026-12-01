@@ -4,9 +4,11 @@ import {
   type ThirdThreadContent,
 } from "../data/thirdThread";
 import {
-  THIRD_THREAD_CANDIDATES,
+  THIRD_THREAD_DEFENSES,
+  THIRD_THREAD_INPUT_MAX_LENGTH,
   THIRD_THREAD_SALT,
   THIRD_THREAD_TARGET_HASH,
+  hashThirdThreadCandidate,
   type ThirdThreadAction,
   type ThirdThreadState,
 } from "../engine/thirdThread";
@@ -98,6 +100,12 @@ export function ThirdThreadMission({
         <ThirdThreadStory content={content} dispatch={dispatch} />
       ) : state.phase === "challenge" ? (
         <ThirdThreadWorkbench
+          content={content}
+          dispatch={dispatch}
+          state={state}
+        />
+      ) : state.phase === "defense" ? (
+        <ThirdThreadDefense
           content={content}
           dispatch={dispatch}
           state={state}
@@ -203,11 +211,13 @@ function ThirdThreadWorkbench({
   dispatch: Dispatch<ThirdThreadAction>;
 }) {
   const error =
-    state.status === "choose-candidate"
+    state.status === "enter-candidate"
       ? content.chooseCandidateError
-      : state.status === "mismatch"
-        ? content.mismatchError
-        : undefined;
+      : state.status === "hash-unavailable"
+        ? content.hashUnavailableError
+        : state.status === "mismatch"
+          ? content.mismatchError
+          : undefined;
 
   return (
     <main className="third-thread-workbench">
@@ -250,44 +260,35 @@ function ThirdThreadWorkbench({
         className="hash-candidates"
         onSubmit={(event) => {
           event.preventDefault();
-          dispatch({ type: "compare-hash" });
+          const candidate = state.candidateInput.trim();
+          if (!candidate) {
+            dispatch({ type: "compare-hash", candidate });
+            return;
+          }
+          void hashThirdThreadCandidate(candidate)
+            .then((hash) => dispatch({ type: "compare-hash", candidate, hash }))
+            .catch(() => dispatch({ type: "compare-hash", candidate }));
         }}
       >
-        <fieldset>
-          <legend>{content.candidateLegend}</legend>
-          <p>{content.candidateDescription}</p>
-          <div className="hash-candidates__list">
-            {THIRD_THREAD_CANDIDATES.map((candidate) => {
-              const attempted = state.attemptedCandidates.includes(
-                candidate.id,
-              );
-              return (
-                <label key={candidate.id}>
-                  <input
-                    type="radio"
-                    name="third-thread-candidate"
-                    value={candidate.id}
-                    checked={state.selectedCandidate === candidate.id}
-                    onChange={() =>
-                      dispatch({
-                        type: "select-candidate",
-                        candidateId: candidate.id,
-                      })
-                    }
-                  />
-                  <span aria-hidden="true" />
-                  <code>{content.candidates[candidate.id]}</code>
-                  {attempted ? (
-                    <small>
-                      {content.attemptedHashLabel}:{" "}
-                      {candidate.hash.slice(0, 12)}…
-                    </small>
-                  ) : null}
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+        <div className="hash-candidate-entry">
+          <label htmlFor="third-thread-candidate">
+            {content.candidateLabel}
+          </label>
+          <input
+            id="third-thread-candidate"
+            type="text"
+            value={state.candidateInput}
+            placeholder={content.candidatePlaceholder}
+            maxLength={THIRD_THREAD_INPUT_MAX_LENGTH}
+            autoComplete="off"
+            spellCheck={false}
+            aria-describedby="third-thread-candidate-hint"
+            onChange={(event) =>
+              dispatch({ type: "edit-candidate", value: event.target.value })
+            }
+          />
+          <p id="third-thread-candidate-hint">{content.candidateHint}</p>
+        </div>
         <button className="third-thread-compare" type="submit">
           {content.compareAction}
         </button>
@@ -302,20 +303,89 @@ function ThirdThreadWorkbench({
           <p>{content.noAttempts}</p>
         ) : (
           <ol>
-            {state.attemptedCandidates.map((candidateId) => {
-              const candidate = THIRD_THREAD_CANDIDATES.find(
-                (item) => item.id === candidateId,
-              )!;
-              return (
-                <li key={candidateId}>
-                  <code>{content.candidates[candidateId]}</code>
-                  <span>{candidate.hash}</span>
-                </li>
-              );
-            })}
+            {state.attemptedCandidates.map((attempt) => (
+              <li key={attempt.candidate}>
+                <code>{attempt.candidate}</code>
+                <small>{content.attemptedHashLabel}</small>
+                <span>{attempt.hash}</span>
+              </li>
+            ))}
           </ol>
         )}
       </aside>
+    </main>
+  );
+}
+
+function ThirdThreadDefense({
+  content,
+  state,
+  dispatch,
+}: {
+  content: ThirdThreadContent;
+  state: ThirdThreadState;
+  dispatch: Dispatch<ThirdThreadAction>;
+}) {
+  const error =
+    state.status === "choose-two-defenses"
+      ? content.chooseTwoDefensesError
+      : state.status === "wrong-defense"
+        ? content.wrongDefenseError
+        : undefined;
+
+  return (
+    <main className="third-thread-defense">
+      <section className="defense-brief">
+        <CaveWitness name={content.elderName} />
+        <div>
+          <h2 data-phase-focus tabIndex={-1}>
+            {content.defenseTitle}
+          </h2>
+          <p>{content.defenseIntro}</p>
+          <dl>
+            <div>
+              <dt>{content.defenseMatchedLabel}</dt>
+              <dd>{state.candidateInput}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <form
+        className="defense-plan"
+        onSubmit={(event) => {
+          event.preventDefault();
+          dispatch({ type: "submit-defense" });
+        }}
+      >
+        <fieldset>
+          <legend>{content.defenseLegend}</legend>
+          <div className="defense-plan__options">
+            {THIRD_THREAD_DEFENSES.map((defense) => (
+              <label key={defense.id}>
+                <input
+                  type="checkbox"
+                  checked={state.selectedDefenses.includes(defense.id)}
+                  onChange={() =>
+                    dispatch({
+                      type: "toggle-defense",
+                      defenseId: defense.id,
+                    })
+                  }
+                />
+                <span aria-hidden="true" />
+                <strong>{content.defenses[defense.id]}</strong>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <button className="third-thread-compare" type="submit">
+          {content.defenseAction}
+        </button>
+        <p className="hash-candidates__error" role="alert" aria-live="polite">
+          {error ?? ""}
+        </p>
+      </form>
     </main>
   );
 }

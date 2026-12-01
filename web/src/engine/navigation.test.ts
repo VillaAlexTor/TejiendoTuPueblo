@@ -93,7 +93,7 @@ describe("village navigation", () => {
       Math.hypot(door.x - PLAZA_CENTER.x, door.y - PLAZA_CENTER.y);
 
     expect(distanceFromPlaza(THIRD_MISSION_DOOR!)).toBeGreaterThan(
-      distanceFromPlaza(SECOND_MISSION_DOOR!),
+      distanceFromPlaza(SECOND_MISSION_DOOR!) + 1400,
     );
   });
 });

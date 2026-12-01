@@ -14,7 +14,7 @@ import {
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
 
 const PATHS = [
-  { x: 0, y: 1236, width: 4200, height: 132 },
+  { x: 0, y: 1236, width: 5200, height: 132 },
   { x: 1534, y: 0, width: 132, height: 2800 },
   { x: 220, y: 500, width: 2760, height: 116 },
   { x: 210, y: 2110, width: 2780, height: 116 },
@@ -22,8 +22,8 @@ const PATHS = [
   { x: 2580, y: 500, width: 116, height: 1726 },
   { x: 850, y: 500, width: 112, height: 820 },
   { x: 2200, y: 500, width: 112, height: 820 },
-  { x: 3160, y: 500, width: 700, height: 112 },
-  { x: 3644, y: 500, width: 116, height: 800 },
+  { x: 3160, y: 500, width: 1780, height: 112 },
+  { x: 4824, y: 500, width: 116, height: 800 },
 ] as const;
 
 const TREE_LAYOUT = [
@@ -59,8 +59,13 @@ const TREE_LAYOUT = [
   [3320, 170, "flowering"],
   [3490, 210, "conifer"],
   [4010, 190, "broadleaf"],
+  [4320, 180, "flowering"],
+  [4550, 210, "conifer"],
+  [5080, 170, "broadleaf"],
   [3290, 780, "broadleaf"],
   [4070, 850, "conifer"],
+  [4380, 820, "broadleaf"],
+  [5150, 900, "conifer"],
   [3440, 1510, "flowering"],
   [4020, 1590, "broadleaf"],
   [3340, 2240, "conifer"],
@@ -392,7 +397,9 @@ export function GameCanvas({
             new Phaser.Math.Vector2(2540, 1110),
             new Phaser.Math.Vector2(3010, 920),
             new Phaser.Math.Vector2(3420, 720),
-            new Phaser.Math.Vector2(3800, 565),
+            new Phaser.Math.Vector2(3820, 650),
+            new Phaser.Math.Vector2(4300, 590),
+            new Phaser.Math.Vector2(4880, 565),
           ];
 
           const drawBraid = (
@@ -633,6 +640,9 @@ export function GameCanvas({
             [3270, 560, PIXEL_TEXTURES.props.rockLarge, 1.5],
             [3500, 410, PIXEL_TEXTURES.props.rockSmall, 1.55],
             [4070, 520, PIXEL_TEXTURES.props.rockLarge, 1.45],
+            [4320, 620, PIXEL_TEXTURES.props.rockSmall, 1.55],
+            [4580, 430, PIXEL_TEXTURES.props.rockLarge, 1.45],
+            [5120, 560, PIXEL_TEXTURES.props.rockSmall, 1.5],
             [3370, 1050, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
             [3910, 990, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
             [3560, 1850, PIXEL_TEXTURES.props.rockLarge, 1.35],

@@ -214,7 +214,6 @@ function SecondThreadWorkspace({
   dispatch: Dispatch<SecondThreadAction>;
 }) {
   const step = investigationStep(state);
-  const activeHint = content.hints[Math.min(step, content.hints.length - 1)];
   const [inspectMenu, setInspectMenu] = useState<
     Readonly<{ x: number; y: number }> | undefined
   >();
@@ -281,10 +280,6 @@ function SecondThreadWorkspace({
             </li>
           ))}
         </ol>
-        <aside className="cookie-hint">
-          <h3>{content.hintTitle}</h3>
-          <p>{activeHint}</p>
-        </aside>
       </aside>
 
       <div className="second-thread-stage">

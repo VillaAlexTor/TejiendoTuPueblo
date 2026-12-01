@@ -33,7 +33,7 @@
   "game.objective.second.completed.title": "Dos hilos restaurados",
   "game.objective.second.completed.body": "Las casas verde y menta están conectadas. Vuelve al centro del pueblo y sigue el hilo amarillo hasta la cueva lejana.",
   "game.objective.third.title": "Encuentra al testigo de Mordibyte",
-  "game.objective.third.body": "Vuelve al centro y sigue el hilo amarillo mucho más allá del camino del este. Al final encontrarás una cueva: habla con el anciano que vive allí.",
+  "game.objective.third.body": "Vuelve al centro y sigue el hilo amarillo hasta el extremo más lejano del camino del este. La cueva está después del último tramo: habla con el anciano que vive allí.",
   "game.objective.third.completed.title": "Tres hilos y una pieza recuperados",
   "game.objective.third.completed.body": "La cueva de Elio está conectada y ya tienes la primera de ocho piezas del rompecabezas.",
   "game.controls": "Muévete con W, A, S, D o las flechas, o haz clic o toca el mapa.",

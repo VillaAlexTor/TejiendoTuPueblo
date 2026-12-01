@@ -118,11 +118,10 @@
   "invalidJSON": "That is not valid session JSON. Use double quotes and keep both user and role.",
   "savedMessage": "Cookie saved. Refresh the page to see what the server trusts.",
   "deniedMessage": "The role is still guest. Decode the cookie and inspect which field controls access.",
-  "hintTitle": "Need a nudge?",
   "hints": [
     "The cookie value starts with eyJ, a common clue that Base64 contains JSON.",
-    "Decode the value and look for a field that decides authorization.",
-    "Change the role from guest to admin, keep valid JSON, then encode and save it."
+    "After decoding, compare which fields describe identity and authorization.",
+    "Modify only the field that controls permission, keep the rest of the JSON intact, and encode it again."
   ],
   "assembledLabel": "Recovered lesson",
   "successTitle": "Second thread restored",
