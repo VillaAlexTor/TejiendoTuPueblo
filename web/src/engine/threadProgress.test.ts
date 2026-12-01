@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import {
+  FIRST_THREAD_STORAGE_KEY,
+  SECOND_THREAD_STORAGE_KEY,
+  THIRD_THREAD_STORAGE_KEY,
+  clearThreadProgressStorage,
+  reconcileThreadProgressStorage,
+} from "./threadProgress";
+
+function createStorage(entries: Readonly<Record<string, string>> = {}) {
+  const values = new Map(Object.entries(entries));
+  return {
+    getItem: (key: string) => values.get(key) ?? null,
+    removeItem: (key: string) => values.delete(key),
+    snapshot: () => Object.fromEntries(values),
+  };
+}
+
+describe("thread progress storage", () => {
+  it("cascades a first-thread reset into the later missions", () => {
+    const storage = createStorage({
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+    });
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({});
+  });
+
+  it("removes the elder save when the mint-house save is missing", () => {
+    const storage = createStorage({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+    });
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+    });
+  });
+
+  it("keeps an intact ordered progression", () => {
+    const entries = {
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+    };
+    const storage = createStorage(entries);
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual(entries);
+  });
+
+  it("clears every thread save without touching preferences", () => {
+    const storage = createStorage({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      "tejiendo-tu-pueblo:settings": "keep-me",
+    });
+
+    clearThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({
+      "tejiendo-tu-pueblo:settings": "keep-me",
+    });
+  });
+});

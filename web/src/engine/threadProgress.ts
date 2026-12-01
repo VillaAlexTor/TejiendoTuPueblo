@@ -1,0 +1,31 @@
+export const FIRST_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:first-thread:v1";
+export const SECOND_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:second-thread:v1";
+export const THIRD_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:third-thread:v1";
+
+export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
+  FIRST_THREAD_STORAGE_KEY,
+  SECOND_THREAD_STORAGE_KEY,
+  THIRD_THREAD_STORAGE_KEY,
+]);
+
+export type ThreadProgressStorage = Pick<Storage, "getItem" | "removeItem">;
+
+export function reconcileThreadProgressStorage(
+  storage: ThreadProgressStorage,
+): void {
+  if (storage.getItem(FIRST_THREAD_STORAGE_KEY) === null) {
+    storage.removeItem(SECOND_THREAD_STORAGE_KEY);
+    storage.removeItem(THIRD_THREAD_STORAGE_KEY);
+    return;
+  }
+
+  if (storage.getItem(SECOND_THREAD_STORAGE_KEY) === null) {
+    storage.removeItem(THIRD_THREAD_STORAGE_KEY);
+  }
+}
+
+export function clearThreadProgressStorage(
+  storage: Pick<Storage, "removeItem">,
+): void {
+  THREAD_PROGRESS_STORAGE_KEYS.forEach((key) => storage.removeItem(key));
+}

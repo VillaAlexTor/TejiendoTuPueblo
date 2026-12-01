@@ -15,6 +15,12 @@ import {
   serializeThirdThreadState,
   thirdThreadReducer,
 } from "./engine/thirdThread";
+import {
+  FIRST_THREAD_STORAGE_KEY,
+  SECOND_THREAD_STORAGE_KEY,
+  THIRD_THREAD_STORAGE_KEY,
+  reconcileThreadProgressStorage,
+} from "./engine/threadProgress";
 import { GameCanvas } from "./game/GameCanvas";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
@@ -24,9 +30,6 @@ import { SecondThreadMission } from "./ui/SecondThreadMission";
 import { ThirdThreadMission } from "./ui/ThirdThreadMission";
 import "./App.css";
 
-const FIRST_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:first-thread:v1";
-const SECOND_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:second-thread:v1";
-const THIRD_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:third-thread:v1";
 type MissionId = "first-thread" | "second-thread" | "third-thread";
 
 function SoundIcon({ muted }: { muted: boolean }) {
@@ -277,10 +280,12 @@ function GamePreview() {
   const [firstThreadState, dispatchFirstThread] = useReducer(
     firstThreadReducer,
     undefined,
-    () =>
-      parseFirstThreadState(
+    () => {
+      reconcileThreadProgressStorage(window.localStorage);
+      return parseFirstThreadState(
         window.localStorage.getItem(FIRST_THREAD_STORAGE_KEY),
-      ),
+      );
+    },
   );
   const [secondThreadState, dispatchSecondThread] = useReducer(
     secondThreadReducer,
