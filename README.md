@@ -2,7 +2,9 @@
 
 Protect a village's digital life, one connection at a time.
 
-Tejiendo tu Pueblo is a browser strategy game for GenHacks 2026. Digital attacks spread through trusted relationships, and the player keeps the community fabric from unraveling by teaching, inspecting, configuring, warning, and helping neighbors recover.
+Tejiendo tu Pueblo is a browser strategy game for GenHacks 2026, wrapped in a CTF-inspired rescue story. Mordibyte, the Unraveler, has captured the village and sealed it behind the lock in the logo. Players solve progressively harder security challenges, reconnect every thread, recover the final key, defeat the monster, and free the village.
+
+English is the default language, with Spanish available at any time. Progress will be saved locally so the complete journey remains resumable without an account, backend, or AI connection.
 
 ## Current state
 

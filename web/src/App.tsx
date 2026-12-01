@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useAudioDirector } from "./audio/useAudioDirector";
 import { GameCanvas } from "./game/GameCanvas";
-import { BRAND_ASSETS } from "./game/assets";
+import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
 import "./App.css";
@@ -124,9 +124,14 @@ function SocialLinks() {
   );
 }
 
-function TitleScreen({ onEnterSound }: { onEnterSound: () => void }) {
+function TitleScreen({
+  onEnterSound,
+  onStart,
+}: {
+  onEnterSound: () => void;
+  onStart: () => void;
+}) {
   const language = useAppStore((state) => state.language);
-  const startGame = useAppStore((state) => state.startGame);
   const [entering, setEntering] = useState(false);
   const worldRef = useRef<HTMLDivElement>(null);
   const entryTimer = useRef<number | undefined>(undefined);
@@ -185,10 +190,7 @@ function TitleScreen({ onEnterSound }: { onEnterSound: () => void }) {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    entryTimer.current = window.setTimeout(
-      startGame,
-      reducedMotion ? 320 : 1320,
-    );
+    entryTimer.current = window.setTimeout(onStart, reducedMotion ? 320 : 1320);
   };
 
   return (
@@ -268,16 +270,273 @@ function GamePreview() {
   );
 }
 
+const PRESENTATION_STOPS = [9, 28.5, 48, 67.5, 87] as const;
+const PRESENTATION_STEPS = [
+  {
+    title: "presentation.who.title",
+    body: "presentation.who.body",
+    nav: "presentation.who.nav",
+  },
+  {
+    title: "presentation.what.title",
+    body: "presentation.what.body",
+    nav: "presentation.what.nav",
+  },
+  {
+    title: "presentation.why.title",
+    body: "presentation.why.body",
+    nav: "presentation.why.nav",
+  },
+  {
+    title: "presentation.how.title",
+    body: "presentation.how.body",
+    nav: "presentation.how.nav",
+  },
+  {
+    title: "presentation.history.title",
+    body: "presentation.history.body",
+    nav: "presentation.history.nav",
+  },
+] as const;
+
+function ArrowIcon({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={direction === "right" ? "arrow-icon--right" : undefined}
+    >
+      <path d="m15 6-6 6 6 6" />
+    </svg>
+  );
+}
+
+function PresentationScreen({ onComplete }: { onComplete: () => void }) {
+  const language = useAppStore((state) => state.language);
+  const returnHome = useAppStore((state) => state.returnHome);
+  const [characterX, setCharacterX] = useState<number>(PRESENTATION_STOPS[0]);
+  const [activeStep, setActiveStep] = useState(0);
+  const [walking, setWalking] = useState(false);
+  const [facing, setFacing] = useState<"left" | "right">("right");
+  const [portraitFrame, setPortraitFrame] = useState(0);
+  const pendingStep = useRef(0);
+
+  const portraitFrames = [
+    CHARACTER_ASSETS.base,
+    CHARACTER_ASSETS.talk1,
+    CHARACTER_ASSETS.talk2,
+    CHARACTER_ASSETS.talk1,
+  ];
+
+  useEffect(() => {
+    if (walking) return;
+
+    const frameTimer = window.setInterval(() => {
+      setPortraitFrame((frame) => (frame + 1) % portraitFrames.length);
+    }, 220);
+
+    return () => window.clearInterval(frameTimer);
+  }, [walking, portraitFrames.length]);
+
+  const nearestStop = (position: number) => {
+    let nearestIndex = 0;
+    let nearestDistance = Number.POSITIVE_INFINITY;
+
+    PRESENTATION_STOPS.forEach((stop, index) => {
+      const distance = Math.abs(stop - position);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestIndex = index;
+      }
+    });
+
+    return nearestIndex;
+  };
+
+  const moveCharacter = (target: number, step = nearestStop(target)) => {
+    const nextPosition = Math.min(88, Math.max(9, target));
+    if (nextPosition === characterX) return;
+
+    setFacing(nextPosition < characterX ? "left" : "right");
+    pendingStep.current = step;
+    setWalking(true);
+    setCharacterX(nextPosition);
+  };
+
+  const moveToStep = (step: number) => {
+    moveCharacter(PRESENTATION_STOPS[step], step);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+        event.preventDefault();
+        moveCharacter(characterX - 7);
+      }
+
+      if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+        event.preventDefault();
+        moveCharacter(characterX + 7);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
+
+  const handleWalkEnd = (event: React.TransitionEvent<HTMLDivElement>) => {
+    if (event.propertyName !== "left") return;
+    setActiveStep(pendingStep.current);
+    setWalking(false);
+  };
+
+  const step = PRESENTATION_STEPS[activeStep];
+  const isLastStep = activeStep === PRESENTATION_STEPS.length - 1;
+
+  return (
+    <section
+      className="presentation-screen"
+      aria-labelledby="presentation-heading"
+    >
+      <HeaderControls />
+      <div className="presentation-room" aria-hidden="true">
+        <div className="presentation-room__door-light" />
+        <div className="presentation-room__wall presentation-room__wall--left" />
+        <div className="presentation-room__wall presentation-room__wall--right" />
+        <div className="presentation-room__ceiling" />
+        <div className="presentation-room__floor" />
+        <div className="presentation-room__threads">
+          <span className="room-thread room-thread--magenta" />
+          <span className="room-thread room-thread--turquoise" />
+          <span className="room-thread room-thread--saffron" />
+        </div>
+      </div>
+
+      <button className="presentation-back" type="button" onClick={returnHome}>
+        <ArrowIcon direction="left" />
+        {t(language, "presentation.back")}
+      </button>
+
+      <nav
+        className="story-stops"
+        aria-label={t(language, "presentation.progress")}
+      >
+        {PRESENTATION_STEPS.map((item, index) => (
+          <button
+            key={item.nav}
+            className="story-stop"
+            type="button"
+            aria-current={index === activeStep ? "step" : undefined}
+            aria-label={t(language, item.nav)}
+            onClick={() => moveToStep(index)}
+          >
+            <span className="story-stop__knot" aria-hidden="true" />
+          </button>
+        ))}
+      </nav>
+
+      <article
+        className={`presentation-dialog presentation-dialog--${
+          activeStep < 3 ? "right" : "left"
+        }${walking ? " presentation-dialog--walking" : ""}`}
+        aria-live="polite"
+      >
+        <div className="presentation-dialog__portrait" aria-hidden="true">
+          <img src={portraitFrames[walking ? 0 : portraitFrame]} alt="" />
+        </div>
+        <div className="presentation-dialog__copy">
+          <p className="presentation-dialog__count">
+            {t(language, "presentation.step")
+              .replace("{current}", String(activeStep + 1))
+              .replace("{total}", String(PRESENTATION_STEPS.length))}
+          </p>
+          <h2 id="presentation-heading">{t(language, step.title)}</h2>
+          <p>{t(language, step.body)}</p>
+          <button
+            className="presentation-next"
+            type="button"
+            disabled={walking}
+            onClick={() =>
+              isLastStep ? onComplete() : moveToStep(activeStep + 1)
+            }
+          >
+            {t(
+              language,
+              isLastStep ? "presentation.enter" : "presentation.next",
+            )}
+            <ArrowIcon direction="right" />
+          </button>
+        </div>
+      </article>
+
+      <div
+        className={`presentation-character presentation-character--${facing}${
+          walking ? " presentation-character--walking" : ""
+        }`}
+        style={{ left: `${characterX}%` }}
+        onTransitionEnd={handleWalkEnd}
+      >
+        <span className="presentation-character__shadow" aria-hidden="true" />
+        <div className="presentation-character__facing">
+          <div className="presentation-character__stride">
+            <img
+              className="presentation-character__frame presentation-character__frame--primary"
+              src={CHARACTER_ASSETS.full}
+              alt={t(language, "presentation.avatar")}
+            />
+            <img
+              className="presentation-character__frame presentation-character__frame--alternate"
+              src={CHARACTER_ASSETS.fullAlternate}
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="walk-controls">
+        <button
+          type="button"
+          aria-label={t(language, "presentation.walk.left")}
+          onClick={() => moveCharacter(characterX - 7)}
+        >
+          <ArrowIcon direction="left" />
+        </button>
+        <p>{t(language, "presentation.walk.hint")}</p>
+        <button
+          type="button"
+          aria-label={t(language, "presentation.walk.right")}
+          onClick={() => moveCharacter(characterX + 7)}
+        >
+          <ArrowIcon direction="right" />
+        </button>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   const started = useAppStore((state) => state.started);
+  const startGame = useAppStore((state) => state.startGame);
+  const [presentationComplete, setPresentationComplete] = useState(false);
   const { playEntrySounds } = useAudioDirector({ started });
+
+  const startPresentation = () => {
+    setPresentationComplete(false);
+    startGame();
+  };
 
   return (
     <main className="app-shell">
-      {started ? (
+      {started && presentationComplete ? (
         <GamePreview />
+      ) : started ? (
+        <PresentationScreen onComplete={() => setPresentationComplete(true)} />
       ) : (
-        <TitleScreen onEnterSound={playEntrySounds} />
+        <TitleScreen
+          onEnterSound={playEntrySounds}
+          onStart={startPresentation}
+        />
       )}
     </main>
   );
