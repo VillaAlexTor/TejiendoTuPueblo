@@ -13,9 +13,10 @@ import (
 
 func testApp() *app {
 	return &app{
-		tutor:         tutor.NewService(nil),
-		guard:         newBudgetGuard(10, 40, 900),
-		allowedOrigin: "http://localhost:5173",
+		tutor:            tutor.NewService(nil),
+		guard:            newBudgetGuard(10, 40, 900),
+		missionQuestions: newMissionQuestionGuard(6),
+		allowedOrigin:    "http://localhost:5173",
 	}
 }
 
@@ -86,6 +87,26 @@ func TestBudgetGuardLimitsRequestsPerMinute(t *testing.T) {
 	}
 	if allowed, _ := guard.Allow("127.0.0.1", "session", now); allowed {
 		t.Fatal("expected third request to be limited")
+	}
+}
+
+func TestHintHandlerEnforcesMissionQuestionLimit(t *testing.T) {
+	application := testApp()
+	payload := []byte(`{"lang":"en","attackId":"first_thread_browser","level":1,"situation":{"nextFragment":"client"},"question":"What should I inspect?"}`)
+
+	for index := 0; index < 7; index++ {
+		request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+		request.Header.Set("X-Game-Session", "mission-limit-session")
+		recorder := httptest.NewRecorder()
+		application.hintHandler(recorder, request)
+
+		expected := http.StatusOK
+		if index == 6 {
+			expected = http.StatusTooManyRequests
+		}
+		if recorder.Code != expected {
+			t.Fatalf("request %d: expected status %d, got %d", index+1, expected, recorder.Code)
+		}
 	}
 }
 

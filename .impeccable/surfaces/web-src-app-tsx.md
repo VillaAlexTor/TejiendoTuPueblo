@@ -8,7 +8,7 @@ related_targets:
 
 ## Scope and mode
 
-- Surface: responsive browser title screen, interactive presentation corridor, and the first empty Phaser scene.
+- Surface: responsive browser title screen, interactive presentation corridor, top-down village, and first security-thread workspace.
 - Visitor mode: Experience.
 - Audience: English- and Spanish-speaking players aged 13+, plus hackathon judges seeing the game for the first time. English loads by default.
 - Job: understand the CTF-inspired rescue premise, meet the creator guide, learn how challenges, restored threads, the final key, Mordibyte, and the logo lock fit together, then enter the playable village.
@@ -25,6 +25,7 @@ related_targets:
 - Title desktop: semantic logo and promise at left; intact interactive floating home at center-right; language and sound controls at upper-right.
 - Presentation desktop: full-body avatar and one woven story panel occupy opposite sides of a perspective corridor; five semantic knots show progress; walk controls remain at floor level.
 - Mobile: the story panel occupies the upper band, the full avatar stays visible on the woven floor path below, and touch arrows remain reachable without hiding language or sound.
+- First-thread tutor: keep the challenge evidence dominant, show a compact bilingual six-question budget, hide suggestions once exhausted, and keep the built-in fallback visually honest rather than presenting it as hosted AI.
 - Corners stay within 12–16 px except the intrinsic language and story-knot pills. Lilita One carries headings and actions; Atkinson Hyperlegible carries explanation and controls.
 
 ## Visible ingredient inventory
@@ -42,6 +43,7 @@ related_targets:
 ## Constraints and unresolved decisions
 
 - All player-facing text comes from `web/src/i18n/{es,en}.json`; English is the initial locale and Spanish remains selectable.
+- Tutor questions are never persisted; only the six-question session count survives language changes. Off-topic questions still consume one question and receive a short playful redirection to the current evidence.
 - Respect reduced motion, keyboard navigation, visible focus, touch target size, and color-plus-shape state signals.
 - The creator cutout belongs to the presentation guide; Sprint 1 may still require separate top-down runtime character art.
 - Social marks remain placeholders until the owner supplies profile URLs.

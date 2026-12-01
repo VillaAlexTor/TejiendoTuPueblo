@@ -38,13 +38,15 @@
     "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Start from the files the browser received and compare them with what the visible page shows.",
     "suggestionsLabel": "Suggested questions",
+    "questionBudgetLabel": "Questions",
+    "questionLimitReached": "You used all 6 questions for this mission. Keep investigating with the evidence on screen.",
     "suggestions": [
       "What should I inspect first?",
       "Why can browser files be read?"
     ],
     "sources": {
       "ai": "Groq AI",
-      "offline": "Offline guide",
+      "offline": "Built-in guide",
       "cache": "Saved AI answer"
     }
   },

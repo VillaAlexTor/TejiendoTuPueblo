@@ -8,7 +8,7 @@ English is the default language, with Spanish available at any time. Progress wi
 
 ## Current state
 
-The first playable security thread is complete: players cross the village, enter the green house, inspect browser-delivered files, recover three fragments, and restore the thread. Its bilingual Thread Guide accepts free-text questions through an optional hosted AI service and automatically falls back to curated offline guidance.
+The first playable security thread is complete: players cross the village, enter the green house, inspect browser-delivered files, recover three fragments, and restore the thread. Its bilingual Thread Guide accepts up to six free-text questions through an optional hosted AI service, redirects unrelated questions back to the current evidence, and automatically falls back to curated built-in guidance.
 
 ## Run locally
 
@@ -58,6 +58,10 @@ Deploy the repository as a Railway service and set `RAILWAY_DOCKERFILE_PATH=serv
 - `web/src/store`: Zustand UI and bridge state.
 - `web/src/i18n`: all player-facing interface text in Spanish and English.
 - `server`: optional Go AI proxy with rate limits, daily budgets, response caching, grounded prompts, output guards, and offline fallback.
+
+## AI safety checks
+
+The Thread Guide treats player text as untrusted data, classifies whether each question belongs to the active challenge, retries one invalid provider response, strips URLs, prevents early solution leaks, and uses a deterministic playful redirect for clearly unrelated or prompt-injection requests. The six-question mission budget is enforced in both the browser and the API. The current automated adversarial suite passes 25/25 cases without sending those prompts to the provider. Run it with `cd server && go test ./test/injection`.
 
 ## Accessibility and resilience
 

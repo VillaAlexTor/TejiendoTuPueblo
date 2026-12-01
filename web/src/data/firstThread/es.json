@@ -38,13 +38,15 @@
     "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Comienza por los archivos que recibió el navegador y compáralos con lo que muestra la página visible.",
     "suggestionsLabel": "Preguntas sugeridas",
+    "questionBudgetLabel": "Preguntas",
+    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Sigue investigando con la evidencia de la pantalla.",
     "suggestions": [
       "¿Qué debería inspeccionar primero?",
       "¿Por qué se pueden leer estos archivos?"
     ],
     "sources": {
       "ai": "IA de Groq",
-      "offline": "Guía sin conexión",
+      "offline": "Guía integrada",
       "cache": "Respuesta de IA guardada"
     }
   },

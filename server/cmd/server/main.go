@@ -25,10 +25,11 @@ type healthResponse struct {
 }
 
 type app struct {
-	tutor         *tutor.Service
-	guard         *budgetGuard
-	allowedOrigin string
-	aiConfigured  bool
+	tutor            *tutor.Service
+	guard            *budgetGuard
+	missionQuestions *missionQuestionGuard
+	allowedOrigin    string
+	aiConfigured     bool
 }
 
 func healthHandler(aiConfigured bool) http.HandlerFunc {
@@ -77,6 +78,16 @@ func (application *app) hintHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := validateHintRequest(request); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+		return
+	}
+	missionSession := sessionID
+	if missionSession == "" {
+		missionSession = "ip:" + clientIP
+	}
+	if !application.missionQuestions.Allow(missionSession, request.AttackID, time.Now().UTC()) {
+		writeJSON(w, http.StatusTooManyRequests, map[string]string{
+			"error": "This mission's question limit has been reached.",
+		})
 		return
 	}
 
@@ -138,10 +149,11 @@ func newServer(address string) *http.Server {
 	}
 
 	application := &app{
-		tutor:         tutor.NewService(provider),
-		guard:         newBudgetGuard(10, 40, envInt("GLOBAL_DAILY_LIMIT", 900)),
-		allowedOrigin: envString("ALLOWED_ORIGIN", "http://localhost:5173"),
-		aiConfigured:  provider != nil,
+		tutor:            tutor.NewService(provider),
+		guard:            newBudgetGuard(10, 40, envInt("GLOBAL_DAILY_LIMIT", 900)),
+		missionQuestions: newMissionQuestionGuard(6),
+		allowedOrigin:    envString("ALLOWED_ORIGIN", "http://localhost:5173"),
+		aiConfigured:     provider != nil,
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/health", healthHandler(application.aiConfigured))
@@ -203,6 +215,37 @@ type budgetGuard struct {
 type countWindow struct {
 	Start time.Time
 	Count int
+}
+
+type missionQuestionGuard struct {
+	mu        sync.Mutex
+	limit     int
+	dayStart  time.Time
+	questions map[string]int
+}
+
+func newMissionQuestionGuard(limit int) *missionQuestionGuard {
+	return &missionQuestionGuard{
+		limit:     limit,
+		questions: make(map[string]int),
+	}
+}
+
+func (guard *missionQuestionGuard) Allow(session, challenge string, now time.Time) bool {
+	guard.mu.Lock()
+	defer guard.mu.Unlock()
+
+	dayStart := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	if !guard.dayStart.Equal(dayStart) {
+		guard.dayStart = dayStart
+		guard.questions = make(map[string]int)
+	}
+	key := session + ":" + challenge
+	if guard.questions[key] >= guard.limit {
+		return false
+	}
+	guard.questions[key]++
+	return true
 }
 
 func newBudgetGuard(ipLimit, sessionLimit, globalLimit int) *budgetGuard {

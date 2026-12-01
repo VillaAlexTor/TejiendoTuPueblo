@@ -53,14 +53,16 @@ async function completeFirstThread(page, suffix) {
   const tutorQuestion = mission.getByLabel(
     "Your question for the Thread Guide",
   );
+  await mission.getByText("Questions 0/6", { exact: true }).waitFor();
   await tutorQuestion.fill("What should I inspect first?");
   await mission.getByRole("button", { name: "Send question" }).click();
   await mission
-    .getByText(/^(Groq AI|Offline guide|Saved AI answer)$/)
+    .getByText(/^(Groq AI|Built-in guide|Saved AI answer)$/)
     .waitFor();
   await mission
     .locator(".mission-tutor__thinking")
     .waitFor({ state: "detached" });
+  await mission.getByText("Questions 1/6", { exact: true }).waitFor();
   await page.screenshot({
     path: path.join(outputDir, `thread-tutor-${suffix}.png`),
     fullPage: true,
@@ -69,14 +71,16 @@ async function completeFirstThread(page, suffix) {
   const spanishQuestion = mission.getByLabel(
     "Tu pregunta para la Guía del Hilo",
   );
+  await mission.getByText("Preguntas 1/6", { exact: true }).waitFor();
   await spanishQuestion.fill("¿Qué debería inspeccionar primero?");
   await mission.getByRole("button", { name: "Enviar pregunta" }).click();
   await mission
-    .getByText(/^(IA de Groq|Guía sin conexión|Respuesta de IA guardada)$/)
+    .getByText(/^(IA de Groq|Guía integrada|Respuesta de IA guardada)$/)
     .waitFor();
   await mission
     .locator(".mission-tutor__thinking")
     .waitFor({ state: "detached" });
+  await mission.getByText("Preguntas 2/6", { exact: true }).waitFor();
   await page.screenshot({
     path: path.join(outputDir, `thread-tutor-${suffix}-es.png`),
     fullPage: true,

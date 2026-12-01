@@ -925,11 +925,22 @@
 
 .mission-tutor__heading {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0.65rem;
   align-items: center;
   padding-bottom: 0.7rem;
   border-bottom: 2px solid #4d568e;
+}
+
+.mission-tutor__budget {
+  align-self: start;
+  padding: 0.32rem 0.48rem;
+  border: 2px solid #59639d;
+  border-radius: 999px;
+  color: var(--hilo-inicial-claro);
+  background: #10163b;
+  font: 700 0.75rem/1 var(--font-body);
+  white-space: nowrap;
 }
 
 .mission-tutor__heading h2 {
@@ -1102,6 +1113,12 @@
   opacity: 1;
 }
 
+.mission-tutor textarea:disabled {
+  color: #aeb6e5;
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
 .mission-tutor__composer button {
   display: grid;
   width: 2.55rem;
@@ -1135,6 +1152,16 @@
   color: #aeb6e5 !important;
   font-size: 0.75rem !important;
   line-height: 1.3 !important;
+}
+
+.mission-tutor__limit {
+  margin-top: 0.45rem !important;
+  padding: 0.48rem 0.58rem;
+  border: 2px solid #6f665a;
+  color: #ffe4aa !important;
+  background: #29274f;
+  font-size: 0.75rem !important;
+  line-height: 1.35 !important;
 }
 
 .first-thread-success {
@@ -1560,6 +1587,19 @@
   .first-thread-workspace {
     grid-template-rows: auto minmax(31rem, 62svh) auto;
     padding: 0.65rem;
+  }
+
+  .mission-tutor__heading {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .mission-tutor__budget {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .mission-tutor textarea {
+    font-size: 1rem;
   }
 
   .mission-browser__chrome {

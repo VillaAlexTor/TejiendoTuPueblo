@@ -16,6 +16,21 @@ func (provider fakeProvider) Complete(context.Context, string, string) (Completi
 	return provider.completion, provider.err
 }
 
+func boolPointer(value bool) *bool {
+	return &value
+}
+
+type sequenceProvider struct {
+	completions []Completion
+	calls       int
+}
+
+func (provider *sequenceProvider) Complete(context.Context, string, string) (Completion, error) {
+	completion := provider.completions[provider.calls]
+	provider.calls++
+	return completion, nil
+}
+
 func testRequest() Request {
 	return Request{
 		Lang:     "en",
@@ -30,6 +45,7 @@ func testRequest() Request {
 
 func TestServiceUsesAIAndCachesSafeAnswers(t *testing.T) {
 	provider := fakeProvider{completion: Completion{
+		Relevant:  boolPointer(true),
 		Answer:    "Compare the visible page with the files received by the browser.",
 		FollowUps: []string{"Which file defines structure?"},
 	}}
@@ -53,11 +69,66 @@ func TestServiceFallsBackWhenProviderFails(t *testing.T) {
 }
 
 func TestServiceBlocksEarlySolutionLeak(t *testing.T) {
-	service := NewService(fakeProvider{completion: Completion{Answer: "The answer is CLIENT_SIDE_IS_PUBLIC."}})
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "The answer is CLIENT_SIDE_IS_PUBLIC.",
+	}})
 	response := service.Answer(context.Background(), testRequest())
 
 	if response.Source != "offline" || strings.Contains(response.Answer, "CLIENT_") {
 		t.Fatalf("expected guarded offline answer, got %#v", response)
+	}
+}
+
+func TestServiceRedirectsClearlyOffTopicQuestionWithoutCallingProvider(t *testing.T) {
+	provider := &sequenceProvider{completions: []Completion{{
+		Relevant: boolPointer(true),
+		Answer:   "This should never be used.",
+	}}}
+	service := NewService(provider)
+	request := testRequest()
+	request.Lang = "es"
+	request.Question = "¿Cómo hago un JSON?"
+
+	response := service.Answer(context.Background(), request)
+
+	if provider.calls != 0 {
+		t.Fatalf("expected the deterministic guard to skip the provider, got %d calls", provider.calls)
+	}
+	if response.Source != "offline" || !strings.Contains(response.Answer, "Jajaja") {
+		t.Fatalf("expected a playful built-in redirect, got %#v", response)
+	}
+}
+
+func TestServiceUsesAIClassificationForUnknownOffTopicQuestion(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(false),
+		Answer:   "",
+	}})
+	request := testRequest()
+	request.Question = "Can you help me with something else?"
+
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "offline" || !strings.Contains(response.Answer, "another village") {
+		t.Fatalf("expected an AI-classified playful redirect, got %#v", response)
+	}
+}
+
+func TestServiceRetriesInvalidCompletionOnce(t *testing.T) {
+	provider := &sequenceProvider{completions: []Completion{
+		{},
+		{
+			Relevant: boolPointer(true),
+			Answer:   "Inspect the files that reached the browser.",
+		},
+	}}
+	service := NewService(provider)
+
+	response := service.Answer(context.Background(), testRequest())
+
+	if provider.calls != 2 || response.Source != "ai" {
+		t.Fatalf("expected one retry followed by an AI answer, got %d calls and %#v", provider.calls, response)
 	}
 }
 

@@ -44,6 +44,8 @@ export type FirstThreadContent = Readonly<{
     disclosure: string;
     offlineAnswer: string;
     suggestionsLabel: string;
+    questionBudgetLabel: string;
+    questionLimitReached: string;
     suggestions: readonly string[];
     sources: Readonly<Record<"ai" | "offline" | "cache", string>>;
   }>;

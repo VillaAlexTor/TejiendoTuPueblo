@@ -295,6 +295,8 @@ The workstation's right column is a compact conversation panel identified by a g
 
 Suggested questions use compact horizontal chips above a two-row textarea and square send action. Enter sends, Shift + Enter preserves a line break, and movement keys stop at the textarea so typing never moves the paused game. The send action exposes a clear disabled state until a usable question exists.
 
+When a mission defines a bounded tutor budget, place the localized used/available counter in the guide header with an equivalent accessible label. At the mission-defined limit, remove suggestions, disable both textarea and send action, replace the placeholder, and announce a visible reached-limit message above the disclosure. On compact mobile layouts, raise textarea text to 16px so composition stays readable and avoids browser zoom. The visual system defines these states, not a universal question count.
+
 Every assistant response carries a readable source label for hosted, cached, or offline content. A small diamond stitch reinforces the label; offline uses saffron, but the text remains the authoritative distinction. Changing language remounts the guide so welcome text, suggestions, transcript, and accessible names cannot mix languages.
 
 The thinking state uses three green stitches with a short staggered cadence plus screen-reader status text. Reduced-motion mode keeps the stitches static while retaining the status announcement.
@@ -334,6 +336,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** identify hosted, cached, and offline answers with localized source text plus the stitch marker; use saffron as support, never as the only offline signal.
 - **Do** reset conversational UI state when the interface language changes so one transcript never mixes languages.
 - **Do** keep tutor metadata and disclosures at or above the 12px microtype floor and preserve static thinking feedback under reduced motion.
+- **Do** expose mission-defined tutor budgets with a localized header counter and an explicit announced reached-limit state that leaves the disclosure visible.
 
 ### Don't:
 
@@ -350,3 +353,4 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** let a challenge overlay leave the covered game interactive, leak keyboard focus, or communicate evidence through color alone.
 - **Don't** let transcript growth push the question composer out of reach or make the entire workstation scroll just to send a message.
 - **Don't** let movement shortcuts escape from the tutor textarea or use animated thinking stitches when reduced motion is requested.
+- **Don't** encode one mission's question allowance as a universal Thread Guide limit; budget values belong to mission policy, while the component owns only their presentation and states.
