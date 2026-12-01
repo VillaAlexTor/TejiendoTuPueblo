@@ -12,6 +12,12 @@ colors:
   leaf-green: "#8FAE4B"
   sky-blue: "#8AD3F5"
   focus-gold: "#FFF3A6"
+  grass-base: "#66BD5A"
+  grass-shadow: "#4B9B48"
+  grass-highlight: "#8BD56F"
+  water-base: "#337FC3"
+  water-highlight: "#83D5EE"
+  path-sand: "#E7BD72"
 typography:
   display:
     fontFamily: "Lilita One, Trebuchet MS, sans-serif"
@@ -43,14 +49,16 @@ rounded:
   action: "16px"
   panel: "14px"
   control: "12px"
+  pixel-panel: "8px"
+  pixel-control: "4px"
   pill: "999px"
 components:
   button-primary:
     backgroundColor: "{colors.saffron}"
     textColor: "{colors.indigo-night}"
-    typography: "{typography.action}"
-    rounded: "{rounded.action}"
-    padding: "1rem 1.5rem 1.08rem"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    padding: "0.78rem 1rem 0.84rem"
   button-secondary:
     backgroundColor: "{colors.wool-white}"
     textColor: "{colors.indigo-night}"
@@ -68,6 +76,18 @@ components:
     textColor: "{colors.wool-white}"
     rounded: "{rounded.panel}"
     size: "3.25rem"
+  game-hud:
+    backgroundColor: "{colors.indigo-night}"
+    textColor: "{colors.wool-white}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pixel-panel}"
+    height: "3rem"
+  game-objective:
+    backgroundColor: "{colors.indigo-night}"
+    textColor: "{colors.wool-white}"
+    typography: "{typography.body}"
+    rounded: "{rounded.pixel-panel}"
+    padding: "0.85rem 1rem 0.95rem"
 ---
 
 # Design System: Tejiendo tu Pueblo
@@ -80,6 +100,8 @@ The system places a compact, culturally neutral miniature world inside a wide, b
 
 Friendly casual-game forms keep actions immediate and legible, while semantic HTML, bilingual copy, strong focus treatment, and reduced-motion behavior keep the experience grounded. The rock, house, logo, and controls remain visually compact: open sky is a functional responsive material that protects hierarchy and allows the intact floating-world silhouette to reposition across viewports.
 
+The playable village translates that same identity into an original top-down pixel world. A strict low-resolution grid, indigo outlines, stepped highlights, and hard pixel shadows replace atmospheric softness without changing the brand: the woven network remains the loudest visual system, now crossing paths and landmarks as navigable game state.
+
 **Key Characteristics:**
 
 - Realistic-stylized open sky with soft volumetric depth.
@@ -87,6 +109,8 @@ Friendly casual-game forms keep actions immediate and legible, while semantic HT
 - Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.
 - Deep-indigo interiors that turn woven paths into walkable wayfinding.
 - A soft 3D creator avatar used as an accessible guide, never as decorative chrome.
+- A full-screen 1600px-square pixel village built from 16px and 32px units.
+- Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.
 - Chunky display type paired with highly legible interface type.
 - Responsive, keyboard-operable controls with motion that yields to user preferences.
 
@@ -107,6 +131,9 @@ A restrained sky-and-indigo foundation lets the three woven thread colors carry 
 
 - **Alert Vermilion:** Reserved for danger, snapped connections, and attacks.
 - **Rock Brown and Leaf Green:** Supporting world colors for the floating rock and sparse planted details; neither competes with the thread network.
+- **Grass Base, Shadow, and Highlight:** The low-resolution ground field and its stepped texture variation.
+- **Water Base and Highlight:** The playable map's water tiles and readable shoreline glints.
+- **Path Sand:** The quiet path field beneath buildings, characters, and woven routes.
 
 ### Neutral
 
@@ -120,6 +147,8 @@ A restrained sky-and-indigo foundation lets the three woven thread colors carry 
 **The Thread Leads Rule.** Magenta, turquoise, and saffron belong first to the relationship network and its actions; keep the village architecture and scenery quieter.
 
 **The Color-Plus-Signal Rule.** Never communicate connection health or control state through color alone; pair it with line pattern, glyph, geometry, or readable pressed-state semantics.
+
+**The Stepped-Tone Rule.** Pixel materials use discrete base, highlight, and shadow blocks with Indigo Night outlines; do not introduce smooth illustration gradients inside world textures.
 
 ## Typography
 
@@ -148,11 +177,15 @@ At the narrow breakpoint (780px), the composition becomes a centered single colu
 
 The presentation scene keeps the canvas full bleed but moves indoors. Desktop places the walking avatar and the single woven story panel on opposite sides of a perspective corridor; the panel swaps sides after the midpoint so the avatar never disappears behind it. Mobile stacks the story panel in the upper half and keeps the avatar, woven floor path, and touch controls visible below. The five-knot progress path stays separate from the panel so progress remains legible while the character moves.
 
+The playable scene is a continuous 1600 × 1600 top-down world that extends beyond the camera. The canvas fills the viewport and leads; a compact status rail stays at the top, the objective stays at the lower-left, and movement guidance stays at the lower-right. At 780px and below, the HUD becomes a two-column compact grid, the objective and guidance span the lower width, and decorative keycaps disappear while the localized instruction remains. Camera zoom adapts separately for portrait and landscape while keeping pixel rendering crisp.
+
 **The Intact Silhouette Rule.** The generated floating-home cutout uses containment, never cover cropping; reposition and scale the whole asset instead of cutting through the house, links, lock, or rock.
 
 **The Open-Sky Rule.** Preserve broad negative space around the focal objects. Open sky is responsive structure, not a gap to fill with panels or ornament.
 
 **The Opposite-Sides Rule.** When a guided character and explanatory panel share a scene, keep them on opposite sides at desktop and on separate vertical bands at mobile sizes.
+
+**The World-Leads Rule.** In playable scenes, the map remains the full-screen primary surface. HUD elements hug the edges and never reorganize the world into cards.
 
 ## Elevation & Depth
 
@@ -160,30 +193,36 @@ Depth is soft, downward, and atmospheric. Controls use blurred indigo shadows, t
 
 Indoor scenes use tonal architecture instead of extra decoration: angled walls, ceiling, and floor converge on a real light source while the avatar remains a transparent raster cutout with a broad ground shadow. The corridor's perspective must support movement and hierarchy, not imitate a detailed 3D engine.
 
+The pixel village uses explicit draw order, Indigo Night outlines, blocked highlights, and small cast-shadow rectangles instead of blur. Buildings, foliage, props, characters, and route nodes share this stepped depth language. Pixel HUD surfaces use a three-pixel indigo border and a five-pixel hard lower shadow so interface depth matches the rendered world.
+
 ### Shadow Vocabulary
 
 - **Control lift** (`0 0.55rem 1.5rem rgba(14, 18, 60, 0.24)`): Language and sound controls over the sky.
-- **Action rest** (`0 0.35rem 0 #A75D00, 0 1rem 2rem rgba(14, 18, 60, 0.28)`): Reserved for future decisive in-game actions.
-- **Action hover** (`0 0.45rem 0 #A75D00, 0 1.25rem 2.4rem rgba(14, 18, 60, 0.34)`): A small increase in lift, paired with upward movement.
-- **Panel lift** (`0 1.5rem 3.5rem rgba(14, 18, 60, 0.32)`): The woven-border preview panel over the game canvas.
+- **Action rest** (`0 0.28rem 0 #A75D00, 0 0.8rem 1.6rem rgba(2, 3, 12, 0.36)`): The saffron presentation action at rest; hover adds only a small upward movement.
+- **Story-panel lift** (`0 1.4rem 3.5rem rgba(2, 3, 12, 0.52)`): The woven narration panel inside the deep-indigo presentation corridor.
 - **World shadow** (`drop-shadow(0 2.4rem 2.2rem rgba(25, 39, 105, 0.28))`): Atmospheric separation for the floating cutout.
+- **Pixel HUD depth** (`0 5px 0 rgba(10, 13, 43, 0.72)`): Hard stepped separation for compact in-game controls and status surfaces.
 
 ### Named Rules
 
-**The Soft-Depth Rule.** Use broad ambient shadow or physical button depth, never a hard outline plus a competing shadow on the same surface.
+**The Depth-Follows-Medium Rule.** Use broad ambient shadow for sky and presentation surfaces; use outlined stepped shadows for the pixel world and its HUD. Never mix both depth languages inside one component.
 
 ## Shapes
 
 The form language is rounded but not pill-heavy. Primary actions use friendly 16px corners, compact controls and panels stay in the 12–14px range, and full pills are reserved for the two-option language selector. The floating-world silhouette remains organic and intact; woven paths use thick round caps and overlapping loops rather than sharp vectors.
 
+Inside the playable world, geometry snaps to a 16px/32px low-resolution grid. World textures, characters, buildings, props, nodes, and status glyphs use square pixel clusters and stepped silhouettes with consistent indigo outlines. HUD panels use an 8px radius and compact controls may use 4px corners, retaining a small bridge to the presentation system without softening the pixel material.
+
 **The Reserved-Pill Rule.** Use the full pill only where the control is intrinsically binary or segmented; ordinary buttons and panels retain gently rounded corners.
+
+**The Grid-Integrity Rule.** Author world textures and animation frames on the shared low-resolution grid, render with antialiasing disabled and rounded pixels, and scale whole sprites without smoothing.
 
 ## Components
 
 ### Buttons
 
-- **Shape:** Friendly rectangular actions with gently rounded corners; the primary action uses the action radius and the secondary action uses the control radius.
-- **Primary:** A saffron vertical gradient with deep indigo text, display typography, and a compact physical lower edge; reserved for decisive in-game actions rather than the title screen.
+- **Shape:** Friendly rectangular actions with gently rounded corners; decisive saffron and secondary actions use the compact control radius.
+- **Primary:** A saffron surface with deep indigo text, bold body typography, and a compact physical lower edge; used for the presentation's decisive Next and Enter actions.
 - **Hover / Focus:** Hover lifts slightly and gains saturation; active presses into the lower edge. Keyboard focus is a three-pixel Focus Gold outline with a four-pixel offset.
 - **Secondary:** Wool White with Indigo Night text and body typography; quieter than the primary action but still visibly interactive.
 
@@ -195,9 +234,22 @@ The form language is rounded but not pill-heavy. Primary actions use friendly 16
 
 ### Cards / Containers
 
-- **Preview panel:** A deep indigo surface with the woven repeating-gradient border, panel-radius corners, generous fluid padding, and ambient lift. This is the one prominent panel allowed to carry the woven border; routine panels remain visually plain.
 - **Story panel:** The presentation reuses the one woven-border panel as a narration surface. It pairs one transparent speaking portrait with a large display heading, short body copy, visible stop count, and one saffron next action.
-- **Background:** The title and preview scenes use the full-bleed sky asset over the Sky Blue base with a subtle indigo wash for text contrast.
+- **Background:** The title scene uses the full-bleed sky asset over the Sky Blue base with a subtle indigo wash for text contrast; the playable scene uses its own texture-driven pixel terrain.
+
+### Pixel Game HUD
+
+The top status rail combines a saffron day/time block with four indigo stat cells. Lilita One carries the large day and stat values; Atkinson Hyperlegible carries localized labels at 12px or larger. Numerals use tabular alignment. The back, language, sound, objective, and movement surfaces share the same three-pixel outline, 8px radius, and hard lower shadow so the chrome reads as one compact pixel interface.
+
+### Pixel Village
+
+The game world uses texture-driven grass, path, water, and shoreline tiles rather than flat geometry. Detailed neutral shop, civic, home, and network-hub textures combine contemporary forms with shared indigo outlines and stepped light. Trees, rocks, flowers, fences, and docks form navigable neighborhoods without regional markers. The player and eight villagers each use an idle frame plus two alternating walk frames, producing 27 authored character textures in total.
+
+Keyboard movement supports WASD and arrow keys; click or tap sets a direct world target. The camera follows with gentle positional easing while keeping `pixelArt`, disabled antialiasing, and rounded pixels. Reduced motion stops ambient villager travel and idle cycles while preserving player movement and complete controls.
+
+### Woven Routes and Status
+
+Magenta, turquoise, and saffron routes are drawn as three highlighted strands over an indigo route shadow. Authored crossing textures and draw order make the over/under relationship explicit; knot, crossing, and lock nodes resolve important intersections rather than leaving ambiguous line collisions. A gold diamond marks the player. Villager state uses a turquoise safe diamond with check, a saffron risk triangle with exclamation, or a vermilion compromised X, so status remains readable without color.
 
 ### Guided Walk
 
@@ -213,7 +265,7 @@ Use the generated transparent cutout as a single visual unit: one neutral house,
 
 The generated door is the title screen's primary entry control. A semantic transparent button follows its visible bounds and gains a gold focus/hover glow. On activation, the aligned open-door frame appears while the camera is already advancing; the movement accelerates until the dark interior itself fills the viewport, avoiding a separate stop-and-cut beat. Reduced-motion mode preserves the open-door acknowledgement but replaces the spatial zoom with a short fade.
 
-## Sound
+### Sound
 
 `Runner Corp` supplies a quiet suspenseful electronic bed across the title and game scenes. Keep it at fourteen percent of media volume so it supports the sky rather than announcing itself. The door action layers a short wooden opening cue with a 1.25-second cinematic whoosh; the music ducks during the camera move and recovers after the scene change. The sound control physically pauses all three layers, resets the transient effects, and resumes only the ambient track when reactivated. Because browsers can block audible autoplay, retry the ambient track on the visitor's first click or key press without requiring the door interaction.
 
@@ -228,6 +280,10 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** disable decorative weaving and floating motion when reduced motion is requested.
 - **Do** keep the creator avatar's approved face, hairstyle, clothing, proportions, and transparent silhouette intact.
 - **Do** keep guided explanations short enough to fit beside the character without scrolling.
+- **Do** keep the playable world on the 16px/32px grid with indigo outlines and stepped highlights and shadows.
+- **Do** use authored knot, crossing, and lock nodes wherever woven routes meet or change stacking order.
+- **Do** pair safe, risk, and compromised colors with the diamond, triangle, and X geometries.
+- **Do** preserve keyboard and click/tap movement and keep the responsive HUD clear of the playable center.
 
 ### Don't:
 
@@ -237,4 +293,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** crop through the floating house, woven links, turquoise lock, or rock.
 - **Don't** turn guided story steps into a conventional centered onboarding carousel; movement through the world carries the sequence.
 - **Don't** bake presentation copy or controls into character raster assets.
+- **Don't** copy external pixel sprites, buildings, maps, icons, or character silhouettes; keep world art repo-authored and culturally neutral.
+- **Don't** smooth pixel textures, mix arbitrary resolutions, or replace textured terrain with large flat primitive fields.
+- **Don't** draw intersecting threads as an undifferentiated overlap; crossings must show over/under order or resolve into a node.
 - **Don't** use pills for ordinary actions, stack multiple outlined-and-shadowed surfaces, or let scenery compete with the thread network.

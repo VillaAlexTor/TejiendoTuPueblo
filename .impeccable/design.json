@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T21:15:00-04:00",
+  "generatedAt": "2026-11-30T22:35:08.3259838-04:00",
   "title": "Design System: Tejiendo tu Pueblo",
   "extensions": {
     "colorMeta": {
@@ -153,6 +153,42 @@
           "oklch(84% 0.07 95)",
           "oklch(95% 0.04 95)"
         ]
+      },
+      "grass-base": {
+        "role": "tertiary",
+        "displayName": "Grass Base",
+        "canonical": "#66BD5A",
+        "tonalRamp": ["oklch(15% 0.12 140)", "oklch(25% 0.12 140)", "oklch(36% 0.12 140)", "oklch(48% 0.12 140)", "oklch(60% 0.12 140)", "oklch(72% 0.10 140)", "oklch(84% 0.07 140)", "oklch(95% 0.03 140)"]
+      },
+      "grass-shadow": {
+        "role": "tertiary",
+        "displayName": "Grass Shadow",
+        "canonical": "#4B9B48",
+        "tonalRamp": ["oklch(15% 0.10 140)", "oklch(25% 0.10 140)", "oklch(36% 0.10 140)", "oklch(48% 0.10 140)", "oklch(60% 0.10 140)", "oklch(72% 0.09 140)", "oklch(84% 0.06 140)", "oklch(95% 0.03 140)"]
+      },
+      "grass-highlight": {
+        "role": "tertiary",
+        "displayName": "Grass Highlight",
+        "canonical": "#8BD56F",
+        "tonalRamp": ["oklch(15% 0.11 135)", "oklch(25% 0.11 135)", "oklch(36% 0.11 135)", "oklch(48% 0.11 135)", "oklch(60% 0.11 135)", "oklch(72% 0.10 135)", "oklch(84% 0.07 135)", "oklch(95% 0.03 135)"]
+      },
+      "water-base": {
+        "role": "tertiary",
+        "displayName": "Water Base",
+        "canonical": "#337FC3",
+        "tonalRamp": ["oklch(15% 0.12 250)", "oklch(25% 0.12 250)", "oklch(36% 0.12 250)", "oklch(48% 0.12 250)", "oklch(60% 0.12 250)", "oklch(72% 0.10 250)", "oklch(84% 0.07 250)", "oklch(95% 0.03 250)"]
+      },
+      "water-highlight": {
+        "role": "tertiary",
+        "displayName": "Water Highlight",
+        "canonical": "#83D5EE",
+        "tonalRamp": ["oklch(15% 0.08 220)", "oklch(25% 0.08 220)", "oklch(36% 0.08 220)", "oklch(48% 0.08 220)", "oklch(60% 0.08 220)", "oklch(72% 0.08 220)", "oklch(84% 0.06 220)", "oklch(95% 0.03 220)"]
+      },
+      "path-sand": {
+        "role": "tertiary",
+        "displayName": "Path Sand",
+        "canonical": "#E7BD72",
+        "tonalRamp": ["oklch(15% 0.08 80)", "oklch(25% 0.08 80)", "oklch(36% 0.08 80)", "oklch(48% 0.08 80)", "oklch(60% 0.08 80)", "oklch(72% 0.08 80)", "oklch(84% 0.06 80)", "oklch(95% 0.03 80)"]
       }
     },
     "typographyMeta": {
@@ -185,23 +221,23 @@
       },
       {
         "name": "action-rest",
-        "value": "0 0.35rem 0 #A75D00, 0 1rem 2rem rgba(14, 18, 60, 0.28)",
-        "purpose": "Primary action at rest."
+        "value": "0 0.28rem 0 #A75D00, 0 0.8rem 1.6rem rgba(2, 3, 12, 0.36)",
+        "purpose": "Saffron presentation action at rest; hover adds only a small upward movement."
       },
       {
-        "name": "action-hover",
-        "value": "0 0.45rem 0 #A75D00, 0 1.25rem 2.4rem rgba(14, 18, 60, 0.34)",
-        "purpose": "Primary action hover lift."
-      },
-      {
-        "name": "panel-lift",
-        "value": "0 1.5rem 3.5rem rgba(14, 18, 60, 0.32)",
-        "purpose": "Woven-border panel over the game canvas."
+        "name": "story-panel-lift",
+        "value": "0 1.4rem 3.5rem rgba(2, 3, 12, 0.52)",
+        "purpose": "Woven narration panel inside the deep-indigo presentation corridor."
       },
       {
         "name": "world-shadow",
         "value": "0 2.4rem 2.2rem rgba(25, 39, 105, 0.28)",
         "purpose": "Atmospheric separation for the floating-world cutout."
+      },
+      {
+        "name": "pixel-hud-depth",
+        "value": "0 5px 0 rgba(10, 13, 43, 0.72)",
+        "purpose": "Hard stepped separation for compact in-game controls and status surfaces."
       }
     ],
     "motion": [
@@ -239,6 +275,16 @@
         "name": "guided-walk",
         "value": "760ms cubic-bezier(0.22, 0.75, 0.28, 1)",
         "purpose": "Moves the creator avatar between story stops while two transparent stride frames alternate the visible arm and leg positions."
+      },
+      {
+        "name": "pixel-player-stride",
+        "value": "145ms steps(1, end)",
+        "purpose": "Alternates the two player walk textures while keyboard or pointer movement is active."
+      },
+      {
+        "name": "pixel-villager-stride",
+        "value": "210ms steps(1, end)",
+        "purpose": "Alternates villager walk textures during ambient routes; disabled for reduced motion."
       }
     ],
     "breakpoints": [
@@ -248,12 +294,12 @@
   },
   "components": [
     {
-      "name": "Primary Play Button",
+      "name": "Primary Saffron Action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The decisive title-screen action with saffron physical depth.",
-      "html": "<button class=\"ds-play-button\" type=\"button\"><span>Play</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m9 7 7 5-7 5V7Z\"/></svg></button>",
-      "css": ".ds-play-button { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-width:12.5rem; padding:1rem 1.5rem 1.08rem; border:0; border-radius:16px; color:var(--indigo-noche, #1B1F4B); background:linear-gradient(180deg, #FFC851 0%, var(--azafran, #F4A81D) 55%, #DB8300 100%); box-shadow:0 .35rem 0 #A75D00, 0 1rem 2rem rgba(14,18,60,.28); font:700 2rem/1 var(--font-display, 'Lilita One', 'Trebuchet MS', sans-serif); cursor:pointer; transition:transform 180ms var(--ease-out, ease-out), box-shadow 180ms var(--ease-out, ease-out), filter 180ms ease-out; } .ds-play-button svg { width:1.8rem; fill:currentColor; } .ds-play-button:hover { transform:translateY(-.2rem) scale(1.015); filter:saturate(1.08); box-shadow:0 .45rem 0 #A75D00, 0 1.25rem 2.4rem rgba(14,18,60,.34); } .ds-play-button:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; } .ds-play-button:active { transform:translateY(.22rem); box-shadow:0 .14rem 0 #A75D00, 0 .6rem 1.2rem rgba(14,18,60,.26); }"
+      "description": "The decisive saffron Next or Enter action inside the presentation story panel.",
+      "html": "<button class=\"ds-primary-action\" type=\"button\"><span>Next</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m9 7 7 5-7 5V7Z\"/></svg></button>",
+      "css": ".ds-primary-action { display:inline-flex; align-items:center; gap:.55rem; min-height:2.75rem; padding:.78rem 1rem .84rem; border:0; border-radius:12px; color:var(--indigo-noche, #1B1F4B); background:var(--azafran, #F4A81D); box-shadow:0 .28rem 0 #A75D00, 0 .8rem 1.6rem rgba(2,3,12,.36); font:700 1rem/1 var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); cursor:pointer; transition:transform 180ms var(--ease-out, ease-out); } .ds-primary-action svg { width:1.2rem; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; } .ds-primary-action:hover { transform:translateY(-.12rem); } .ds-primary-action:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; }"
     },
     {
       "name": "Language Selector",
@@ -280,11 +326,26 @@
       "css": ".ds-secondary-action { display:inline-flex; align-items:center; gap:.45rem; padding:.75rem 1rem; border:0; border-radius:12px; color:var(--indigo-noche, #1B1F4B); background:var(--lana, #F6F3FF); font:700 1rem/1 var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); cursor:pointer; transition:transform 180ms ease-out, filter 180ms ease-out; } .ds-secondary-action svg { width:1.25rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; } .ds-secondary-action:hover { transform:translateY(-.12rem); filter:brightness(1.04); } .ds-secondary-action:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; } .ds-secondary-action:active { transform:translateY(.06rem); }"
     },
     {
-      "name": "Woven Preview Panel",
+      "name": "Pixel Game HUD",
       "kind": "card",
-      "description": "The signature deep-indigo panel with one woven perimeter.",
-      "html": "<section class=\"ds-preview-panel\"><h2>The weave is ready</h2><p>The game scene is mounted.</p></section>",
-      "css": ".ds-preview-panel { width:min(90vw, 32rem); padding:2rem; border:.35rem solid transparent; border-radius:var(--radius-panel, 14px); color:var(--lana, #F6F3FF); background:linear-gradient(rgba(27,31,75,.94), rgba(27,31,75,.94)) padding-box, repeating-linear-gradient(90deg, var(--fucsia-hilo, #D6247A) 0 8px, var(--azafran, #F4A81D) 8px 14px, var(--turquesa-nodo, #1FB5A8) 14px 22px, var(--indigo-noche, #1B1F4B) 22px 28px) border-box; box-shadow:0 1.5rem 3.5rem rgba(14,18,60,.32); font-family:var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-preview-panel h2 { margin:0 0 .65rem; font:400 2.4rem/1 var(--font-display, 'Lilita One', 'Trebuchet MS', sans-serif); } .ds-preview-panel p { margin:0; color:rgba(246,243,255,.84); line-height:1.55; } .ds-preview-panel:focus-within { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; }"
+      "refersTo": "game-hud",
+      "description": "A compact edge-hugging status rail with a saffron clock and indigo stat cells.",
+      "html": "<section class=\"ds-game-hud\" aria-label=\"Game status\"><div class=\"ds-game-clock\"><span>Day</span><strong>1</strong><time>06:00</time></div><dl class=\"ds-game-stats\"><div><dt>Attention</dt><dd>5</dd></div><div><dt>Trust</dt><dd>100</dd></div><div><dt>Fabric</dt><dd>100%</dd></div><div><dt>Threads</dt><dd>0/8</dd></div></dl></section>",
+      "css": ".ds-game-hud { display:flex; min-height:3rem; overflow:hidden; border:3px solid var(--indigo-noche, #1B1F4B); border-radius:8px; color:var(--lana, #F6F3FF); background:rgba(27,31,75,.94); box-shadow:0 5px 0 rgba(10,13,43,.72); font-family:var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); font-variant-numeric:tabular-nums; } .ds-game-clock { display:grid; grid-template-columns:auto auto; align-items:center; gap:.12rem .45rem; min-width:8.4rem; padding:.45rem .8rem; color:var(--indigo-noche, #1B1F4B); background:var(--azafran, #F4A81D); } .ds-game-clock span,.ds-game-clock time { font-size:.76rem; font-weight:700; } .ds-game-clock strong { grid-row:span 2; font:400 2rem/1 var(--font-display, 'Lilita One', 'Trebuchet MS', sans-serif); } .ds-game-stats { display:flex; margin:0; } .ds-game-stats div { display:grid; align-content:center; min-width:6.5rem; padding:.42rem .78rem .5rem; border-left:2px solid rgba(246,243,255,.16); } .ds-game-stats dt { color:rgba(246,243,255,.72); font-size:.75rem; font-weight:700; } .ds-game-stats dd { margin:.2rem 0 0; font:400 1.32rem/1 var(--font-display, 'Lilita One', sans-serif); } .ds-game-stats div:nth-child(1) dd { color:var(--azafran, #F4A81D); } .ds-game-stats div:nth-child(2) dd,.ds-game-stats div:nth-child(3) dd { color:#8FF5E9; } .ds-game-stats div:nth-child(4) dd { color:#FF75B8; }"
+    },
+    {
+      "name": "Pixel Status Markers",
+      "kind": "custom",
+      "description": "Shape-coded safe, risk, and compromised markers that remain legible without color.",
+      "html": "<div class=\"ds-status-set\" role=\"img\" aria-label=\"Safe diamond, risk triangle, and compromised X\"><svg viewBox=\"0 0 96 28\" aria-hidden=\"true\"><g transform=\"translate(2 2)\"><path class=\"ds-status-outline\" d=\"M12 0 24 12 12 24 0 12Z\"/><path class=\"ds-status-safe\" d=\"M12 4 20 12 12 20 4 12Z\"/><path class=\"ds-status-mark\" d=\"m7 12 4 4 7-8\"/></g><g transform=\"translate(36 2)\"><path class=\"ds-status-outline\" d=\"M12 0 24 23H0Z\"/><path class=\"ds-status-risk\" d=\"M12 5 20 20H4Z\"/><path class=\"ds-status-dark\" d=\"M10 9h4v7h-4zm0 9h4v3h-4z\"/></g><g transform=\"translate(70 2)\"><path class=\"ds-status-outline\" d=\"M2 0h7l3 5 3-5h7l-6 12 6 10h-7l-3-5-3 5H2l6-10Z\"/><path class=\"ds-status-bad\" d=\"M5 3h3l4 6 4-6h3l-5 9 5 7h-3l-4-5-4 5H5l5-7Z\"/></g></svg></div>",
+      "css": ".ds-status-set { width:18rem; padding:1rem; border:3px solid var(--indigo-noche, #1B1F4B); border-radius:8px; background:var(--lana, #F6F3FF); image-rendering:pixelated; } .ds-status-set svg { display:block; width:100%; shape-rendering:crispEdges; } .ds-status-outline { fill:var(--indigo-noche, #1B1F4B); } .ds-status-safe { fill:var(--turquesa-nodo, #1FB5A8); } .ds-status-risk { fill:var(--azafran, #F4A81D); } .ds-status-bad { fill:var(--bermellon-alerta, #E8452C); } .ds-status-mark { fill:none; stroke:var(--lana, #F6F3FF); stroke-width:3; } .ds-status-dark { fill:var(--indigo-noche, #1B1F4B); }"
+    },
+    {
+      "name": "Braided Route Crossing",
+      "kind": "custom",
+      "description": "Three highlighted route strands with authored over-under order and a central crossing node.",
+      "html": "<div class=\"ds-route-crossing\" role=\"img\" aria-label=\"Three woven routes crossing over and under\"><svg viewBox=\"0 0 240 120\" aria-hidden=\"true\"><path class=\"ds-route-shadow\" d=\"M8 88C70 22 166 106 232 32\"/><path class=\"ds-route ds-route-magenta\" d=\"M8 80C70 14 166 98 232 24\"/><path class=\"ds-route ds-route-turquoise\" d=\"M8 88C70 22 166 106 232 32\"/><path class=\"ds-route ds-route-saffron\" d=\"M8 96C70 30 166 114 232 40\"/><rect class=\"ds-cross-outline\" x=\"104\" y=\"40\" width=\"32\" height=\"40\"/><path class=\"ds-cross-over\" d=\"M120 38v44\"/><rect class=\"ds-cross-core\" x=\"116\" y=\"56\" width=\"8\" height=\"8\"/></svg></div>",
+      "css": ".ds-route-crossing { width:24rem; max-width:100%; padding:1rem; background:var(--grass-base, #66BD5A); image-rendering:pixelated; } .ds-route-crossing svg { display:block; width:100%; overflow:visible; shape-rendering:crispEdges; } .ds-route-shadow { fill:none; stroke:var(--indigo-noche, #1B1F4B); stroke-width:28; } .ds-route { fill:none; stroke-width:7; } .ds-route-magenta { stroke:var(--fucsia-hilo, #D6247A); } .ds-route-turquoise { stroke:var(--turquesa-nodo, #1FB5A8); } .ds-route-saffron { stroke:var(--azafran, #F4A81D); } .ds-cross-outline { fill:var(--indigo-noche, #1B1F4B); } .ds-cross-over { fill:none; stroke:var(--azafran, #F4A81D); stroke-width:7; } .ds-cross-core { fill:var(--lana, #F6F3FF); }"
     },
     {
       "name": "Thread Logo",
@@ -310,13 +371,15 @@
   ],
   "narrative": {
     "northStar": "The Woven Sky Village",
-    "overview": "The system places a compact, culturally neutral miniature world inside a wide, believable sky. Its calm realism gives the interface room to breathe; vivid woven strands supply the unmistakable game identity and make connection, risk, and repair tangible without turning the whole scene into decoration.\n\nFriendly casual-game forms keep actions immediate and legible, while semantic HTML, bilingual copy, strong focus treatment, and reduced-motion behavior keep the experience grounded. The rock, house, logo, and controls remain visually compact: open sky is a functional responsive material that protects hierarchy and allows the intact floating-world silhouette to reposition across viewports.",
+    "overview": "The system places a compact, culturally neutral miniature world inside a wide, believable sky. Its calm realism gives the interface room to breathe; vivid woven strands supply the unmistakable game identity and make connection, risk, and repair tangible without turning the whole scene into decoration.\n\nFriendly casual-game forms keep actions immediate and legible, while semantic HTML, bilingual copy, strong focus treatment, and reduced-motion behavior keep the experience grounded. The rock, house, logo, and controls remain visually compact: open sky is a functional responsive material that protects hierarchy and allows the intact floating-world silhouette to reposition across viewports.\n\nThe playable village translates that same identity into an original top-down pixel world. A strict low-resolution grid, indigo outlines, stepped highlights, and hard pixel shadows replace atmospheric softness without changing the brand: the woven network remains the loudest visual system, now crossing paths and landmarks as navigable game state.",
     "keyCharacteristics": [
       "Realistic-stylized open sky with soft volumetric depth.",
       "One compact neutral house on a small floating rock.",
       "Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.",
       "Deep-indigo interiors that turn woven paths into walkable wayfinding.",
       "A soft 3D creator avatar used as an accessible guide, never as decorative chrome.",
+      "A full-screen 1600px-square pixel village built from 16px and 32px units.",
+      "Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.",
       "Chunky display type paired with highly legible interface type.",
       "Responsive, keyboard-operable controls with motion that yields to user preferences."
     ],
@@ -329,6 +392,11 @@
       {
         "name": "The Color-Plus-Signal Rule",
         "body": "Never communicate connection health or control state through color alone; pair it with line pattern, glyph, geometry, or readable pressed-state semantics.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stepped-Tone Rule",
+        "body": "Pixel materials use discrete base, highlight, and shadow blocks with Indigo Night outlines; do not introduce smooth illustration gradients inside world textures.",
         "section": "colors"
       },
       {
@@ -352,13 +420,23 @@
         "section": "layout"
       },
       {
-        "name": "The Soft-Depth Rule",
-        "body": "Use broad ambient shadow or physical button depth, never a hard outline plus a competing shadow on the same surface.",
+        "name": "The World-Leads Rule",
+        "body": "In playable scenes, the map remains the full-screen primary surface. HUD elements hug the edges and never reorganize the world into cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Depth-Follows-Medium Rule",
+        "body": "Use broad ambient shadow for sky and presentation surfaces; use outlined stepped shadows for the pixel world and its HUD. Never mix both depth languages inside one component.",
         "section": "elevation"
       },
       {
         "name": "The Reserved-Pill Rule",
         "body": "Use the full pill only where the control is intrinsically binary or segmented; ordinary buttons and panels retain gently rounded corners.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Grid-Integrity Rule",
+        "body": "Author world textures and animation frames on the shared low-resolution grid, render with antialiasing disabled and rounded pixels, and scale whole sprites without smoothing.",
         "section": "shapes"
       }
     ],
@@ -369,7 +447,11 @@
       "Do keep every label localized, keyboard reachable, visibly focused, and meaningful without color.",
       "Do disable decorative weaving and floating motion when reduced motion is requested.",
       "Do keep the creator avatar's approved face, hairstyle, clothing, proportions, and transparent silhouette intact.",
-      "Do keep guided explanations short enough to fit beside the character without scrolling."
+      "Do keep guided explanations short enough to fit beside the character without scrolling.",
+      "Do keep the playable world on the 16px/32px grid with indigo outlines and stepped highlights and shadows.",
+      "Do use authored knot, crossing, and lock nodes wherever woven routes meet or change stacking order.",
+      "Do pair safe, risk, and compromised colors with the diamond, triangle, and X geometries.",
+      "Do preserve keyboard and click/tap movement and keep the responsive HUD clear of the playable center."
     ],
     "donts": [
       "Don't introduce rural, national, or other culture-coded markers into the house, world, typography, or ornament.",
@@ -378,6 +460,9 @@
       "Don't crop through the floating house, woven links, turquoise lock, or rock.",
       "Don't turn guided story steps into a conventional centered onboarding carousel; movement through the world carries the sequence.",
       "Don't bake presentation copy or controls into character raster assets.",
+      "Don't copy external pixel sprites, buildings, maps, icons, or character silhouettes; keep world art repo-authored and culturally neutral.",
+      "Don't smooth pixel textures, mix arbitrary resolutions, or replace textured terrain with large flat primitive fields.",
+      "Don't draw intersecting threads as an undifferentiated overlap; crossings must show over/under order or resolve into a node.",
       "Don't use pills for ordinary actions, stack multiple outlined-and-shadowed surfaces, or let scenery compete with the thread network."
     ]
   }

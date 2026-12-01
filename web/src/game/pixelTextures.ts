@@ -1,0 +1,890 @@
+import type Phaser from "phaser";
+
+const PALETTE = {
+  night: 0x1b1f4b,
+  nightLight: 0x343a70,
+  magenta: 0xd6247a,
+  magentaLight: 0xf05a9d,
+  turquoise: 0x1fb5a8,
+  turquoiseLight: 0x73e0d5,
+  saffron: 0xf4a81d,
+  saffronLight: 0xffd15c,
+  vermilion: 0xe8452c,
+  wool: 0xf6f3ff,
+  rock: 0xc98b4e,
+  rockDark: 0x7a4b2d,
+  rockLight: 0xf0bf78,
+  leaf: 0x8fae4b,
+  leafDark: 0x355f39,
+  leafLight: 0xb7d66b,
+  grass: 0x66bd5a,
+  grassDark: 0x4b9b48,
+  grassLight: 0x8bd56f,
+  sky: 0x8ad3f5,
+  water: 0x337fc3,
+  waterLight: 0x83d5ee,
+  sand: 0xe7bd72,
+  plaster: 0xefe3c6,
+  plasterShade: 0xd7c49e,
+  slate: 0x53627b,
+  slateLight: 0x7c8aa0,
+  wood: 0xa76535,
+  woodLight: 0xd18c4d,
+} as const;
+
+export const PIXEL_TEXTURES = {
+  tiles: {
+    grassA: "pixel-tile-grass-a",
+    grassB: "pixel-tile-grass-b",
+    grassC: "pixel-tile-grass-c",
+    path: "pixel-tile-path",
+    water: "pixel-tile-water",
+    shoreline: "pixel-tile-shoreline",
+  },
+  trees: {
+    broadleaf: "pixel-tree-broadleaf",
+    flowering: "pixel-tree-flowering",
+    conifer: "pixel-tree-conifer",
+  },
+  props: {
+    rockSmall: "pixel-prop-rock-small",
+    rockLarge: "pixel-prop-rock-large",
+    flowersMagenta: "pixel-prop-flowers-magenta",
+    flowersSaffron: "pixel-prop-flowers-saffron",
+    fenceHorizontal: "pixel-prop-fence-horizontal",
+    fenceVertical: "pixel-prop-fence-vertical",
+  },
+  buildings: {
+    shop: "pixel-building-shop",
+    civic: "pixel-building-civic",
+    home: "pixel-building-home",
+    networkHub: "pixel-building-network-hub",
+  },
+  characters: {
+    player: {
+      idle: "pixel-character-player-idle",
+      walkA: "pixel-character-player-walk-a",
+      walkB: "pixel-character-player-walk-b",
+    },
+    villagers: [
+      {
+        idle: "pixel-character-villager-1-idle",
+        walkA: "pixel-character-villager-1-walk-a",
+        walkB: "pixel-character-villager-1-walk-b",
+      },
+      {
+        idle: "pixel-character-villager-2-idle",
+        walkA: "pixel-character-villager-2-walk-a",
+        walkB: "pixel-character-villager-2-walk-b",
+      },
+      {
+        idle: "pixel-character-villager-3-idle",
+        walkA: "pixel-character-villager-3-walk-a",
+        walkB: "pixel-character-villager-3-walk-b",
+      },
+      {
+        idle: "pixel-character-villager-4-idle",
+        walkA: "pixel-character-villager-4-walk-a",
+        walkB: "pixel-character-villager-4-walk-b",
+      },
+      {
+        idle: "pixel-character-villager-5-idle",
+        walkA: "pixel-character-villager-5-walk-a",
+        walkB: "pixel-character-villager-5-walk-b",
+      },
+      {
+        idle: "pixel-character-villager-6-idle",
+        walkA: "pixel-character-villager-6-walk-a",
+        walkB: "pixel-character-villager-6-walk-b",
+      },
+      {
+        idle: "pixel-character-villager-7-idle",
+        walkA: "pixel-character-villager-7-walk-a",
+        walkB: "pixel-character-villager-7-walk-b",
+      },
+      {
+        idle: "pixel-character-villager-8-idle",
+        walkA: "pixel-character-villager-8-walk-a",
+        walkB: "pixel-character-villager-8-walk-b",
+      },
+    ],
+  },
+  nodes: {
+    knot: "pixel-node-knot",
+    crossing: "pixel-node-crossing",
+    lock: "pixel-node-lock",
+  },
+  status: {
+    safe: "pixel-status-safe-diamond",
+    risk: "pixel-status-risk-triangle",
+    compromised: "pixel-status-compromised-x",
+  },
+} as const;
+
+type Graphics = Phaser.GameObjects.Graphics;
+
+type CharacterPalette = {
+  shirt: number;
+  shirtLight: number;
+  trousers: number;
+  skin: number;
+  skinShade: number;
+  hair: number;
+};
+
+const CHARACTER_PALETTES: readonly CharacterPalette[] = [
+  {
+    shirt: PALETTE.magenta,
+    shirtLight: PALETTE.magentaLight,
+    trousers: PALETTE.night,
+    skin: 0xc98663,
+    skinShade: 0x9b5d45,
+    hair: 0x34283a,
+  },
+  {
+    shirt: PALETTE.turquoise,
+    shirtLight: PALETTE.turquoiseLight,
+    trousers: 0x315064,
+    skin: 0xe0a77e,
+    skinShade: 0xb67555,
+    hair: 0x593c2d,
+  },
+  {
+    shirt: PALETTE.saffron,
+    shirtLight: PALETTE.saffronLight,
+    trousers: 0x4d4969,
+    skin: 0x9a5f45,
+    skinShade: 0x6f3f32,
+    hair: 0x26263b,
+  },
+  {
+    shirt: 0x657bc4,
+    shirtLight: 0x91a2e4,
+    trousers: PALETTE.night,
+    skin: 0xf0bd93,
+    skinShade: 0xc98465,
+    hair: 0x8a5438,
+  },
+  {
+    shirt: PALETTE.leaf,
+    shirtLight: PALETTE.leafLight,
+    trousers: 0x39566a,
+    skin: 0xb87555,
+    skinShade: 0x87503d,
+    hair: 0x2e2830,
+  },
+  {
+    shirt: PALETTE.vermilion,
+    shirtLight: 0xf17b64,
+    trousers: 0x3e4366,
+    skin: 0xd69770,
+    skinShade: 0xa96850,
+    hair: 0x4f352f,
+  },
+  {
+    shirt: 0x7e62aa,
+    shirtLight: 0xab91cf,
+    trousers: 0x34475a,
+    skin: 0x7b4a3b,
+    skinShade: 0x573328,
+    hair: 0x1f2539,
+  },
+  {
+    shirt: 0x3d83b9,
+    shirtLight: 0x71b0d6,
+    trousers: 0x4d3c55,
+    skin: 0xedb58c,
+    skinShade: 0xc27f61,
+    hair: 0x6b4738,
+  },
+];
+
+function makeTexture(
+  scene: Phaser.Scene,
+  key: string,
+  width: number,
+  height: number,
+  draw: (graphics: Graphics) => void,
+) {
+  if (scene.textures.exists(key)) return;
+  const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
+  graphics.clear();
+  draw(graphics);
+  graphics.generateTexture(key, width, height);
+  graphics.destroy();
+}
+
+function pixelRect(
+  graphics: Graphics,
+  color: number,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  alpha = 1,
+) {
+  graphics.fillStyle(color, alpha);
+  graphics.fillRect(x, y, width, height);
+}
+
+function outlinedRect(
+  graphics: Graphics,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  fill: number,
+  outline = PALETTE.night,
+  thickness = 2,
+) {
+  pixelRect(graphics, outline, x, y, width, height);
+  pixelRect(
+    graphics,
+    fill,
+    x + thickness,
+    y + thickness,
+    width - thickness * 2,
+    height - thickness * 2,
+  );
+}
+
+function drawGrassTile(graphics: Graphics, variant: 0 | 1 | 2) {
+  pixelRect(graphics, PALETTE.grass, 0, 0, 32, 32);
+  const patches = [
+    [2, 3, 8, 5],
+    [19, 4, 10, 6],
+    [10, 17, 11, 7],
+    [25, 24, 7, 6],
+    [0, 26, 8, 6],
+  ] as const;
+  patches.forEach(([x, y, width, height], index) => {
+    const shiftedX = (x + variant * (index + 2) * 3) % 32;
+    pixelRect(
+      graphics,
+      index % 2 === 0 ? PALETTE.grassDark : PALETTE.grassLight,
+      shiftedX,
+      y,
+      Math.min(width, 32 - shiftedX),
+      height,
+      index % 2 === 0 ? 0.28 : 0.38,
+    );
+  });
+  const bladeXs =
+    variant === 0 ? [5, 22] : variant === 1 ? [12, 28] : [3, 16, 26];
+  bladeXs.forEach((x, index) => {
+    pixelRect(graphics, PALETTE.leafDark, x, 11 + index * 8, 2, 5);
+    pixelRect(graphics, PALETTE.leafLight, x + 2, 9 + index * 8, 2, 6);
+  });
+}
+
+function drawPathTile(graphics: Graphics) {
+  pixelRect(graphics, PALETTE.rock, 0, 0, 32, 32);
+  pixelRect(graphics, PALETTE.rockLight, 0, 0, 32, 3);
+  pixelRect(graphics, PALETTE.rockDark, 0, 29, 32, 3, 0.55);
+  const stones = [
+    [3, 6, 8, 5],
+    [16, 3, 11, 6],
+    [8, 16, 12, 7],
+    [23, 15, 7, 5],
+    [1, 25, 10, 4],
+    [16, 25, 12, 4],
+  ] as const;
+  stones.forEach(([x, y, width, height], index) => {
+    pixelRect(
+      graphics,
+      index % 2 === 0 ? PALETTE.rockLight : 0xb77342,
+      x,
+      y,
+      width,
+      height,
+      0.72,
+    );
+    pixelRect(graphics, PALETTE.rockDark, x, y + height - 2, width, 2, 0.38);
+  });
+}
+
+function drawWaterTile(graphics: Graphics) {
+  pixelRect(graphics, PALETTE.water, 0, 0, 32, 32);
+  pixelRect(graphics, 0x286dad, 0, 22, 32, 10, 0.42);
+  pixelRect(graphics, PALETTE.waterLight, 3, 5, 13, 3, 0.82);
+  pixelRect(graphics, PALETTE.waterLight, 11, 8, 12, 2, 0.48);
+  pixelRect(graphics, PALETTE.sky, 20, 17, 10, 3, 0.7);
+  pixelRect(graphics, PALETTE.sky, 1, 25, 9, 2, 0.46);
+}
+
+function drawShorelineTile(graphics: Graphics) {
+  drawWaterTile(graphics);
+  pixelRect(graphics, PALETTE.rockDark, 0, 0, 32, 4);
+  pixelRect(graphics, PALETTE.sand, 0, 0, 32, 12);
+  pixelRect(graphics, PALETTE.rockLight, 0, 8, 32, 6, 0.75);
+  pixelRect(graphics, PALETTE.wool, 2, 14, 10, 2, 0.68);
+  pixelRect(graphics, PALETTE.wool, 18, 14, 12, 2, 0.58);
+  pixelRect(graphics, 0xa96a3b, 5, 4, 3, 2, 0.6);
+  pixelRect(graphics, 0xa96a3b, 23, 7, 4, 2, 0.6);
+}
+
+function drawTree(
+  graphics: Graphics,
+  kind: "broadleaf" | "flowering" | "conifer",
+) {
+  const width = kind === "conifer" ? 64 : 80;
+  const center = width / 2;
+  pixelRect(graphics, PALETTE.night, center - 15, 84, 38, 8, 0.28);
+  outlinedRect(
+    graphics,
+    center - 7,
+    50,
+    14,
+    36,
+    PALETTE.wood,
+    PALETTE.night,
+    3,
+  );
+  pixelRect(graphics, PALETTE.woodLight, center - 3, 55, 4, 25);
+
+  if (kind === "conifer") {
+    graphics.fillStyle(PALETTE.night, 1);
+    graphics.fillTriangle(center, 4, 4, 74, width - 4, 74);
+    graphics.fillTriangle(center, 16, 8, 86, width - 8, 86);
+    graphics.fillStyle(PALETTE.leafDark, 1);
+    graphics.fillTriangle(center, 8, 8, 70, width - 8, 70);
+    graphics.fillStyle(0x4c8a45, 1);
+    graphics.fillTriangle(center, 20, 13, 81, width - 13, 81);
+    pixelRect(graphics, PALETTE.leafLight, center - 8, 20, 8, 8);
+    pixelRect(graphics, 0x6fab58, 17, 49, 11, 7);
+    pixelRect(graphics, PALETTE.night, 8, 70, 48, 4, 0.7);
+    return;
+  }
+
+  const canopyBlocks = [
+    [18, 10, 44, 14],
+    [9, 22, 62, 18],
+    [4, 38, 72, 24],
+    [10, 58, 60, 18],
+  ] as const;
+  canopyBlocks.forEach(([x, y, blockWidth, blockHeight]) =>
+    outlinedRect(
+      graphics,
+      x,
+      y,
+      blockWidth,
+      blockHeight,
+      y < 30 ? PALETTE.leafLight : PALETTE.leafDark,
+      PALETTE.night,
+      3,
+    ),
+  );
+  pixelRect(graphics, 0x5ca34d, 18, 27, 24, 15);
+  pixelRect(graphics, 0x70b95a, 38, 42, 27, 14);
+  pixelRect(graphics, PALETTE.leafLight, 24, 14, 17, 9);
+  pixelRect(graphics, 0x2f5736, 12, 57, 22, 10);
+  pixelRect(graphics, 0x2f5736, 48, 61, 14, 9);
+  if (kind === "flowering") {
+    [
+      [18, 29],
+      [47, 24],
+      [33, 46],
+      [58, 52],
+      [22, 61],
+    ].forEach(([x, y], index) => {
+      pixelRect(
+        graphics,
+        index % 2 === 0 ? PALETTE.magentaLight : PALETTE.wool,
+        x,
+        y,
+        5,
+        5,
+      );
+      pixelRect(graphics, PALETTE.saffron, x + 2, y + 2, 2, 2);
+    });
+  }
+}
+
+function drawRock(graphics: Graphics, large: boolean) {
+  const width = large ? 48 : 32;
+  const points = large
+    ? [
+        [4, 13],
+        [12, 4],
+        [36, 3],
+        [45, 12],
+        [42, 27],
+        [9, 29],
+      ]
+    : [
+        [3, 10],
+        [10, 3],
+        [25, 4],
+        [30, 11],
+        [27, 21],
+        [7, 22],
+      ];
+  graphics.fillStyle(PALETTE.night, 1);
+  graphics.fillPoints(points, true);
+  graphics.fillStyle(PALETTE.slate, 1);
+  graphics.fillPoints(
+    points.map(([x, y]) => [x + (x < width / 2 ? 2 : -2), y + 2]),
+    true,
+  );
+  pixelRect(
+    graphics,
+    PALETTE.slateLight,
+    large ? 13 : 9,
+    7,
+    large ? 20 : 12,
+    5,
+  );
+  pixelRect(
+    graphics,
+    0x3f4c63,
+    large ? 27 : 18,
+    large ? 16 : 13,
+    large ? 11 : 7,
+    5,
+  );
+  pixelRect(graphics, PALETTE.wool, large ? 15 : 10, 8, large ? 9 : 6, 2, 0.42);
+}
+
+function drawFlowers(graphics: Graphics, color: number) {
+  pixelRect(graphics, PALETTE.leafDark, 10, 9, 3, 15);
+  pixelRect(graphics, PALETTE.leaf, 5, 14, 6, 3);
+  pixelRect(graphics, PALETTE.leaf, 13, 17, 6, 3);
+  [
+    [5, 7],
+    [10, 4],
+    [15, 8],
+  ].forEach(([x, y]) => {
+    pixelRect(graphics, PALETTE.night, x - 1, y - 1, 8, 8);
+    pixelRect(graphics, color, x, y, 6, 6);
+    pixelRect(graphics, PALETTE.saffronLight, x + 2, y + 2, 2, 2);
+  });
+}
+
+function drawFence(graphics: Graphics, vertical: boolean) {
+  if (vertical) {
+    pixelRect(graphics, PALETTE.night, 10, 0, 12, 64);
+    pixelRect(graphics, PALETTE.wood, 13, 0, 6, 64);
+    [6, 31, 54].forEach((y) => {
+      pixelRect(graphics, PALETTE.night, 3, y, 26, 9);
+      pixelRect(graphics, PALETTE.woodLight, 5, y + 2, 22, 4);
+    });
+    return;
+  }
+  pixelRect(graphics, PALETTE.night, 0, 10, 64, 12);
+  pixelRect(graphics, PALETTE.wood, 0, 13, 64, 6);
+  [6, 31, 54].forEach((x) => {
+    pixelRect(graphics, PALETTE.night, x, 3, 9, 26);
+    pixelRect(graphics, PALETTE.woodLight, x + 2, 5, 4, 22);
+  });
+}
+
+function drawShingles(
+  graphics: Graphics,
+  x: number,
+  y: number,
+  width: number,
+  rows: number,
+  color: number,
+  light: number,
+) {
+  pixelRect(graphics, PALETTE.night, x - 3, y - 3, width + 6, rows * 9 + 7);
+  for (let row = 0; row < rows; row += 1) {
+    const rowY = y + row * 9;
+    pixelRect(graphics, row % 2 === 0 ? color : light, x, rowY, width, 8);
+    const offset = row % 2 === 0 ? 0 : 8;
+    for (let shingleX = x + offset; shingleX < x + width; shingleX += 16) {
+      pixelRect(graphics, PALETTE.night, shingleX, rowY + 6, 12, 2, 0.48);
+      pixelRect(graphics, PALETTE.wool, shingleX + 2, rowY + 1, 6, 2, 0.2);
+    }
+  }
+}
+
+function drawWindow(
+  graphics: Graphics,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+) {
+  outlinedRect(graphics, x, y, width, height, PALETTE.sky, PALETTE.night, 3);
+  pixelRect(graphics, PALETTE.turquoiseLight, x + 4, y + 4, width - 8, 4, 0.72);
+  pixelRect(
+    graphics,
+    PALETTE.night,
+    x + Math.floor(width / 2) - 1,
+    y + 3,
+    3,
+    height - 6,
+  );
+  pixelRect(
+    graphics,
+    PALETTE.night,
+    x + 3,
+    y + Math.floor(height / 2),
+    width - 6,
+    3,
+  );
+  pixelRect(graphics, PALETTE.wool, x + 5, y + 5, 4, 6, 0.75);
+}
+
+function drawDoor(
+  graphics: Graphics,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  accent: number,
+) {
+  outlinedRect(graphics, x, y, width, height, PALETTE.wood, PALETTE.night, 3);
+  pixelRect(graphics, PALETTE.woodLight, x + 5, y + 5, 4, height - 9);
+  pixelRect(graphics, accent, x + width - 9, y + Math.floor(height / 2), 4, 4);
+  pixelRect(graphics, PALETTE.night, x - 3, y + height, width + 6, 4, 0.58);
+}
+
+function drawBuildingBase(
+  graphics: Graphics,
+  width: number,
+  height: number,
+  wall: number,
+) {
+  pixelRect(graphics, PALETTE.night, 14, height - 14, width - 18, 10, 0.32);
+  outlinedRect(
+    graphics,
+    12,
+    38,
+    width - 24,
+    height - 54,
+    wall,
+    PALETTE.night,
+    4,
+  );
+  pixelRect(
+    graphics,
+    PALETTE.plasterShade,
+    16,
+    height - 27,
+    width - 32,
+    9,
+    0.62,
+  );
+  for (let x = 22; x < width - 20; x += 24) {
+    pixelRect(graphics, PALETTE.wool, x, 50, 8, 3, 0.34);
+  }
+}
+
+function drawShop(graphics: Graphics) {
+  const width = 160;
+  const height = 144;
+  drawBuildingBase(graphics, width, height, PALETTE.plaster);
+  drawShingles(graphics, 8, 17, 144, 3, PALETTE.magenta, PALETTE.magentaLight);
+  outlinedRect(graphics, 54, 45, 52, 17, PALETTE.saffron, PALETTE.night, 3);
+  pixelRect(graphics, PALETTE.turquoise, 70, 50, 20, 7);
+  pixelRect(graphics, PALETTE.turquoiseLight, 75, 48, 10, 3);
+  pixelRect(graphics, PALETTE.night, 12, 70, 136, 8);
+  [
+    PALETTE.magenta,
+    PALETTE.wool,
+    PALETTE.turquoise,
+    PALETTE.wool,
+    PALETTE.saffron,
+    PALETTE.wool,
+  ].forEach((color, index) =>
+    pixelRect(graphics, color, 16 + index * 22, 74, 22, 16),
+  );
+  for (let x = 16; x < 148; x += 22) {
+    graphics.fillStyle(PALETTE.night, 1);
+    graphics.fillTriangle(x, 90, x + 11, 98, x + 22, 90);
+  }
+  drawWindow(graphics, 24, 96, 42, 25);
+  drawWindow(graphics, 94, 96, 42, 25);
+  drawDoor(graphics, 68, 95, 24, 40, PALETTE.saffron);
+}
+
+function drawCivic(graphics: Graphics) {
+  const width = 176;
+  const height = 160;
+  drawBuildingBase(graphics, width, height, PALETTE.plaster);
+  drawShingles(graphics, 12, 22, 152, 3, PALETTE.slate, PALETTE.slateLight);
+  graphics.fillStyle(PALETTE.night, 1);
+  graphics.fillTriangle(55, 43, 88, 5, 121, 43);
+  graphics.fillStyle(PALETTE.turquoise, 1);
+  graphics.fillTriangle(61, 40, 88, 11, 115, 40);
+  outlinedRect(graphics, 78, 21, 20, 16, PALETTE.wool, PALETTE.night, 3);
+  pixelRect(graphics, PALETTE.saffron, 86, 25, 4, 8);
+  pixelRect(graphics, PALETTE.saffron, 86, 29, 7, 3);
+  drawWindow(graphics, 24, 72, 32, 28);
+  drawWindow(graphics, 120, 72, 32, 28);
+  drawWindow(graphics, 67, 62, 42, 25);
+  drawDoor(graphics, 70, 105, 36, 46, PALETTE.turquoise);
+  pixelRect(graphics, PALETTE.night, 15, 134, 45, 5);
+  pixelRect(graphics, PALETTE.night, 116, 134, 45, 5);
+  [24, 45, 120, 141].forEach((x) => {
+    pixelRect(graphics, PALETTE.night, x, 103, 8, 33);
+    pixelRect(graphics, PALETTE.wool, x + 2, 105, 4, 28);
+  });
+}
+
+function drawHome(graphics: Graphics) {
+  const width = 144;
+  const height = 136;
+  drawBuildingBase(graphics, width, height, PALETTE.plaster);
+  graphics.fillStyle(PALETTE.night, 1);
+  graphics.fillTriangle(5, 47, 72, 5, 139, 47);
+  graphics.fillStyle(PALETTE.saffron, 1);
+  graphics.fillTriangle(12, 43, 72, 11, 132, 43);
+  for (let y = 22; y < 43; y += 7) {
+    pixelRect(
+      graphics,
+      PALETTE.saffronLight,
+      28 + (y % 2) * 4,
+      y,
+      88 - y,
+      3,
+      0.52,
+    );
+  }
+  drawWindow(graphics, 21, 68, 34, 27);
+  drawWindow(graphics, 89, 68, 34, 27);
+  drawDoor(graphics, 58, 88, 28, 40, PALETTE.magenta);
+  outlinedRect(graphics, 16, 103, 39, 13, PALETTE.wood, PALETTE.night, 2);
+  outlinedRect(graphics, 89, 103, 39, 13, PALETTE.wood, PALETTE.night, 2);
+  [23, 32, 42, 96, 106, 116].forEach((x, index) => {
+    pixelRect(
+      graphics,
+      index % 2 === 0 ? PALETTE.magentaLight : PALETTE.turquoiseLight,
+      x,
+      100,
+      5,
+      6,
+    );
+  });
+}
+
+function drawNetworkHub(graphics: Graphics) {
+  const width = 168;
+  const height = 152;
+  drawBuildingBase(graphics, width, height, 0xd8e3e7);
+  drawShingles(graphics, 8, 20, 152, 3, PALETTE.nightLight, PALETTE.slate);
+  pixelRect(graphics, PALETTE.night, 128, 4, 8, 24);
+  pixelRect(graphics, PALETTE.turquoise, 130, 2, 4, 14);
+  pixelRect(graphics, PALETTE.saffron, 124, 2, 16, 4);
+  outlinedRect(graphics, 52, 49, 64, 25, PALETTE.night, PALETTE.night, 3);
+  [
+    [64, 61, PALETTE.magenta],
+    [84, 56, PALETTE.turquoise],
+    [104, 61, PALETTE.saffron],
+  ].forEach(([x, y, color]) => {
+    pixelRect(graphics, Number(color), Number(x) - 4, Number(y) - 4, 8, 8);
+  });
+  pixelRect(graphics, PALETTE.wool, 67, 60, 14, 3);
+  pixelRect(graphics, PALETTE.wool, 91, 60, 10, 3);
+  drawWindow(graphics, 22, 86, 38, 27);
+  drawWindow(graphics, 108, 86, 38, 27);
+  drawDoor(graphics, 67, 88, 34, 55, PALETTE.turquoise);
+  pixelRect(graphics, PALETTE.turquoiseLight, 74, 97, 20, 13);
+  pixelRect(graphics, PALETTE.night, 80, 101, 8, 5);
+  pixelRect(graphics, PALETTE.saffron, 24, 122, 34, 8);
+  pixelRect(graphics, PALETTE.magenta, 110, 122, 34, 8);
+}
+
+function drawCharacter(
+  graphics: Graphics,
+  palette: CharacterPalette,
+  frame: "idle" | "walkA" | "walkB",
+  player: boolean,
+) {
+  const bob = frame === "idle" ? 0 : 1;
+  const leftLegX = frame === "walkA" ? 8 : frame === "walkB" ? 13 : 9;
+  const rightLegX = frame === "walkA" ? 18 : frame === "walkB" ? 13 : 17;
+  pixelRect(graphics, PALETTE.night, 7, 43, 19, 4, 0.28);
+  pixelRect(graphics, PALETTE.night, leftLegX, 34 + bob, 6, 11);
+  pixelRect(graphics, palette.trousers, leftLegX + 2, 34 + bob, 4, 8);
+  pixelRect(graphics, PALETTE.night, rightLegX, 34 + bob, 6, 11);
+  pixelRect(graphics, palette.trousers, rightLegX, 34 + bob, 4, 8);
+  pixelRect(graphics, PALETTE.night, leftLegX - 1, 43, 7, 3);
+  pixelRect(graphics, PALETTE.night, rightLegX, 43, 7, 3);
+
+  const armShift = frame === "walkA" ? 2 : frame === "walkB" ? -2 : 0;
+  pixelRect(graphics, PALETTE.night, 4, 22 + bob + armShift, 5, 14);
+  pixelRect(graphics, palette.skin, 6, 24 + bob + armShift, 3, 10);
+  pixelRect(graphics, PALETTE.night, 23, 22 + bob - armShift, 5, 14);
+  pixelRect(graphics, palette.skin, 23, 24 + bob - armShift, 3, 10);
+  outlinedRect(graphics, 7, 19 + bob, 18, 18, palette.shirt, PALETTE.night, 2);
+  pixelRect(graphics, palette.shirtLight, 10, 22 + bob, 4, 11);
+  if (player) {
+    pixelRect(graphics, PALETTE.wool, 15, 21 + bob, 3, 13);
+    pixelRect(graphics, PALETTE.saffron, 13, 25 + bob, 7, 3);
+  }
+
+  pixelRect(graphics, PALETTE.night, 10, 4 + bob, 14, 17);
+  pixelRect(graphics, palette.skin, 12, 7 + bob, 10, 12);
+  pixelRect(graphics, palette.skinShade, 12, 16 + bob, 10, 3);
+  pixelRect(graphics, palette.hair, 10, 4 + bob, 14, 6);
+  pixelRect(graphics, palette.hair, 10, 8 + bob, 3, 7);
+  pixelRect(graphics, PALETTE.night, 14, 12 + bob, 2, 2);
+  pixelRect(graphics, PALETTE.night, 19, 12 + bob, 2, 2);
+  pixelRect(graphics, palette.skinShade, 16, 16 + bob, 3, 2);
+}
+
+function drawKnot(graphics: Graphics) {
+  pixelRect(graphics, PALETTE.night, 4, 9, 24, 14);
+  pixelRect(graphics, PALETTE.magenta, 2, 11, 17, 6);
+  pixelRect(graphics, PALETTE.turquoise, 13, 5, 6, 22);
+  pixelRect(graphics, PALETTE.saffron, 13, 15, 17, 6);
+  pixelRect(graphics, PALETTE.magentaLight, 4, 12, 10, 2);
+  pixelRect(graphics, PALETTE.turquoiseLight, 15, 7, 2, 8);
+  pixelRect(graphics, PALETTE.saffronLight, 19, 16, 9, 2);
+  outlinedRect(graphics, 12, 12, 8, 8, PALETTE.wool, PALETTE.night, 2);
+}
+
+function drawCrossing(graphics: Graphics) {
+  pixelRect(graphics, PALETTE.night, 4, 14, 32, 12);
+  pixelRect(graphics, PALETTE.turquoise, 2, 17, 36, 6);
+  pixelRect(graphics, PALETTE.night, 14, 4, 12, 32);
+  pixelRect(graphics, PALETTE.saffron, 17, 2, 6, 36);
+  pixelRect(graphics, PALETTE.magenta, 8, 14, 24, 4);
+  pixelRect(graphics, PALETTE.wool, 18, 17, 4, 4);
+}
+
+function drawLockNode(graphics: Graphics) {
+  outlinedRect(graphics, 8, 15, 24, 21, PALETTE.turquoise, PALETTE.night, 3);
+  pixelRect(graphics, PALETTE.turquoiseLight, 13, 19, 14, 4);
+  pixelRect(graphics, PALETTE.night, 12, 5, 16, 13);
+  pixelRect(graphics, PALETTE.wool, 15, 8, 10, 10);
+  pixelRect(graphics, PALETTE.turquoise, 18, 10, 4, 8);
+  pixelRect(graphics, PALETTE.night, 18, 25, 5, 7);
+}
+
+function drawSafeStatus(graphics: Graphics) {
+  graphics.fillStyle(PALETTE.night, 1);
+  graphics.fillTriangle(12, 0, 24, 12, 12, 24);
+  graphics.fillTriangle(12, 0, 0, 12, 12, 24);
+  graphics.fillStyle(PALETTE.turquoise, 1);
+  graphics.fillTriangle(12, 4, 20, 12, 12, 20);
+  graphics.fillTriangle(12, 4, 4, 12, 12, 20);
+  pixelRect(graphics, PALETTE.wool, 7, 11, 5, 3);
+  pixelRect(graphics, PALETTE.wool, 10, 13, 3, 4);
+  pixelRect(graphics, PALETTE.wool, 12, 9, 7, 3);
+}
+
+function drawRiskStatus(graphics: Graphics) {
+  graphics.fillStyle(PALETTE.night, 1);
+  graphics.fillTriangle(12, 0, 24, 23, 0, 23);
+  graphics.fillStyle(PALETTE.saffron, 1);
+  graphics.fillTriangle(12, 5, 20, 20, 4, 20);
+  pixelRect(graphics, PALETTE.night, 10, 9, 4, 7);
+  pixelRect(graphics, PALETTE.night, 10, 18, 4, 3);
+}
+
+function drawCompromisedStatus(graphics: Graphics) {
+  pixelRect(graphics, PALETTE.night, 2, 0, 7, 7);
+  pixelRect(graphics, PALETTE.night, 7, 5, 7, 7);
+  pixelRect(graphics, PALETTE.night, 12, 10, 7, 7);
+  pixelRect(graphics, PALETTE.night, 17, 15, 7, 7);
+  pixelRect(graphics, PALETTE.night, 17, 0, 7, 7);
+  pixelRect(graphics, PALETTE.night, 12, 5, 7, 7);
+  pixelRect(graphics, PALETTE.night, 7, 10, 7, 7);
+  pixelRect(graphics, PALETTE.night, 2, 15, 7, 7);
+  pixelRect(graphics, PALETTE.vermilion, 4, 2, 4, 4);
+  pixelRect(graphics, PALETTE.vermilion, 9, 7, 4, 4);
+  pixelRect(graphics, PALETTE.vermilion, 14, 12, 4, 4);
+  pixelRect(graphics, PALETTE.vermilion, 19, 17, 4, 4);
+  pixelRect(graphics, PALETTE.vermilion, 19, 2, 4, 4);
+  pixelRect(graphics, PALETTE.vermilion, 14, 7, 4, 4);
+  pixelRect(graphics, PALETTE.vermilion, 9, 12, 4, 4);
+  pixelRect(graphics, PALETTE.vermilion, 4, 17, 4, 4);
+}
+
+export function createPixelTextures(scene: Phaser.Scene): void {
+  makeTexture(scene, PIXEL_TEXTURES.tiles.grassA, 32, 32, (graphics) =>
+    drawGrassTile(graphics, 0),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.tiles.grassB, 32, 32, (graphics) =>
+    drawGrassTile(graphics, 1),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.tiles.grassC, 32, 32, (graphics) =>
+    drawGrassTile(graphics, 2),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.tiles.path, 32, 32, drawPathTile);
+  makeTexture(scene, PIXEL_TEXTURES.tiles.water, 32, 32, drawWaterTile);
+  makeTexture(scene, PIXEL_TEXTURES.tiles.shoreline, 32, 32, drawShorelineTile);
+
+  makeTexture(scene, PIXEL_TEXTURES.trees.broadleaf, 80, 96, (graphics) =>
+    drawTree(graphics, "broadleaf"),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.trees.flowering, 80, 96, (graphics) =>
+    drawTree(graphics, "flowering"),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.trees.conifer, 64, 96, (graphics) =>
+    drawTree(graphics, "conifer"),
+  );
+
+  makeTexture(scene, PIXEL_TEXTURES.props.rockSmall, 32, 24, (graphics) =>
+    drawRock(graphics, false),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.props.rockLarge, 48, 32, (graphics) =>
+    drawRock(graphics, true),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.props.flowersMagenta, 24, 24, (graphics) =>
+    drawFlowers(graphics, PALETTE.magentaLight),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.props.flowersSaffron, 24, 24, (graphics) =>
+    drawFlowers(graphics, PALETTE.saffronLight),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.props.fenceHorizontal, 64, 32, (graphics) =>
+    drawFence(graphics, false),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.props.fenceVertical, 32, 64, (graphics) =>
+    drawFence(graphics, true),
+  );
+
+  makeTexture(scene, PIXEL_TEXTURES.buildings.shop, 160, 144, drawShop);
+  makeTexture(scene, PIXEL_TEXTURES.buildings.civic, 176, 160, drawCivic);
+  makeTexture(scene, PIXEL_TEXTURES.buildings.home, 144, 136, drawHome);
+  makeTexture(
+    scene,
+    PIXEL_TEXTURES.buildings.networkHub,
+    168,
+    152,
+    drawNetworkHub,
+  );
+
+  const playerPalette: CharacterPalette = {
+    shirt: PALETTE.magenta,
+    shirtLight: PALETTE.magentaLight,
+    trousers: PALETTE.night,
+    skin: 0xd99b78,
+    skinShade: 0xaa694f,
+    hair: PALETTE.night,
+  };
+  const frames = ["idle", "walkA", "walkB"] as const;
+  frames.forEach((frame) => {
+    makeTexture(
+      scene,
+      PIXEL_TEXTURES.characters.player[frame],
+      32,
+      48,
+      (graphics) => drawCharacter(graphics, playerPalette, frame, true),
+    );
+  });
+  PIXEL_TEXTURES.characters.villagers.forEach((keys, index) => {
+    frames.forEach((frame) => {
+      makeTexture(scene, keys[frame], 32, 48, (graphics) =>
+        drawCharacter(graphics, CHARACTER_PALETTES[index], frame, false),
+      );
+    });
+  });
+
+  makeTexture(scene, PIXEL_TEXTURES.nodes.knot, 32, 32, drawKnot);
+  makeTexture(scene, PIXEL_TEXTURES.nodes.crossing, 40, 40, drawCrossing);
+  makeTexture(scene, PIXEL_TEXTURES.nodes.lock, 40, 40, drawLockNode);
+  makeTexture(scene, PIXEL_TEXTURES.status.safe, 24, 24, drawSafeStatus);
+  makeTexture(scene, PIXEL_TEXTURES.status.risk, 24, 24, drawRiskStatus);
+  makeTexture(
+    scene,
+    PIXEL_TEXTURES.status.compromised,
+    24,
+    24,
+    drawCompromisedStatus,
+  );
+}

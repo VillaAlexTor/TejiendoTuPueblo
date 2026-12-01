@@ -250,22 +250,61 @@ function GamePreview() {
   const returnHome = useAppStore((state) => state.returnHome);
 
   return (
-    <section className="game-preview" aria-labelledby="preview-title">
-      <img className="sky-layer" src={BRAND_ASSETS.sky} alt="" />
-      <div className="sky-wash" aria-hidden="true" />
-      <HeaderControls />
+    <section className="game-preview" aria-labelledby="game-title">
+      <h1 className="sr-only" id="game-title">
+        {t(language, "game.title")}
+      </h1>
       <GameCanvas />
-      <div className="preview-panel">
-        <p className="preview-status">{t(language, "preview.status")}</p>
-        <h2 id="preview-title">{t(language, "preview.title")}</h2>
-        <p>{t(language, "preview.body")}</p>
-        <button className="secondary-action" type="button" onClick={returnHome}>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="m15 6-6 6 6 6" />
-          </svg>
-          {t(language, "preview.back")}
-        </button>
+      <button className="game-back" type="button" onClick={returnHome}>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m15 6-6 6 6 6" />
+        </svg>
+        <span>{t(language, "game.back")}</span>
+      </button>
+      <HeaderControls />
+      <div className="game-hud" aria-label={t(language, "game.status")}>
+        <div className="game-clock">
+          <span>{t(language, "game.day")}</span>
+          <strong>1</strong>
+          <time dateTime="06:00">06:00</time>
+        </div>
+        <dl className="game-stats">
+          <div className="game-stat game-stat--attention">
+            <dt>{t(language, "game.attention")}</dt>
+            <dd>5</dd>
+          </div>
+          <div className="game-stat game-stat--trust">
+            <dt>{t(language, "game.trust")}</dt>
+            <dd>100</dd>
+          </div>
+          <div className="game-stat game-stat--fabric">
+            <dt>{t(language, "game.fabric")}</dt>
+            <dd>100%</dd>
+          </div>
+          <div className="game-stat game-stat--threads">
+            <dt>{t(language, "game.threads")}</dt>
+            <dd>0/8</dd>
+          </div>
+        </dl>
       </div>
+      <aside className="game-objective" aria-labelledby="game-objective-title">
+        <span className="game-objective__knot" aria-hidden="true" />
+        <div>
+          <h2 id="game-objective-title">
+            {t(language, "game.objective.title")}
+          </h2>
+          <p>{t(language, "game.objective.body")}</p>
+        </div>
+      </aside>
+      <p className="game-controls-hint" id="game-controls">
+        <span className="game-controls-hint__keys" aria-hidden="true">
+          <kbd>W</kbd>
+          <kbd>A</kbd>
+          <kbd>S</kbd>
+          <kbd>D</kbd>
+        </span>
+        {t(language, "game.controls")}
+      </p>
     </section>
   );
 }
