@@ -231,13 +231,21 @@ func conversationalResponse(request Request) (Response, bool) {
 		} else {
 			answer = "You are right: I did not answer your question. That topic is outside this mission and I would rather not make something up; here I can help: " + nextStep
 		}
+	case containsAny(lower,
+		"no sabes", "no sabés", "no tienes idea", "no tenés idea",
+		"you do not know", "you don't know", "you know nothing"):
+		if request.Lang == "es" {
+			answer = "No lo sé todo — todavía no me han tejido tantos hilos. Pero este sí podemos desenredarlo juntos: " + nextStep
+		} else {
+			answer = "I do not know everything — they have not woven me that many threads yet. But we can untangle this one together: " + nextStep
+		}
 	case containsAny(lower, "cómo estás", "como estas", "todo bien", "how are you", "how is it going"):
 		if request.Lang == "es" {
 			answer = "Todo bien por aquí, aunque el hilo verde ha tenido mejores días. ¿Lo rescatamos? " + nextStep
 		} else {
 			answer = "All good here, although the green thread has seen better days. Shall we rescue it? " + nextStep
 		}
-	case isShortGreeting(lower):
+	case isCasualGreeting(lower):
 		if request.Lang == "es" {
 			answer = "¡Hola! Soy la Guía del Hilo. Estoy lista para investigar contigo: " + nextStep
 		} else {
@@ -426,11 +434,20 @@ func normalizeQuestion(question string) string {
 	return strings.ToLower(strings.Join(strings.Fields(question), " "))
 }
 
-func isShortGreeting(question string) bool {
+func isCasualGreeting(question string) bool {
 	trimmed := strings.Trim(question, " ¡!¿?.,")
+	words := strings.Fields(trimmed)
+	if len(words) > 3 {
+		return false
+	}
 	for _, greeting := range []string{"hi", "hello", "hey", "hola", "buenas", "buen día", "buen dia"} {
 		if trimmed == greeting {
 			return true
+		}
+		for _, word := range words {
+			if word == greeting {
+				return true
+			}
 		}
 	}
 	return false

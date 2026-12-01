@@ -191,6 +191,31 @@ func TestServiceAcknowledgesComplaintBeforeRedirecting(t *testing.T) {
 	}
 }
 
+func TestServiceRecognizesCasualGreetingInsideShortMessage(t *testing.T) {
+	service := NewService(fakeProvider{err: errors.New("unavailable")})
+	request := testRequest()
+	request.Question = "heee hi"
+
+	response := service.Answer(context.Background(), request)
+
+	if !strings.Contains(response.Answer, "Hi!") || !strings.Contains(response.Answer, "investigate with you") {
+		t.Fatalf("expected a natural greeting before the mission bridge, got %#v", response)
+	}
+}
+
+func TestServiceAnswersKnowledgeTeasePlayfully(t *testing.T) {
+	service := NewService(fakeProvider{err: errors.New("unavailable")})
+	request := testRequest()
+	request.Lang = "es"
+	request.Question = "no sabes"
+
+	response := service.Answer(context.Background(), request)
+
+	if !strings.Contains(response.Answer, "No lo sé todo") || !strings.Contains(response.Answer, "desenredarlo juntos") {
+		t.Fatalf("expected a playful acknowledgement before the mission bridge, got %#v", response)
+	}
+}
+
 func TestServiceUsesOffTopicFallbackWhenProviderFailsForUnrelatedQuestion(t *testing.T) {
 	service := NewService(fakeProvider{err: errors.New("unavailable")})
 	request := testRequest()
