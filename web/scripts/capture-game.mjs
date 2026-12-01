@@ -178,17 +178,40 @@ async function completeFirstThread(page, suffix) {
   }
   await page.getByRole("button", { name: "index.html" }).waitFor();
   await page.getByRole("button", { name: "index.html" }).click();
+  const assertSourceActionFits = async (action, language) => {
+    const bounds = await action.boundingBox();
+    const viewport = page.viewportSize();
+    if (
+      !bounds ||
+      !viewport ||
+      bounds.x < 0 ||
+      bounds.x + bounds.width > viewport.width ||
+      bounds.y < 0 ||
+      bounds.y + bounds.height > viewport.height
+    ) {
+      throw new Error(
+        `Source action escaped the viewport in ${language} at ${suffix}`,
+      );
+    }
+  };
+  await mission.getByRole("button", { name: "ES", exact: true }).click();
+  const spanishCollectAction = page.getByRole("button", {
+    name: "Recoger fragmento",
+  });
+  await spanishCollectAction.waitFor();
+  await assertSourceActionFits(spanishCollectAction, "es");
+  await page.screenshot({
+    path: path.join(outputDir, `thread-index-${suffix}-es.png`),
+    fullPage: true,
+  });
+  await mission.getByRole("button", { name: "EN", exact: true }).click();
   const collectAction = page.getByRole("button", { name: "Collect fragment" });
-  const collectBounds = await collectAction.boundingBox();
-  const viewport = page.viewportSize();
-  if (
-    !collectBounds ||
-    !viewport ||
-    collectBounds.x < 0 ||
-    collectBounds.x + collectBounds.width > viewport.width
-  ) {
-    throw new Error(`Source action escaped the viewport at ${suffix}`);
-  }
+  await collectAction.waitFor();
+  await page.screenshot({
+    path: path.join(outputDir, `thread-index-${suffix}.png`),
+    fullPage: true,
+  });
+  await assertSourceActionFits(collectAction, "en");
   await collectAction.click();
   await page.getByRole("button", { name: "style.css" }).click();
   await page.getByRole("button", { name: "Collect fragment" }).click();

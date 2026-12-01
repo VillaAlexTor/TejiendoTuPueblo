@@ -531,6 +531,16 @@ function SourceViewer({
   const [pathEntry, setPathEntry] = useState("");
   const pathErrorId = "first-thread-path-error";
   const pathErrorRef = useRef<HTMLParagraphElement>(null);
+  const viewerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      viewerRef.current
+        ?.querySelector<HTMLElement>('[data-pending-fragment="true"]')
+        ?.scrollIntoView({ block: "center", inline: "nearest" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [fileId, state.collectedFragments]);
 
   useEffect(() => {
     if (state.pathStatus === "invalid") {
@@ -539,7 +549,7 @@ function SourceViewer({
   }, [state.pathStatus]);
 
   return (
-    <div className="source-viewer">
+    <div ref={viewerRef} className="source-viewer">
       <p>{source.description}</p>
       <ol>
         {source.lines.map((line, index) => {
@@ -549,6 +559,9 @@ function SourceViewer({
           return (
             <li
               key={`${index}-${line.text}`}
+              data-pending-fragment={
+                line.fragmentId && !collected ? "true" : undefined
+              }
               className={[
                 line.fragmentId ? "source-line--clue" : "",
                 line.path ? "source-line--path" : "",

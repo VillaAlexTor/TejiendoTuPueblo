@@ -10,7 +10,7 @@ An accessible, full-screen pixel workstation reached through the distant green h
 
 - Corroborated concept-roll seed key: `5856ef42/thread-1-workstation`. This surface is a precise extension of the user-approved top-down world associated with seed `5856ef42`, rather than a new visual direction.
 - Progression is lesson → three-column workstation → restored-knot success.
-- Desktop uses mission context, a visible simulated page, and a conversational Thread Guide column. Before Inspect, the shared Developer Tools shell renders nothing and reserves no space. Right-click, touch hold, or Shift + F10 opens the authored Inspect menu; choosing Inspect docks the realistic shell across the full viewport bottom at roughly half-screen height while the noticeboard remains visible above. Sources in the localized Elements/Console/Sources/Network/Application tab strip exposes Page → fictional origin → files, and the selected file opens in an anchored source editor beside the navigator. The guide accepts the player's own question, identifies hosted or offline responses, and keeps its composer reachable while the message log scrolls. Narrow viewports retain the same hierarchy and evidence adjacency behind the fixed dock.
+- Desktop uses mission context, a visible simulated page, and a conversational Thread Guide column. Before Inspect, the shared Developer Tools shell renders nothing and reserves no space. Right-click, touch hold, or Shift + F10 opens the authored Inspect menu; choosing Inspect docks the realistic shell across the viewport bottom at 58dvh, increasing to 66dvh on mobile, while the noticeboard remains visible above. Sources in the localized Elements/Console/Sources/Network/Application tab strip exposes Page → fictional origin → files, and the selected file opens in an anchored source editor beside the navigator. The guide accepts the player's own question, identifies hosted or offline responses, and keeps its composer reachable while the message log scrolls. Narrow viewports retain the same hierarchy and evidence adjacency behind the fixed dock.
 - Entry, re-entry, and reload always begin with DevTools closed and its active tab reset; only a new explicit Inspect action opens the dock. Opened files, collected fragments, and mission completion persist independently.
 - The completion composition compacts on short viewports and remains vertically scrollable, keeping the restored lesson and return action reachable in both languages.
 
@@ -28,6 +28,7 @@ An accessible, full-screen pixel workstation reached through the distant green h
 ### MATERIAL
 
 - Pixel borders, stepped shadows, browser chrome, an authored Inspect context menu, the shared Developer Tools shell, file-tree disclosures, file icons, clue diamonds, and a three-strand geometric knot remain code-native.
+- Opening a file with an uncollected fragment scrolls the pending clue into the source viewer's visible center. The entire clue and its action remain visible on desktop, compact, and mobile layouts with both English and Spanish content.
 - No external illustration or copied challenge asset is introduced.
 
 ### MOTION
