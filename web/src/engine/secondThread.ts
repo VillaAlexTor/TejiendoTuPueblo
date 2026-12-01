@@ -1,4 +1,4 @@
-export const SECOND_THREAD_SAVE_VERSION = 1;
+export const SECOND_THREAD_SAVE_VERSION = 2;
 export const SECOND_THREAD_INITIAL_SESSION = Object.freeze({
   user: "weaver",
   role: "guest",
@@ -10,9 +10,15 @@ const BASE64_ALPHABET =
 export type SecondThreadPhase = "lesson" | "workspace" | "complete";
 export type SecondThreadStatus =
   "idle" | "decoded" | "invalid-json" | "saved" | "denied";
+export type SecondThreadDevToolsTab =
+  "elements" | "console" | "sources" | "network" | "application";
 
 export type SecondThreadState = Readonly<{
   phase: SecondThreadPhase;
+  devToolsOpen: boolean;
+  activeDevToolsTab: SecondThreadDevToolsTab;
+  cookiesExpanded: boolean;
+  cookieOriginSelected: boolean;
   cookieInspected: boolean;
   cookieValue: string;
   decodedValue: string;
@@ -22,7 +28,11 @@ export type SecondThreadState = Readonly<{
 
 export type SecondThreadAction =
   | Readonly<{ type: "start" }>
-  | Readonly<{ type: "inspect-cookie" }>
+  | Readonly<{ type: "open-devtools" }>
+  | Readonly<{ type: "select-devtools-tab"; tab: SecondThreadDevToolsTab }>
+  | Readonly<{ type: "toggle-cookies" }>
+  | Readonly<{ type: "select-cookie-origin" }>
+  | Readonly<{ type: "select-cookie" }>
   | Readonly<{ type: "decode-cookie" }>
   | Readonly<{ type: "edit-cookie"; value: string }>
   | Readonly<{ type: "save-cookie" }>
@@ -96,6 +106,10 @@ export function createSecondThreadState(): SecondThreadState {
   const initialJSON = JSON.stringify(SECOND_THREAD_INITIAL_SESSION);
   return {
     phase: "lesson",
+    devToolsOpen: false,
+    activeDevToolsTab: "elements",
+    cookiesExpanded: false,
+    cookieOriginSelected: false,
     cookieInspected: false,
     cookieValue: encodeBase64(initialJSON),
     decodedValue: "",
@@ -116,7 +130,41 @@ export function secondThreadReducer(
   }
   if (state.phase === "lesson") return state;
 
-  if (action.type === "inspect-cookie") {
+  if (action.type === "open-devtools") {
+    return {
+      ...state,
+      devToolsOpen: true,
+      activeDevToolsTab: "elements",
+      status: "idle",
+    };
+  }
+
+  if (action.type === "select-devtools-tab") {
+    if (!state.devToolsOpen) return state;
+    return { ...state, activeDevToolsTab: action.tab, status: "idle" };
+  }
+
+  if (action.type === "toggle-cookies") {
+    if (!state.devToolsOpen || state.activeDevToolsTab !== "application") {
+      return state;
+    }
+    return {
+      ...state,
+      cookiesExpanded: !state.cookiesExpanded,
+      cookieOriginSelected: state.cookiesExpanded
+        ? false
+        : state.cookieOriginSelected,
+      cookieInspected: state.cookiesExpanded ? false : state.cookieInspected,
+    };
+  }
+
+  if (action.type === "select-cookie-origin") {
+    if (!state.cookiesExpanded) return state;
+    return { ...state, cookieOriginSelected: true, cookieInspected: false };
+  }
+
+  if (action.type === "select-cookie") {
+    if (!state.cookieOriginSelected) return state;
     return { ...state, cookieInspected: true, status: "idle" };
   }
 
@@ -150,6 +198,7 @@ export function secondThreadReducer(
     };
   }
 
+  if (action.type !== "refresh") return state;
   const decodedValue = decodeBase64(state.cookieValue);
   const session = decodedValue ? parseSession(decodedValue) : undefined;
   if (session?.role !== "admin") {
@@ -171,9 +220,35 @@ export function parseSecondThreadState(
       version?: unknown;
       state?: Partial<SecondThreadState>;
     };
-    if (parsed.version !== SECOND_THREAD_SAVE_VERSION || !parsed.state) {
+    if (
+      ![1, SECOND_THREAD_SAVE_VERSION].includes(Number(parsed.version)) ||
+      !parsed.state
+    ) {
       return createSecondThreadState();
     }
+    const legacyInspected = parsed.state.cookieInspected === true;
+    const devToolsOpen =
+      parsed.version === 1
+        ? legacyInspected
+        : parsed.state.devToolsOpen === true;
+    const activeDevToolsTab: SecondThreadDevToolsTab =
+      parsed.version === 1 && legacyInspected
+        ? "application"
+        : ["elements", "console", "sources", "network", "application"].includes(
+              String(parsed.state.activeDevToolsTab),
+            )
+          ? (parsed.state.activeDevToolsTab as SecondThreadDevToolsTab)
+          : "elements";
+    const cookiesExpanded =
+      parsed.version === 1
+        ? legacyInspected
+        : devToolsOpen && parsed.state.cookiesExpanded === true;
+    const cookieOriginSelected =
+      parsed.version === 1
+        ? legacyInspected
+        : cookiesExpanded && parsed.state.cookieOriginSelected === true;
+    const cookieInspected =
+      cookieOriginSelected && parsed.state.cookieInspected === true;
     const cookieValue =
       typeof parsed.state.cookieValue === "string" &&
       decodeBase64(parsed.state.cookieValue)
@@ -197,7 +272,11 @@ export function parseSecondThreadState(
         : parsed.state.phase === "workspace"
           ? "workspace"
           : "lesson",
-      cookieInspected: parsed.state.cookieInspected === true,
+      devToolsOpen,
+      activeDevToolsTab,
+      cookiesExpanded,
+      cookieOriginSelected,
+      cookieInspected,
       cookieValue,
       decodedValue,
       editorValue,

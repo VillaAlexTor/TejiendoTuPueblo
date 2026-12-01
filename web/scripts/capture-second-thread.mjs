@@ -71,7 +71,17 @@ async function completeSecondThread(page, suffix) {
     fullPage: true,
   });
   await page.getByRole("button", { name: "Open the pantry page" }).click();
-  await page.getByRole("button", { name: "Inspect browser storage" }).click();
+  const pantryPage = page.locator(".pantry-page");
+  await pantryPage.click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Inspect" }).click();
+  await page.getByRole("tab", { name: "Application" }).click();
+  await page.getByRole("button", { name: "Cookies", exact: true }).click();
+  await page
+    .getByRole("button", { name: "https://pantry.village", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "village_session", exact: true })
+    .click();
   await page.screenshot({
     path: path.join(outputDir, `${suffix}.png`),
     fullPage: true,

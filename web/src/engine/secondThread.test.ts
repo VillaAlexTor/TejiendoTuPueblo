@@ -12,6 +12,23 @@ function openWorkspace() {
   return secondThreadReducer(createSecondThreadState(), { type: "start" });
 }
 
+function inspectCookie() {
+  const opened = secondThreadReducer(openWorkspace(), {
+    type: "open-devtools",
+  });
+  const application = secondThreadReducer(opened, {
+    type: "select-devtools-tab",
+    tab: "application",
+  });
+  const expanded = secondThreadReducer(application, {
+    type: "toggle-cookies",
+  });
+  const origin = secondThreadReducer(expanded, {
+    type: "select-cookie-origin",
+  });
+  return secondThreadReducer(origin, { type: "select-cookie" });
+}
+
 describe("second thread challenge", () => {
   it("round-trips UTF-8 text through the built-in Base64 codec", () => {
     const value = '{"user":"tejedora","role":"guest"}';
@@ -25,10 +42,21 @@ describe("second thread challenge", () => {
     expect(state.decodedValue).toBe("");
   });
 
-  it("keeps the pantry closed for the guest role", () => {
-    const inspected = secondThreadReducer(openWorkspace(), {
-      type: "inspect-cookie",
+  it("requires the real DevTools order before exposing the cookie", () => {
+    const workspace = openWorkspace();
+    const skippedOrigin = secondThreadReducer(workspace, {
+      type: "select-cookie-origin",
     });
+    expect(skippedOrigin).toEqual(workspace);
+
+    const opened = secondThreadReducer(workspace, { type: "open-devtools" });
+    const wrongTab = secondThreadReducer(opened, { type: "toggle-cookies" });
+    expect(wrongTab.cookiesExpanded).toBe(false);
+    expect(inspectCookie().cookieInspected).toBe(true);
+  });
+
+  it("keeps the pantry closed for the guest role", () => {
+    const inspected = inspectCookie();
     const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });
     const saved = secondThreadReducer(decoded, { type: "save-cookie" });
     const refreshed = secondThreadReducer(saved, { type: "refresh" });
@@ -37,9 +65,7 @@ describe("second thread challenge", () => {
   });
 
   it("restores the thread after the client-controlled role becomes admin", () => {
-    const inspected = secondThreadReducer(openWorkspace(), {
-      type: "inspect-cookie",
-    });
+    const inspected = inspectCookie();
     const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });
     const edited = secondThreadReducer(decoded, {
       type: "edit-cookie",
@@ -51,9 +77,7 @@ describe("second thread challenge", () => {
   });
 
   it("rejects invalid JSON without overwriting the cookie", () => {
-    const inspected = secondThreadReducer(openWorkspace(), {
-      type: "inspect-cookie",
-    });
+    const inspected = inspectCookie();
     const decoded = secondThreadReducer(inspected, { type: "decode-cookie" });
     const edited = secondThreadReducer(decoded, {
       type: "edit-cookie",
@@ -65,14 +89,29 @@ describe("second thread challenge", () => {
   });
 
   it("round-trips progress and safely resets corrupt saves", () => {
-    const state = secondThreadReducer(openWorkspace(), {
-      type: "inspect-cookie",
-    });
+    const state = inspectCookie();
     expect(parseSecondThreadState(serializeSecondThreadState(state))).toEqual(
       state,
     );
     expect(parseSecondThreadState("not-json")).toEqual(
       createSecondThreadState(),
     );
+  });
+
+  it("migrates version one inspected progress into the DevTools flow", () => {
+    const legacy = JSON.stringify({
+      version: 1,
+      state: {
+        ...createSecondThreadState(),
+        phase: "workspace",
+        cookieInspected: true,
+      },
+    });
+    const migrated = parseSecondThreadState(legacy);
+    expect(migrated.devToolsOpen).toBe(true);
+    expect(migrated.activeDevToolsTab).toBe("application");
+    expect(migrated.cookiesExpanded).toBe(true);
+    expect(migrated.cookieOriginSelected).toBe(true);
+    expect(migrated.cookieInspected).toBe(true);
   });
 });

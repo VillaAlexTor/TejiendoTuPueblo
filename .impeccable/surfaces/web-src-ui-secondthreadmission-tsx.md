@@ -10,7 +10,7 @@ An accessible full-screen pixel workstation reached through the mint home at the
 
 - This is a local extension of the established top-down village and contained security-workstation system, not a new visual world.
 - The world route starts at the central plaza and travels farther than the First Thread route to the mint home in the far southeast. The home remains a neutral contemporary building and exposes a separate door-contact zone outside its solid navigation footprint.
-- Mission progression is lesson → workstation → restored-knot success. The lesson explains the browser/server trust boundary; the workstation reveals the fictional pantry session in the order inspect → decode → edit role → encode and save → refresh; success appears only after the refreshed state demonstrates the consequence.
+- Mission progression is lesson → workstation → restored-knot success. The lesson explains the browser/server trust boundary; the workstation reveals the fictional pantry session in the order open Inspect menu → open DevTools → choose Application → expand Storage/Cookies → select the fictional origin and cookie → decode → edit role → encode and save → refresh; success appears only after the refreshed state demonstrates the consequence.
 - Wide workspaces use three columns for the mission brief, fictional browser, and storage/decoder tools. Medium widths keep the browser beside the brief and move the tools below; compact widths stack the same semantic order.
 - The shared mission header remains sticky on compact layouts, but its z-index and isolated stacking context belong to the mission overlay. Mission content scrolls underneath it without visually colliding with the paused village.
 
@@ -29,13 +29,14 @@ An accessible full-screen pixel workstation reached through the mint home at the
 ### MATERIAL
 
 - The workstation reuses the established pixel material: Indigo Night wells, Wool White browser surfaces, hard chrome, stepped shadows, four-pixel controls, and code-native geometry.
-- The pantry browser, storage table, Base64 decoder, JSON editor, refresh control, and success knot are fictional in-game instruments. They must not use real personal data, external sites, real company names, or live browser storage.
+- The pantry page opens a custom Inspect menu through right-click, long-press, or Shift + F10. Choosing Inspect moves focus into a semantic DevTools tab strip; Application reveals a Storage/Cookies disclosure tree, origin selection, accessible cookie row, full metadata table, decoder, editor, and save controls.
+- The pantry browser, DevTools hierarchy, cookie metadata, Base64 decoder, JSON editor, refresh control, and success knot are fictional in-game instruments. They must not use real personal data, external sites, real company names, or live browser storage.
 - Controls unlock in task order. The editable state validates structured text inline; saving visibly changes the encoded value; refreshing produces a readable denied or restored result. Color is always reinforced by text, shape, or control state.
 
 ### MOTION
 
 - Phase changes and status updates are deterministic and state-driven. The mission remains fully playable offline and persists only its local versioned game state.
-- Keyboard users can reach the exit, lesson action, inspect control, decoder, editor, save action, and refresh action with a visible Focus Gold outline. The modal contains focus, supports Escape, and restores focus to the paused game on close.
+- Keyboard users can focus the fictional page, open its Inspect menu with Shift + F10, enter the DevTools tab strip, expand Cookies, select the origin and cookie, then reach the decoder, editor, save action, and refresh action with a visible Focus Gold outline. Pointer and touch users receive the same sequence through right-click and long-press. The modal contains focus, supports Escape, and restores focus to the paused game on close.
 - Reduced-motion mode removes transition and animation timing without hiding state changes, validation, or completion feedback.
 
 ## Constraints
