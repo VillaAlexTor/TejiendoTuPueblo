@@ -110,7 +110,7 @@ The playable village translates that same identity into an original top-down pix
 - Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.
 - Deep-indigo interiors that turn woven paths into walkable wayfinding.
 - A soft 3D creator avatar used as an accessible guide, never as decorative chrome.
-- A full-screen 1600px-square pixel village built from 16px and 32px units.
+- A full-screen 3200 × 2800 pixel village built from 16px and 32px units.
 - Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.
 - Chunky display type paired with highly legible interface type.
 - Responsive, keyboard-operable controls with motion that yields to user preferences.
@@ -179,7 +179,7 @@ At the narrow breakpoint (780px), the composition becomes a centered single colu
 
 The presentation scene keeps the canvas full bleed but moves indoors. Desktop places the walking avatar and the single woven story panel on opposite sides of a perspective corridor; the panel swaps sides after the midpoint so the avatar never disappears behind it. Mobile stacks the story panel in the upper half and keeps the avatar, woven floor path, and touch controls visible below. The five-knot progress path stays separate from the panel so progress remains legible while the character moves.
 
-The playable scene is a continuous 1600 × 1600 top-down world that extends beyond the camera. The canvas fills the viewport and leads; a compact status rail stays at the top, the objective stays at the lower-left, and movement guidance stays at the lower-right. At 780px and below, the HUD becomes a two-column compact grid, the objective and guidance span the lower width, and decorative keycaps disappear while the localized instruction remains. Camera zoom adapts separately for portrait and landscape while keeping pixel rendering crisp.
+The playable scene is a continuous 3200 × 2800 top-down world that extends far beyond the camera. A central plaza connects several neighborhoods and thirteen buildings; the first green home sits beside the distant water edge. The canvas fills the viewport and leads; a compact status rail stays at the top, the objective stays at the lower-left, and movement guidance stays at the lower-right. At 780px and below, the HUD becomes a two-column compact grid, the objective and guidance span the lower width, and decorative keycaps disappear while the localized instruction remains. Camera zoom adapts separately for portrait and landscape while keeping pixel rendering crisp.
 
 **The Intact Silhouette Rule.** The generated floating-home cutout uses containment, never cover cropping; reposition and scale the whole asset instead of cutting through the house, links, lock, or rock.
 
@@ -248,6 +248,8 @@ The top status rail combines a saffron day/time block with four indigo stat cell
 The game world uses texture-driven grass, path, water, and shoreline tiles rather than flat geometry. Detailed neutral shop, civic, home, and network-hub textures combine contemporary forms with shared indigo outlines and stepped light. Trees, rocks, flowers, fences, and docks form navigable neighborhoods without regional markers. The player and eight villagers each use an idle frame plus two alternating walk frames, producing 27 authored character textures in total. Faces, hair silhouettes, clothes, and contemporary accessories distinguish the inhabitants without caricature.
 
 Keyboard movement supports WASD and arrow keys; click or tap sets a direct world target. The camera follows with gentle positional easing while keeping `pixelArt`, disabled antialiasing, and rounded pixels. Reduced motion stops ambient villager travel and idle cycles while preserving player movement and complete controls.
+
+Every building stands on a visible stepped foundation and owns a solid rectangle in the pure navigation engine. Player movement resolves separately on each axis so the character stops at walls and can slide around corners; trees, props, and villagers remain intentionally non-blocking. The green waterfront home exposes a separate door-contact zone outside its solid footprint, allowing touch interaction without letting the player cross the structure.
 
 ### Woven Routes and Status
 

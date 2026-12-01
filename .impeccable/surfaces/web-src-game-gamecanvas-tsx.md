@@ -30,7 +30,7 @@ related_targets:
 ### FORM
 
 - Corroborated surface seed: `5856ef42` (Experience mode). The user-pinned top-down pixel-game reference overrides the dealt structures.
-- One continuous 1600 × 1600 village world, composed on a strict 16/32 px grid around a central plaza, with paths, compact landmarks, a water edge, inhabitants, and scenery forming navigable neighborhoods rather than a decorative backdrop.
+- One continuous 3200 × 2800 village world, composed on a strict 16/32 px grid around a central plaza, with connected neighborhoods, thirteen solid buildings, a water edge, inhabitants, and scenery forming a navigable place rather than a decorative backdrop.
 - The full-screen game view leads. HUD information hugs the edges and never turns the world into a card layout.
 
 ### COLOR
@@ -57,6 +57,7 @@ related_targets:
 - The player and villagers use discrete alternating stride frames while traversing the map. Camera following eases gently without smoothing the pixel rendering.
 - Character frames use individual hair silhouettes, face details, clothing accents, and contemporary accessories so inhabitants remain recognizable at gameplay scale.
 - Pointer/touch targets produce direct travel. Keyboard movement stays immediate.
+- Pure engine navigation resolves player movement against building volumes and world bounds; vegetation and villagers remain non-blocking. Touching the separate green-house door zone unlocks the first mission panel.
 - Reduced motion removes idle cycles and secondary pulse effects while preserving position changes and complete controls.
 
 ## Composition and interaction

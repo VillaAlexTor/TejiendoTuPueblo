@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAudioDirector } from "./audio/useAudioDirector";
 import { GameCanvas } from "./game/GameCanvas";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
@@ -248,13 +248,26 @@ function TitleScreen({
 function GamePreview() {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
+  const [missionOpen, setMissionOpen] = useState(false);
+  const missionCloseRef = useRef<HTMLButtonElement>(null);
+  const openFirstMission = useCallback(() => setMissionOpen(true), []);
+
+  useEffect(() => {
+    if (!missionOpen) return;
+    missionCloseRef.current?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMissionOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [missionOpen]);
 
   return (
     <section className="game-preview" aria-labelledby="game-title">
       <h1 className="sr-only" id="game-title">
         {t(language, "game.title")}
       </h1>
-      <GameCanvas />
+      <GameCanvas onMissionStart={openFirstMission} />
       <button className="game-back" type="button" onClick={returnHome}>
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="m15 6-6 6 6 6" />
@@ -305,6 +318,32 @@ function GamePreview() {
         </span>
         {t(language, "game.controls")}
       </p>
+      {missionOpen ? (
+        <div className="game-mission-backdrop">
+          <section
+            aria-labelledby="game-mission-title"
+            aria-describedby="game-mission-body"
+            aria-modal="true"
+            className="game-mission"
+            role="dialog"
+          >
+            <span className="game-mission__door" aria-hidden="true">
+              <span />
+            </span>
+            <div>
+              <h2 id="game-mission-title">{t(language, "game.mission.title")}</h2>
+              <p id="game-mission-body">{t(language, "game.mission.body")}</p>
+            </div>
+            <button
+              ref={missionCloseRef}
+              type="button"
+              onClick={() => setMissionOpen(false)}
+            >
+              {t(language, "game.mission.close")}
+            </button>
+          </section>
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -393,9 +393,10 @@
       "Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.",
       "Deep-indigo interiors that turn woven paths into walkable wayfinding.",
       "A soft 3D creator avatar used as an accessible guide, never as decorative chrome.",
-      "A full-screen 1600px-square pixel village built from 16px and 32px units.",
+      "A full-screen 3200 × 2800 pixel village built from 16px and 32px units.",
       "Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.",
       "A stitched green opening route leads from the plaza to the waterfront home.",
+      "Thirteen visible building foundations correspond to pure-engine collision volumes and one separate mission door zone.",
       "Chunky display type paired with highly legible interface type.",
       "Responsive, keyboard-operable controls with motion that yields to user preferences."
     ],

@@ -59,6 +59,23 @@ for (const target of targets) {
       `Keyboard movement did not change the scene at ${target.width}px`,
     );
   }
+
+  if (target.name === "game-desktop.png") {
+    await page.keyboard.down("KeyA");
+    await page.waitForTimeout(7200);
+    await page.keyboard.up("KeyA");
+    await page.keyboard.down("KeyS");
+    await page.waitForTimeout(4300);
+    await page.keyboard.up("KeyS");
+    await page.keyboard.down("KeyD");
+    await page.waitForTimeout(800);
+    await page.keyboard.up("KeyD");
+    await page.getByRole("dialog", { name: "Mission 1 unlocked" }).waitFor();
+    await page.screenshot({
+      path: path.join(outputDir, "game-first-mission.png"),
+      fullPage: true,
+    });
+  }
   await page.close();
 }
 

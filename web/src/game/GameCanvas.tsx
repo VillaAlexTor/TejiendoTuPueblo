@@ -1,58 +1,66 @@
 import { useEffect, useRef } from "react";
+import {
+  BUILDING_SOLIDS,
+  FIRST_MISSION_DOOR,
+  PLAYER_RADIUS,
+  PLAYER_START,
+  PLAZA_CENTER,
+  VILLAGE_BUILDINGS,
+  VILLAGE_WORLD,
+  moveWithCollisions,
+  touchesDoor,
+  type BuildingKind,
+} from "../engine/navigation";
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
 
-const WORLD_SIZE = 1600;
-
 const PATHS = [
-  { x: 0, y: 748, width: 1600, height: 128 },
-  { x: 736, y: 0, width: 128, height: 1600 },
-  { x: 288, y: 482, width: 1040, height: 112 },
-  { x: 256, y: 860, width: 112, height: 322 },
-  { x: 1152, y: 540, width: 112, height: 438 },
-] as const;
-
-const BUILDINGS = [
-  { texture: PIXEL_TEXTURES.buildings.shop, x: 270, y: 330, scale: 1.75 },
-  { texture: PIXEL_TEXTURES.buildings.civic, x: 1180, y: 324, scale: 1.65 },
-  {
-    texture: PIXEL_TEXTURES.buildings.networkHub,
-    x: 1175,
-    y: 1110,
-    scale: 1.7,
-  },
-  { texture: PIXEL_TEXTURES.buildings.home, x: 520, y: 1075, scale: 1.72 },
+  { x: 0, y: 1236, width: 3200, height: 132 },
+  { x: 1534, y: 0, width: 132, height: 2800 },
+  { x: 220, y: 500, width: 2760, height: 116 },
+  { x: 210, y: 2110, width: 2780, height: 116 },
+  { x: 492, y: 500, width: 116, height: 1726 },
+  { x: 2580, y: 500, width: 116, height: 1726 },
+  { x: 850, y: 500, width: 112, height: 820 },
+  { x: 2200, y: 500, width: 112, height: 820 },
 ] as const;
 
 const TREE_LAYOUT = [
-  [112, 160, "broadleaf"],
-  [250, 155, "flowering"],
-  [418, 185, "conifer"],
-  [565, 120, "broadleaf"],
-  [1015, 145, "flowering"],
-  [1160, 120, "conifer"],
-  [1355, 158, "broadleaf"],
-  [1490, 230, "flowering"],
-  [110, 510, "conifer"],
-  [1480, 520, "broadleaf"],
-  [120, 970, "flowering"],
-  [1400, 1090, "conifer"],
-  [730, 1330, "broadleaf"],
-  [905, 1360, "flowering"],
-  [1230, 1380, "broadleaf"],
+  [100, 150, "broadleaf"], [220, 150, "flowering"], [520, 160, "conifer"],
+  [720, 130, "broadleaf"], [1120, 150, "flowering"], [1340, 130, "conifer"],
+  [1880, 140, "broadleaf"], [2080, 150, "flowering"], [2660, 140, "conifer"],
+  [3000, 160, "broadleaf"], [3090, 420, "flowering"], [100, 690, "conifer"],
+  [720, 760, "flowering"], [1180, 720, "broadleaf"], [2030, 720, "conifer"],
+  [2390, 700, "flowering"], [3100, 1020, "broadleaf"], [120, 1440, "flowering"],
+  [760, 1510, "conifer"], [1110, 1510, "broadleaf"], [2050, 1510, "flowering"],
+  [2420, 1500, "conifer"], [3060, 1950, "broadleaf"], [1160, 2350, "conifer"],
+  [1260, 2460, "flowering"], [1330, 2530, "broadleaf"], [1880, 2490, "conifer"],
+  [2400, 2510, "flowering"], [3050, 2570, "broadleaf"],
 ] as const;
 
 const VILLAGERS = [
-  { x: 565, y: 718, status: "risk", route: "x", distance: 34 },
-  { x: 1000, y: 770, status: "safe", route: "y", distance: 30 },
-  { x: 700, y: 1010, status: "safe", route: "x", distance: 28 },
-  { x: 370, y: 690, status: "risk", route: "y", distance: 26 },
-  { x: 1190, y: 875, status: "safe", route: "y", distance: 34 },
-  { x: 850, y: 550, status: "safe", route: "x", distance: 38 },
-  { x: 505, y: 1150, status: "safe", route: "x", distance: 30 },
-  { x: 1300, y: 585, status: "compromised", route: "y", distance: 24 },
+  { x: 1360, y: 1180, status: "risk", route: "x", distance: 44 },
+  { x: 1850, y: 1260, status: "safe", route: "y", distance: 42 },
+  { x: 1450, y: 1530, status: "safe", route: "x", distance: 36 },
+  { x: 910, y: 1210, status: "risk", route: "y", distance: 38 },
+  { x: 2240, y: 1410, status: "safe", route: "y", distance: 46 },
+  { x: 1650, y: 540, status: "safe", route: "x", distance: 48 },
+  { x: 560, y: 1840, status: "safe", route: "x", distance: 42 },
+  { x: 2640, y: 580, status: "compromised", route: "y", distance: 34 },
 ] as const;
 
-export function GameCanvas() {
+const BUILDING_TEXTURES: Readonly<Record<BuildingKind, string>> = {
+  shop: PIXEL_TEXTURES.buildings.shop,
+  civic: PIXEL_TEXTURES.buildings.civic,
+  home: PIXEL_TEXTURES.buildings.home,
+  greenHome: PIXEL_TEXTURES.buildings.greenHome,
+  networkHub: PIXEL_TEXTURES.buildings.networkHub,
+};
+
+type GameCanvasProps = {
+  onMissionStart?: (missionId: string) => void;
+};
+
+export function GameCanvas({ onMissionStart }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -72,6 +80,7 @@ export function GameCanvas() {
         private playerSprite?: Phaser.GameObjects.Image;
         private playerMarker?: Phaser.GameObjects.Rectangle;
         private villagers: Phaser.GameObjects.Container[] = [];
+        private missionDoorLatched = false;
         private readonly reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
@@ -91,7 +100,12 @@ export function GameCanvas() {
           this.createVillagers();
           this.createPlayer();
 
-          this.cameras.main.setBounds(0, 0, WORLD_SIZE, WORLD_SIZE);
+          this.cameras.main.setBounds(
+            0,
+            0,
+            VILLAGE_WORLD.width,
+            VILLAGE_WORLD.height,
+          );
           this.cameras.main.roundPixels = true;
           this.cameras.main.startFollow(this.player!, true, 0.09, 0.09);
           this.updateCamera();
@@ -151,16 +165,14 @@ export function GameCanvas() {
           const moving = direction.lengthSq() > 0;
           if (moving) {
             const speed = 196 * (delta / 1000);
-            player.x = Phaser.Math.Clamp(
-              player.x + direction.x * speed,
-              56,
-              WORLD_SIZE - 56,
+            const nextPosition = moveWithCollisions(
+              { x: player.x, y: player.y },
+              { x: direction.x * speed, y: direction.y * speed },
+              PLAYER_RADIUS,
+              VILLAGE_WORLD,
+              BUILDING_SOLIDS,
             );
-            player.y = Phaser.Math.Clamp(
-              player.y + direction.y * speed,
-              70,
-              WORLD_SIZE - 56,
-            );
+            player.setPosition(nextPosition.x, nextPosition.y);
             sprite.setFlipX(direction.x < 0);
             const frame = Math.floor(time / 145) % 2 === 0 ? "walkA" : "walkB";
             sprite.setTexture(PIXEL_TEXTURES.characters.player[frame]);
@@ -170,6 +182,21 @@ export function GameCanvas() {
 
           player.setDepth(18 + player.y / 100);
           this.playerMarker?.setPosition(player.x, player.y + 40);
+
+          if (FIRST_MISSION_DOOR) {
+            const touchingDoor = touchesDoor(
+              { x: player.x, y: player.y },
+              PLAYER_RADIUS,
+              FIRST_MISSION_DOOR,
+            );
+            if (touchingDoor && !this.missionDoorLatched) {
+              this.missionDoorLatched = true;
+              this.moveTarget = undefined;
+              onMissionStart?.(FIRST_MISSION_DOOR.missionId);
+            } else if (!touchingDoor) {
+              this.missionDoorLatched = false;
+            }
+          }
         }
 
         private updateVillagers(time: number) {
@@ -215,15 +242,15 @@ export function GameCanvas() {
         private drawTerrain() {
           this.add
             .tileSprite(
-              WORLD_SIZE / 2,
-              WORLD_SIZE / 2,
-              WORLD_SIZE,
-              WORLD_SIZE,
+              VILLAGE_WORLD.width / 2,
+              VILLAGE_WORLD.height / 2,
+              VILLAGE_WORLD.width,
+              VILLAGE_WORLD.height,
               PIXEL_TEXTURES.tiles.grassA,
             )
             .setDepth(0);
-          for (let y = 32; y < WORLD_SIZE; y += 96) {
-            for (let x = 32; x < WORLD_SIZE; x += 96) {
+          for (let y = 32; y < VILLAGE_WORLD.height; y += 96) {
+            for (let x = 32; x < VILLAGE_WORLD.width; x += 96) {
               const variant =
                 (x / 96 + y / 96) % 2 === 0
                   ? PIXEL_TEXTURES.tiles.grassB
@@ -233,16 +260,16 @@ export function GameCanvas() {
           }
 
           this.add
-            .tileSprite(280, 1340, 560, 520, PIXEL_TEXTURES.tiles.water)
+            .tileSprite(550, 2550, 1100, 500, PIXEL_TEXTURES.tiles.water)
             .setDepth(1);
           this.add
-            .tileSprite(280, 1088, 560, 32, PIXEL_TEXTURES.tiles.shoreline)
+            .tileSprite(550, 2296, 1100, 32, PIXEL_TEXTURES.tiles.shoreline)
             .setDepth(2);
 
           const coast = this.add.graphics().setDepth(2.1);
           coast.fillStyle(0x7a4b2d, 1);
-          for (let x = 0; x < 560; x += 64) {
-            coast.fillRect(x, 1072 + ((x / 64) % 2) * 8, 64, 8);
+          for (let x = 0; x < 1100; x += 64) {
+            coast.fillRect(x, 2280 + ((x / 64) % 2) * 8, 64, 8);
           }
         }
 
@@ -263,9 +290,9 @@ export function GameCanvas() {
           });
 
           edges.fillStyle(0x1b1f4b, 0.22);
-          edges.fillRect(632, 632, 336, 336);
+          edges.fillRect(1408, 1108, 384, 384);
           this.add
-            .tileSprite(800, 800, 320, 320, PIXEL_TEXTURES.tiles.path)
+            .tileSprite(1600, 1300, 368, 368, PIXEL_TEXTURES.tiles.path)
             .setDepth(2.5);
         }
 
@@ -274,25 +301,26 @@ export function GameCanvas() {
           const lower = this.add.graphics().setDepth(4.2);
           const upper = this.add.graphics().setDepth(4.4);
           const routeA = [
-            new Phaser.Math.Vector2(214, 575),
-            new Phaser.Math.Vector2(470, 655),
-            new Phaser.Math.Vector2(800, 800),
-            new Phaser.Math.Vector2(1090, 700),
-            new Phaser.Math.Vector2(1375, 920),
+            new Phaser.Math.Vector2(260, 730),
+            new Phaser.Math.Vector2(920, 940),
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(2240, 1050),
+            new Phaser.Math.Vector2(2940, 1520),
           ];
           const routeB = [
-            new Phaser.Math.Vector2(300, 1035),
-            new Phaser.Math.Vector2(545, 930),
-            new Phaser.Math.Vector2(800, 800),
-            new Phaser.Math.Vector2(1040, 545),
-            new Phaser.Math.Vector2(1310, 470),
+            new Phaser.Math.Vector2(820, 2200),
+            new Phaser.Math.Vector2(1180, 1760),
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(2050, 780),
+            new Phaser.Math.Vector2(2800, 520),
           ];
           const firstThread = [
-            new Phaser.Math.Vector2(800, 800),
-            new Phaser.Math.Vector2(720, 895),
-            new Phaser.Math.Vector2(625, 985),
-            new Phaser.Math.Vector2(555, 1080),
-            new Phaser.Math.Vector2(520, 1170),
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(1370, 1480),
+            new Phaser.Math.Vector2(1100, 1700),
+            new Phaser.Math.Vector2(790, 1890),
+            new Phaser.Math.Vector2(560, 2070),
+            new Phaser.Math.Vector2(390, 2190),
           ];
 
           const drawBraid = (
@@ -336,9 +364,9 @@ export function GameCanvas() {
 
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
-          crossingMask.fillRect(776, 776, 48, 48);
+          crossingMask.fillRect(1576, 1276, 48, 48);
           this.add
-            .image(800, 800, PIXEL_TEXTURES.nodes.crossing)
+            .image(1600, 1300, PIXEL_TEXTURES.nodes.crossing)
             .setDepth(4.8)
             .setScale(1.35);
 
@@ -365,35 +393,60 @@ export function GameCanvas() {
         }
 
         private drawVillage() {
-          BUILDINGS.forEach(({ texture, x, y, scale }) => {
-            const image = this.add.image(x, y, texture).setScale(scale);
+          const foundations = this.add.graphics().setDepth(8.8);
+          VILLAGE_BUILDINGS.forEach(({ kind, x, y, scale, solid }) => {
+            foundations.fillStyle(0x1b1f4b, 0.72);
+            foundations.fillRect(
+              solid.x - solid.width / 2 - 10,
+              solid.y + solid.height / 2 - 24,
+              solid.width + 20,
+              34,
+            );
+            foundations.fillStyle(kind === "greenHome" ? 0x35bd63 : 0xc98b4e, 1);
+            foundations.fillRect(
+              solid.x - solid.width / 2 - 4,
+              solid.y + solid.height / 2 - 22,
+              solid.width + 8,
+              22,
+            );
+            foundations.fillStyle(0xf0bf78, 0.68);
+            foundations.fillRect(
+              solid.x - solid.width / 2,
+              solid.y + solid.height / 2 - 20,
+              solid.width,
+              5,
+            );
+
+            const image = this.add
+              .image(x, y, BUILDING_TEXTURES[kind])
+              .setScale(scale);
             image.setDepth(9 + (y + image.displayHeight / 2) / 100);
           });
 
           const square = this.add.graphics().setDepth(6);
           square.fillStyle(0x1b1f4b, 0.22);
-          square.fillRect(745, 682, 110, 84);
+          square.fillRect(1536, 1236, 128, 96);
           this.add
-            .image(800, 720, PIXEL_TEXTURES.nodes.knot)
+            .image(PLAZA_CENTER.x, PLAZA_CENTER.y - 70, PIXEL_TEXTURES.nodes.knot)
             .setScale(1.7)
             .setDepth(7);
 
           this.add
             .tileSprite(
-              426,
-              1090,
-              176,
+              390,
+              2260,
+              250,
               34,
               PIXEL_TEXTURES.props.fenceHorizontal,
             )
             .setDepth(10);
           const dock = this.add.graphics().setDepth(10);
           dock.fillStyle(0x1b1f4b, 0.5);
-          dock.fillRect(338, 1056, 162, 18);
+          dock.fillRect(300, 2250, 190, 18);
           dock.fillStyle(0xa76535, 1);
-          for (let x = 346; x < 494; x += 24) dock.fillRect(x, 1050, 18, 120);
+          for (let x = 308; x < 480; x += 24) dock.fillRect(x, 2244, 18, 160);
           dock.fillStyle(0xd18c4d, 1);
-          dock.fillRect(342, 1050, 156, 8);
+          dock.fillRect(304, 2244, 184, 8);
         }
 
         private drawScenery() {
@@ -404,14 +457,17 @@ export function GameCanvas() {
           });
 
           const propLayout = [
-            [620, 260, PIXEL_TEXTURES.props.rockLarge, 1.3],
-            [970, 490, PIXEL_TEXTURES.props.rockSmall, 1.4],
-            [1370, 770, PIXEL_TEXTURES.props.rockLarge, 1.25],
-            [610, 1210, PIXEL_TEXTURES.props.rockSmall, 1.4],
-            [560, 680, PIXEL_TEXTURES.props.flowersMagenta, 1.4],
-            [1030, 880, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
-            [1340, 500, PIXEL_TEXTURES.props.flowersMagenta, 1.4],
-            [690, 1130, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
+            [700, 280, PIXEL_TEXTURES.props.rockLarge, 1.3],
+            [1270, 690, PIXEL_TEXTURES.props.rockSmall, 1.4],
+            [1940, 940, PIXEL_TEXTURES.props.rockLarge, 1.25],
+            [900, 1600, PIXEL_TEXTURES.props.rockSmall, 1.4],
+            [650, 720, PIXEL_TEXTURES.props.flowersMagenta, 1.4],
+            [1280, 1080, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
+            [2380, 620, PIXEL_TEXTURES.props.flowersMagenta, 1.4],
+            [1880, 1730, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
+            [2720, 1860, PIXEL_TEXTURES.props.rockLarge, 1.3],
+            [740, 2010, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
+            [2420, 2290, PIXEL_TEXTURES.props.flowersMagenta, 1.4],
           ] as const;
           propLayout.forEach(([x, y, texture, scale]) => {
             this.add
@@ -420,8 +476,8 @@ export function GameCanvas() {
               .setDepth(12 + y / 100);
           });
 
-          [96, 160, 224, 1090, 1154, 1218, 1282, 1346].forEach((x, index) => {
-            const y = index < 3 ? 640 : 630;
+          [96, 160, 224, 740, 804, 868, 2380, 2444, 2508, 2940, 3004].forEach((x, index) => {
+            const y = index < 3 ? 820 : index < 6 ? 1640 : index < 9 ? 1780 : 1120;
             this.add
               .image(x, y, PIXEL_TEXTURES.props.fenceHorizontal)
               .setDepth(13)
@@ -464,10 +520,12 @@ export function GameCanvas() {
           this.playerSprite = this.add
             .image(0, 0, PIXEL_TEXTURES.characters.player.idle)
             .setScale(2.02);
-          this.player = this.add.container(800, 830, [this.playerSprite]);
+          this.player = this.add.container(PLAYER_START.x, PLAYER_START.y, [
+            this.playerSprite,
+          ]);
           this.player.setSize(82, 112);
           this.playerMarker = this.add
-            .rectangle(800, 870, 34, 34, 0x000000, 0)
+            .rectangle(PLAYER_START.x, PLAYER_START.y + 40, 34, 34, 0x000000, 0)
             .setStrokeStyle(5, 0xfff3a6, 1)
             .setAngle(45)
             .setDepth(17);
@@ -498,7 +556,7 @@ export function GameCanvas() {
       disposed = true;
       destroyGame?.();
     };
-  }, []);
+  }, [onMissionStart]);
 
   return <div ref={hostRef} className="game-canvas" aria-hidden="true" />;
 }

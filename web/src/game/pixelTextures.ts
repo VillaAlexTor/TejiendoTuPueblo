@@ -60,6 +60,7 @@ export const PIXEL_TEXTURES = {
     shop: "pixel-building-shop",
     civic: "pixel-building-civic",
     home: "pixel-building-home",
+    greenHome: "pixel-building-green-home",
     networkHub: "pixel-building-network-hub",
   },
   characters: {
@@ -653,18 +654,22 @@ function drawCivic(graphics: Graphics) {
   });
 }
 
-function drawHome(graphics: Graphics) {
+function drawHome(
+  graphics: Graphics,
+  roofColor: number = PALETTE.saffron,
+  roofLight: number = PALETTE.saffronLight,
+) {
   const width = 144;
   const height = 136;
   drawBuildingBase(graphics, width, height, PALETTE.plaster);
   graphics.fillStyle(PALETTE.night, 1);
   graphics.fillTriangle(5, 47, 72, 5, 139, 47);
-  graphics.fillStyle(PALETTE.saffron, 1);
+  graphics.fillStyle(roofColor, 1);
   graphics.fillTriangle(12, 43, 72, 11, 132, 43);
   for (let y = 22; y < 43; y += 7) {
     pixelRect(
       graphics,
-      PALETTE.saffronLight,
+      roofLight,
       28 + (y % 2) * 4,
       y,
       88 - y,
@@ -674,7 +679,7 @@ function drawHome(graphics: Graphics) {
   }
   drawWindow(graphics, 21, 68, 34, 27);
   drawWindow(graphics, 89, 68, 34, 27);
-  drawDoor(graphics, 58, 88, 28, 40, PALETTE.magenta);
+  drawDoor(graphics, 58, 88, 28, 40, roofColor);
   outlinedRect(graphics, 16, 103, 39, 13, PALETTE.wood, PALETTE.night, 2);
   outlinedRect(graphics, 89, 103, 39, 13, PALETTE.wood, PALETTE.night, 2);
   [23, 32, 42, 96, 106, 116].forEach((x, index) => {
@@ -946,6 +951,9 @@ export function createPixelTextures(scene: Phaser.Scene): void {
   makeTexture(scene, PIXEL_TEXTURES.buildings.shop, 160, 144, drawShop);
   makeTexture(scene, PIXEL_TEXTURES.buildings.civic, 176, 160, drawCivic);
   makeTexture(scene, PIXEL_TEXTURES.buildings.home, 144, 136, drawHome);
+  makeTexture(scene, PIXEL_TEXTURES.buildings.greenHome, 144, 136, (graphics) =>
+    drawHome(graphics, PALETTE.threadGreen, PALETTE.threadGreenLight),
+  );
   makeTexture(
     scene,
     PIXEL_TEXTURES.buildings.networkHub,

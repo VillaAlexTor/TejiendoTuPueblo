@@ -1,0 +1,191 @@
+export type Point = Readonly<{ x: number; y: number }>;
+
+export type WorldBounds = Readonly<{
+  width: number;
+  height: number;
+}>;
+
+export type SolidRect = Readonly<{
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}>;
+
+export type DoorZone = Readonly<{
+  id: string;
+  missionId: string;
+  x: number;
+  y: number;
+  radius: number;
+}>;
+
+export type BuildingKind = "shop" | "civic" | "home" | "greenHome" | "networkHub";
+
+export type BuildingPlacement = Readonly<{
+  id: string;
+  kind: BuildingKind;
+  x: number;
+  y: number;
+  scale: number;
+  solid: SolidRect;
+  door?: DoorZone;
+}>;
+
+export const VILLAGE_WORLD: WorldBounds = Object.freeze({
+  width: 3200,
+  height: 2800,
+});
+
+export const PLAYER_START: Point = Object.freeze({ x: 1600, y: 1360 });
+export const PLAZA_CENTER: Point = Object.freeze({ x: 1600, y: 1300 });
+export const PLAYER_RADIUS = 22;
+
+function building(
+  id: string,
+  kind: BuildingKind,
+  x: number,
+  y: number,
+  scale: number,
+  width: number,
+  height: number,
+  door?: Omit<DoorZone, "id">,
+): BuildingPlacement {
+  return Object.freeze({
+    id,
+    kind,
+    x,
+    y,
+    scale,
+    solid: Object.freeze({ id, x, y, width, height }),
+    door: door ? Object.freeze({ id: `${id}-door`, ...door }) : undefined,
+  });
+}
+
+export const VILLAGE_BUILDINGS: readonly BuildingPlacement[] = Object.freeze([
+  building("northwest-shop", "shop", 350, 340, 1.72, 252, 222),
+  building("north-home", "home", 920, 330, 1.66, 222, 206),
+  building("north-civic", "civic", 1600, 300, 1.62, 264, 232),
+  building("northeast-home", "home", 2320, 350, 1.72, 230, 214),
+  building("east-shop", "shop", 2850, 700, 1.68, 246, 220),
+  building("west-home", "home", 420, 1060, 1.7, 226, 210),
+  building("school-home", "home", 960, 930, 1.62, 216, 202),
+  building("network-hub", "networkHub", 2580, 1000, 1.7, 260, 228),
+  building("east-civic", "civic", 2830, 1590, 1.58, 254, 226),
+  building("south-home", "home", 1120, 2030, 1.72, 230, 214),
+  building("south-civic", "civic", 2140, 2060, 1.6, 258, 228),
+  building("far-east-home", "home", 2820, 2310, 1.7, 226, 210),
+  building(
+    "first-green-home",
+    "greenHome",
+    390,
+    2040,
+    1.86,
+    246,
+    228,
+    {
+      missionId: "first-thread",
+      x: 390,
+      y: 2190,
+      radius: 34,
+    },
+  ),
+]);
+
+export const BUILDING_SOLIDS: readonly SolidRect[] = Object.freeze(
+  VILLAGE_BUILDINGS.map((item) => item.solid),
+);
+
+export const FIRST_MISSION_DOOR = VILLAGE_BUILDINGS.find(
+  (item) => item.id === "first-green-home",
+)?.door;
+
+function clamp(value: number, minimum: number, maximum: number): number {
+  return Math.min(Math.max(value, minimum), maximum);
+}
+
+function pointInsideExpandedRect(
+  point: Point,
+  rect: SolidRect,
+  radius: number,
+): boolean {
+  const halfWidth = rect.width / 2 + radius;
+  const halfHeight = rect.height / 2 + radius;
+  return (
+    point.x > rect.x - halfWidth &&
+    point.x < rect.x + halfWidth &&
+    point.y > rect.y - halfHeight &&
+    point.y < rect.y + halfHeight
+  );
+}
+
+function resolveAxis(
+  current: Point,
+  amount: number,
+  axis: "x" | "y",
+  radius: number,
+  solids: readonly SolidRect[],
+): Point {
+  if (amount === 0) return current;
+  let candidate: Point =
+    axis === "x"
+      ? { x: current.x + amount, y: current.y }
+      : { x: current.x, y: current.y + amount };
+
+  for (const solid of solids) {
+    const left = solid.x - solid.width / 2 - radius;
+    const right = solid.x + solid.width / 2 + radius;
+    const top = solid.y - solid.height / 2 - radius;
+    const bottom = solid.y + solid.height / 2 + radius;
+    if (axis === "x") {
+      const overlapsVertically = current.y > top && current.y < bottom;
+      if (!overlapsVertically) continue;
+      if (amount > 0 && current.x <= left && candidate.x > left) {
+        candidate = { x: Math.min(candidate.x, left), y: candidate.y };
+      } else if (amount < 0 && current.x >= right && candidate.x < right) {
+        candidate = { x: Math.max(candidate.x, right), y: candidate.y };
+      } else if (pointInsideExpandedRect(candidate, solid, radius)) {
+        candidate = { x: amount > 0 ? left : right, y: candidate.y };
+      }
+    } else {
+      const overlapsHorizontally = current.x > left && current.x < right;
+      if (!overlapsHorizontally) continue;
+      if (amount > 0 && current.y <= top && candidate.y > top) {
+        candidate = { x: candidate.x, y: Math.min(candidate.y, top) };
+      } else if (amount < 0 && current.y >= bottom && candidate.y < bottom) {
+        candidate = { x: candidate.x, y: Math.max(candidate.y, bottom) };
+      } else if (pointInsideExpandedRect(candidate, solid, radius)) {
+        candidate = { x: candidate.x, y: amount > 0 ? top : bottom };
+      }
+    }
+  }
+
+  return candidate;
+}
+
+export function moveWithCollisions(
+  position: Point,
+  movement: Point,
+  radius: number,
+  world: WorldBounds,
+  solids: readonly SolidRect[],
+): Point {
+  const afterX = resolveAxis(position, movement.x, "x", radius, solids);
+  const afterY = resolveAxis(afterX, movement.y, "y", radius, solids);
+  return {
+    x: clamp(afterY.x, radius, world.width - radius),
+    y: clamp(afterY.y, radius, world.height - radius),
+  };
+}
+
+export function touchesDoor(
+  position: Point,
+  actorRadius: number,
+  door: DoorZone,
+): boolean {
+  const dx = position.x - door.x;
+  const dy = position.y - door.y;
+  const contactDistance = actorRadius + door.radius;
+  return dx * dx + dy * dy <= contactDistance * contactDistance;
+}
