@@ -12,6 +12,11 @@ No third-party brand marks or external stock assets are included in these files.
 
 - GitHub, Discord, and TikTok silhouettes are embedded as inline SVG navigation placeholders. Their names and marks remain the property of their respective owners; no personal profile URLs are included yet.
 
+## Creator avatar
+
+- `web/public/assets/character/villa-base.png`, `villa-blink.png`, `villa-talk-1.png`, and `villa-talk-2.png` — pre-existing creator-avatar frames supplied by the project owner in `personaje-villa.zip` and `tiktok-demo-videos.zip`. The web build uses the approved base, blink, and speaking artwork without redrawing it.
+- `web/public/assets/character/villa-walk.png` — full-body walking cutout generated with OpenAI's built-in image generation tool on 2026-11-30 from the owner's approved avatar reference. The prompt preserves the character's face, hairstyle, clothing, and soft 3D style while extending the supplied bust artwork into a walking pose. Exact prompt: `.impeccable/assets/villa-walk.prompt.txt`.
+
 ## Audio
 
 - `web/public/audio/runner-corp.mp3` — **Runner Corp** by DSTechnician, downloaded from [Pixabay](https://pixabay.com/music/ambient-runner-corp-110851/) under the Pixabay Content License. Re-encoded from 256 kbps to 96 kbps MP3 for web delivery; the composition is otherwise unchanged.

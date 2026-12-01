@@ -1,0 +1,8 @@
+Use case: identity-preserve
+Asset type: transparent full-body web game character cutout for a walking presentation scene
+Input image: the approved Villa 3D avatar is the identity and style reference
+Primary request: extend the exact approved character into a full-body, three-quarter walking pose facing right, captured mid-stride as if confidently walking through a room
+Subject invariants: preserve the same warm light skin tone, rounded chibi face, calm expression, large dark almond eyes, thick black eyebrows, exact voluminous wavy black center-parted hairstyle with layered outward tips, white button shirt, slim straight black tie, and open black jacket; add simple black trousers, black belt, and black shoes consistent with the outfit
+Style/medium: polished soft 3D chibi render with rounded forms, subtle ambient occlusion, soft frontal key light and gentle indigo rim light; match the reference character rather than redesigning it
+Composition/framing: entire body visible from hair to shoes, centered, generous transparent padding around every edge, portrait asset, readable silhouette at small web sizes
+Constraints: genuinely transparent background; one character only; no desk, no tablet, no chair, no props, no text, no logo, no scenery, no cropped limbs, no extra accessories, no glasses, no beard, no watermark

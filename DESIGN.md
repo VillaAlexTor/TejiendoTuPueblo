@@ -85,6 +85,8 @@ Friendly casual-game forms keep actions immediate and legible, while semantic HT
 - Realistic-stylized open sky with soft volumetric depth.
 - One compact neutral house on a small floating rock.
 - Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.
+- Deep-indigo interiors that turn woven paths into walkable wayfinding.
+- A soft 3D creator avatar used as an accessible guide, never as decorative chrome.
 - Chunky display type paired with highly legible interface type.
 - Responsive, keyboard-operable controls with motion that yields to user preferences.
 
@@ -144,13 +146,19 @@ The canvas is full bleed and always fills the small viewport height. Desktop use
 
 At the narrow breakpoint (780px), the composition becomes a centered single column. Controls remain above the content, copy and action lead, and the complete floating-world image moves below without cropping. A separate compact-height adjustment (680px) reduces vertical padding and secondary detail on short landscape viewports. Spacing is fluid through `clamp()` so the system scales continuously rather than jumping between fixed desktop sizes.
 
+The presentation scene keeps the canvas full bleed but moves indoors. Desktop places the walking avatar and the single woven story panel on opposite sides of a perspective corridor; the panel swaps sides after the midpoint so the avatar never disappears behind it. Mobile stacks the story panel in the upper half and keeps the avatar, woven floor path, and touch controls visible below. The four-knot progress path stays separate from the panel so progress remains legible while the character moves.
+
 **The Intact Silhouette Rule.** The generated floating-home cutout uses containment, never cover cropping; reposition and scale the whole asset instead of cutting through the house, links, lock, or rock.
 
 **The Open-Sky Rule.** Preserve broad negative space around the focal objects. Open sky is responsive structure, not a gap to fill with panels or ornament.
 
+**The Opposite-Sides Rule.** When a guided character and explanatory panel share a scene, keep them on opposite sides at desktop and on separate vertical bands at mobile sizes.
+
 ## Elevation & Depth
 
 Depth is soft, downward, and atmospheric. Controls use blurred indigo shadows, the primary action adds a short saffron-brown physical edge, and the floating world receives a broad drop shadow plus a diffuse glow. The generated sky and cutout provide the dominant volumetric depth; UI shadows support hierarchy without creating a second visual world.
+
+Indoor scenes use tonal architecture instead of extra decoration: angled walls, ceiling, and floor converge on a real light source while the avatar remains a transparent raster cutout with a broad ground shadow. The corridor's perspective must support movement and hierarchy, not imitate a detailed 3D engine.
 
 ### Shadow Vocabulary
 
@@ -188,7 +196,12 @@ The form language is rounded but not pill-heavy. Primary actions use friendly 16
 ### Cards / Containers
 
 - **Preview panel:** A deep indigo surface with the woven repeating-gradient border, panel-radius corners, generous fluid padding, and ambient lift. This is the one prominent panel allowed to carry the woven border; routine panels remain visually plain.
+- **Story panel:** The presentation reuses the one woven-border panel as a narration surface. It pairs one transparent speaking portrait with a large display heading, short body copy, visible stop count, and one saffron next action.
 - **Background:** The title and preview scenes use the full-bleed sky asset over the Sky Blue base with a subtle indigo wash for text contrast.
+
+### Guided Walk
+
+The presentation corridor provides four equivalent movement paths: A/D keys, arrow keys, touch arrow buttons, and direct knot navigation. The full-body avatar moves on the floor-level woven path, flips only when changing direction, and uses a compact vertical step animation while traveling. The current knot changes both scale and color, and every navigation target keeps a visible focus ring. Reduced-motion mode removes the entrance reveal and walking bounce while preserving immediate positional updates.
 
 ### Thread Logo
 
@@ -213,6 +226,8 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** reserve magenta, turquoise, and saffron for woven connection language, key actions, and explicit state meaning.
 - **Do** keep every label localized, keyboard reachable, visibly focused, and meaningful without color.
 - **Do** disable decorative weaving and floating motion when reduced motion is requested.
+- **Do** keep the creator avatar's approved face, hairstyle, clothing, proportions, and transparent silhouette intact.
+- **Do** keep guided explanations short enough to fit beside the character without scrolling.
 
 ### Don't:
 
@@ -220,4 +235,6 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** enlarge the logo or rock until the sky loses its structural breathing room.
 - **Don't** bake text, buttons, language controls, or sound controls into raster imagery.
 - **Don't** crop through the floating house, woven links, turquoise lock, or rock.
+- **Don't** turn guided story steps into a conventional centered onboarding carousel; movement through the world carries the sequence.
+- **Don't** bake presentation copy or controls into character raster assets.
 - **Don't** use pills for ordinary actions, stack multiple outlined-and-shadowed surfaces, or let scenery compete with the thread network.

@@ -2,49 +2,46 @@
 version: 1
 slug: "web-src-app-tsx"
 primary_target: "web/src/App.tsx"
-related_targets: ["web/src/App.css", "web/src/styles/tokens.css"]
+related_targets:
+  ["web/src/App.css", "web/src/styles/tokens.css", "web/src/game/assets.ts"]
 ---
 
 ## Scope and mode
 
-- Surface: responsive browser title screen and the first empty Phaser scene.
+- Surface: responsive browser title screen, interactive presentation corridor, and the first empty Phaser scene.
 - Visitor mode: Experience.
 - Audience: Spanish- and English-speaking players aged 13+, plus hackathon judges seeing the game for the first time.
-- Job: understand the game in seconds, choose a language, control sound, find the creator's social channels, and enter through the house door.
+- Job: understand the premise, meet the creator guide, learn why the game exists and how it works, then enter the playable village.
 
 ## Chosen direction
 
-- Approved comp: `.impeccable/mocks/neutral-realistic-final.png` (`approved: true` in its sidecar).
-- Direction: a small culturally neutral floating rock with one compact house, three woven chain-like links, and a turquoise lock in a large realistic-stylized sky.
-- Memorable moment: pressing the real door opens both wooden leaves, then the camera travels through the dark interior and closes to black before the next scene.
-- The rock stays compact while the semantic logo leads the left column. Open sky is a functional responsive material, not empty decoration.
+- Title-screen approved comp: `.impeccable/mocks/neutral-realistic-final.png` (`approved: true` in its sidecar).
+- Title direction: a compact neutral floating home held by woven chain-like links in a large realistic-stylized sky.
+- Presentation direction: the door's black frame resolves into a deep-indigo interior corridor where the owner's soft 3D avatar walks between four story stops.
+- Memorable sequence: the door opens, the camera crosses the threshold, Villa appears inside, and each short walk reveals who he is, what the game is, why it exists, and how the player protects the village.
 
 ## Composition and component grammar
 
-- Desktop: prominent semantic logo, larger promise, entry instruction, and social marks at left; intact interactive floating-home cutout at center-right; language and sound controls at upper-right.
-- Mobile: semantic controls remain above; logo, promise, instruction, and social marks center; the intact interactive cutout moves below without cropping.
-- Corners: 12–16 px on panels and primary actions; full pills only for the two-option language control.
-- Elevation: soft downward shadows with blur; no outlined card plus shadow combinations.
-- Type: Lilita One for the logo and primary action; Atkinson Hyperlegible for interface copy.
-- Palette: indigo `#1B1F4B`, magenta `#D6247A`, turquoise `#1FB5A8`, saffron `#F4A81D`, wool white `#F6F3FF`, sky blue `#8AD3F5`.
+- Title desktop: semantic logo and promise at left; intact interactive floating home at center-right; language and sound controls at upper-right.
+- Presentation desktop: full-body avatar and one woven story panel occupy opposite sides of a perspective corridor; four semantic knots show progress; walk controls remain at floor level.
+- Mobile: the story panel occupies the upper band, the full avatar stays visible on the woven floor path below, and touch arrows remain reachable without hiding language or sound.
+- Corners stay within 12–16 px except the intrinsic language and story-knot pills. Lilita One carries headings and actions; Atkinson Hyperlegible carries explanation and controls.
 
 ## Visible ingredient inventory
 
-| Ingredient                                      | Medium                                                                                     | Commitment                                                                                                               |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Cinematic sky and volumetric clouds             | Generated WebP                                                                             | Full-bleed `cover`, quiet center, crop-safe at mobile and desktop.                                                       |
-| Floating rock, neutral house, woven links, lock | Generated transparent PNG                                                                  | Keep the whole silhouette visible with `contain`; never crop or replace with CSS shapes.                                 |
-| Logo lettering and loops                        | Semantic HTML plus authored SVG geometry                                                   | Localized text remains selectable and accessible; three loops weave once.                                                |
-| Door entry                                      | Transparent semantic button aligned to the generated door plus a generated open-door frame | Gold focus and hover glow; opens the double door, zooms through its dark interior, then closes to black.                 |
-| Social marks                                    | Inline authored SVG geometry                                                               | Equal-size GitHub, Discord, and TikTok placeholders in black; connect real profile URLs only when supplied by the owner. |
-| Ambient soundtrack                              | Optimized local MP3                                                                        | `Runner Corp` loops quietly across the title and game; autoplay retries after the visitor's first interaction.           |
-| Door transition effects                         | Two optimized local MP3 files                                                              | A wooden opening cue and a time-matched whoosh play on activation while the ambient music ducks, then recovers in-game.  |
-| ES/EN selector                                  | Semantic pressed-state buttons                                                             | Compact pill group; current language readable without relying on color alone.                                            |
-| Sound control                                   | Semantic pressed-state button plus authored SVG                                            | Rounded-square control, visible focus, no emoji glyph.                                                                   |
-| Empty-scene thread preview                      | Phaser canvas geometry                                                                     | Rendering only; no game rules; DOM carries all player-facing text.                                                       |
+| Ingredient                      | Medium                                                                   | Commitment                                                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Cinematic sky and floating home | Generated WebP and transparent PNG                                       | Preserve the full silhouette and open-sky negative space.                                                          |
+| Door entry                      | Semantic hotspot plus generated open-door frame                          | Open while the camera advances continuously into black.                                                            |
+| Creator guide                   | Owner-supplied portrait frames plus generated transparent walking cutout | Preserve the approved face, hairstyle, black suit, proportions, and soft 3D character; no text baked into the art. |
+| Interior corridor               | CSS perspective geometry and tonal indigo light                          | Create readable depth without claiming a full 3D engine.                                                           |
+| Story panel                     | Semantic DOM with one woven perimeter                                    | Show one short bilingual explanation, stop count, heading, and decisive action.                                    |
+| Guided movement                 | CSS position and motion plus React state                                 | Support A/D, arrow keys, touch arrows, direct knot navigation, and Next.                                           |
+| Audio                           | Local ambient music and door effects                                     | Continue across the presentation; the one mute control pauses every layer.                                         |
 
 ## Constraints and unresolved decisions
 
 - All player-facing text comes from `web/src/i18n/{es,en}.json`.
-- Respect reduced motion and keyboard operation.
-- The final runtime character system remains for Sprint 1; this surface does not define character art.
+- Respect reduced motion, keyboard navigation, visible focus, touch target size, and color-plus-shape state signals.
+- The creator cutout belongs to the presentation guide; Sprint 1 may still require separate top-down runtime character art.
+- Social marks remain placeholders until the owner supplies profile URLs.

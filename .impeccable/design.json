@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T19:45:43.9342939-04:00",
+  "generatedAt": "2026-11-30T21:15:00-04:00",
   "title": "Design System: Tejiendo tu Pueblo",
   "extensions": {
     "colorMeta": {
@@ -229,6 +229,16 @@
         "name": "door-entry",
         "value": "1.25s cubic-bezier(0.55, 0.04, 0.85, 0.52)",
         "purpose": "Opens the door while the camera advances continuously, accelerates through the dark interior, and reaches black through proximity rather than a separate cut; replaced by a short fade for reduced motion."
+      },
+      {
+        "name": "presentation-reveal",
+        "value": "900ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Lifts the interior scene out of the door's black frame; disabled for reduced motion."
+      },
+      {
+        "name": "guided-walk",
+        "value": "760ms cubic-bezier(0.22, 0.75, 0.28, 1)",
+        "purpose": "Moves the creator avatar between story stops while a short vertical step animation communicates walking."
       }
     ],
     "breakpoints": [
@@ -282,6 +292,20 @@
       "description": "Localized logo words surrounded by three authored woven loops.",
       "html": "<div class=\"ds-thread-logo\" role=\"img\" aria-label=\"Weave Your Village\"><svg class=\"ds-thread-loops\" viewBox=\"0 0 320 160\" aria-hidden=\"true\"><path class=\"ds-loop ds-loop-magenta\" d=\"M44 82C9 35 34 8 87 32c44 20 60 81 102 96 51 18 105-4 104-48\"/><path class=\"ds-loop ds-loop-turquoise\" d=\"M50 39c48-38 104-10 91 37-12 41-69 41-81 78\"/><path class=\"ds-loop ds-loop-saffron\" d=\"M94 137c25-44 76-50 111-21 35 30 79 10 92-23\"/></svg><span>Weave</span><span class=\"ds-logo-bottom\">Your Village</span></div>",
       "css": ".ds-thread-logo { position:relative; display:grid; width:18rem; min-height:9rem; place-content:center; color:var(--lana, #F6F3FF); font:400 3.2rem/.78 var(--font-display, 'Lilita One', 'Trebuchet MS', sans-serif); letter-spacing:-.025em; text-align:center; text-shadow:0 .2rem 0 var(--indigo-noche, #1B1F4B), 0 .55rem 1rem rgba(14,18,60,.32); } .ds-thread-logo span { position:relative; z-index:1; display:block; } .ds-thread-logo .ds-logo-bottom { margin-top:.18em; font-size:.86em; } .ds-thread-loops { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .ds-loop { fill:none; stroke-linecap:round; stroke-width:17; filter:drop-shadow(0 7px 5px rgba(14,18,60,.22)); } .ds-loop-magenta { stroke:var(--fucsia-hilo, #D6247A); } .ds-loop-turquoise { stroke:var(--turquesa-nodo, #1FB5A8); } .ds-loop-saffron { stroke:var(--azafran, #F4A81D); }"
+    },
+    {
+      "name": "Presentation Story Panel",
+      "kind": "card",
+      "description": "The single woven narration surface used opposite the walking guide.",
+      "html": "<article class=\"ds-story-panel\"><div class=\"ds-story-copy\"><span>Stop 1 of 4</span><h2>Who am I?</h2><p>Short guided explanation.</p><button type=\"button\">Next</button></div></article>",
+      "css": ".ds-story-panel { width:min(90vw, 35rem); overflow:hidden; border:.3rem solid transparent; border-radius:var(--radius-panel, 14px); color:var(--lana, #F6F3FF); background:linear-gradient(145deg, rgba(27,31,75,.98), rgba(12,15,42,.98)) padding-box, repeating-linear-gradient(90deg, var(--fucsia-hilo, #D6247A) 0 8px, var(--azafran, #F4A81D) 8px 14px, var(--turquesa-nodo, #1FB5A8) 14px 22px, var(--indigo-noche, #1B1F4B) 22px 28px) border-box; box-shadow:0 1.4rem 3.5rem rgba(2,3,12,.52); font-family:var(--font-body, 'Atkinson Hyperlegible', 'Segoe UI', sans-serif); } .ds-story-copy { padding:1.5rem; } .ds-story-copy span { color:#8ff5e9; font-weight:700; } .ds-story-copy h2 { margin:.7rem 0; font:400 3rem/.96 var(--font-display, 'Lilita One', sans-serif); letter-spacing:-.025em; } .ds-story-copy p { max-width:48ch; color:rgba(246,243,255,.86); line-height:1.48; } .ds-story-copy button { min-height:2.75rem; padding:.78rem 1rem; border:0; border-radius:12px; color:var(--indigo-noche, #1B1F4B); background:var(--azafran, #F4A81D); font-weight:700; } .ds-story-copy button:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; }"
+    },
+    {
+      "name": "Story Stop Navigation",
+      "kind": "nav",
+      "description": "Four semantic knots connected by the woven palette; the current stop changes scale and color.",
+      "html": "<nav class=\"ds-story-stops\" aria-label=\"Presentation journey\"><button aria-current=\"step\"><span></span></button><button><span></span></button><button><span></span></button><button><span></span></button></nav>",
+      "css": ".ds-story-stops { position:relative; display:flex; justify-content:space-between; width:25rem; max-width:70vw; } .ds-story-stops::before { position:absolute; z-index:-1; top:50%; right:1rem; left:1rem; height:.24rem; border-radius:999px; background:linear-gradient(90deg, var(--fucsia-hilo, #D6247A), var(--turquesa-nodo, #1FB5A8), var(--azafran, #F4A81D)); content:''; } .ds-story-stops button { display:grid; width:2.75rem; aspect-ratio:1; place-items:center; border:0; border-radius:999px; background:#171b3a; cursor:pointer; } .ds-story-stops span { width:.78rem; aspect-ratio:1; border-radius:50%; background:var(--lana, #F6F3FF); } .ds-story-stops button[aria-current='step'] span { background:var(--focus-ring, #FFF3A6); transform:scale(1.45); } .ds-story-stops button:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; }"
     }
   ],
   "narrative": {
@@ -291,6 +315,8 @@
       "Realistic-stylized open sky with soft volumetric depth.",
       "One compact neutral house on a small floating rock.",
       "Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.",
+      "Deep-indigo interiors that turn woven paths into walkable wayfinding.",
+      "A soft 3D creator avatar used as an accessible guide, never as decorative chrome.",
       "Chunky display type paired with highly legible interface type.",
       "Responsive, keyboard-operable controls with motion that yields to user preferences."
     ],
@@ -321,6 +347,11 @@
         "section": "layout"
       },
       {
+        "name": "The Opposite-Sides Rule",
+        "body": "When a guided character and explanatory panel share a scene, keep them on opposite sides at desktop and on separate vertical bands at mobile sizes.",
+        "section": "layout"
+      },
+      {
         "name": "The Soft-Depth Rule",
         "body": "Use broad ambient shadow or physical button depth, never a hard outline plus a competing shadow on the same surface.",
         "section": "elevation"
@@ -336,13 +367,17 @@
       "Do keep the generated floating-home silhouette intact at desktop and mobile sizes.",
       "Do reserve magenta, turquoise, and saffron for woven connection language, key actions, and explicit state meaning.",
       "Do keep every label localized, keyboard reachable, visibly focused, and meaningful without color.",
-      "Do disable decorative weaving and floating motion when reduced motion is requested."
+      "Do disable decorative weaving and floating motion when reduced motion is requested.",
+      "Do keep the creator avatar's approved face, hairstyle, clothing, proportions, and transparent silhouette intact.",
+      "Do keep guided explanations short enough to fit beside the character without scrolling."
     ],
     "donts": [
       "Don't introduce rural, national, or other culture-coded markers into the house, world, typography, or ornament.",
       "Don't enlarge the logo or rock until the sky loses its structural breathing room.",
       "Don't bake text, buttons, language controls, or sound controls into raster imagery.",
       "Don't crop through the floating house, woven links, turquoise lock, or rock.",
+      "Don't turn guided story steps into a conventional centered onboarding carousel; movement through the world carries the sequence.",
+      "Don't bake presentation copy or controls into character raster assets.",
       "Don't use pills for ordinary actions, stack multiple outlined-and-shadowed surfaces, or let scenery compete with the thread network."
     ]
   }
