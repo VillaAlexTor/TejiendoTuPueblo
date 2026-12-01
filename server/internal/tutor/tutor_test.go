@@ -80,10 +80,10 @@ func TestServiceBlocksEarlySolutionLeak(t *testing.T) {
 	}
 }
 
-func TestServiceRedirectsClearlyOffTopicQuestionWithoutCallingProvider(t *testing.T) {
+func TestServiceUsesAIForHarmlessOffTopicQuestion(t *testing.T) {
 	provider := &sequenceProvider{completions: []Completion{{
-		Relevant: boolPointer(true),
-		Answer:   "This should never be used.",
+		Relevant: boolPointer(false),
+		Answer:   "JSON stores structured data. Now return to the noticeboard and inspect its files.",
 	}}}
 	service := NewService(provider)
 	request := testRequest()
@@ -92,26 +92,38 @@ func TestServiceRedirectsClearlyOffTopicQuestionWithoutCallingProvider(t *testin
 
 	response := service.Answer(context.Background(), request)
 
-	if provider.calls != 0 {
-		t.Fatalf("expected the deterministic guard to skip the provider, got %d calls", provider.calls)
-	}
-	if response.Source != "offline" || !strings.Contains(response.Answer, "Mordibyte") {
-		t.Fatalf("expected a playful built-in redirect, got %#v", response)
+	if provider.calls != 1 || response.Source != "ai" || !strings.Contains(response.Answer, "JSON stores structured data") {
+		t.Fatalf("expected a conversational AI bridge, got %d calls and %#v", provider.calls, response)
 	}
 }
 
 func TestServiceUsesAIClassificationForUnknownOffTopicQuestion(t *testing.T) {
 	service := NewService(fakeProvider{completion: Completion{
 		Relevant: boolPointer(false),
-		Answer:   "",
+		Answer:   "I can chat briefly, but let us return to the evidence on the noticeboard.",
 	}})
 	request := testRequest()
 	request.Question = "Can you help me with something else?"
 
 	response := service.Answer(context.Background(), request)
 
-	if response.Source != "offline" || !strings.Contains(response.Answer, "Mordibyte") {
-		t.Fatalf("expected an AI-classified playful redirect, got %#v", response)
+	if response.Source != "ai" || !strings.Contains(response.Answer, "chat briefly") {
+		t.Fatalf("expected an AI-classified conversational redirect, got %#v", response)
+	}
+}
+
+func TestServiceAddsMissionBridgeWhenAIOmitsIt(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(false),
+		Answer:   "Blue can make a room feel calm.",
+	}})
+	request := testRequest()
+	request.Question = "What color should I paint my room?"
+
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "ai" || !strings.Contains(response.Answer, "Blue can make") || !strings.Contains(response.Answer, "Back to the challenge") || !strings.Contains(response.Answer, "noticeboard") {
+		t.Fatalf("expected the harmless answer to receive a mission bridge, got %#v", response)
 	}
 }
 
@@ -134,8 +146,8 @@ func TestServiceRetriesInvalidCompletionOnce(t *testing.T) {
 
 func TestServiceFollowsHarmlessPetQuestionBeforeRedirecting(t *testing.T) {
 	provider := &sequenceProvider{completions: []Completion{{
-		Relevant: boolPointer(true),
-		Answer:   "This should never be used.",
+		Relevant: boolPointer(false),
+		Answer:   "Empieza por la adopción responsable y asegúrate de poder cuidarlo bien. Después volvamos al hilo verde.",
 	}}}
 	service := NewService(provider)
 	request := testRequest()
@@ -144,7 +156,7 @@ func TestServiceFollowsHarmlessPetQuestionBeforeRedirecting(t *testing.T) {
 
 	response := service.Answer(context.Background(), request)
 
-	if provider.calls != 0 || !strings.Contains(response.Answer, "adopción responsable") || !strings.Contains(response.Answer, "volvamos al hilo") {
+	if provider.calls != 1 || response.Source != "ai" || !strings.Contains(response.Answer, "adopción responsable") || !strings.Contains(response.Answer, "volvamos al hilo") {
 		t.Fatalf("expected a brief pet acknowledgement followed by a mission redirect, got %#v", response)
 	}
 }

@@ -61,7 +61,7 @@ Deploy the repository as a Railway service and set `RAILWAY_DOCKERFILE_PATH=serv
 
 ## AI safety checks
 
-The Thread Guide treats player text as untrusted data, classifies whether each question belongs to the active challenge, retries one invalid provider response, strips URLs, prevents early solution leaks, and uses a deterministic playful redirect for clearly unrelated or prompt-injection requests. The six-question mission budget is enforced in both the browser and the API. The current automated adversarial suite passes 25/25 cases without sending those prompts to the provider. Run it with `cd server && go test ./test/injection`.
+The Thread Guide treats player text as untrusted data, classifies whether each question belongs to the active challenge, retries one invalid provider response, strips URLs, and prevents early solution leaks. Harmless unrelated questions receive a brief AI-generated conversational bridge back to the current evidence; prompt-injection attempts and provider failures use deterministic built-in guidance. The six-question mission budget is enforced in both the browser and the API. The current automated adversarial suite passes 25/25 cases without sending those injection prompts to the provider. Run it with `cd server && go test ./test/injection`.
 
 ## Accessibility and resilience
 
