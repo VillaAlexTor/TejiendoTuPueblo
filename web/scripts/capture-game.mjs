@@ -98,6 +98,11 @@ async function completeFirstThread(page, suffix) {
   const publicPath = page.getByLabel(
     "Enter the public route revealed by robots.txt",
   );
+  await publicPath.focus();
+  await page.keyboard.type("/wasd/");
+  if ((await publicPath.inputValue()) !== "/wasd/") {
+    throw new Error(`Movement keys were captured inside the path input at ${suffix}`);
+  }
   await publicPath.fill("/private/");
   await page.getByRole("button", { name: "Open route" }).click();
   await page.getByRole("alert").waitFor();

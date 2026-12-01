@@ -87,6 +87,7 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
         private playerMarker?: Phaser.GameObjects.Rectangle;
         private villagers: Phaser.GameObjects.Container[] = [];
         private missionDoorLatched = false;
+        private keyboardCapturePaused = false;
         private readonly reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
@@ -118,7 +119,7 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
 
           if (this.input.keyboard) {
             this.cursors = this.input.keyboard.createCursorKeys();
-            this.keys = this.input.keyboard.addKeys("W,A,S,D") as Record<
+            this.keys = this.input.keyboard.addKeys("W,A,S,D", false) as Record<
               "W" | "A" | "S" | "D",
               Phaser.Input.Keyboard.Key
             >;
@@ -134,6 +135,12 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
         }
 
         update(time: number, delta: number) {
+          const keyboard = this.input.keyboard;
+          if (keyboard && pausedRef.current !== this.keyboardCapturePaused) {
+            if (pausedRef.current) keyboard.disableGlobalCapture();
+            else keyboard.enableGlobalCapture();
+            this.keyboardCapturePaused = pausedRef.current;
+          }
           if (pausedRef.current) return;
           this.updatePlayer(time, delta);
           this.updateVillagers(time);
