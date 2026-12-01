@@ -155,7 +155,7 @@ func TestConversationalRedirectsAcknowledgeThePlayer(t *testing.T) {
 			completion:    completion(false, "Blue can feel calm, but the best choice is the one you enjoy."),
 			providerCalls: 1,
 			source:        "ai",
-			contains:      []string{"Blue can feel calm", "inspect the noticeboard"},
+			contains:      []string{"Blue can feel calm", "right-click the noticeboard"},
 		},
 	}
 
