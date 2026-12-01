@@ -1,0 +1,69 @@
+{
+  "missionTitle": "Hilo 2 — La etiqueta prestada",
+  "difficulty": "Misión fácil",
+  "story": "La lejana casa menta protege la despensa del pueblo con una puerta para administradores. Mordibyte logró que confiara en una etiqueta guardada en el navegador de cada visitante.",
+  "principleTitle": "El navegador lleva la etiqueta",
+  "principleBody": "Las cookies ayudan a que un sitio sin memoria te reconozca, pero quien usa el navegador puede leerlas y modificarlas. La autorización nunca debe depender de un rol sin firma guardado por el cliente.",
+  "lessonTitle": "Cómo cruza una cookie el límite de confianza",
+  "lessonBody": "Esta simulación ocurre completamente dentro del juego. Inspeccionarás una cookie ficticia, decodificarás su texto Base64 y demostrarás por qué el servidor no debe confiar en ella.",
+  "lessonSteps": [
+    {
+      "title": "El servidor responde",
+      "body": "Envía un encabezado Set-Cookie con una pequeña etiqueta de sesión."
+    },
+    {
+      "title": "El navegador recuerda",
+      "body": "Guarda la cookie y la envía en las siguientes solicitudes."
+    },
+    {
+      "title": "Base64 disfraza",
+      "body": "La codificación cambia la forma del texto; no lo cifra ni lo protege."
+    },
+    {
+      "title": "El servidor debe verificar",
+      "body": "Los roles deben vivir en el servidor o en un valor firmado que rechace cambios."
+    }
+  ],
+  "startAction": "Abrir la página de la despensa",
+  "exitAction": "Volver al pueblo",
+  "workspaceTitle": "Computadora de la casa menta",
+  "missionBrief": "Inspecciona la cookie de sesión, decodifícala, cambia el rol controlado por el cliente, vuelve a codificarla y actualiza la página ficticia.",
+  "progressLabel": "Investigación",
+  "steps": ["Encontrar cookie", "Decodificar etiqueta", "Probar la confianza"],
+  "browserAddress": "https://despensa.pueblo/",
+  "pageTitle": "Despensa compartida",
+  "pageHeading": "El armario de suministros está cerrado",
+  "pageBody": "Este armario se abre solo para una persona administradora. La página decide quién eres usando la etiqueta de sesión que lleva tu navegador.",
+  "roleLabel": "Rol actual",
+  "guestRole": "Invitado",
+  "adminRole": "Administrador",
+  "lockedLabel": "Armario cerrado",
+  "inspectAction": "Inspeccionar almacenamiento",
+  "storageTitle": "Aplicación · Cookies",
+  "storageDescription": "Cookies guardadas para despensa.pueblo",
+  "cookieNameLabel": "Nombre",
+  "cookieValueLabel": "Valor",
+  "cookieName": "village_session",
+  "decodeAction": "Decodificar Base64",
+  "decodedTitle": "Etiqueta de sesión decodificada",
+  "decodedDescription": "Base64 es una codificación legible, no un cifrado.",
+  "editorLabel": "Editar la sesión JSON",
+  "editorHint": "Conserva un JSON válido con comillas dobles. Cambia solamente el valor del rol.",
+  "saveAction": "Codificar y guardar cookie",
+  "refreshAction": "Actualizar página ficticia",
+  "invalidJSON": "Ese JSON de sesión no es válido. Usa comillas dobles y conserva user y role.",
+  "savedMessage": "Cookie guardada. Actualiza la página para descubrir en qué confía el servidor.",
+  "deniedMessage": "El rol todavía es guest. Decodifica la cookie y busca qué campo controla el acceso.",
+  "hintTitle": "¿Necesitas una pista?",
+  "hints": [
+    "El valor comienza con eyJ, una señal común de que Base64 contiene JSON.",
+    "Decodifica el valor y busca un campo que decida la autorización.",
+    "Cambia el rol de guest a admin, conserva el JSON válido y guarda la nueva cookie."
+  ],
+  "assembledLabel": "Lección recuperada",
+  "successTitle": "Segundo hilo restaurado",
+  "successBody": "Demostraste que una etiqueta controlada por el navegador no puede conceder acceso de administrador de forma segura.",
+  "successRule": "CLIENT_STATE_IS_NOT_AUTH",
+  "successExplanation": "Mantén la autorización en el servidor o protege los datos del cliente con una firma que falle cuando el valor cambie.",
+  "successAction": "Volver al pueblo restaurado"
+}

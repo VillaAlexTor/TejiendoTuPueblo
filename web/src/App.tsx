@@ -5,14 +5,22 @@ import {
   parseFirstThreadState,
   serializeFirstThreadState,
 } from "./engine/firstThread";
+import {
+  parseSecondThreadState,
+  secondThreadReducer,
+  serializeSecondThreadState,
+} from "./engine/secondThread";
 import { GameCanvas } from "./game/GameCanvas";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
 import { FirstThreadMission } from "./ui/FirstThreadMission";
+import { SecondThreadMission } from "./ui/SecondThreadMission";
 import "./App.css";
 
 const FIRST_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:first-thread:v1";
+const SECOND_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:second-thread:v1";
+type MissionId = "first-thread" | "second-thread";
 
 function SoundIcon({ muted }: { muted: boolean }) {
   return (
@@ -256,7 +264,7 @@ function TitleScreen({
 function GamePreview() {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
-  const [missionOpen, setMissionOpen] = useState(false);
+  const [activeMissionId, setActiveMissionId] = useState<MissionId>();
   const gameLayerRef = useRef<HTMLDivElement>(null);
   const restoreGameFocusRef = useRef(false);
   const [firstThreadState, dispatchFirstThread] = useReducer(
@@ -267,8 +275,28 @@ function GamePreview() {
         window.localStorage.getItem(FIRST_THREAD_STORAGE_KEY),
       ),
   );
-  const openFirstMission = useCallback(() => setMissionOpen(true), []);
+  const [secondThreadState, dispatchSecondThread] = useReducer(
+    secondThreadReducer,
+    undefined,
+    () =>
+      parseSecondThreadState(
+        window.localStorage.getItem(SECOND_THREAD_STORAGE_KEY),
+      ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
+  const secondThreadRestored =
+    firstThreadRestored && secondThreadState.phase === "complete";
+  const missionOpen = activeMissionId !== undefined;
+  const availableMissionIds: readonly MissionId[] = !firstThreadRestored
+    ? ["first-thread"]
+    : !secondThreadRestored
+      ? ["second-thread"]
+      : [];
+  const openMission = useCallback((missionId: string) => {
+    if (missionId === "first-thread" || missionId === "second-thread") {
+      setActiveMissionId(missionId);
+    }
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem(
@@ -278,9 +306,16 @@ function GamePreview() {
   }, [firstThreadState]);
 
   useEffect(() => {
+    window.localStorage.setItem(
+      SECOND_THREAD_STORAGE_KEY,
+      serializeSecondThreadState(secondThreadState),
+    );
+  }, [secondThreadState]);
+
+  useEffect(() => {
     if (!missionOpen) return undefined;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMissionOpen(false);
+      if (event.key === "Escape") setActiveMissionId(undefined);
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
@@ -310,7 +345,11 @@ function GamePreview() {
         aria-label={t(language, "game.title")}
         tabIndex={-1}
       >
-        <GameCanvas paused={missionOpen} onMissionStart={openFirstMission} />
+        <GameCanvas
+          availableMissionIds={availableMissionIds}
+          paused={missionOpen}
+          onMissionStart={openMission}
+        />
         <button className="game-back" type="button" onClick={returnHome}>
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="m15 6-6 6 6 6" />
@@ -339,27 +378,40 @@ function GamePreview() {
             </div>
             <div className="game-stat game-stat--threads">
               <dt>{t(language, "game.threads")}</dt>
-              <dd>{firstThreadRestored ? "1/8" : "0/8"}</dd>
+              <dd>
+                {secondThreadRestored
+                  ? "2/8"
+                  : firstThreadRestored
+                    ? "1/8"
+                    : "0/8"}
+              </dd>
             </div>
           </dl>
         </div>
-        <aside className="game-objective" aria-labelledby="game-objective-title">
+        <aside
+          className="game-objective"
+          aria-labelledby="game-objective-title"
+        >
           <span className="game-objective__knot" aria-hidden="true" />
           <div>
             <h2 id="game-objective-title">
               {t(
                 language,
-                firstThreadRestored
-                  ? "game.objective.completed.title"
-                  : "game.objective.title",
+                secondThreadRestored
+                  ? "game.objective.second.completed.title"
+                  : firstThreadRestored
+                    ? "game.objective.second.title"
+                    : "game.objective.title",
               )}
             </h2>
             <p>
               {t(
                 language,
-                firstThreadRestored
-                  ? "game.objective.completed.body"
-                  : "game.objective.body",
+                secondThreadRestored
+                  ? "game.objective.second.completed.body"
+                  : firstThreadRestored
+                    ? "game.objective.second.body"
+                    : "game.objective.body",
               )}
             </p>
           </div>
@@ -374,13 +426,21 @@ function GamePreview() {
           {t(language, "game.controls")}
         </p>
       </div>
-      {missionOpen ? (
+      {activeMissionId === "first-thread" ? (
         <FirstThreadMission
           controls={<HeaderControls />}
           dispatch={dispatchFirstThread}
           language={language}
           state={firstThreadState}
-          onExit={() => setMissionOpen(false)}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "second-thread" ? (
+        <SecondThreadMission
+          controls={<HeaderControls />}
+          dispatch={dispatchSecondThread}
+          language={language}
+          state={secondThreadState}
+          onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}
     </section>

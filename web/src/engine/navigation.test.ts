@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  FIRST_MISSION_DOOR,
+  PLAZA_CENTER,
+  SECOND_MISSION_DOOR,
   moveWithCollisions,
   touchesDoor,
   type DoorZone,
@@ -54,13 +57,7 @@ describe("village navigation", () => {
 
   it("keeps the player inside the world", () => {
     expect(
-      moveWithCollisions(
-        { x: 30, y: 30 },
-        { x: -100, y: -100 },
-        20,
-        world,
-        [],
-      ),
+      moveWithCollisions({ x: 30, y: 30 }, { x: -100, y: -100 }, 20, world, []),
     ).toEqual({ x: 20, y: 20 });
   });
 
@@ -75,5 +72,16 @@ describe("village navigation", () => {
 
     expect(touchesDoor({ x: 250, y: 300 }, 16, door)).toBe(true);
     expect(touchesDoor({ x: 250, y: 310 }, 16, door)).toBe(false);
+  });
+
+  it("places the second mission farther from the plaza than the first", () => {
+    expect(FIRST_MISSION_DOOR).toBeDefined();
+    expect(SECOND_MISSION_DOOR).toBeDefined();
+    const distanceFromPlaza = (door: DoorZone) =>
+      Math.hypot(door.x - PLAZA_CENTER.x, door.y - PLAZA_CENTER.y);
+
+    expect(distanceFromPlaza(SECOND_MISSION_DOOR!)).toBeGreaterThan(
+      distanceFromPlaza(FIRST_MISSION_DOOR!),
+    );
   });
 });

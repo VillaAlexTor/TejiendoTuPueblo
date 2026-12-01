@@ -21,7 +21,8 @@ export type DoorZone = Readonly<{
   radius: number;
 }>;
 
-export type BuildingKind = "shop" | "civic" | "home" | "greenHome" | "networkHub";
+export type BuildingKind =
+  "shop" | "civic" | "home" | "greenHome" | "mintHome" | "networkHub";
 
 export type BuildingPlacement = Readonly<{
   id: string;
@@ -75,22 +76,18 @@ export const VILLAGE_BUILDINGS: readonly BuildingPlacement[] = Object.freeze([
   building("east-civic", "civic", 2830, 1590, 1.58, 254, 226),
   building("south-home", "home", 1120, 2030, 1.72, 230, 214),
   building("south-civic", "civic", 2140, 2060, 1.6, 258, 228),
-  building("far-east-home", "home", 2820, 2310, 1.7, 226, 210),
-  building(
-    "first-green-home",
-    "greenHome",
-    390,
-    2040,
-    1.86,
-    246,
-    228,
-    {
-      missionId: "first-thread",
-      x: 390,
-      y: 2190,
-      radius: 34,
-    },
-  ),
+  building("second-mint-home", "mintHome", 2820, 2310, 1.82, 238, 222, {
+    missionId: "second-thread",
+    x: 2820,
+    y: 2460,
+    radius: 34,
+  }),
+  building("first-green-home", "greenHome", 390, 2040, 1.86, 246, 228, {
+    missionId: "first-thread",
+    x: 390,
+    y: 2190,
+    radius: 34,
+  }),
 ]);
 
 export const BUILDING_SOLIDS: readonly SolidRect[] = Object.freeze(
@@ -100,6 +97,14 @@ export const BUILDING_SOLIDS: readonly SolidRect[] = Object.freeze(
 export const FIRST_MISSION_DOOR = VILLAGE_BUILDINGS.find(
   (item) => item.id === "first-green-home",
 )?.door;
+
+export const SECOND_MISSION_DOOR = VILLAGE_BUILDINGS.find(
+  (item) => item.id === "second-mint-home",
+)?.door;
+
+export const MISSION_DOORS: readonly DoorZone[] = Object.freeze(
+  VILLAGE_BUILDINGS.flatMap((item) => (item.door ? [item.door] : [])),
+);
 
 function clamp(value: number, minimum: number, maximum: number): number {
   return Math.min(Math.max(value, minimum), maximum);

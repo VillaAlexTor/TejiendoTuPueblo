@@ -1,0 +1,69 @@
+{
+  "missionTitle": "Thread 2 — The Borrowed Label",
+  "difficulty": "Easy mission",
+  "story": "The distant mint house protects the village pantry with an admin gate. Mordibyte convinced it to trust a label stored in every visitor's browser.",
+  "principleTitle": "The browser carries the label",
+  "principleBody": "Cookies help a stateless website remember you, but the person using the browser can read and edit them. Authorization must never depend on an unsigned role stored by the client.",
+  "lessonTitle": "How a cookie crosses the trust boundary",
+  "lessonBody": "This simulation keeps everything inside the game. You will inspect a fictional session cookie, decode its Base64 text, and prove why the server should not trust it.",
+  "lessonSteps": [
+    {
+      "title": "The server replies",
+      "body": "It sends a Set-Cookie header containing a small session label."
+    },
+    {
+      "title": "The browser remembers",
+      "body": "It stores the cookie and sends it with later requests."
+    },
+    {
+      "title": "Base64 disguises",
+      "body": "Encoding changes the shape of text; it does not encrypt or protect it."
+    },
+    {
+      "title": "The server must verify",
+      "body": "Roles belong in protected server state or in a signed value that rejects tampering."
+    }
+  ],
+  "startAction": "Open the pantry page",
+  "exitAction": "Return to the village",
+  "workspaceTitle": "Mint House workstation",
+  "missionBrief": "Inspect the session cookie, decode it, change the client-controlled role, encode it again, and refresh the fictional page.",
+  "progressLabel": "Investigation",
+  "steps": ["Find cookie", "Decode label", "Test trust"],
+  "browserAddress": "https://pantry.village/",
+  "pageTitle": "Shared Pantry",
+  "pageHeading": "The supply cabinet is locked",
+  "pageBody": "This cabinet opens only for an administrator. The page decides who you are from the session label carried by your browser.",
+  "roleLabel": "Current role",
+  "guestRole": "Guest",
+  "adminRole": "Administrator",
+  "lockedLabel": "Cabinet locked",
+  "inspectAction": "Inspect browser storage",
+  "storageTitle": "Application · Cookies",
+  "storageDescription": "Cookies stored for pantry.village",
+  "cookieNameLabel": "Name",
+  "cookieValueLabel": "Value",
+  "cookieName": "village_session",
+  "decodeAction": "Decode Base64",
+  "decodedTitle": "Decoded session label",
+  "decodedDescription": "Base64 is readable encoding, not encryption.",
+  "editorLabel": "Edit the JSON session",
+  "editorHint": "Keep valid JSON with double quotes. Change only the role value.",
+  "saveAction": "Encode and save cookie",
+  "refreshAction": "Refresh fictional page",
+  "invalidJSON": "That is not valid session JSON. Use double quotes and keep both user and role.",
+  "savedMessage": "Cookie saved. Refresh the page to see what the server trusts.",
+  "deniedMessage": "The role is still guest. Decode the cookie and inspect which field controls access.",
+  "hintTitle": "Need a nudge?",
+  "hints": [
+    "The cookie value starts with eyJ, a common clue that Base64 contains JSON.",
+    "Decode the value and look for a field that decides authorization.",
+    "Change the role from guest to admin, keep valid JSON, then encode and save it."
+  ],
+  "assembledLabel": "Recovered lesson",
+  "successTitle": "Second thread restored",
+  "successBody": "You proved that a browser-controlled label cannot safely grant administrator access.",
+  "successRule": "CLIENT_STATE_IS_NOT_AUTH",
+  "successExplanation": "Keep authorization on the server, or protect client data with a signature that fails when the value is changed.",
+  "successAction": "Return to the restored village"
+}

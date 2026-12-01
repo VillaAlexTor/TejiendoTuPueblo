@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import {
   BUILDING_SOLIDS,
-  FIRST_MISSION_DOOR,
+  MISSION_DOORS,
   PLAYER_RADIUS,
   PLAYER_START,
   PLAZA_CENTER,
@@ -25,16 +25,35 @@ const PATHS = [
 ] as const;
 
 const TREE_LAYOUT = [
-  [100, 150, "broadleaf"], [220, 150, "flowering"], [520, 160, "conifer"],
-  [720, 130, "broadleaf"], [1120, 150, "flowering"], [1340, 130, "conifer"],
-  [1880, 140, "broadleaf"], [2080, 150, "flowering"], [2660, 140, "conifer"],
-  [3000, 160, "broadleaf"], [3090, 420, "flowering"], [100, 690, "conifer"],
-  [720, 760, "flowering"], [1180, 720, "broadleaf"], [2030, 720, "conifer"],
-  [2390, 700, "flowering"], [3100, 1020, "broadleaf"], [120, 1440, "flowering"],
-  [760, 1510, "conifer"], [1110, 1510, "broadleaf"], [2050, 1510, "flowering"],
-  [2420, 1500, "conifer"], [3060, 1950, "broadleaf"], [1160, 2350, "conifer"],
-  [1260, 2460, "flowering"], [1330, 2530, "broadleaf"], [1880, 2490, "conifer"],
-  [2400, 2510, "flowering"], [3050, 2570, "broadleaf"],
+  [100, 150, "broadleaf"],
+  [220, 150, "flowering"],
+  [520, 160, "conifer"],
+  [720, 130, "broadleaf"],
+  [1120, 150, "flowering"],
+  [1340, 130, "conifer"],
+  [1880, 140, "broadleaf"],
+  [2080, 150, "flowering"],
+  [2660, 140, "conifer"],
+  [3000, 160, "broadleaf"],
+  [3090, 420, "flowering"],
+  [100, 690, "conifer"],
+  [720, 760, "flowering"],
+  [1180, 720, "broadleaf"],
+  [2030, 720, "conifer"],
+  [2390, 700, "flowering"],
+  [3100, 1020, "broadleaf"],
+  [120, 1440, "flowering"],
+  [760, 1510, "conifer"],
+  [1110, 1510, "broadleaf"],
+  [2050, 1510, "flowering"],
+  [2420, 1500, "conifer"],
+  [3060, 1950, "broadleaf"],
+  [1160, 2350, "conifer"],
+  [1260, 2460, "flowering"],
+  [1330, 2530, "broadleaf"],
+  [1880, 2490, "conifer"],
+  [2400, 2510, "flowering"],
+  [3050, 2570, "broadleaf"],
 ] as const;
 
 const VILLAGERS = [
@@ -53,21 +72,32 @@ const BUILDING_TEXTURES: Readonly<Record<BuildingKind, string>> = {
   civic: PIXEL_TEXTURES.buildings.civic,
   home: PIXEL_TEXTURES.buildings.home,
   greenHome: PIXEL_TEXTURES.buildings.greenHome,
+  mintHome: PIXEL_TEXTURES.buildings.mintHome,
   networkHub: PIXEL_TEXTURES.buildings.networkHub,
 };
 
 type GameCanvasProps = {
+  availableMissionIds?: readonly string[];
   onMissionStart?: (missionId: string) => void;
   paused?: boolean;
 };
 
-export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) {
+export function GameCanvas({
+  availableMissionIds = ["first-thread"],
+  onMissionStart,
+  paused = false,
+}: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
+  const availableMissionIdsRef = useRef(availableMissionIds);
 
   useEffect(() => {
     pausedRef.current = paused;
   }, [paused]);
+
+  useEffect(() => {
+    availableMissionIdsRef.current = availableMissionIds;
+  }, [availableMissionIds]);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -197,19 +227,19 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
           player.setDepth(18 + player.y / 100);
           this.playerMarker?.setPosition(player.x, player.y + 40);
 
-          if (FIRST_MISSION_DOOR) {
-            const touchingDoor = touchesDoor(
-              { x: player.x, y: player.y },
-              PLAYER_RADIUS,
-              FIRST_MISSION_DOOR,
-            );
-            if (touchingDoor && !this.missionDoorLatched) {
+          const touchingDoor = MISSION_DOORS.find(
+            (door) =>
+              availableMissionIdsRef.current.includes(door.missionId) &&
+              touchesDoor({ x: player.x, y: player.y }, PLAYER_RADIUS, door),
+          );
+          if (touchingDoor) {
+            if (!this.missionDoorLatched) {
               this.missionDoorLatched = true;
               this.moveTarget = undefined;
-              onMissionStart?.(FIRST_MISSION_DOOR.missionId);
-            } else if (!touchingDoor) {
-              this.missionDoorLatched = false;
+              onMissionStart?.(touchingDoor.missionId);
             }
+          } else {
+            this.missionDoorLatched = false;
           }
         }
 
@@ -336,6 +366,14 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
             new Phaser.Math.Vector2(560, 2070),
             new Phaser.Math.Vector2(390, 2190),
           ];
+          const secondThread = [
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(1830, 1480),
+            new Phaser.Math.Vector2(2080, 1740),
+            new Phaser.Math.Vector2(2360, 1990),
+            new Phaser.Math.Vector2(2640, 2200),
+            new Phaser.Math.Vector2(2820, 2460),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -376,6 +414,28 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
             upper.fillRect(point.x - 2, point.y - 2, 5, 5);
           });
 
+          const secondThreadSpline = new Phaser.Curves.Spline(secondThread);
+          shadow.lineStyle(25, 0x1b1f4b, 0.66);
+          secondThreadSpline.draw(shadow, 96);
+          lower.lineStyle(13, 0xb8ffb1, 1);
+          secondThreadSpline.draw(lower, 96);
+          lower.lineStyle(3, 0xf6f3ff, 0.96);
+          secondThreadSpline.draw(lower, 96);
+          secondThreadSpline.getSpacedPoints(15).forEach((point, index) => {
+            if (index === 0 || index === 15) return;
+            const stitch = this.add
+              .rectangle(
+                point.x,
+                point.y,
+                index % 2 === 0 ? 8 : 6,
+                index % 2 === 0 ? 8 : 6,
+                index % 2 === 0 ? 0x1b1f4b : 0x70e88c,
+              )
+              .setAngle(45)
+              .setDepth(4.6);
+            stitch.setStrokeStyle(2, 0xf6f3ff, 0.82);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -404,6 +464,16 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
                 .setScale(index === 0 ? 1.55 : 1.75);
             },
           );
+          [secondThread[0], secondThread[secondThread.length - 1]].forEach(
+            (point, index) => {
+              this.add
+                .rectangle(point.x, point.y, 30, 30, 0xb8ffb1)
+                .setStrokeStyle(7, 0x1b1f4b, 1)
+                .setAngle(45)
+                .setDepth(5.2)
+                .setScale(index === 0 ? 1.25 : 1.45);
+            },
+          );
         }
 
         private drawVillage() {
@@ -416,7 +486,13 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
               solid.width + 20,
               34,
             );
-            foundations.fillStyle(kind === "greenHome" ? 0x35bd63 : 0xc98b4e, 1);
+            const foundationColor =
+              kind === "greenHome"
+                ? 0x35bd63
+                : kind === "mintHome"
+                  ? 0xb8ffb1
+                  : 0xc98b4e;
+            foundations.fillStyle(foundationColor, 1);
             foundations.fillRect(
               solid.x - solid.width / 2 - 4,
               solid.y + solid.height / 2 - 22,
@@ -441,7 +517,11 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
           square.fillStyle(0x1b1f4b, 0.22);
           square.fillRect(1536, 1236, 128, 96);
           this.add
-            .image(PLAZA_CENTER.x, PLAZA_CENTER.y - 70, PIXEL_TEXTURES.nodes.knot)
+            .image(
+              PLAZA_CENTER.x,
+              PLAZA_CENTER.y - 70,
+              PIXEL_TEXTURES.nodes.knot,
+            )
             .setScale(1.7)
             .setDepth(7);
 
@@ -490,13 +570,16 @@ export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) 
               .setDepth(12 + y / 100);
           });
 
-          [96, 160, 224, 740, 804, 868, 2380, 2444, 2508, 2940, 3004].forEach((x, index) => {
-            const y = index < 3 ? 820 : index < 6 ? 1640 : index < 9 ? 1780 : 1120;
-            this.add
-              .image(x, y, PIXEL_TEXTURES.props.fenceHorizontal)
-              .setDepth(13)
-              .setScale(1.05);
-          });
+          [96, 160, 224, 740, 804, 868, 2380, 2444, 2508, 2940, 3004].forEach(
+            (x, index) => {
+              const y =
+                index < 3 ? 820 : index < 6 ? 1640 : index < 9 ? 1780 : 1120;
+              this.add
+                .image(x, y, PIXEL_TEXTURES.props.fenceHorizontal)
+                .setDepth(13)
+                .setScale(1.05);
+            },
+          );
         }
 
         private createVillagers() {

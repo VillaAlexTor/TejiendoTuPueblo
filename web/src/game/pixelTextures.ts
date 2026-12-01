@@ -19,6 +19,8 @@ const PALETTE = {
   leafLight: 0xb7d66b,
   threadGreen: 0x35bd63,
   threadGreenLight: 0xa9efa3,
+  threadMint: 0x70e88c,
+  threadMintLight: 0xb8ffb1,
   grass: 0x66bd5a,
   grassDark: 0x4b9b48,
   grassLight: 0x8bd56f,
@@ -61,6 +63,7 @@ export const PIXEL_TEXTURES = {
     civic: "pixel-building-civic",
     home: "pixel-building-home",
     greenHome: "pixel-building-green-home",
+    mintHome: "pixel-building-mint-home",
     networkHub: "pixel-building-network-hub",
   },
   characters: {
@@ -135,15 +138,9 @@ type CharacterPalette = {
   skinShade: number;
   hair: number;
   hairStyle:
-    | "short"
-    | "bob"
-    | "curls"
-    | "bun"
-    | "cap"
-    | "side"
-    | "ponytail"
-    | "buzz";
-  accessory: "glasses" | "scarf" | "bag" | "headphones" | "apron" | "badge" | "none";
+    "short" | "bob" | "curls" | "bun" | "cap" | "side" | "ponytail" | "buzz";
+  accessory:
+    "glasses" | "scarf" | "bag" | "headphones" | "apron" | "badge" | "none";
 };
 
 const CHARACTER_PALETTES: readonly CharacterPalette[] = [
@@ -667,15 +664,7 @@ function drawHome(
   graphics.fillStyle(roofColor, 1);
   graphics.fillTriangle(12, 43, 72, 11, 132, 43);
   for (let y = 22; y < 43; y += 7) {
-    pixelRect(
-      graphics,
-      roofLight,
-      28 + (y % 2) * 4,
-      y,
-      88 - y,
-      3,
-      0.52,
-    );
+    pixelRect(graphics, roofLight, 28 + (y % 2) * 4, y, 88 - y, 3, 0.52);
   }
   drawWindow(graphics, 21, 68, 34, 27);
   drawWindow(graphics, 89, 68, 34, 27);
@@ -731,18 +720,54 @@ function drawCharacter(
   const leftLegX = frame === "walkA" ? 9 : frame === "walkB" ? 14 : 11;
   const rightLegX = frame === "walkA" ? 24 : frame === "walkB" ? 19 : 22;
   pixelRect(graphics, PALETTE.night, 7, 51, 27, 3, 0.28);
-  outlinedRect(graphics, leftLegX, 39 + bob, 7, 13, palette.trousers, PALETTE.night, 2);
-  outlinedRect(graphics, rightLegX, 39 + bob, 7, 13, palette.trousers, PALETTE.night, 2);
+  outlinedRect(
+    graphics,
+    leftLegX,
+    39 + bob,
+    7,
+    13,
+    palette.trousers,
+    PALETTE.night,
+    2,
+  );
+  outlinedRect(
+    graphics,
+    rightLegX,
+    39 + bob,
+    7,
+    13,
+    palette.trousers,
+    PALETTE.night,
+    2,
+  );
   pixelRect(graphics, PALETTE.night, leftLegX - 1, 49 + bob, 9, 4);
   pixelRect(graphics, PALETTE.night, rightLegX, 49 + bob, 9, 4);
   pixelRect(graphics, PALETTE.wool, leftLegX + 1, 49 + bob, 5, 1, 0.55);
   pixelRect(graphics, PALETTE.wool, rightLegX + 2, 49 + bob, 5, 1, 0.55);
 
   const armShift = frame === "walkA" ? 2 : frame === "walkB" ? -2 : 0;
-  outlinedRect(graphics, 4, 27 + bob + armShift, 7, 14, palette.shirt, PALETTE.night, 2);
+  outlinedRect(
+    graphics,
+    4,
+    27 + bob + armShift,
+    7,
+    14,
+    palette.shirt,
+    PALETTE.night,
+    2,
+  );
   pixelRect(graphics, palette.skin, 6, 35 + bob + armShift, 4, 6);
   pixelRect(graphics, palette.skinShade, 6, 39 + bob + armShift, 4, 2);
-  outlinedRect(graphics, 29, 27 + bob - armShift, 7, 14, palette.shirt, PALETTE.night, 2);
+  outlinedRect(
+    graphics,
+    29,
+    27 + bob - armShift,
+    7,
+    14,
+    palette.shirt,
+    PALETTE.night,
+    2,
+  );
   pixelRect(graphics, palette.skin, 30, 35 + bob - armShift, 4, 6);
   pixelRect(graphics, palette.skinShade, 30, 39 + bob - armShift, 4, 2);
   outlinedRect(graphics, 9, 24 + bob, 22, 18, palette.shirt, PALETTE.night, 2);
@@ -764,7 +789,16 @@ function drawCharacter(
     pixelRect(graphics, PALETTE.rockDark, 25, 24 + bob, 2, 9);
   }
   if (palette.accessory === "badge") {
-    outlinedRect(graphics, 24, 28 + bob, 5, 6, PALETTE.saffron, PALETTE.night, 1);
+    outlinedRect(
+      graphics,
+      24,
+      28 + bob,
+      5,
+      6,
+      PALETTE.saffron,
+      PALETTE.night,
+      1,
+    );
   }
   if (player) {
     pixelRect(graphics, PALETTE.wool, 19, 26 + bob, 3, 14);
@@ -787,14 +821,29 @@ function drawCharacter(
 
   if (palette.hairStyle === "short" || palette.hairStyle === "side") {
     pixelRect(graphics, palette.hair, 10, 4 + bob, 20, 6);
-    pixelRect(graphics, palette.hair, 10, 8 + bob, palette.hairStyle === "side" ? 9 : 5, 6);
-    if (palette.hairStyle === "side") pixelRect(graphics, palette.hair, 12, 2 + bob, 14, 4);
+    pixelRect(
+      graphics,
+      palette.hair,
+      10,
+      8 + bob,
+      palette.hairStyle === "side" ? 9 : 5,
+      6,
+    );
+    if (palette.hairStyle === "side")
+      pixelRect(graphics, palette.hair, 12, 2 + bob, 14, 4);
   } else if (palette.hairStyle === "bob") {
     pixelRect(graphics, palette.hair, 9, 4 + bob, 22, 7);
     pixelRect(graphics, palette.hair, 9, 8 + bob, 5, 15);
     pixelRect(graphics, palette.hair, 27, 8 + bob, 4, 15);
   } else if (palette.hairStyle === "curls") {
-    [[9, 5], [14, 2], [20, 3], [26, 5], [8, 10], [28, 10]].forEach(([x, y]) =>
+    [
+      [9, 5],
+      [14, 2],
+      [20, 3],
+      [26, 5],
+      [8, 10],
+      [28, 10],
+    ].forEach(([x, y]) =>
       outlinedRect(graphics, x, y + bob, 6, 7, palette.hair, PALETTE.night, 1),
     );
   } else if (palette.hairStyle === "bun") {
@@ -803,7 +852,16 @@ function drawCharacter(
     pixelRect(graphics, palette.hair, 10, 9 + bob, 4, 8);
   } else if (palette.hairStyle === "cap") {
     pixelRect(graphics, palette.hair, 11, 5 + bob, 18, 5);
-    outlinedRect(graphics, 9, 2 + bob, 22, 7, palette.shirtLight, PALETTE.night, 2);
+    outlinedRect(
+      graphics,
+      9,
+      2 + bob,
+      22,
+      7,
+      palette.shirtLight,
+      PALETTE.night,
+      2,
+    );
     pixelRect(graphics, palette.shirtLight, 28, 7 + bob, 7, 3);
   } else if (palette.hairStyle === "ponytail") {
     pixelRect(graphics, palette.hair, 10, 4 + bob, 20, 7);
@@ -953,6 +1011,9 @@ export function createPixelTextures(scene: Phaser.Scene): void {
   makeTexture(scene, PIXEL_TEXTURES.buildings.home, 144, 136, drawHome);
   makeTexture(scene, PIXEL_TEXTURES.buildings.greenHome, 144, 136, (graphics) =>
     drawHome(graphics, PALETTE.threadGreen, PALETTE.threadGreenLight),
+  );
+  makeTexture(scene, PIXEL_TEXTURES.buildings.mintHome, 144, 136, (graphics) =>
+    drawHome(graphics, PALETTE.threadMint, PALETTE.threadMintLight),
   );
   makeTexture(
     scene,
