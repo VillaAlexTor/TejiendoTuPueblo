@@ -48,7 +48,7 @@ The web experience does not require the server or any AI provider.
 
 ### Free hosted setup
 
-The prepared `railway.toml` and `server/Dockerfile` deploy the Go proxy on Railway's free plan. Add `GROQ_API_KEY`, `GROQ_MODEL`, and the deployed frontend URL as `ALLOWED_ORIGIN` in Railway. No provider key is ever sent to the browser.
+Deploy the repository as a Railway service and set `RAILWAY_DOCKERFILE_PATH=server/Dockerfile`. Add `GROQ_API_KEY`, `GROQ_MODEL`, and the deployed frontend URL as `ALLOWED_ORIGIN`. Configure `/api/health` as the service healthcheck path. No provider key is ever sent to the browser.
 
 ## Architecture
 
