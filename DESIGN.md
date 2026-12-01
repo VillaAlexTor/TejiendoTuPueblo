@@ -10,6 +10,7 @@ colors:
   wool-white: "#F6F3FF"
   rock-brown: "#C98B4E"
   leaf-green: "#8FAE4B"
+  first-thread-green: "#35BD63"
   sky-blue: "#8AD3F5"
   focus-gold: "#FFF3A6"
   grass-base: "#66BD5A"
@@ -131,6 +132,7 @@ A restrained sky-and-indigo foundation lets the three woven thread colors carry 
 
 - **Alert Vermilion:** Reserved for danger, snapped connections, and attacks.
 - **Rock Brown and Leaf Green:** Supporting world colors for the floating rock and sparse planted details; neither competes with the thread network.
+- **First Thread Green:** Reserved for the opening objective route from the plaza to the waterfront home. Pale stitches and endpoint knots make it identifiable without color alone.
 - **Grass Base, Shadow, and Highlight:** The low-resolution ground field and its stepped texture variation.
 - **Water Base and Highlight:** The playable map's water tiles and readable shoreline glints.
 - **Path Sand:** The quiet path field beneath buildings, characters, and woven routes.
@@ -243,13 +245,15 @@ The top status rail combines a saffron day/time block with four indigo stat cell
 
 ### Pixel Village
 
-The game world uses texture-driven grass, path, water, and shoreline tiles rather than flat geometry. Detailed neutral shop, civic, home, and network-hub textures combine contemporary forms with shared indigo outlines and stepped light. Trees, rocks, flowers, fences, and docks form navigable neighborhoods without regional markers. The player and eight villagers each use an idle frame plus two alternating walk frames, producing 27 authored character textures in total.
+The game world uses texture-driven grass, path, water, and shoreline tiles rather than flat geometry. Detailed neutral shop, civic, home, and network-hub textures combine contemporary forms with shared indigo outlines and stepped light. Trees, rocks, flowers, fences, and docks form navigable neighborhoods without regional markers. The player and eight villagers each use an idle frame plus two alternating walk frames, producing 27 authored character textures in total. Faces, hair silhouettes, clothes, and contemporary accessories distinguish the inhabitants without caricature.
 
 Keyboard movement supports WASD and arrow keys; click or tap sets a direct world target. The camera follows with gentle positional easing while keeping `pixelArt`, disabled antialiasing, and rounded pixels. Reduced motion stops ambient villager travel and idle cycles while preserving player movement and complete controls.
 
 ### Woven Routes and Status
 
 Magenta, turquoise, and saffron routes are drawn as three highlighted strands over an indigo route shadow. Authored crossing textures and draw order make the over/under relationship explicit; knot, crossing, and lock nodes resolve important intersections rather than leaving ambiguous line collisions. A gold diamond marks the player. Villager state uses a turquoise safe diamond with check, a saffron risk triangle with exclamation, or a vermilion compromised X, so status remains readable without color.
+
+The opening objective uses one bright green stitched thread from the central plaza to the waterfront home. Its pale square stitches and green endpoint knots distinguish the route in addition to color and establish a clear destination before the broader multicolor network becomes playable.
 
 ### Guided Walk
 

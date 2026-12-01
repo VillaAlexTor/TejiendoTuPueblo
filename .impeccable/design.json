@@ -124,6 +124,21 @@
           "oklch(95% 0.03 120)"
         ]
       },
+      "first-thread-green": {
+        "role": "tertiary",
+        "displayName": "First Thread Green",
+        "canonical": "#35BD63",
+        "tonalRamp": [
+          "oklch(15% 0.15 145)",
+          "oklch(25% 0.15 145)",
+          "oklch(36% 0.15 145)",
+          "oklch(48% 0.15 145)",
+          "oklch(60% 0.15 145)",
+          "oklch(72% 0.13 145)",
+          "oklch(84% 0.09 145)",
+          "oklch(95% 0.04 145)"
+        ]
+      },
       "sky-blue": {
         "role": "neutral",
         "displayName": "Sky Blue",
@@ -380,6 +395,7 @@
       "A soft 3D creator avatar used as an accessible guide, never as decorative chrome.",
       "A full-screen 1600px-square pixel village built from 16px and 32px units.",
       "Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.",
+      "A stitched green opening route leads from the plaza to the waterfront home.",
       "Chunky display type paired with highly legible interface type.",
       "Responsive, keyboard-operable controls with motion that yields to user preferences."
     ],

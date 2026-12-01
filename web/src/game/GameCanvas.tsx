@@ -287,6 +287,13 @@ export function GameCanvas() {
             new Phaser.Math.Vector2(1040, 545),
             new Phaser.Math.Vector2(1310, 470),
           ];
+          const firstThread = [
+            new Phaser.Math.Vector2(800, 800),
+            new Phaser.Math.Vector2(720, 895),
+            new Phaser.Math.Vector2(625, 985),
+            new Phaser.Math.Vector2(555, 1080),
+            new Phaser.Math.Vector2(520, 1170),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -314,6 +321,19 @@ export function GameCanvas() {
           drawBraid(lower, routeA, [0, 1, 2]);
           drawBraid(upper, routeB, [2, 0, 1]);
 
+          const firstThreadSpline = new Phaser.Curves.Spline(firstThread);
+          shadow.lineStyle(24, 0x1b1f4b, 0.62);
+          firstThreadSpline.draw(shadow, 96);
+          upper.lineStyle(12, 0x35bd63, 1);
+          firstThreadSpline.draw(upper, 96);
+          upper.lineStyle(3, 0xa9efa3, 0.92);
+          firstThreadSpline.draw(upper, 96);
+          firstThreadSpline.getSpacedPoints(13).forEach((point, index) => {
+            if (index === 0 || index === 13) return;
+            upper.fillStyle(index % 2 === 0 ? 0xf6f3ff : 0xa9efa3, 0.9);
+            upper.fillRect(point.x - 2, point.y - 2, 5, 5);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(776, 776, 48, 48);
@@ -332,6 +352,14 @@ export function GameCanvas() {
                 .image(point.x, point.y, texture)
                 .setDepth(4.9)
                 .setScale(1.35);
+            },
+          );
+          [firstThread[0], firstThread[firstThread.length - 1]].forEach(
+            (point, index) => {
+              this.add
+                .image(point.x, point.y, PIXEL_TEXTURES.nodes.objective)
+                .setDepth(5.1)
+                .setScale(index === 0 ? 1.55 : 1.75);
             },
           );
         }
@@ -405,10 +433,10 @@ export function GameCanvas() {
           VILLAGERS.forEach((config, index) => {
             const sprite = this.add
               .image(0, 0, PIXEL_TEXTURES.characters.villagers[index].idle)
-              .setScale(2);
+              .setScale(1.86);
             const statusTexture = PIXEL_TEXTURES.status[config.status];
             const status = this.add
-              .image(25, -52, statusTexture)
+              .image(30, -62, statusTexture)
               .setScale(1.05);
             const villager = this.add.container(config.x, config.y, [
               sprite,
@@ -421,7 +449,7 @@ export function GameCanvas() {
               route: config.route,
               sprite,
             });
-            villager.setSize(64, 96).setInteractive();
+            villager.setSize(76, 108).setInteractive();
             villager.on("pointerdown", () => {
               this.moveTarget = new Phaser.Math.Vector2(
                 villager.x,
@@ -435,9 +463,9 @@ export function GameCanvas() {
         private createPlayer() {
           this.playerSprite = this.add
             .image(0, 0, PIXEL_TEXTURES.characters.player.idle)
-            .setScale(2.15);
+            .setScale(2.02);
           this.player = this.add.container(800, 830, [this.playerSprite]);
-          this.player.setSize(70, 102);
+          this.player.setSize(82, 112);
           this.playerMarker = this.add
             .rectangle(800, 870, 34, 34, 0x000000, 0)
             .setStrokeStyle(5, 0xfff3a6, 1)

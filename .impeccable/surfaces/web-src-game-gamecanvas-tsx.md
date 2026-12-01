@@ -37,6 +37,7 @@ related_targets:
 
 - Grass and sand create the broad ground field. Indigo provides outlines and interface structure.
 - Magenta, turquoise, and saffron are reserved for the woven network, knots, objectives, and explicit game state.
+- The first playable objective is the exception that establishes progression: a leaf-bright green stitched thread runs from the plaza to the waterfront home, with matching geometric knots at both ends.
 - Water, roofs, characters, and props use multiple stepped tones from the established palette so forms retain depth without smooth illustration gradients.
 
 ### TYPE
@@ -54,6 +55,7 @@ related_targets:
 ### MOTION
 
 - The player and villagers use discrete alternating stride frames while traversing the map. Camera following eases gently without smoothing the pixel rendering.
+- Character frames use individual hair silhouettes, face details, clothing accents, and contemporary accessories so inhabitants remain recognizable at gameplay scale.
 - Pointer/touch targets produce direct travel. Keyboard movement stays immediate.
 - Reduced motion removes idle cycles and secondary pulse effects while preserving position changes and complete controls.
 

@@ -17,6 +17,8 @@ const PALETTE = {
   leaf: 0x8fae4b,
   leafDark: 0x355f39,
   leafLight: 0xb7d66b,
+  threadGreen: 0x35bd63,
+  threadGreenLight: 0xa9efa3,
   grass: 0x66bd5a,
   grassDark: 0x4b9b48,
   grassLight: 0x8bd56f,
@@ -113,6 +115,7 @@ export const PIXEL_TEXTURES = {
     knot: "pixel-node-knot",
     crossing: "pixel-node-crossing",
     lock: "pixel-node-lock",
+    objective: "pixel-node-objective",
   },
   status: {
     safe: "pixel-status-safe-diamond",
@@ -130,6 +133,16 @@ type CharacterPalette = {
   skin: number;
   skinShade: number;
   hair: number;
+  hairStyle:
+    | "short"
+    | "bob"
+    | "curls"
+    | "bun"
+    | "cap"
+    | "side"
+    | "ponytail"
+    | "buzz";
+  accessory: "glasses" | "scarf" | "bag" | "headphones" | "apron" | "badge" | "none";
 };
 
 const CHARACTER_PALETTES: readonly CharacterPalette[] = [
@@ -140,6 +153,8 @@ const CHARACTER_PALETTES: readonly CharacterPalette[] = [
     skin: 0xc98663,
     skinShade: 0x9b5d45,
     hair: 0x34283a,
+    hairStyle: "bob",
+    accessory: "apron",
   },
   {
     shirt: PALETTE.turquoise,
@@ -148,6 +163,8 @@ const CHARACTER_PALETTES: readonly CharacterPalette[] = [
     skin: 0xe0a77e,
     skinShade: 0xb67555,
     hair: 0x593c2d,
+    hairStyle: "short",
+    accessory: "glasses",
   },
   {
     shirt: PALETTE.saffron,
@@ -156,6 +173,8 @@ const CHARACTER_PALETTES: readonly CharacterPalette[] = [
     skin: 0x9a5f45,
     skinShade: 0x6f3f32,
     hair: 0x26263b,
+    hairStyle: "curls",
+    accessory: "bag",
   },
   {
     shirt: 0x657bc4,
@@ -164,6 +183,8 @@ const CHARACTER_PALETTES: readonly CharacterPalette[] = [
     skin: 0xf0bd93,
     skinShade: 0xc98465,
     hair: 0x8a5438,
+    hairStyle: "bun",
+    accessory: "scarf",
   },
   {
     shirt: PALETTE.leaf,
@@ -172,6 +193,8 @@ const CHARACTER_PALETTES: readonly CharacterPalette[] = [
     skin: 0xb87555,
     skinShade: 0x87503d,
     hair: 0x2e2830,
+    hairStyle: "cap",
+    accessory: "none",
   },
   {
     shirt: PALETTE.vermilion,
@@ -180,6 +203,8 @@ const CHARACTER_PALETTES: readonly CharacterPalette[] = [
     skin: 0xd69770,
     skinShade: 0xa96850,
     hair: 0x4f352f,
+    hairStyle: "ponytail",
+    accessory: "headphones",
   },
   {
     shirt: 0x7e62aa,
@@ -188,6 +213,8 @@ const CHARACTER_PALETTES: readonly CharacterPalette[] = [
     skin: 0x7b4a3b,
     skinShade: 0x573328,
     hair: 0x1f2539,
+    hairStyle: "buzz",
+    accessory: "badge",
   },
   {
     shirt: 0x3d83b9,
@@ -196,6 +223,8 @@ const CHARACTER_PALETTES: readonly CharacterPalette[] = [
     skin: 0xedb58c,
     skinShade: 0xc27f61,
     hair: 0x6b4738,
+    hairStyle: "side",
+    accessory: "glasses",
   },
 ];
 
@@ -694,36 +723,112 @@ function drawCharacter(
   player: boolean,
 ) {
   const bob = frame === "idle" ? 0 : 1;
-  const leftLegX = frame === "walkA" ? 8 : frame === "walkB" ? 13 : 9;
-  const rightLegX = frame === "walkA" ? 18 : frame === "walkB" ? 13 : 17;
-  pixelRect(graphics, PALETTE.night, 7, 43, 19, 4, 0.28);
-  pixelRect(graphics, PALETTE.night, leftLegX, 34 + bob, 6, 11);
-  pixelRect(graphics, palette.trousers, leftLegX + 2, 34 + bob, 4, 8);
-  pixelRect(graphics, PALETTE.night, rightLegX, 34 + bob, 6, 11);
-  pixelRect(graphics, palette.trousers, rightLegX, 34 + bob, 4, 8);
-  pixelRect(graphics, PALETTE.night, leftLegX - 1, 43, 7, 3);
-  pixelRect(graphics, PALETTE.night, rightLegX, 43, 7, 3);
+  const leftLegX = frame === "walkA" ? 9 : frame === "walkB" ? 14 : 11;
+  const rightLegX = frame === "walkA" ? 24 : frame === "walkB" ? 19 : 22;
+  pixelRect(graphics, PALETTE.night, 7, 51, 27, 3, 0.28);
+  outlinedRect(graphics, leftLegX, 39 + bob, 7, 13, palette.trousers, PALETTE.night, 2);
+  outlinedRect(graphics, rightLegX, 39 + bob, 7, 13, palette.trousers, PALETTE.night, 2);
+  pixelRect(graphics, PALETTE.night, leftLegX - 1, 49 + bob, 9, 4);
+  pixelRect(graphics, PALETTE.night, rightLegX, 49 + bob, 9, 4);
+  pixelRect(graphics, PALETTE.wool, leftLegX + 1, 49 + bob, 5, 1, 0.55);
+  pixelRect(graphics, PALETTE.wool, rightLegX + 2, 49 + bob, 5, 1, 0.55);
 
   const armShift = frame === "walkA" ? 2 : frame === "walkB" ? -2 : 0;
-  pixelRect(graphics, PALETTE.night, 4, 22 + bob + armShift, 5, 14);
-  pixelRect(graphics, palette.skin, 6, 24 + bob + armShift, 3, 10);
-  pixelRect(graphics, PALETTE.night, 23, 22 + bob - armShift, 5, 14);
-  pixelRect(graphics, palette.skin, 23, 24 + bob - armShift, 3, 10);
-  outlinedRect(graphics, 7, 19 + bob, 18, 18, palette.shirt, PALETTE.night, 2);
-  pixelRect(graphics, palette.shirtLight, 10, 22 + bob, 4, 11);
+  outlinedRect(graphics, 4, 27 + bob + armShift, 7, 14, palette.shirt, PALETTE.night, 2);
+  pixelRect(graphics, palette.skin, 6, 35 + bob + armShift, 4, 6);
+  pixelRect(graphics, palette.skinShade, 6, 39 + bob + armShift, 4, 2);
+  outlinedRect(graphics, 29, 27 + bob - armShift, 7, 14, palette.shirt, PALETTE.night, 2);
+  pixelRect(graphics, palette.skin, 30, 35 + bob - armShift, 4, 6);
+  pixelRect(graphics, palette.skinShade, 30, 39 + bob - armShift, 4, 2);
+  outlinedRect(graphics, 9, 24 + bob, 22, 18, palette.shirt, PALETTE.night, 2);
+  pixelRect(graphics, palette.shirtLight, 12, 27 + bob, 5, 11);
+  pixelRect(graphics, palette.skinShade, 17, 21 + bob, 6, 5);
+
+  if (palette.accessory === "apron") {
+    pixelRect(graphics, PALETTE.wool, 16, 27 + bob, 10, 13);
+    pixelRect(graphics, palette.shirt, 19, 29 + bob, 4, 2);
+    pixelRect(graphics, PALETTE.night, 18, 36 + bob, 6, 2, 0.4);
+  }
+  if (palette.accessory === "scarf") {
+    pixelRect(graphics, PALETTE.saffronLight, 12, 24 + bob, 16, 4);
+    pixelRect(graphics, PALETTE.saffron, 24, 27 + bob, 4, 10);
+  }
+  if (palette.accessory === "bag") {
+    pixelRect(graphics, PALETTE.rockDark, 27, 30 + bob, 7, 10);
+    pixelRect(graphics, PALETTE.rockLight, 29, 32 + bob, 3, 2);
+    pixelRect(graphics, PALETTE.rockDark, 25, 24 + bob, 2, 9);
+  }
+  if (palette.accessory === "badge") {
+    outlinedRect(graphics, 24, 28 + bob, 5, 6, PALETTE.saffron, PALETTE.night, 1);
+  }
   if (player) {
-    pixelRect(graphics, PALETTE.wool, 15, 21 + bob, 3, 13);
-    pixelRect(graphics, PALETTE.saffron, 13, 25 + bob, 7, 3);
+    pixelRect(graphics, PALETTE.wool, 19, 26 + bob, 3, 14);
+    pixelRect(graphics, PALETTE.saffron, 16, 30 + bob, 9, 3);
+    pixelRect(graphics, PALETTE.turquoise, 18, 34 + bob, 5, 5);
   }
 
-  pixelRect(graphics, PALETTE.night, 10, 4 + bob, 14, 17);
-  pixelRect(graphics, palette.skin, 12, 7 + bob, 10, 12);
-  pixelRect(graphics, palette.skinShade, 12, 16 + bob, 10, 3);
-  pixelRect(graphics, palette.hair, 10, 4 + bob, 14, 6);
-  pixelRect(graphics, palette.hair, 10, 8 + bob, 3, 7);
-  pixelRect(graphics, PALETTE.night, 14, 12 + bob, 2, 2);
-  pixelRect(graphics, PALETTE.night, 19, 12 + bob, 2, 2);
-  pixelRect(graphics, palette.skinShade, 16, 16 + bob, 3, 2);
+  pixelRect(graphics, PALETTE.night, 8, 11 + bob, 4, 10);
+  pixelRect(graphics, PALETTE.night, 28, 11 + bob, 4, 10);
+  outlinedRect(graphics, 10, 5 + bob, 20, 19, palette.skin, PALETTE.night, 2);
+  pixelRect(graphics, palette.skinShade, 12, 20 + bob, 16, 2);
+  pixelRect(graphics, PALETTE.night, 14, 12 + bob, 3, 3);
+  pixelRect(graphics, PALETTE.night, 23, 12 + bob, 3, 3);
+  pixelRect(graphics, PALETTE.wool, 15, 12 + bob, 1, 1);
+  pixelRect(graphics, PALETTE.wool, 24, 12 + bob, 1, 1);
+  pixelRect(graphics, palette.skinShade, 19, 15 + bob, 3, 2);
+  pixelRect(graphics, PALETTE.night, 18, 19 + bob, 5, 2);
+  pixelRect(graphics, palette.skinShade, 12, 16 + bob, 2, 2, 0.65);
+  pixelRect(graphics, palette.skinShade, 26, 16 + bob, 2, 2, 0.65);
+
+  if (palette.hairStyle === "short" || palette.hairStyle === "side") {
+    pixelRect(graphics, palette.hair, 10, 4 + bob, 20, 6);
+    pixelRect(graphics, palette.hair, 10, 8 + bob, palette.hairStyle === "side" ? 9 : 5, 6);
+    if (palette.hairStyle === "side") pixelRect(graphics, palette.hair, 12, 2 + bob, 14, 4);
+  } else if (palette.hairStyle === "bob") {
+    pixelRect(graphics, palette.hair, 9, 4 + bob, 22, 7);
+    pixelRect(graphics, palette.hair, 9, 8 + bob, 5, 15);
+    pixelRect(graphics, palette.hair, 27, 8 + bob, 4, 15);
+  } else if (palette.hairStyle === "curls") {
+    [[9, 5], [14, 2], [20, 3], [26, 5], [8, 10], [28, 10]].forEach(([x, y]) =>
+      outlinedRect(graphics, x, y + bob, 6, 7, palette.hair, PALETTE.night, 1),
+    );
+  } else if (palette.hairStyle === "bun") {
+    pixelRect(graphics, palette.hair, 10, 4 + bob, 20, 7);
+    outlinedRect(graphics, 23, 0 + bob, 9, 8, palette.hair, PALETTE.night, 2);
+    pixelRect(graphics, palette.hair, 10, 9 + bob, 4, 8);
+  } else if (palette.hairStyle === "cap") {
+    pixelRect(graphics, palette.hair, 11, 5 + bob, 18, 5);
+    outlinedRect(graphics, 9, 2 + bob, 22, 7, palette.shirtLight, PALETTE.night, 2);
+    pixelRect(graphics, palette.shirtLight, 28, 7 + bob, 7, 3);
+  } else if (palette.hairStyle === "ponytail") {
+    pixelRect(graphics, palette.hair, 10, 4 + bob, 20, 7);
+    pixelRect(graphics, palette.hair, 27, 8 + bob, 5, 12);
+    outlinedRect(graphics, 30, 16 + bob, 7, 11, palette.hair, PALETTE.night, 1);
+  } else {
+    pixelRect(graphics, palette.hair, 11, 5 + bob, 18, 5);
+    pixelRect(graphics, palette.hair, 10, 8 + bob, 4, 5);
+  }
+
+  if (palette.accessory === "glasses") {
+    outlinedRect(graphics, 12, 10 + bob, 7, 6, palette.skin, PALETTE.night, 2);
+    outlinedRect(graphics, 21, 10 + bob, 7, 6, palette.skin, PALETTE.night, 2);
+    pixelRect(graphics, PALETTE.night, 18, 12 + bob, 4, 2);
+  }
+  if (palette.accessory === "headphones") {
+    pixelRect(graphics, PALETTE.night, 9, 8 + bob, 3, 10);
+    pixelRect(graphics, PALETTE.night, 29, 8 + bob, 3, 10);
+    pixelRect(graphics, PALETTE.turquoiseLight, 8, 13 + bob, 5, 7);
+    pixelRect(graphics, PALETTE.turquoiseLight, 28, 13 + bob, 5, 7);
+  }
+}
+
+function drawObjectiveKnot(graphics: Graphics) {
+  pixelRect(graphics, PALETTE.night, 3, 10, 26, 13);
+  pixelRect(graphics, PALETTE.threadGreen, 2, 13, 28, 7);
+  pixelRect(graphics, PALETTE.threadGreenLight, 5, 14, 20, 2);
+  outlinedRect(graphics, 11, 8, 10, 16, PALETTE.threadGreen, PALETTE.night, 2);
+  pixelRect(graphics, PALETTE.wool, 14, 11, 4, 10);
+  pixelRect(graphics, PALETTE.saffronLight, 15, 14, 3, 3);
 }
 
 function drawKnot(graphics: Graphics) {
@@ -856,20 +961,22 @@ export function createPixelTextures(scene: Phaser.Scene): void {
     skin: 0xd99b78,
     skinShade: 0xaa694f,
     hair: PALETTE.night,
+    hairStyle: "side",
+    accessory: "none",
   };
   const frames = ["idle", "walkA", "walkB"] as const;
   frames.forEach((frame) => {
     makeTexture(
       scene,
       PIXEL_TEXTURES.characters.player[frame],
-      32,
-      48,
+      40,
+      56,
       (graphics) => drawCharacter(graphics, playerPalette, frame, true),
     );
   });
   PIXEL_TEXTURES.characters.villagers.forEach((keys, index) => {
     frames.forEach((frame) => {
-      makeTexture(scene, keys[frame], 32, 48, (graphics) =>
+      makeTexture(scene, keys[frame], 40, 56, (graphics) =>
         drawCharacter(graphics, CHARACTER_PALETTES[index], frame, false),
       );
     });
@@ -878,6 +985,7 @@ export function createPixelTextures(scene: Phaser.Scene): void {
   makeTexture(scene, PIXEL_TEXTURES.nodes.knot, 32, 32, drawKnot);
   makeTexture(scene, PIXEL_TEXTURES.nodes.crossing, 40, 40, drawCrossing);
   makeTexture(scene, PIXEL_TEXTURES.nodes.lock, 40, 40, drawLockNode);
+  makeTexture(scene, PIXEL_TEXTURES.nodes.objective, 32, 32, drawObjectiveKnot);
   makeTexture(scene, PIXEL_TEXTURES.status.safe, 24, 24, drawSafeStatus);
   makeTexture(scene, PIXEL_TEXTURES.status.risk, 24, 24, drawRiskStatus);
   makeTexture(
