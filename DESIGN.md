@@ -12,6 +12,8 @@ colors:
   leaf-green: "#8FAE4B"
   first-thread-green: "#35BD63"
   second-thread-mint: "#B8FFB1"
+  third-thread-yellow: "#F4A81D"
+  third-thread-yellow-light: "#FFD15C"
   sky-blue: "#8AD3F5"
   focus-gold: "#FFF3A6"
   grass-base: "#66BD5A"
@@ -117,7 +119,7 @@ The playable village translates that same identity into an original top-down pix
 - Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.
 - Deep-indigo interiors that turn woven paths into walkable wayfinding.
 - A soft 3D creator avatar used as an accessible guide, never as decorative chrome.
-- A full-screen 3200 × 2800 pixel village built from 16px and 32px units.
+- A full-screen 4200 × 2800 pixel village built from 16px and 32px units.
 - Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.
 - Contained security workstations that move from lesson to source inspection to restored-thread success.
 - A conversational Thread Guide with a persistent composer, localized source labels, and a stitched knot identity.
@@ -143,6 +145,7 @@ A restrained sky-and-indigo foundation lets the three woven thread colors carry 
 - **Rock Brown and Leaf Green:** Supporting world colors for the floating rock and sparse planted details; neither competes with the thread network.
 - **First Thread Green:** Reserved for recoverable progress in the opening route and its early security challenges. Pair it with stitches, clue diamonds, knots, labels, or another explicit signal so the meaning never depends on green alone.
 - **Second Thread Mint:** Reserved for the second route, its southeast destination, staged investigation progress, and restored-thread confirmation. Pair the pale strand with Indigo Night structure, Wool White highlights, alternating stitch diamonds, labels, or another explicit signal.
+- **Third Thread Yellow:** Reserved for the long eastern route, Elio's cave, the hash-comparison lab, and its thread-plus-puzzle reward. Pair saffron with a light stepped highlight, diamond stitches, explicit labels, and the 1/8 puzzle count.
 - **Grass Base, Shadow, and Highlight:** The low-resolution ground field and its stepped texture variation.
 - **Water Base and Highlight:** The playable map's water tiles and readable shoreline glints.
 - **Path Sand:** The quiet path field beneath buildings, characters, and woven routes.
@@ -191,7 +194,7 @@ At the narrow breakpoint (780px), the composition becomes a centered single colu
 
 The presentation scene keeps the canvas full bleed but moves indoors. Desktop places the walking avatar and the single woven story panel on opposite sides of a perspective corridor; the panel swaps sides after the midpoint so the avatar never disappears behind it. Mobile stacks the story panel in the upper half and keeps the avatar, woven floor path, and touch controls visible below. The five-knot progress path stays separate from the panel so progress remains legible while the character moves.
 
-The playable scene is a continuous 3200 × 2800 top-down world that extends far beyond the camera. A central plaza connects several neighborhoods and thirteen buildings; the first green home sits beside the distant water edge. The canvas fills the viewport and leads; a compact status rail stays at the top, the objective stays at the lower-left, and movement guidance stays at the lower-right. At 780px and below, the HUD becomes a two-column compact grid, the objective and guidance span the lower width, and decorative keycaps disappear while the localized instruction remains. Camera zoom adapts separately for portrait and landscape while keeping pixel rendering crisp.
+The playable scene is a continuous 4200 × 2800 top-down world that extends far beyond the camera. A central plaza connects several neighborhoods, two mission homes, and Elio's cave at the remote eastern edge; the first green home sits beside the distant water edge. The canvas fills the viewport and leads; a compact status rail stays at the top, the objective stays at the lower-left, and movement guidance stays at the lower-right. At 780px and below, the HUD becomes a compact grid, the objective and guidance span the lower width, and decorative keycaps disappear while the localized instruction remains. Camera zoom adapts separately for portrait and landscape while keeping pixel rendering crisp.
 
 Security challenges open above the paused game as full-screen contained workstations. Wide viewports keep the evidence workspace dominant with mission context and optional help nearby; narrow viewports stack the same hierarchy and retain a persistent exit and utility header. Evidence discovery and mission input remain separate: source files reveal clues, while the mission context owns the labeled answer fields and validation. The covered world is inert, focus remains inside the challenge, completion is announced, and focus returns to the game when the overlay closes.
 
@@ -265,7 +268,7 @@ Browser chrome, file icons, clue diamonds, labeled fragment fields, and restored
 
 ### Pixel Game HUD
 
-The top status rail combines a saffron day/time block with four indigo stat cells. Lilita One carries the large day and stat values; Atkinson Hyperlegible carries localized labels at 12px or larger. Numerals use tabular alignment. The back, language, sound, objective, and movement surfaces share the same three-pixel outline, 8px radius, and hard lower shadow so the chrome reads as one compact pixel interface.
+The top status rail combines a saffron day/time block with indigo stat cells, including restored threads and the eight-piece puzzle. Lilita One carries the large day and stat values; Atkinson Hyperlegible carries localized labels at 12px or larger. Numerals use tabular alignment. The back, language, sound, objective, and movement surfaces share the same three-pixel outline, 8px radius, and hard lower shadow so the chrome reads as one compact pixel interface.
 
 ### Pixel Village
 
@@ -282,6 +285,8 @@ Magenta, turquoise, and saffron routes are drawn as three highlighted strands ov
 The opening objective uses one bright green stitched thread from the central plaza to the waterfront home. Its pale square stitches and green endpoint knots distinguish the route in addition to color and establish a clear destination before the broader multicolor network becomes playable.
 
 The second objective extends farther from the plaza to the far southeast mint home. Its route uses a broad Indigo Night outline, a pale mint main strand, a narrow Wool White highlight, alternating outlined stitch diamonds, and diamond endpoint nodes. Preserve all of those layers together: mint identifies the thread, while geometry, contrast, and distance make it readable and distinct from the first objective.
+
+The third objective travels farther than both homes to Elio's cave at the remote eastern edge. Its saffron route uses the same Indigo Night outline discipline but adds a light-yellow stepped highlight, denser alternating diamonds, and a larger terminal marker. The repo-authored cave texture, blocked rock silhouette, yellow threshold, and white-bearded elder form one readable destination without cultural or regional markers. Elio's mission moves from witness story to defensive hash lesson to a synthetic offline comparison workbench. Completion awards two separately labeled objects: the third restored thread and puzzle piece 1 of 8.
 
 ### Guided Walk
 
@@ -338,6 +343,8 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** separate evidence discovery from answer submission: reveal exact fragments only in source comments, then accept recalled values through labeled mission fields with inline validation.
 - **Do** center pending unresolved evidence in the shared source viewer when its file opens, and keep the full clue visible on desktop, compact, and mobile layouts in both languages.
 - **Do** preserve the second route's indigo outline, pale mint strand, Wool White highlight, alternating stitch diamonds, and farther southeast destination as one complete wayfinding system.
+- **Do** place the third saffron route farther than both homes, end it at Elio's cave, and show its restored-thread and 1/8 puzzle rewards as distinct labeled outcomes.
+- **Do** explain that password hashes are compared against candidate hashes rather than magically decrypted, and keep the training record fictional, offline, and explicitly authorized.
 - **Do** keep client-state investigation steps in an inspect, transform, save, and verify sequence with inline validation and reachable keyboard controls.
 - **Do** render the shared Developer Tools shell as nothing while closed; after Inspect, dock it over the relevant evidence region and use the localized X to close and restore focus. In Thread 1, keep its mission brief and fragment fields exposed and operable while the dock covers the page and guide. Persist mission evidence separately, but reset shell visibility and active tab on every entry, re-entry, and reload. Preserve its roving Arrow/Home/End tabs and equivalent pointer, touch, and keyboard Inspect gestures.
 - **Do** isolate sticky mission headers inside the overlay so compact layouts never visually collide with the paused game.
@@ -362,6 +369,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** let a challenge overlay leave the covered game interactive, leak keyboard focus, or communicate evidence through color alone.
 - **Don't** turn a discovered source clue into a one-click collection action; the player must interpret and enter the evidence.
 - **Don't** present encoded or editable client state as proof of authority; the workstation must end with an explicit verification result and concise trust-boundary takeaway.
+- **Don't** use the hash lesson against live accounts, imply permission to test real credentials, or hide the defensive scope notice.
 - **Don't** let transcript growth push the question composer out of reach or make the entire workstation scroll just to send a message.
 - **Don't** let movement shortcuts escape from the tutor textarea or use animated thinking stitches when reduced motion is requested.
 - **Don't** encode one mission's question allowance as a universal Thread Guide limit; budget values belong to mission policy, while the component owns only their presentation and states.

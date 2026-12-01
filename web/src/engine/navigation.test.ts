@@ -3,6 +3,7 @@ import {
   FIRST_MISSION_DOOR,
   PLAZA_CENTER,
   SECOND_MISSION_DOOR,
+  THIRD_MISSION_DOOR,
   moveWithCollisions,
   touchesDoor,
   type DoorZone,
@@ -82,6 +83,17 @@ describe("village navigation", () => {
 
     expect(distanceFromPlaza(SECOND_MISSION_DOOR!)).toBeGreaterThan(
       distanceFromPlaza(FIRST_MISSION_DOOR!),
+    );
+  });
+
+  it("places the elder cave farther from the plaza than both houses", () => {
+    expect(SECOND_MISSION_DOOR).toBeDefined();
+    expect(THIRD_MISSION_DOOR).toBeDefined();
+    const distanceFromPlaza = (door: DoorZone) =>
+      Math.hypot(door.x - PLAZA_CENTER.x, door.y - PLAZA_CENTER.y);
+
+    expect(distanceFromPlaza(THIRD_MISSION_DOOR!)).toBeGreaterThan(
+      distanceFromPlaza(SECOND_MISSION_DOOR!),
     );
   });
 });

@@ -1,0 +1,772 @@
+.third-thread-mission {
+  --third-thread-yellow: #f4a81d;
+  --third-thread-light: #ffd15c;
+  --third-thread-deep: #6d3d13;
+
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--lana);
+  background: #11162f;
+}
+
+.third-thread-mission::before {
+  content: none;
+}
+
+.third-thread-header {
+  border-bottom-color: rgba(244, 168, 29, 0.5);
+}
+
+.third-thread-header .first-thread-heading > span {
+  color: var(--third-thread-light);
+  border-color: var(--third-thread-yellow);
+}
+
+.third-thread-story,
+.third-thread-workbench,
+.third-thread-success {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+}
+
+.third-thread-story {
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.82fr) minmax(32rem, 1.18fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1rem;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.elder-story,
+.hash-lesson,
+.hash-evidence,
+.hash-candidates,
+.hash-attempts,
+.third-thread-rule,
+.third-thread-rewards > section {
+  border: 3px solid #30375f;
+  border-radius: 7px;
+  background: #1b2148;
+  box-shadow: 0 6px 0 #080b27;
+}
+
+.elder-story {
+  display: grid;
+  grid-template-rows: minmax(13rem, 0.8fr) auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cave-witness {
+  min-width: 0;
+  margin: 0;
+}
+
+.elder-story .cave-witness {
+  display: grid;
+  grid-template-rows: minmax(12rem, 1fr) auto;
+  background: #0b1029;
+}
+
+.cave-witness__scene {
+  position: relative;
+  min-height: 8rem;
+  overflow: hidden;
+  background: #12172f;
+}
+
+.cave-witness__scene::before {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  left: 8%;
+  height: 1.1rem;
+  background: #6d3d13;
+  box-shadow: 0 0.65rem 0 #382716;
+  content: "";
+}
+
+.cave-witness__rock {
+  position: absolute;
+  bottom: 16%;
+  width: 58%;
+  height: 72%;
+  background: #53627b;
+  box-shadow: inset 0.6rem 0.6rem 0 #7c8aa0;
+}
+
+.cave-witness__rock--left {
+  left: 5%;
+  width: 54%;
+  height: 68%;
+  border-top: 1.2rem solid #7c8aa0;
+  box-shadow:
+    -1.2rem 1.2rem 0 #343a70,
+    inset 0.6rem 0.6rem 0 #7c8aa0;
+}
+
+.cave-witness__rock--right {
+  right: 5%;
+  width: 54%;
+  height: 62%;
+  border-top: 1.2rem solid #7c8aa0;
+  box-shadow:
+    1.2rem 1.2rem 0 #343a70,
+    inset 0.6rem 0.6rem 0 #7c8aa0;
+}
+
+.cave-witness__mouth {
+  position: absolute;
+  bottom: 16%;
+  left: 50%;
+  width: 42%;
+  height: 58%;
+  background: #070a1d;
+  border: 0.45rem solid #1b1f4b;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  transform: translateX(-50%);
+}
+
+.cave-witness__thread {
+  position: absolute;
+  right: 4%;
+  bottom: 14%;
+  left: 4%;
+  height: 0.6rem;
+  background: var(--third-thread-yellow);
+  border-block: 0.16rem solid #1b1f4b;
+  box-shadow: inset 0 0.15rem 0 var(--third-thread-light);
+}
+
+.cave-witness__elder {
+  position: absolute;
+  bottom: 16%;
+  left: 50%;
+  width: 4.5rem;
+  height: 7.8rem;
+  transform: translateX(-50%);
+}
+
+.cave-witness__elder i {
+  position: absolute;
+  display: block;
+}
+
+.cave-witness__head {
+  top: 0.5rem;
+  left: 1.2rem;
+  width: 2.1rem;
+  height: 2rem;
+  background: #c98b6e;
+  border: 0.22rem solid #1b1f4b;
+}
+
+.cave-witness__beard {
+  top: 1.85rem;
+  left: 1.25rem;
+  width: 2rem;
+  height: 2.3rem;
+  background: var(--lana);
+  border: 0.22rem solid #1b1f4b;
+  box-shadow:
+    -0.35rem 0.35rem 0 var(--lana),
+    0.35rem 0.35rem 0 var(--lana);
+}
+
+.cave-witness__body {
+  bottom: 0;
+  left: 0.7rem;
+  width: 3rem;
+  height: 4.5rem;
+  background: var(--third-thread-yellow);
+  border: 0.24rem solid #1b1f4b;
+}
+
+.cave-witness__staff {
+  right: 0.15rem;
+  bottom: 0;
+  width: 0.38rem;
+  height: 6.6rem;
+  background: #d18c4d;
+  border-inline: 0.12rem solid #1b1f4b;
+}
+
+.cave-witness figcaption {
+  padding: 0.55rem 0.75rem;
+  color: var(--third-thread-light);
+  background: #151a3b;
+  font-weight: 700;
+  text-align: center;
+}
+
+.elder-story__copy {
+  padding: 1rem 1.1rem 1.15rem;
+}
+
+.elder-story h2,
+.hash-lesson h2,
+.third-thread-workbench h2,
+.third-thread-success h2 {
+  margin: 0;
+  font: 400 1.65rem/1 var(--font-display);
+}
+
+.elder-story__copy > p,
+.hash-lesson p,
+.third-thread-workbench p,
+.third-thread-success > p {
+  color: rgba(246, 243, 255, 0.82);
+  line-height: 1.5;
+}
+
+.elder-story blockquote {
+  margin: 1rem 0 0;
+  padding: 0.8rem 0.9rem;
+  color: #171b33;
+  background: var(--third-thread-light);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hash-lesson {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hash-lesson > header {
+  padding: 1rem 1.1rem;
+  color: #171b33;
+  background: var(--third-thread-yellow);
+}
+
+.hash-lesson > header p {
+  margin: 0.45rem 0 0;
+  color: #171b33;
+}
+
+.hash-lesson__steps {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.72fr) minmax(18rem, 1.28fr);
+  gap: 1rem;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.hash-lesson__steps > div {
+  align-self: start;
+  padding: 0.9rem;
+  background: #121735;
+}
+
+.hash-lesson__steps h3 {
+  margin: 0;
+  font: 400 1.12rem/1.1 var(--font-display);
+}
+
+.hash-lesson__steps p {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+}
+
+.hash-lesson ol {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hash-lesson li {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+  padding: 0.7rem;
+  background: #121735;
+}
+
+.hash-lesson li > span {
+  display: grid;
+  width: 1.8rem;
+  aspect-ratio: 1;
+  place-items: center;
+  color: #171b33;
+  background: var(--third-thread-light);
+  font-weight: 800;
+  transform: rotate(45deg);
+}
+
+.third-thread-scope {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  color: #fff0c7 !important;
+  background: #4b3217;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.third-thread-scope svg {
+  width: 1.4rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--third-thread-light);
+  stroke-width: 2;
+}
+
+.third-thread-primary {
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: #171b33;
+  background: var(--third-thread-yellow);
+  box-shadow: 0 5px 0 #9a5d0b;
+}
+
+.third-thread-workbench {
+  display: grid;
+  grid-template-columns: minmax(21rem, 0.9fr) minmax(27rem, 1.1fr) minmax(
+      16rem,
+      0.65fr
+    );
+  gap: 1rem;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.hash-evidence,
+.hash-candidates,
+.hash-attempts {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.hash-evidence__heading {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.hash-evidence__heading .cave-witness__scene {
+  min-height: 6rem;
+  border: 2px solid #343a70;
+}
+
+.hash-evidence__heading figcaption {
+  font-size: 0.72rem;
+}
+
+.hash-evidence__heading .cave-witness__elder {
+  transform: translateX(-50%) scale(0.62);
+  transform-origin: bottom center;
+}
+
+.hash-evidence__heading p {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+}
+
+.hash-evidence dl {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1rem 0;
+}
+
+.hash-evidence dl > div {
+  padding: 0.65rem 0.75rem;
+  background: #0b102d;
+}
+
+.hash-evidence dt {
+  margin-bottom: 0.35rem;
+  color: var(--third-thread-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.hash-evidence dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font:
+    700 0.8rem/1.4 Consolas,
+    monospace;
+}
+
+.hash-evidence__target dd {
+  color: #fff0c7;
+}
+
+.hash-evidence aside {
+  padding: 0.8rem;
+  color: #171b33;
+  background: var(--third-thread-light);
+}
+
+.hash-evidence aside h3,
+.hash-evidence aside p {
+  margin: 0;
+  color: #171b33;
+}
+
+.hash-evidence aside h3 {
+  font: 400 1rem/1 var(--font-display);
+}
+
+.hash-evidence aside p {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.hash-evidence > .third-thread-scope {
+  margin-top: 1rem;
+}
+
+.hash-candidates {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 0.75rem;
+}
+
+.hash-candidates fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hash-candidates legend,
+.hash-attempts h2 {
+  margin: 0;
+  font: 400 1.35rem/1 var(--font-display);
+}
+
+.hash-candidates fieldset > p {
+  margin: 0.5rem 0 0.85rem;
+  font-size: 0.85rem;
+}
+
+.hash-candidates__list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hash-candidates label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.65rem;
+  align-items: center;
+  padding: 0.7rem;
+  color: #dce1ff;
+  background: #0d1230;
+  border: 2px solid #414978;
+  cursor: pointer;
+}
+
+.hash-candidates label:has(input:checked) {
+  color: #171b33;
+  background: var(--third-thread-light);
+  border-color: #fff0c7;
+}
+
+.hash-candidates input {
+  position: absolute;
+  opacity: 0;
+}
+
+.hash-candidates label > span {
+  grid-row: 1 / span 2;
+  display: grid;
+  width: 1.2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.hash-candidates label:has(input:checked) > span::after {
+  width: 0.4rem;
+  aspect-ratio: 1;
+  background: #171b33;
+  content: "";
+}
+
+.hash-candidates label:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.hash-candidates code {
+  overflow-wrap: anywhere;
+  font:
+    700 0.92rem/1.25 Consolas,
+    monospace;
+}
+
+.hash-candidates small {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+  font-size: 0.68rem;
+}
+
+.third-thread-compare {
+  min-height: 3rem;
+  padding: 0.7rem 1rem;
+  color: #171b33;
+  background: var(--third-thread-yellow);
+  border: 3px solid #fff0c7;
+  border-radius: 4px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.third-thread-compare:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.hash-candidates__error {
+  min-height: 2.4rem;
+  margin: 0;
+  color: #ffb7a8 !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hash-attempts > p {
+  font-size: 0.85rem;
+}
+
+.hash-attempts ol {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hash-attempts li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.7rem;
+  background: #0b102d;
+}
+
+.hash-attempts code {
+  color: var(--third-thread-light);
+  font-weight: 700;
+}
+
+.hash-attempts li span {
+  overflow-wrap: anywhere;
+  color: #aeb6e5;
+  font:
+    400 0.68rem/1.4 Consolas,
+    monospace;
+}
+
+.third-thread-success {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.9rem;
+  overflow: auto;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.third-thread-success__mark {
+  position: relative;
+  width: 5rem;
+  aspect-ratio: 1;
+  background: var(--third-thread-yellow);
+  border: 0.65rem solid #1b1f4b;
+  transform: rotate(45deg);
+}
+
+.third-thread-success__mark span {
+  position: absolute;
+  inset: 1rem;
+  background: #1b1f4b;
+  border: 0.32rem solid var(--lana);
+}
+
+.third-thread-success h2 {
+  color: var(--third-thread-light);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.third-thread-success > p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+.third-thread-rule {
+  width: min(52rem, 100%);
+  padding: 0.9rem 1rem;
+}
+
+.third-thread-rule > span {
+  display: block;
+  color: var(--third-thread-light);
+  font:
+    700 1rem/1.2 Consolas,
+    monospace;
+}
+
+.third-thread-rule p {
+  margin: 0.5rem 0 0;
+  color: rgba(246, 243, 255, 0.82);
+}
+
+.third-thread-rewards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: min(52rem, 100%);
+}
+
+.third-thread-rewards > section {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.85rem;
+  text-align: left;
+}
+
+.third-thread-rewards h3,
+.third-thread-rewards p {
+  margin: 0;
+}
+
+.third-thread-rewards h3 {
+  color: var(--third-thread-light);
+  font: 400 1.25rem/1 var(--font-display);
+}
+
+.third-thread-rewards p {
+  margin-top: 0.35rem;
+  color: rgba(246, 243, 255, 0.78);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.reward-thread {
+  height: 0.75rem;
+  background: var(--third-thread-yellow);
+  border-block: 0.18rem solid #1b1f4b;
+  box-shadow: inset 0 0.16rem 0 var(--third-thread-light);
+}
+
+.reward-puzzle {
+  position: relative;
+  width: 3.2rem;
+  height: 3.2rem;
+  background: var(--third-thread-yellow);
+  border: 0.28rem solid #1b1f4b;
+}
+
+.reward-puzzle span {
+  position: absolute;
+  width: 1.15rem;
+  aspect-ratio: 1;
+  background: var(--third-thread-yellow);
+  border: 0.24rem solid #1b1f4b;
+}
+
+.reward-puzzle span:nth-child(1) {
+  top: -0.8rem;
+  left: 0.75rem;
+}
+
+.reward-puzzle span:nth-child(2) {
+  top: 0.7rem;
+  right: -0.8rem;
+}
+
+.reward-puzzle span:nth-child(3) {
+  bottom: -0.8rem;
+  left: 0.75rem;
+}
+
+@media (max-width: 980px) {
+  .third-thread-mission {
+    overflow: auto;
+  }
+
+  .third-thread-story,
+  .third-thread-workbench {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    overflow: visible;
+  }
+
+  .elder-story {
+    grid-template-columns: minmax(13rem, 0.7fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .hash-lesson__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .third-thread-workbench {
+    padding-bottom: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .third-thread-story,
+  .third-thread-workbench,
+  .third-thread-success {
+    padding: 0.65rem;
+  }
+
+  .elder-story {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .elder-story .cave-witness {
+    min-height: 14rem;
+  }
+
+  .hash-evidence__heading {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .hash-candidates code {
+    font-size: 1rem;
+  }
+
+  .third-thread-rewards {
+    grid-template-columns: 1fr;
+  }
+
+  .third-thread-success h2 {
+    font-size: 2.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .third-thread-mission *,
+  .third-thread-mission *::before,
+  .third-thread-mission *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

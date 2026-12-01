@@ -65,8 +65,10 @@ export const PIXEL_TEXTURES = {
     greenHome: "pixel-building-green-home",
     mintHome: "pixel-building-mint-home",
     networkHub: "pixel-building-network-hub",
+    cave: "pixel-building-elder-cave",
   },
   characters: {
+    elder: "pixel-character-elder",
     player: {
       idle: "pixel-character-player-idle",
       walkA: "pixel-character-player-walk-a",
@@ -683,6 +685,62 @@ function drawHome(
   });
 }
 
+function drawCave(graphics: Graphics) {
+  pixelRect(graphics, PALETTE.night, 12, 142, 200, 18, 0.42);
+  outlinedRect(graphics, 18, 76, 188, 70, PALETTE.slate, PALETTE.night, 5);
+  outlinedRect(graphics, 34, 48, 154, 84, PALETTE.slate, PALETTE.night, 5);
+  outlinedRect(graphics, 57, 24, 110, 102, PALETTE.slate, PALETTE.night, 5);
+  pixelRect(graphics, PALETTE.slateLight, 62, 29, 94, 13);
+  pixelRect(graphics, PALETTE.slateLight, 39, 54, 42, 12);
+  pixelRect(graphics, PALETTE.slateLight, 155, 59, 27, 11);
+  pixelRect(graphics, PALETTE.rockDark, 23, 124, 44, 15);
+  pixelRect(graphics, PALETTE.rock, 29, 119, 30, 9);
+  pixelRect(graphics, PALETTE.rockDark, 163, 127, 38, 13);
+  pixelRect(graphics, PALETTE.rockLight, 170, 121, 23, 8);
+
+  outlinedRect(graphics, 72, 72, 80, 72, PALETTE.night, PALETTE.night, 5);
+  pixelRect(graphics, PALETTE.nightLight, 81, 78, 62, 8, 0.7);
+  pixelRect(graphics, PALETTE.saffron, 73, 143, 78, 7);
+  pixelRect(graphics, PALETTE.saffronLight, 82, 143, 26, 3);
+  [31, 49, 174, 191].forEach((x, index) => {
+    pixelRect(
+      graphics,
+      index % 2 === 0 ? PALETTE.slateLight : PALETTE.slate,
+      x,
+      91 + (index % 2) * 13,
+      13,
+      10,
+    );
+  });
+}
+
+function drawElder(graphics: Graphics) {
+  pixelRect(graphics, PALETTE.night, 5, 65, 38, 5, 0.35);
+  outlinedRect(graphics, 11, 43, 10, 22, PALETTE.nightLight, PALETTE.night, 2);
+  outlinedRect(graphics, 26, 43, 10, 22, PALETTE.nightLight, PALETTE.night, 2);
+  pixelRect(graphics, PALETTE.night, 8, 62, 15, 5);
+  pixelRect(graphics, PALETTE.night, 25, 62, 15, 5);
+  outlinedRect(graphics, 7, 28, 33, 23, PALETTE.saffron, PALETTE.night, 3);
+  pixelRect(graphics, PALETTE.saffronLight, 11, 32, 7, 14);
+  pixelRect(graphics, PALETTE.wool, 19, 30, 10, 18);
+  pixelRect(graphics, PALETTE.nightLight, 22, 35, 4, 10);
+
+  outlinedRect(graphics, 12, 8, 23, 21, 0xc98b6e, PALETTE.night, 3);
+  pixelRect(graphics, PALETTE.wool, 11, 5, 25, 7);
+  pixelRect(graphics, PALETTE.wool, 9, 9, 7, 12);
+  pixelRect(graphics, PALETTE.wool, 31, 9, 7, 12);
+  pixelRect(graphics, PALETTE.night, 17, 15, 3, 3);
+  pixelRect(graphics, PALETTE.night, 27, 15, 3, 3);
+  pixelRect(graphics, PALETTE.wool, 14, 24, 19, 15);
+  pixelRect(graphics, PALETTE.wool, 11, 27, 7, 8);
+  pixelRect(graphics, PALETTE.wool, 29, 27, 7, 8);
+  pixelRect(graphics, PALETTE.slateLight, 20, 33, 7, 6);
+
+  pixelRect(graphics, PALETTE.night, 41, 8, 4, 59);
+  pixelRect(graphics, PALETTE.woodLight, 42, 9, 2, 57);
+  pixelRect(graphics, PALETTE.saffronLight, 38, 7, 10, 5);
+}
+
 function drawNetworkHub(graphics: Graphics) {
   const width = 168;
   const height = 152;
@@ -1022,6 +1080,8 @@ export function createPixelTextures(scene: Phaser.Scene): void {
     152,
     drawNetworkHub,
   );
+  makeTexture(scene, PIXEL_TEXTURES.buildings.cave, 224, 168, drawCave);
+  makeTexture(scene, PIXEL_TEXTURES.characters.elder, 48, 72, drawElder);
 
   const playerPalette: CharacterPalette = {
     shirt: PALETTE.magenta,

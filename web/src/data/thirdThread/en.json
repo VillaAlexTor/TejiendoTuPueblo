@@ -1,0 +1,66 @@
+{
+  "missionTitle": "Thread 3 — The Beast's Footprint",
+  "difficulty": "Intermediate mission",
+  "exitAction": "Return to the village",
+  "elderName": "Elder Elio",
+  "storyTitle": "The witness in the cave",
+  "storyBody": "Elio is the only villager who has looked Mordibyte in the eyes. He hid far beyond the eastern road and studied the traces the beast left behind: stolen login lists, repeated passwords, and hashes taken from vulnerable websites.",
+  "witnessQuote": "Mordibyte does not guess every password. It looks for the habits people repeat.",
+  "principleTitle": "A hash is not encrypted text",
+  "principleBody": "A password hash is designed to be one-way. Attackers do not normally decrypt it; they hash likely guesses and compare the results. Unique, long passwords and a random salt make that search much harder.",
+  "lessonTitle": "How a dictionary comparison works",
+  "lessonBody": "Elio recovered one synthetic training record. Follow the same reasoning a defender uses during an authorized password audit.",
+  "lessonSteps": [
+    {
+      "title": "Read the evidence",
+      "body": "Identify the account, the salt, the stored hash, and the clues about the owner's habits."
+    },
+    {
+      "title": "Build candidates",
+      "body": "Create a short list of likely passwords from the evidence instead of trying every possible value."
+    },
+    {
+      "title": "Hash and compare",
+      "body": "Combine each candidate with the salt, hash it, and compare the result with the stored record."
+    },
+    {
+      "title": "Strengthen the defense",
+      "body": "Use a long unique passphrase and a slow password-hashing function such as Argon2id, bcrypt, or scrypt."
+    }
+  ],
+  "scopeNotice": "Offline fictional lab only. Never test passwords or accounts without explicit permission.",
+  "startAction": "Enter Elio's training cave",
+  "workbenchTitle": "Elio's hash workbench",
+  "workbenchIntro": "Compare the four synthetic candidates with the captured SHA-256 training record. The full calculation has already been prepared so you can focus on the reasoning.",
+  "accountLabel": "Fictional account",
+  "accountValue": "mordibyte_scout",
+  "saltLabel": "Training salt",
+  "formatLabel": "Training input format",
+  "formatValue": "salt:candidate",
+  "hashLabel": "Captured SHA-256 hash",
+  "clueTitle": "Elio's clue",
+  "clueBody": "The beast repeats its own name and adds the year the village was captured: 2026.",
+  "candidateLegend": "Choose one password candidate",
+  "candidateDescription": "Each option shows the exact synthetic password that will be combined with the salt.",
+  "candidates": {
+    "beast-year": "mordibyte2026",
+    "beast-name": "mordibyte",
+    "village-number": "village123",
+    "long-passphrase": "Thread!River#9"
+  },
+  "compareAction": "Hash and compare candidate",
+  "attemptsLabel": "Comparison log",
+  "noAttempts": "No candidates compared yet.",
+  "attemptedHashLabel": "Hash result",
+  "chooseCandidateError": "Choose a candidate before running the comparison.",
+  "mismatchError": "That hash does not match the captured record. Re-read Elio's clue and compare another candidate.",
+  "successTitle": "The yellow thread remembers",
+  "successBody": "You matched the weak password without decrypting the hash. Elio can now reconnect the third thread and trust you with a fragment of the final path.",
+  "successRule": "HASH_GUESSES_NOT_PASSWORDS",
+  "successExplanation": "Password hashes still need strong defenses: unique passphrases, random salts, rate limits, and a deliberately slow password-hashing function.",
+  "threadRewardTitle": "Third thread restored",
+  "threadRewardBody": "The yellow route now connects Elio's cave with the village center.",
+  "puzzleRewardTitle": "Puzzle piece 1 of 8",
+  "puzzleRewardBody": "Elio gives you the first piece of a hidden image connected to Mordibyte and the final key.",
+  "successAction": "Return with both rewards"
+}

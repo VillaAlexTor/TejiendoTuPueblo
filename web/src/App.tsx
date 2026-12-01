@@ -10,17 +10,24 @@ import {
   secondThreadReducer,
   serializeSecondThreadState,
 } from "./engine/secondThread";
+import {
+  parseThirdThreadState,
+  serializeThirdThreadState,
+  thirdThreadReducer,
+} from "./engine/thirdThread";
 import { GameCanvas } from "./game/GameCanvas";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
 import { FirstThreadMission } from "./ui/FirstThreadMission";
 import { SecondThreadMission } from "./ui/SecondThreadMission";
+import { ThirdThreadMission } from "./ui/ThirdThreadMission";
 import "./App.css";
 
 const FIRST_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:first-thread:v1";
 const SECOND_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:second-thread:v1";
-type MissionId = "first-thread" | "second-thread";
+const THIRD_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:third-thread:v1";
+type MissionId = "first-thread" | "second-thread" | "third-thread";
 
 function SoundIcon({ muted }: { muted: boolean }) {
   return (
@@ -283,21 +290,35 @@ function GamePreview() {
         window.localStorage.getItem(SECOND_THREAD_STORAGE_KEY),
       ),
   );
+  const [thirdThreadState, dispatchThirdThread] = useReducer(
+    thirdThreadReducer,
+    undefined,
+    () =>
+      parseThirdThreadState(
+        window.localStorage.getItem(THIRD_THREAD_STORAGE_KEY),
+      ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
+  const thirdThreadRestored =
+    secondThreadRestored && thirdThreadState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
   const availableMissionIds: readonly MissionId[] = !firstThreadRestored
     ? ["first-thread"]
     : !secondThreadRestored
       ? ["second-thread"]
-      : [];
+      : !thirdThreadRestored
+        ? ["third-thread"]
+        : [];
   const openMission = useCallback((missionId: string) => {
     if (missionId === "first-thread") {
       dispatchFirstThread({ type: "close-inspector" });
       setActiveMissionId(missionId);
     } else if (missionId === "second-thread") {
       dispatchSecondThread({ type: "close-devtools" });
+      setActiveMissionId(missionId);
+    } else if (missionId === "third-thread") {
       setActiveMissionId(missionId);
     }
   }, []);
@@ -315,6 +336,13 @@ function GamePreview() {
       serializeSecondThreadState(secondThreadState),
     );
   }, [secondThreadState]);
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      THIRD_THREAD_STORAGE_KEY,
+      serializeThirdThreadState(thirdThreadState),
+    );
+  }, [thirdThreadState]);
 
   useEffect(() => {
     if (!missionOpen) return undefined;
@@ -383,17 +411,29 @@ function GamePreview() {
             <div className="game-stat game-stat--threads">
               <dt>{t(language, "game.threads")}</dt>
               <dd>
-                {secondThreadRestored
-                  ? "2/8"
-                  : firstThreadRestored
-                    ? "1/8"
-                    : "0/8"}
+                {thirdThreadRestored
+                  ? "3/8"
+                  : secondThreadRestored
+                    ? "2/8"
+                    : firstThreadRestored
+                      ? "1/8"
+                      : "0/8"}
               </dd>
+            </div>
+            <div className="game-stat game-stat--puzzles">
+              <dt>{t(language, "game.puzzles")}</dt>
+              <dd>{thirdThreadRestored ? "1/8" : "0/8"}</dd>
             </div>
           </dl>
         </div>
         <aside
-          className="game-objective"
+          className={`game-objective ${
+            secondThreadRestored
+              ? "game-objective--third"
+              : firstThreadRestored
+                ? "game-objective--second"
+                : "game-objective--first"
+          }`}
           aria-labelledby="game-objective-title"
         >
           <span className="game-objective__knot" aria-hidden="true" />
@@ -401,21 +441,25 @@ function GamePreview() {
             <h2 id="game-objective-title">
               {t(
                 language,
-                secondThreadRestored
-                  ? "game.objective.second.completed.title"
-                  : firstThreadRestored
-                    ? "game.objective.second.title"
-                    : "game.objective.title",
+                thirdThreadRestored
+                  ? "game.objective.third.completed.title"
+                  : secondThreadRestored
+                    ? "game.objective.third.title"
+                    : firstThreadRestored
+                      ? "game.objective.second.title"
+                      : "game.objective.title",
               )}
             </h2>
             <p>
               {t(
                 language,
-                secondThreadRestored
-                  ? "game.objective.second.completed.body"
-                  : firstThreadRestored
-                    ? "game.objective.second.body"
-                    : "game.objective.body",
+                thirdThreadRestored
+                  ? "game.objective.third.completed.body"
+                  : secondThreadRestored
+                    ? "game.objective.third.body"
+                    : firstThreadRestored
+                      ? "game.objective.second.body"
+                      : "game.objective.body",
               )}
             </p>
           </div>
@@ -444,6 +488,14 @@ function GamePreview() {
           dispatch={dispatchSecondThread}
           language={language}
           state={secondThreadState}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "third-thread" ? (
+        <ThirdThreadMission
+          controls={<HeaderControls />}
+          dispatch={dispatchThirdThread}
+          language={language}
+          state={thirdThreadState}
           onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}

@@ -14,7 +14,7 @@ import {
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
 
 const PATHS = [
-  { x: 0, y: 1236, width: 3200, height: 132 },
+  { x: 0, y: 1236, width: 4200, height: 132 },
   { x: 1534, y: 0, width: 132, height: 2800 },
   { x: 220, y: 500, width: 2760, height: 116 },
   { x: 210, y: 2110, width: 2780, height: 116 },
@@ -22,6 +22,8 @@ const PATHS = [
   { x: 2580, y: 500, width: 116, height: 1726 },
   { x: 850, y: 500, width: 112, height: 820 },
   { x: 2200, y: 500, width: 112, height: 820 },
+  { x: 3160, y: 500, width: 700, height: 112 },
+  { x: 3644, y: 500, width: 116, height: 800 },
 ] as const;
 
 const TREE_LAYOUT = [
@@ -54,6 +56,15 @@ const TREE_LAYOUT = [
   [1880, 2490, "conifer"],
   [2400, 2510, "flowering"],
   [3050, 2570, "broadleaf"],
+  [3320, 170, "flowering"],
+  [3490, 210, "conifer"],
+  [4010, 190, "broadleaf"],
+  [3290, 780, "broadleaf"],
+  [4070, 850, "conifer"],
+  [3440, 1510, "flowering"],
+  [4020, 1590, "broadleaf"],
+  [3340, 2240, "conifer"],
+  [3950, 2470, "flowering"],
 ] as const;
 
 const VILLAGERS = [
@@ -74,6 +85,7 @@ const BUILDING_TEXTURES: Readonly<Record<BuildingKind, string>> = {
   greenHome: PIXEL_TEXTURES.buildings.greenHome,
   mintHome: PIXEL_TEXTURES.buildings.mintHome,
   networkHub: PIXEL_TEXTURES.buildings.networkHub,
+  cave: PIXEL_TEXTURES.buildings.cave,
 };
 
 type GameCanvasProps = {
@@ -374,6 +386,14 @@ export function GameCanvas({
             new Phaser.Math.Vector2(2640, 2200),
             new Phaser.Math.Vector2(2820, 2460),
           ];
+          const thirdThread = [
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(2070, 1220),
+            new Phaser.Math.Vector2(2540, 1110),
+            new Phaser.Math.Vector2(3010, 920),
+            new Phaser.Math.Vector2(3420, 720),
+            new Phaser.Math.Vector2(3800, 565),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -436,6 +456,28 @@ export function GameCanvas({
             stitch.setStrokeStyle(2, 0xf6f3ff, 0.82);
           });
 
+          const thirdThreadSpline = new Phaser.Curves.Spline(thirdThread);
+          shadow.lineStyle(26, 0x1b1f4b, 0.68);
+          thirdThreadSpline.draw(shadow, 128);
+          upper.lineStyle(13, 0xf4a81d, 1);
+          thirdThreadSpline.draw(upper, 128);
+          upper.lineStyle(3, 0xffd15c, 1);
+          thirdThreadSpline.draw(upper, 128);
+          thirdThreadSpline.getSpacedPoints(18).forEach((point, index) => {
+            if (index === 0 || index === 18) return;
+            const stitch = this.add
+              .rectangle(
+                point.x,
+                point.y,
+                index % 2 === 0 ? 8 : 5,
+                index % 2 === 0 ? 8 : 5,
+                index % 2 === 0 ? 0x1b1f4b : 0xffd15c,
+              )
+              .setAngle(45)
+              .setDepth(4.7);
+            stitch.setStrokeStyle(2, 0xf6f3ff, 0.82);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -474,6 +516,16 @@ export function GameCanvas({
                 .setScale(index === 0 ? 1.25 : 1.45);
             },
           );
+          [thirdThread[0], thirdThread[thirdThread.length - 1]].forEach(
+            (point, index) => {
+              this.add
+                .rectangle(point.x, point.y, 32, 32, 0xf4a81d)
+                .setStrokeStyle(7, 0x1b1f4b, 1)
+                .setAngle(45)
+                .setDepth(5.3)
+                .setScale(index === 0 ? 1.25 : 1.55);
+            },
+          );
         }
 
         private drawVillage() {
@@ -491,7 +543,9 @@ export function GameCanvas({
                 ? 0x35bd63
                 : kind === "mintHome"
                   ? 0xb8ffb1
-                  : 0xc98b4e;
+                  : kind === "cave"
+                    ? 0xf4a81d
+                    : 0xc98b4e;
             foundations.fillStyle(foundationColor, 1);
             foundations.fillRect(
               solid.x - solid.width / 2 - 4,
@@ -512,6 +566,20 @@ export function GameCanvas({
               .setScale(scale);
             image.setDepth(9 + (y + image.displayHeight / 2) / 100);
           });
+
+          const elderCave = VILLAGE_BUILDINGS.find(
+            (building) => building.kind === "cave",
+          );
+          if (elderCave?.door) {
+            this.add
+              .image(
+                elderCave.door.x + 18,
+                elderCave.door.y - 10,
+                PIXEL_TEXTURES.characters.elder,
+              )
+              .setScale(1.8)
+              .setDepth(17 + elderCave.door.y / 100);
+          }
 
           const square = this.add.graphics().setDepth(6);
           square.fillStyle(0x1b1f4b, 0.22);
@@ -562,6 +630,13 @@ export function GameCanvas({
             [2720, 1860, PIXEL_TEXTURES.props.rockLarge, 1.3],
             [740, 2010, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
             [2420, 2290, PIXEL_TEXTURES.props.flowersMagenta, 1.4],
+            [3270, 560, PIXEL_TEXTURES.props.rockLarge, 1.5],
+            [3500, 410, PIXEL_TEXTURES.props.rockSmall, 1.55],
+            [4070, 520, PIXEL_TEXTURES.props.rockLarge, 1.45],
+            [3370, 1050, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
+            [3910, 990, PIXEL_TEXTURES.props.flowersSaffron, 1.4],
+            [3560, 1850, PIXEL_TEXTURES.props.rockLarge, 1.35],
+            [3990, 2130, PIXEL_TEXTURES.props.flowersMagenta, 1.4],
           ] as const;
           propLayout.forEach(([x, y, texture, scale]) => {
             this.add

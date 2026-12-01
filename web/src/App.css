@@ -531,6 +531,10 @@
   color: #ff75b8;
 }
 
+.game-stat--puzzles dd {
+  color: var(--azafran-claro);
+}
+
 .game-objective {
   bottom: 1.25rem;
   left: 1.25rem;
@@ -563,6 +567,22 @@
   background: var(--hilo-inicial-claro);
   content: "";
   transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.game-objective--second {
+  border-top-color: #b8ffb1;
+}
+
+.game-objective--second .game-objective__knot {
+  border-color: #b8ffb1;
+}
+
+.game-objective--third {
+  border-top-color: var(--azafran);
+}
+
+.game-objective--third .game-objective__knot {
+  border-color: var(--azafran);
 }
 
 .game-objective h2 {
@@ -1322,7 +1342,7 @@
 
   .game-stats {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .game-stat {
@@ -1332,7 +1352,7 @@
     text-align: center;
   }
 
-  .game-stat:nth-child(n + 3) {
+  .game-stat:nth-child(n + 4) {
     border-top: 2px solid rgba(246, 243, 255, 0.16);
   }
 

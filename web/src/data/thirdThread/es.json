@@ -1,0 +1,66 @@
+{
+  "missionTitle": "Hilo 3 — La huella de la bestia",
+  "difficulty": "Misión intermedia",
+  "exitAction": "Volver al pueblo",
+  "elderName": "Anciano Elio",
+  "storyTitle": "El testigo de la cueva",
+  "storyBody": "Elio es el único habitante que ha mirado a Mordibyte a los ojos. Se escondió más allá del camino del este y estudió las huellas que dejó la bestia: listas de acceso robadas, contraseñas repetidas y hashes extraídos de sitios vulnerables.",
+  "witnessQuote": "Mordibyte no adivina todas las contraseñas. Busca los hábitos que las personas repiten.",
+  "principleTitle": "Un hash no es texto cifrado",
+  "principleBody": "Un hash de contraseña está diseñado para funcionar en una sola dirección. Normalmente no se descifra: se generan hashes de posibles respuestas y se comparan. Las contraseñas largas y únicas, junto con una sal aleatoria, dificultan muchísimo esa búsqueda.",
+  "lessonTitle": "Cómo funciona una comparación de diccionario",
+  "lessonBody": "Elio recuperó un registro ficticio para entrenamiento. Sigue el mismo razonamiento que usaría una persona defensora durante una auditoría autorizada.",
+  "lessonSteps": [
+    {
+      "title": "Lee la evidencia",
+      "body": "Identifica la cuenta, la sal, el hash guardado y las pistas sobre los hábitos de su dueño."
+    },
+    {
+      "title": "Construye candidatos",
+      "body": "Crea una lista corta de contraseñas probables usando la evidencia, en lugar de probar todas las combinaciones."
+    },
+    {
+      "title": "Genera y compara",
+      "body": "Combina cada candidato con la sal, genera su hash y compáralo con el registro guardado."
+    },
+    {
+      "title": "Fortalece la defensa",
+      "body": "Usa una frase larga y única, además de una función lenta para contraseñas como Argon2id, bcrypt o scrypt."
+    }
+  ],
+  "scopeNotice": "Laboratorio ficticio y sin conexión. Nunca pruebes contraseñas o cuentas sin permiso explícito.",
+  "startAction": "Entrar al laboratorio de Elio",
+  "workbenchTitle": "Mesa de hashes de Elio",
+  "workbenchIntro": "Compara los cuatro candidatos ficticios con el registro SHA-256 capturado. El cálculo ya está preparado para que puedas concentrarte en el razonamiento.",
+  "accountLabel": "Cuenta ficticia",
+  "accountValue": "mordibyte_scout",
+  "saltLabel": "Sal de entrenamiento",
+  "formatLabel": "Formato de entrada del entrenamiento",
+  "formatValue": "sal:candidato",
+  "hashLabel": "Hash SHA-256 capturado",
+  "clueTitle": "Pista de Elio",
+  "clueBody": "La bestia repite su propio nombre y añade el año en que capturó al pueblo: 2026.",
+  "candidateLegend": "Elige un candidato de contraseña",
+  "candidateDescription": "Cada opción muestra la contraseña ficticia exacta que se combinará con la sal.",
+  "candidates": {
+    "beast-year": "mordibyte2026",
+    "beast-name": "mordibyte",
+    "village-number": "village123",
+    "long-passphrase": "Thread!River#9"
+  },
+  "compareAction": "Generar hash y comparar",
+  "attemptsLabel": "Registro de comparaciones",
+  "noAttempts": "Todavía no comparaste ningún candidato.",
+  "attemptedHashLabel": "Resultado del hash",
+  "chooseCandidateError": "Elige un candidato antes de ejecutar la comparación.",
+  "mismatchError": "Ese hash no coincide con el registro capturado. Vuelve a leer la pista de Elio y compara otro candidato.",
+  "successTitle": "El hilo amarillo recuerda",
+  "successBody": "Encontraste la contraseña débil sin descifrar el hash. Elio ya puede reconectar el tercer hilo y confiarte un fragmento del camino final.",
+  "successRule": "SE_ADIVINAN_ENTRADAS_NO_HASHES",
+  "successExplanation": "Los hashes de contraseñas todavía necesitan buenas defensas: frases únicas, sales aleatorias, límites de intentos y una función de hash deliberadamente lenta.",
+  "threadRewardTitle": "Tercer hilo restaurado",
+  "threadRewardBody": "La ruta amarilla conecta ahora la cueva de Elio con el centro del pueblo.",
+  "puzzleRewardTitle": "Pieza 1 de 8",
+  "puzzleRewardBody": "Elio te entrega la primera pieza de una imagen oculta relacionada con Mordibyte y la llave final.",
+  "successAction": "Volver con las dos recompensas"
+}
