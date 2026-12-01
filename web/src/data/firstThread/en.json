@@ -15,11 +15,14 @@
   "startAction": "Inspect the noticeboard",
   "exitAction": "Return to the village",
   "workspaceTitle": "Green House workstation",
-  "missionBrief": "Recover the three green fragments. Inspect the HTML and linked files, then use robots.txt to discover and enter a public route.",
+  "missionBrief": "Recover the three green fragments. First inspect the noticeboard, then search its files and use robots.txt to discover a public route.",
   "progressLabel": "Thread fragments",
   "filesLabel": "Files received by the browser",
   "visiblePageLabel": "Visible page",
   "sourceLabel": "Source inspector",
+  "inspectInstruction": "Right-click this page and choose Inspect. On touch, press and hold. Keyboard: focus the page and press Shift + F10.",
+  "inspectAction": "Inspect",
+  "inspectTargetLabel": "Village Noticeboard page. Right-click to inspect.",
   "hintTitle": "Need a nudge?",
   "hintAction": "Show next hint",
   "hintLimit": "All guided hints are visible.",
@@ -100,7 +103,7 @@
   "pathError": "That route was not found. Copy the Disallow path exactly.",
   "hints": {
     "client": [
-      "Start with the file that defines the page structure.",
+      "Start by inspecting the visible page to reveal the files your browser received.",
       "Open index.html and look for a note the browser does not draw.",
       "HTML comments begin with <!-- and end with -->."
     ],

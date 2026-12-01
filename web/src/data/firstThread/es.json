@@ -15,11 +15,14 @@
   "startAction": "Inspeccionar el tablón",
   "exitAction": "Volver al pueblo",
   "workspaceTitle": "Computadora de la casa verde",
-  "missionBrief": "Recupera los tres fragmentos verdes. Inspecciona el HTML y sus archivos enlazados; luego usa robots.txt para descubrir e ingresar una ruta pública.",
+  "missionBrief": "Recupera los tres fragmentos verdes. Primero inspecciona el tablón, luego busca en sus archivos y usa robots.txt para descubrir una ruta pública.",
   "progressLabel": "Fragmentos del hilo",
   "filesLabel": "Archivos recibidos por el navegador",
   "visiblePageLabel": "Página visible",
   "sourceLabel": "Inspector de código",
+  "inspectInstruction": "Haz clic derecho sobre esta página y elige Inspeccionar. En pantalla táctil, mantén pulsado. Con teclado: enfoca la página y presiona Mayús + F10.",
+  "inspectAction": "Inspeccionar",
+  "inspectTargetLabel": "Página del tablón del pueblo. Haz clic derecho para inspeccionarla.",
   "hintTitle": "¿Necesitas una pista?",
   "hintAction": "Mostrar la siguiente pista",
   "hintLimit": "Ya están visibles todas las pistas guiadas.",
@@ -100,7 +103,7 @@
   "pathError": "No encontramos esa ruta. Copia exactamente la ruta de Disallow.",
   "hints": {
     "client": [
-      "Comienza con el archivo que define la estructura de la página.",
+      "Comienza inspeccionando la página visible para revelar los archivos que recibió tu navegador.",
       "Abre index.html y busca una nota que el navegador no dibuja.",
       "Los comentarios HTML comienzan con <!-- y terminan con -->."
     ],

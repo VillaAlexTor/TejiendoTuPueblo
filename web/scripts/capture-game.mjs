@@ -45,6 +45,40 @@ async function completeFirstThread(page, suffix) {
     path: path.join(outputDir, `thread-workspace-${suffix}.png`),
     fullPage: true,
   });
+  if ((await page.getByRole("button", { name: "index.html" }).count()) !== 0) {
+    throw new Error(`Source files appeared before inspection at ${suffix}`);
+  }
+  const browserSurface = page.locator(".mission-browser");
+  if (suffix === "desktop") {
+    await browserSurface.click({ button: "right" });
+  } else {
+    await browserSurface.dispatchEvent("pointerdown", {
+      pointerType: "touch",
+      clientX: 190,
+      clientY: 520,
+    });
+    await page.waitForTimeout(600);
+    await browserSurface.dispatchEvent("pointerup", {
+      pointerType: "touch",
+      clientX: 190,
+      clientY: 520,
+    });
+  }
+  const inspectMenu = page.getByRole("menu");
+  await inspectMenu.waitFor();
+  await page.screenshot({
+    path: path.join(outputDir, `thread-inspect-${suffix}.png`),
+    fullPage: true,
+  });
+  if (suffix === "desktop") {
+    await page.keyboard.press("Escape");
+    await inspectMenu.waitFor({ state: "hidden" });
+    await browserSurface.focus();
+    await page.keyboard.press("Shift+F10");
+    await inspectMenu.waitFor();
+  }
+  await page.getByRole("menuitem", { name: "Inspect" }).click();
+  await page.getByRole("button", { name: "index.html" }).waitFor();
   await page.getByRole("button", { name: "index.html" }).click();
   const collectAction = page.getByRole("button", { name: "Collect fragment" });
   const collectBounds = await collectAction.boundingBox();

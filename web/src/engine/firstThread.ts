@@ -1,4 +1,4 @@
-export const FIRST_THREAD_SAVE_VERSION = 2;
+export const FIRST_THREAD_SAVE_VERSION = 3;
 export const FIRST_THREAD_PUBLIC_PATH = "/drafts/";
 
 export const FIRST_THREAD_FILE_IDS = [
@@ -25,10 +25,12 @@ export type FirstThreadState = Readonly<{
   collectedFragments: readonly FirstThreadFragmentId[];
   hintLevel: number;
   pathStatus: FirstThreadPathStatus;
+  inspectorOpen: boolean;
 }>;
 
 export type FirstThreadAction =
   | Readonly<{ type: "start" }>
+  | Readonly<{ type: "open-inspector" }>
   | Readonly<{ type: "open-file"; fileId: FirstThreadFileId }>
   | Readonly<{ type: "open-public-path"; path: string }>
   | Readonly<{ type: "collect-fragment"; fragmentId: FirstThreadFragmentId }>
@@ -51,6 +53,7 @@ export function createFirstThreadState(): FirstThreadState {
     collectedFragments: [],
     hintLevel: 0,
     pathStatus: "idle",
+    inspectorOpen: false,
   };
 }
 
@@ -62,8 +65,10 @@ export function canOpenFirstThreadFile(
   state: FirstThreadState,
   fileId: FirstThreadFileId,
 ): boolean {
+  if (fileId === "page") return true;
+  if (!state.inspectorOpen) return false;
   if (fileId !== "drafts/green-thread.txt") return true;
-  return state.openedFiles.includes("drafts/green-thread.txt");
+  return state.openedFiles.includes(fileId);
 }
 
 function normalizePublicPath(value: string): string {
@@ -93,10 +98,20 @@ export function firstThreadReducer(
       activeFile: "page",
       hintLevel: 0,
       pathStatus: "idle",
+      inspectorOpen: false,
     };
   }
 
   if (state.phase === "lesson") return state;
+
+  if (action.type === "open-inspector") {
+    return {
+      ...state,
+      activeFile: "page",
+      inspectorOpen: true,
+      pathStatus: "idle",
+    };
+  }
 
   if (action.type === "open-file") {
     if (!canOpenFirstThreadFile(state, action.fileId)) return state;
@@ -184,7 +199,9 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
       state?: Partial<FirstThreadState>;
     };
     if (
-      (parsed.version !== 1 && parsed.version !== FIRST_THREAD_SAVE_VERSION) ||
+      (parsed.version !== 1 &&
+        parsed.version !== 2 &&
+        parsed.version !== FIRST_THREAD_SAVE_VERSION) ||
       !parsed.state
     ) {
       return createFirstThreadState();
@@ -203,9 +220,19 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
     );
     const completed =
       collectedFragments.length === FIRST_THREAD_FRAGMENT_IDS.length;
+    const inspectorOpen =
+      typeof parsed.state.inspectorOpen === "boolean"
+        ? parsed.state.inspectorOpen
+        : openedFiles.some((fileId) => fileId !== "page") ||
+          collectedFragments.length > 0;
     const activeFile = isFileId(parsed.state.activeFile)
       ? parsed.state.activeFile
       : "page";
+    const accessState = {
+      ...createFirstThreadState(),
+      openedFiles,
+      inspectorOpen,
+    };
 
     return {
       phase:
@@ -214,15 +241,9 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
           : parsed.state.phase === "inspect"
             ? "inspect"
             : "lesson",
-      activeFile: canOpenFirstThreadFile(
-        {
-          ...createFirstThreadState(),
-          openedFiles,
-        },
-        activeFile,
-      )
+      activeFile: canOpenFirstThreadFile(accessState, activeFile)
         ? activeFile
-        : "robots.txt",
+        : "page",
       openedFiles,
       collectedFragments,
       hintLevel:
@@ -230,6 +251,7 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
           ? Math.max(0, Math.min(3, Math.floor(parsed.state.hintLevel)))
           : 0,
       pathStatus: parsed.state.pathStatus === "invalid" ? "invalid" : "idle",
+      inspectorOpen,
     };
   } catch {
     return createFirstThreadState();

@@ -10,6 +10,10 @@ function startMission() {
   return firstThreadReducer(createFirstThreadState(), { type: "start" });
 }
 
+function openInspector() {
+  return firstThreadReducer(startMission(), { type: "open-inspector" });
+}
+
 describe("first thread mission", () => {
   it("starts in a guided lesson", () => {
     const state = createFirstThreadState();
@@ -23,7 +27,12 @@ describe("first thread mission", () => {
       type: "collect-fragment",
       fragmentId: "client",
     });
-    const opened = firstThreadReducer(state, {
+    const hiddenSource = firstThreadReducer(state, {
+      type: "open-file",
+      fileId: "index.html",
+    });
+    const inspected = firstThreadReducer(state, { type: "open-inspector" });
+    const opened = firstThreadReducer(inspected, {
       type: "open-file",
       fileId: "index.html",
     });
@@ -33,11 +42,13 @@ describe("first thread mission", () => {
     });
 
     expect(blocked.collectedFragments).toEqual([]);
+    expect(hiddenSource.activeFile).toBe("page");
+    expect(inspected.inspectorOpen).toBe(true);
     expect(collected.collectedFragments).toEqual(["client"]);
   });
 
   it("keeps the draft hidden until the robots.txt path is entered", () => {
-    const state = startMission();
+    const state = openInspector();
     const blocked = firstThreadReducer(state, {
       type: "open-file",
       fileId: "drafts/green-thread.txt",
@@ -67,7 +78,7 @@ describe("first thread mission", () => {
   });
 
   it("restores the thread after all three fragments", () => {
-    let state = startMission();
+    let state = openInspector();
     const steps = [
       ["index.html", "client"],
       ["style.css", "side"],
@@ -98,7 +109,7 @@ describe("first thread mission", () => {
   });
 
   it("round-trips a valid local save", () => {
-    const state = firstThreadReducer(startMission(), {
+    const state = firstThreadReducer(openInspector(), {
       type: "open-file",
       fileId: "index.html",
     });
@@ -124,6 +135,22 @@ describe("first thread mission", () => {
     );
 
     expect(migrated.pathStatus).toBe("idle");
+    expect(migrated.inspectorOpen).toBe(false);
     expect(migrated.phase).toBe("inspect");
+  });
+
+  it("migrates inspected version 2 progress with the inspector revealed", () => {
+    const legacyState = {
+      ...openInspector(),
+      activeFile: "style.css",
+      openedFiles: ["page", "style.css"],
+      inspectorOpen: undefined,
+    };
+    const migrated = parseFirstThreadState(
+      JSON.stringify({ version: 2, state: legacyState }),
+    );
+
+    expect(migrated.inspectorOpen).toBe(true);
+    expect(migrated.activeFile).toBe("style.css");
   });
 });

@@ -39,6 +39,13 @@ export function FirstThreadMission({
 }: FirstThreadMissionProps) {
   const content = getFirstThreadContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  const browserRef = useRef<HTMLElement>(null);
+  const inspectMenuRef = useRef<HTMLDivElement>(null);
+  const inspectMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const longPressTimerRef = useRef<number | undefined>(undefined);
+  const [inspectMenu, setInspectMenu] = useState<
+    Readonly<{ x: number; y: number }> | undefined
+  >();
   const nextFragment = getNextFirstThreadFragment(state);
   const activeSource =
     state.activeFile === "page" ? undefined : content.files[state.activeFile];
@@ -46,6 +53,33 @@ export function FirstThreadMission({
   useEffect(() => {
     missionRef.current?.scrollTo({ top: 0, left: 0 });
   }, [state.phase]);
+
+  useEffect(() => {
+    if (!inspectMenu) return undefined;
+    inspectMenuButtonRef.current?.focus({ preventScroll: true });
+
+    const dismissMenu = (event: PointerEvent) => {
+      if (!inspectMenuRef.current?.contains(event.target as Node)) {
+        setInspectMenu(undefined);
+      }
+    };
+    document.addEventListener("pointerdown", dismissMenu);
+    return () => document.removeEventListener("pointerdown", dismissMenu);
+  }, [inspectMenu]);
+
+  useEffect(
+    () => () => window.clearTimeout(longPressTimerRef.current),
+    [],
+  );
+
+  const showInspectMenu = (x: number, y: number) => {
+    const menuWidth = 176;
+    const menuHeight = 56;
+    setInspectMenu({
+      x: Math.max(8, Math.min(x, window.innerWidth - menuWidth - 8)),
+      y: Math.max(8, Math.min(y, window.innerHeight - menuHeight - 8)),
+    });
+  };
 
   useEffect(() => {
     const mission = missionRef.current;
@@ -93,6 +127,14 @@ export function FirstThreadMission({
       aria-modal="true"
       role="dialog"
       tabIndex={-1}
+      onKeyDownCapture={(event) => {
+        if (event.key === "Escape" && inspectMenu) {
+          event.preventDefault();
+          event.stopPropagation();
+          setInspectMenu(undefined);
+          browserRef.current?.focus({ preventScroll: true });
+        }
+      }}
     >
       <p className="sr-only" role="status" aria-live="assertive">
         {state.phase === "complete" ? content.successTitle : ""}
@@ -121,35 +163,96 @@ export function FirstThreadMission({
             <h2>{content.workspaceTitle}</h2>
             <p>{content.missionBrief}</p>
             <FragmentTray content={content} state={state} />
-            <nav aria-label={content.filesLabel} className="mission-files">
-              <h3>{content.filesLabel}</h3>
-              <button
-                type="button"
-                aria-current={state.activeFile === "page" ? "page" : undefined}
-                onClick={() => dispatch({ type: "open-file", fileId: "page" })}
-              >
-                <span className="mission-file-icon" aria-hidden="true" />
-                <span>{content.visiblePageLabel}</span>
-              </button>
-              {SOURCE_FILE_IDS.map((fileId) => {
-                const available = canOpenFirstThreadFile(state, fileId);
-                if (!available) return null;
-                return (
-                  <button
-                    key={fileId}
-                    type="button"
-                    aria-current={state.activeFile === fileId ? "page" : undefined}
-                    onClick={() => dispatch({ type: "open-file", fileId })}
-                  >
-                    <span className="mission-file-icon" aria-hidden="true" />
-                    <span>{fileId}</span>
-                  </button>
-                );
-              })}
-            </nav>
+            {state.inspectorOpen ? (
+              <nav aria-label={content.filesLabel} className="mission-files">
+                <h3>{content.filesLabel}</h3>
+                <button
+                  type="button"
+                  aria-current={
+                    state.activeFile === "page" ? "page" : undefined
+                  }
+                  onClick={() =>
+                    dispatch({ type: "open-file", fileId: "page" })
+                  }
+                >
+                  <span className="mission-file-icon" aria-hidden="true" />
+                  <span>{content.visiblePageLabel}</span>
+                </button>
+                {SOURCE_FILE_IDS.map((fileId) => {
+                  const available = canOpenFirstThreadFile(state, fileId);
+                  if (!available) return null;
+                  return (
+                    <button
+                      key={fileId}
+                      type="button"
+                      aria-current={
+                        state.activeFile === fileId ? "page" : undefined
+                      }
+                      onClick={() => dispatch({ type: "open-file", fileId })}
+                    >
+                      <span className="mission-file-icon" aria-hidden="true" />
+                      <span>{fileId}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            ) : null}
           </aside>
 
-          <section className="mission-browser" aria-live="polite">
+          <section
+            ref={browserRef}
+            className="mission-browser"
+            aria-expanded={inspectMenu ? true : undefined}
+            aria-haspopup={!state.inspectorOpen ? "menu" : undefined}
+            aria-label={
+              state.inspectorOpen
+                ? state.activeFile === "page"
+                  ? content.visiblePageLabel
+                  : content.sourceLabel
+                : content.inspectTargetLabel
+            }
+            aria-live="polite"
+            tabIndex={0}
+            onContextMenu={(event) => {
+              if (state.inspectorOpen || state.activeFile !== "page") return;
+              event.preventDefault();
+              showInspectMenu(event.clientX, event.clientY);
+            }}
+            onPointerDown={(event) => {
+              if (
+                event.pointerType !== "touch" ||
+                state.inspectorOpen ||
+                state.activeFile !== "page"
+              ) {
+                return;
+              }
+              window.clearTimeout(longPressTimerRef.current);
+              longPressTimerRef.current = window.setTimeout(
+                () => showInspectMenu(event.clientX, event.clientY),
+                550,
+              );
+            }}
+            onPointerMove={() => window.clearTimeout(longPressTimerRef.current)}
+            onPointerUp={() => window.clearTimeout(longPressTimerRef.current)}
+            onPointerCancel={() =>
+              window.clearTimeout(longPressTimerRef.current)
+            }
+            onKeyDown={(event) => {
+              const requestsContextMenu =
+                event.key === "ContextMenu" ||
+                (event.shiftKey && event.key === "F10");
+              if (
+                !requestsContextMenu ||
+                state.inspectorOpen ||
+                state.activeFile !== "page"
+              ) {
+                return;
+              }
+              event.preventDefault();
+              const bounds = event.currentTarget.getBoundingClientRect();
+              showInspectMenu(bounds.left + bounds.width / 2, bounds.top + 96);
+            }}
+          >
             <div className="mission-browser__chrome">
               <span aria-hidden="true" />
               <span aria-hidden="true" />
@@ -162,7 +265,10 @@ export function FirstThreadMission({
                 : `${content.sourceLabel} · ${state.activeFile}`}
             </div>
             {state.activeFile === "page" ? (
-              <NoticeboardPage content={content} />
+              <NoticeboardPage
+                content={content}
+                showInspectInstruction={!state.inspectorOpen}
+              />
             ) : activeSource ? (
               <SourceViewer
                 content={content}
@@ -172,6 +278,30 @@ export function FirstThreadMission({
               />
             ) : null}
           </section>
+
+          {inspectMenu ? (
+            <div
+              ref={inspectMenuRef}
+              className="inspection-context-menu"
+              role="menu"
+              style={{ left: inspectMenu.x, top: inspectMenu.y }}
+            >
+              <button
+                ref={inspectMenuButtonRef}
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setInspectMenu(undefined);
+                  dispatch({ type: "open-inspector" });
+                }}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M8 5H5v14h3M16 5h3v14h-3M10 9l4 3-4 3" />
+                </svg>
+                <span>{content.inspectAction}</span>
+              </button>
+            </div>
+          ) : null}
 
           <aside className="mission-help-panel">
             <div>
@@ -299,7 +429,13 @@ function FragmentTray({
   );
 }
 
-function NoticeboardPage({ content }: { content: Content }) {
+function NoticeboardPage({
+  content,
+  showInspectInstruction,
+}: {
+  content: Content;
+  showInspectInstruction: boolean;
+}) {
   return (
     <article className="noticeboard-page">
       <header>
@@ -310,6 +446,14 @@ function NoticeboardPage({ content }: { content: Content }) {
         <h2>{content.page.heading}</h2>
         <p>{content.page.body}</p>
       </div>
+      {showInspectInstruction ? (
+        <aside className="noticeboard-inspect-tip">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M8 5H5v14h3M16 5h3v14h-3M10 9l4 3-4 3" />
+          </svg>
+          <p>{content.inspectInstruction}</p>
+        </aside>
+      ) : null}
       <ul>
         {content.page.notices.map((notice) => (
           <li key={notice}>{notice}</li>

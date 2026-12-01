@@ -30,6 +30,9 @@ export type FirstThreadContent = Readonly<{
   filesLabel: string;
   visiblePageLabel: string;
   sourceLabel: string;
+  inspectInstruction: string;
+  inspectAction: string;
+  inspectTargetLabel: string;
   hintTitle: string;
   hintAction: string;
   hintLimit: string;
