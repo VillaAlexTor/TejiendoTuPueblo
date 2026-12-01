@@ -146,7 +146,7 @@ The canvas is full bleed and always fills the small viewport height. Desktop use
 
 At the narrow breakpoint (780px), the composition becomes a centered single column. Controls remain above the content, copy and action lead, and the complete floating-world image moves below without cropping. A separate compact-height adjustment (680px) reduces vertical padding and secondary detail on short landscape viewports. Spacing is fluid through `clamp()` so the system scales continuously rather than jumping between fixed desktop sizes.
 
-The presentation scene keeps the canvas full bleed but moves indoors. Desktop places the walking avatar and the single woven story panel on opposite sides of a perspective corridor; the panel swaps sides after the midpoint so the avatar never disappears behind it. Mobile stacks the story panel in the upper half and keeps the avatar, woven floor path, and touch controls visible below. The four-knot progress path stays separate from the panel so progress remains legible while the character moves.
+The presentation scene keeps the canvas full bleed but moves indoors. Desktop places the walking avatar and the single woven story panel on opposite sides of a perspective corridor; the panel swaps sides after the midpoint so the avatar never disappears behind it. Mobile stacks the story panel in the upper half and keeps the avatar, woven floor path, and touch controls visible below. The five-knot progress path stays separate from the panel so progress remains legible while the character moves.
 
 **The Intact Silhouette Rule.** The generated floating-home cutout uses containment, never cover cropping; reposition and scale the whole asset instead of cutting through the house, links, lock, or rock.
 
@@ -201,7 +201,7 @@ The form language is rounded but not pill-heavy. Primary actions use friendly 16
 
 ### Guided Walk
 
-The presentation corridor provides four equivalent movement paths: A/D keys, arrow keys, touch arrow buttons, and direct knot navigation. The full-body avatar moves on the floor-level woven path, flips only when changing direction, and uses a compact vertical step animation while traveling. The current knot changes both scale and color, and every navigation target keeps a visible focus ring. Reduced-motion mode removes the entrance reveal and walking bounce while preserving immediate positional updates.
+The presentation corridor provides four equivalent movement inputs: A/D keys, arrow keys, touch arrow buttons, and direct knot navigation. The full-body avatar moves on the floor-level woven path, flips only when changing direction, and alternates two transparent stride frames so the feet and arms move while traveling. The current knot changes both scale and color, and every navigation target keeps a visible focus ring. Reduced-motion mode removes the entrance reveal and stride cycle while preserving immediate positional updates.
 
 ### Thread Logo
 

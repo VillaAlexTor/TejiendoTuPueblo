@@ -17,13 +17,13 @@ related_targets:
 
 - Title-screen approved comp: `.impeccable/mocks/neutral-realistic-final.png` (`approved: true` in its sidecar).
 - Title direction: a compact neutral floating home held by woven chain-like links in a large realistic-stylized sky.
-- Presentation direction: the door's black frame resolves into a deep-indigo interior corridor where the owner's soft 3D avatar walks between four story stops.
-- Memorable sequence: the door opens, the camera crosses the threshold, Villa appears inside, and each short walk reveals who he is, what the game is, why it exists, and how the player protects the village.
+- Presentation direction: the door's black frame resolves into a deep-indigo interior corridor where the owner's soft 3D avatar walks between five story stops.
+- Memorable sequence: the door opens, the camera crosses the threshold, Villa appears inside, and each short walk reveals who he is, what the game is about, why it exists, how the player protects the village, and the village's history.
 
 ## Composition and component grammar
 
 - Title desktop: semantic logo and promise at left; intact interactive floating home at center-right; language and sound controls at upper-right.
-- Presentation desktop: full-body avatar and one woven story panel occupy opposite sides of a perspective corridor; four semantic knots show progress; walk controls remain at floor level.
+- Presentation desktop: full-body avatar and one woven story panel occupy opposite sides of a perspective corridor; five semantic knots show progress; walk controls remain at floor level.
 - Mobile: the story panel occupies the upper band, the full avatar stays visible on the woven floor path below, and touch arrows remain reachable without hiding language or sound.
 - Corners stay within 12–16 px except the intrinsic language and story-knot pills. Lilita One carries headings and actions; Atkinson Hyperlegible carries explanation and controls.
 
@@ -36,7 +36,7 @@ related_targets:
 | Creator guide                   | Owner-supplied portrait frames plus generated transparent walking cutout | Preserve the approved face, hairstyle, black suit, proportions, and soft 3D character; no text baked into the art. |
 | Interior corridor               | CSS perspective geometry and tonal indigo light                          | Create readable depth without claiming a full 3D engine.                                                           |
 | Story panel                     | Semantic DOM with one woven perimeter                                    | Show one short bilingual explanation, stop count, heading, and decisive action.                                    |
-| Guided movement                 | CSS position and motion plus React state                                 | Support A/D, arrow keys, touch arrows, direct knot navigation, and Next.                                           |
+| Guided movement                 | Two transparent stride frames, CSS position and motion, plus React state | Support visible arm-and-leg movement through A/D, arrow keys, touch arrows, direct knot navigation, and Next.      |
 | Audio                           | Local ambient music and door effects                                     | Continue across the presentation; the one mute control pauses every layer.                                         |
 
 ## Constraints and unresolved decisions

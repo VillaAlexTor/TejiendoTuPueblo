@@ -6,6 +6,7 @@ export const BRAND_ASSETS = {
 
 export const CHARACTER_ASSETS = {
   full: "/assets/character/villa-walk.png",
+  fullAlternate: "/assets/character/villa-walk-alt.png",
   base: "/assets/character/villa-base.png",
   blink: "/assets/character/villa-blink.png",
   talk1: "/assets/character/villa-talk-1.png",

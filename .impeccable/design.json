@@ -238,7 +238,7 @@
       {
         "name": "guided-walk",
         "value": "760ms cubic-bezier(0.22, 0.75, 0.28, 1)",
-        "purpose": "Moves the creator avatar between story stops while a short vertical step animation communicates walking."
+        "purpose": "Moves the creator avatar between story stops while two transparent stride frames alternate the visible arm and leg positions."
       }
     ],
     "breakpoints": [
@@ -303,8 +303,8 @@
     {
       "name": "Story Stop Navigation",
       "kind": "nav",
-      "description": "Four semantic knots connected by the woven palette; the current stop changes scale and color.",
-      "html": "<nav class=\"ds-story-stops\" aria-label=\"Presentation journey\"><button aria-current=\"step\"><span></span></button><button><span></span></button><button><span></span></button><button><span></span></button></nav>",
+      "description": "Five semantic knots connected by the woven palette; the current stop changes scale and color.",
+      "html": "<nav class=\"ds-story-stops\" aria-label=\"Presentation journey\"><button aria-current=\"step\"><span></span></button><button><span></span></button><button><span></span></button><button><span></span></button><button><span></span></button></nav>",
       "css": ".ds-story-stops { position:relative; display:flex; justify-content:space-between; width:25rem; max-width:70vw; } .ds-story-stops::before { position:absolute; z-index:-1; top:50%; right:1rem; left:1rem; height:.24rem; border-radius:999px; background:linear-gradient(90deg, var(--fucsia-hilo, #D6247A), var(--turquesa-nodo, #1FB5A8), var(--azafran, #F4A81D)); content:''; } .ds-story-stops button { display:grid; width:2.75rem; aspect-ratio:1; place-items:center; border:0; border-radius:999px; background:#171b3a; cursor:pointer; } .ds-story-stops span { width:.78rem; aspect-ratio:1; border-radius:50%; background:var(--lana, #F6F3FF); } .ds-story-stops button[aria-current='step'] span { background:var(--focus-ring, #FFF3A6); transform:scale(1.45); } .ds-story-stops button:focus-visible { outline:3px solid var(--focus-ring, #FFF3A6); outline-offset:4px; }"
     }
   ],

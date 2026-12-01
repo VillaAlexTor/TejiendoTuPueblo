@@ -270,7 +270,7 @@ function GamePreview() {
   );
 }
 
-const PRESENTATION_STOPS = [11, 36, 61, 86] as const;
+const PRESENTATION_STOPS = [9, 28.5, 48, 67.5, 87] as const;
 const PRESENTATION_STEPS = [
   {
     title: "presentation.who.title",
@@ -291,6 +291,11 @@ const PRESENTATION_STEPS = [
     title: "presentation.how.title",
     body: "presentation.how.body",
     nav: "presentation.how.nav",
+  },
+  {
+    title: "presentation.history.title",
+    body: "presentation.history.body",
+    nav: "presentation.history.nav",
   },
 ] as const;
 
@@ -432,7 +437,7 @@ function PresentationScreen({ onComplete }: { onComplete: () => void }) {
 
       <article
         className={`presentation-dialog presentation-dialog--${
-          activeStep < 2 ? "right" : "left"
+          activeStep < 3 ? "right" : "left"
         }${walking ? " presentation-dialog--walking" : ""}`}
         aria-live="polite"
       >
@@ -472,10 +477,21 @@ function PresentationScreen({ onComplete }: { onComplete: () => void }) {
         onTransitionEnd={handleWalkEnd}
       >
         <span className="presentation-character__shadow" aria-hidden="true" />
-        <img
-          src={CHARACTER_ASSETS.full}
-          alt={t(language, "presentation.avatar")}
-        />
+        <div className="presentation-character__facing">
+          <div className="presentation-character__stride">
+            <img
+              className="presentation-character__frame presentation-character__frame--primary"
+              src={CHARACTER_ASSETS.full}
+              alt={t(language, "presentation.avatar")}
+            />
+            <img
+              className="presentation-character__frame presentation-character__frame--alternate"
+              src={CHARACTER_ASSETS.fullAlternate}
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+        </div>
       </div>
 
       <div className="walk-controls">

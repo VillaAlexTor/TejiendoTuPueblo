@@ -1,0 +1,6 @@
+Use case: identity-preserve
+Asset type: second transparent full-body walk-cycle frame for an existing web game character
+Input image: edit target and exact visual reference; preserve the character and render style precisely
+Primary request: create the opposite stride of the same walking cycle. Keep the head, face, hairstyle, expression, black jacket, white shirt, black tie, trousers, belt, shoes, body proportions, three-quarter camera angle, lighting, rim light, scale, framing, canvas size, and center alignment identical to the input. Change only the limb positions: the leg that is currently forward moves back, the other leg steps forward, and both arms swing to the opposite natural positions. Maintain a confident relaxed walk.
+Composition/framing: entire body visible with the same transparent padding and ground alignment as the input so both frames can alternate without visual jitter
+Constraints: genuinely transparent background; one character only; exact same identity and clothing; no scenery, no props, no text, no logos, no watermark, no cropped limbs, no new accessories, no changes to facial features or hairstyle

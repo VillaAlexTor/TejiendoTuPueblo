@@ -16,6 +16,7 @@ No third-party brand marks or external stock assets are included in these files.
 
 - `web/public/assets/character/villa-base.png`, `villa-blink.png`, `villa-talk-1.png`, and `villa-talk-2.png` — pre-existing creator-avatar frames supplied by the project owner in `personaje-villa.zip` and `tiktok-demo-videos.zip`. The web build uses the approved base, blink, and speaking artwork without redrawing it.
 - `web/public/assets/character/villa-walk.png` — full-body walking cutout generated with OpenAI's built-in image generation tool on 2026-11-30 from the owner's approved avatar reference. The prompt preserves the character's face, hairstyle, clothing, and soft 3D style while extending the supplied bust artwork into a walking pose. Exact prompt: `.impeccable/assets/villa-walk.prompt.txt`.
+- `web/public/assets/character/villa-walk-alt.png` — alternate walk-cycle frame generated with OpenAI's built-in image generation tool on 2026-11-30 from `villa-walk.png`. It preserves the approved character and changes the arm and leg positions so the web animation shows an actual stride instead of moving a static cutout. Exact prompt: `.impeccable/assets/villa-walk-alt.prompt.txt`.
 
 ## Audio
 
