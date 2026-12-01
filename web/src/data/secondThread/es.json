@@ -40,14 +40,6 @@
   "lockedLabel": "Armario cerrado",
   "inspectInstruction": "Haz clic derecho en esta página y elige Inspeccionar. En una pantalla táctil, mantén presionado. Con teclado, enfoca la página y presiona Mayús + F10.",
   "inspectAction": "Inspeccionar",
-  "devToolsTitle": "Herramientas para desarrolladores",
-  "devToolsTabs": {
-    "elements": "Elementos",
-    "console": "Consola",
-    "sources": "Fuentes",
-    "network": "Red",
-    "application": "Aplicación"
-  },
   "devToolsPlaceholder": "Elige Aplicación para inspeccionar el almacenamiento al que puede acceder esta página.",
   "storageRootLabel": "Almacenamiento",
   "localStorageLabel": "Almacenamiento local",

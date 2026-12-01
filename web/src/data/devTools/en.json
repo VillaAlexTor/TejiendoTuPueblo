@@ -1,0 +1,11 @@
+{
+  "title": "Developer Tools",
+  "tabs": {
+    "elements": "Elements",
+    "console": "Console",
+    "sources": "Sources",
+    "network": "Network",
+    "application": "Application"
+  },
+  "inactivePanel": "This panel is available in the simulation. The mission evidence is in the highlighted tool."
+}

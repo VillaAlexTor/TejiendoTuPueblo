@@ -1,0 +1,11 @@
+{
+  "title": "Herramientas para desarrolladores",
+  "tabs": {
+    "elements": "Elementos",
+    "console": "Consola",
+    "sources": "Fuentes",
+    "network": "Red",
+    "application": "Aplicación"
+  },
+  "inactivePanel": "Este panel está disponible en la simulación. La evidencia de la misión está en la herramienta resaltada."
+}

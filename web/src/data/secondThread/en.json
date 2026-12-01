@@ -40,14 +40,6 @@
   "lockedLabel": "Cabinet locked",
   "inspectInstruction": "Right-click this page and choose Inspect. On touch, press and hold. With a keyboard, focus the page and press Shift + F10.",
   "inspectAction": "Inspect",
-  "devToolsTitle": "Developer Tools",
-  "devToolsTabs": {
-    "elements": "Elements",
-    "console": "Console",
-    "sources": "Sources",
-    "network": "Network",
-    "application": "Application"
-  },
   "devToolsPlaceholder": "Choose Application to inspect the storage that this page can access.",
   "storageRootLabel": "Storage",
   "localStorageLabel": "Local storage",

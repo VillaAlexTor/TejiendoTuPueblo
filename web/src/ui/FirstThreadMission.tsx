@@ -5,6 +5,7 @@ import {
   type Dispatch,
   type ReactNode,
 } from "react";
+import { getDevToolsContent } from "../data/devTools";
 import { getFirstThreadContent } from "../data/firstThread";
 import {
   FIRST_THREAD_FILE_IDS,
@@ -16,6 +17,7 @@ import {
   type FirstThreadState,
 } from "../engine/firstThread";
 import type { Language } from "../i18n/translate";
+import { DeveloperToolsShell } from "./DeveloperToolsShell";
 import "./FirstThreadMission.css";
 import { MissionTutorPanel } from "./MissionTutorPanel";
 
@@ -39,6 +41,7 @@ export function FirstThreadMission({
   controls,
 }: FirstThreadMissionProps) {
   const content = getFirstThreadContent(language);
+  const devTools = getDevToolsContent(language);
   const missionRef = useRef<HTMLElement>(null);
   const browserRef = useRef<HTMLElement>(null);
   const inspectMenuRef = useRef<HTMLDivElement>(null);
@@ -48,11 +51,18 @@ export function FirstThreadMission({
     Readonly<{ x: number; y: number }> | undefined
   >();
   const nextFragment = getNextFirstThreadFragment(state);
-  const activeSource =
-    state.activeFile === "page" ? undefined : content.files[state.activeFile];
 
   useEffect(() => {
     missionRef.current?.scrollTo({ top: 0, left: 0 });
+    window.requestAnimationFrame(() => {
+      if (state.phase === "inspect") {
+        browserRef.current?.focus({ preventScroll: true });
+        return;
+      }
+      missionRef.current
+        ?.querySelector<HTMLElement>("[data-phase-focus]")
+        ?.focus({ preventScroll: true });
+    });
   }, [state.phase]);
 
   useEffect(() => {
@@ -62,6 +72,9 @@ export function FirstThreadMission({
     const dismissMenu = (event: PointerEvent) => {
       if (!inspectMenuRef.current?.contains(event.target as Node)) {
         setInspectMenu(undefined);
+        window.requestAnimationFrame(() =>
+          browserRef.current?.focus({ preventScroll: true }),
+        );
       }
     };
     document.addEventListener("pointerdown", dismissMenu);
@@ -158,124 +171,90 @@ export function FirstThreadMission({
       ) : (
         <main className="first-thread-workspace">
           <aside className="mission-brief-panel">
-            <h2>{content.workspaceTitle}</h2>
+            <h2 data-phase-focus tabIndex={-1}>
+              {content.workspaceTitle}
+            </h2>
             <p>{content.missionBrief}</p>
             <FragmentTray content={content} state={state} />
-            {state.inspectorOpen ? (
-              <nav aria-label={content.filesLabel} className="mission-files">
-                <h3>{content.filesLabel}</h3>
-                <button
-                  type="button"
-                  aria-current={
-                    state.activeFile === "page" ? "page" : undefined
-                  }
-                  onClick={() =>
-                    dispatch({ type: "open-file", fileId: "page" })
-                  }
-                >
-                  <span className="mission-file-icon" aria-hidden="true" />
-                  <span>{content.visiblePageLabel}</span>
-                </button>
-                {SOURCE_FILE_IDS.map((fileId) => {
-                  const available = canOpenFirstThreadFile(state, fileId);
-                  if (!available) return null;
-                  return (
-                    <button
-                      key={fileId}
-                      type="button"
-                      aria-current={
-                        state.activeFile === fileId ? "page" : undefined
-                      }
-                      onClick={() => dispatch({ type: "open-file", fileId })}
-                    >
-                      <span className="mission-file-icon" aria-hidden="true" />
-                      <span>{fileId}</span>
-                    </button>
-                  );
-                })}
-              </nav>
-            ) : null}
           </aside>
 
-          <section
-            ref={browserRef}
-            className="mission-browser"
-            aria-expanded={inspectMenu ? true : undefined}
-            aria-haspopup={!state.inspectorOpen ? "menu" : undefined}
-            aria-label={
-              state.inspectorOpen
-                ? state.activeFile === "page"
-                  ? content.visiblePageLabel
-                  : content.sourceLabel
-                : content.inspectTargetLabel
-            }
-            aria-live="polite"
-            tabIndex={0}
-            onContextMenu={(event) => {
-              if (state.inspectorOpen || state.activeFile !== "page") return;
-              event.preventDefault();
-              showInspectMenu(event.clientX, event.clientY);
-            }}
-            onPointerDown={(event) => {
-              if (
-                event.pointerType !== "touch" ||
-                state.inspectorOpen ||
-                state.activeFile !== "page"
-              ) {
-                return;
+          <div className="first-thread-stage">
+            <section
+              ref={browserRef}
+              className="mission-browser"
+              aria-expanded={inspectMenu ? true : undefined}
+              aria-haspopup={!state.inspectorOpen ? "menu" : undefined}
+              aria-label={content.inspectTargetLabel}
+              aria-live="polite"
+              tabIndex={0}
+              onContextMenu={(event) => {
+                if (state.inspectorOpen) return;
+                event.preventDefault();
+                showInspectMenu(event.clientX, event.clientY);
+              }}
+              onPointerDown={(event) => {
+                if (event.pointerType !== "touch" || state.inspectorOpen) {
+                  return;
+                }
+                window.clearTimeout(longPressTimerRef.current);
+                longPressTimerRef.current = window.setTimeout(
+                  () => showInspectMenu(event.clientX, event.clientY),
+                  550,
+                );
+              }}
+              onPointerMove={() =>
+                window.clearTimeout(longPressTimerRef.current)
               }
-              window.clearTimeout(longPressTimerRef.current);
-              longPressTimerRef.current = window.setTimeout(
-                () => showInspectMenu(event.clientX, event.clientY),
-                550,
-              );
-            }}
-            onPointerMove={() => window.clearTimeout(longPressTimerRef.current)}
-            onPointerUp={() => window.clearTimeout(longPressTimerRef.current)}
-            onPointerCancel={() =>
-              window.clearTimeout(longPressTimerRef.current)
-            }
-            onKeyDown={(event) => {
-              const requestsContextMenu =
-                event.key === "ContextMenu" ||
-                (event.shiftKey && event.key === "F10");
-              if (
-                !requestsContextMenu ||
-                state.inspectorOpen ||
-                state.activeFile !== "page"
-              ) {
-                return;
+              onPointerUp={() => window.clearTimeout(longPressTimerRef.current)}
+              onPointerCancel={() =>
+                window.clearTimeout(longPressTimerRef.current)
               }
-              event.preventDefault();
-              const bounds = event.currentTarget.getBoundingClientRect();
-              showInspectMenu(bounds.left + bounds.width / 2, bounds.top + 96);
-            }}
-          >
-            <div className="mission-browser__chrome">
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
-              <div>{content.browserAddress}</div>
-            </div>
-            <div className="mission-browser__tab">
-              {state.activeFile === "page"
-                ? content.visiblePageLabel
-                : `${content.sourceLabel} · ${state.activeFile}`}
-            </div>
-            {state.activeFile === "page" ? (
+              onKeyDown={(event) => {
+                const requestsContextMenu =
+                  event.key === "ContextMenu" ||
+                  (event.shiftKey && event.key === "F10");
+                if (!requestsContextMenu || state.inspectorOpen) return;
+                event.preventDefault();
+                const bounds = event.currentTarget.getBoundingClientRect();
+                showInspectMenu(
+                  bounds.left + bounds.width / 2,
+                  bounds.top + 96,
+                );
+              }}
+            >
+              <div className="mission-browser__chrome">
+                <span aria-hidden="true" />
+                <span aria-hidden="true" />
+                <span aria-hidden="true" />
+                <div>{content.browserAddress}</div>
+              </div>
               <NoticeboardPage
                 content={content}
                 showInspectInstruction={!state.inspectorOpen}
               />
-            ) : activeSource ? (
-              <SourceViewer
+            </section>
+
+            <DeveloperToolsShell
+              idPrefix="first-thread-devtools"
+              className="first-thread-devtools"
+              copy={devTools}
+              open={state.inspectorOpen}
+              activeTab={state.activeDevToolsTab}
+              targetTab="sources"
+              closedMessage={content.inspectInstruction}
+              inactiveMessage={content.devToolsPlaceholder}
+              accentColor="#6de58a"
+              onTabChange={(tab) =>
+                dispatch({ type: "select-devtools-tab", tab })
+              }
+            >
+              <FirstThreadSourcesPanel
                 content={content}
-                fileId={state.activeFile}
                 state={state}
                 dispatch={dispatch}
               />
-            ) : null}
-          </section>
+            </DeveloperToolsShell>
+          </div>
 
           {inspectMenu ? (
             <div
@@ -291,6 +270,11 @@ export function FirstThreadMission({
                 onClick={() => {
                   setInspectMenu(undefined);
                   dispatch({ type: "open-inspector" });
+                  window.requestAnimationFrame(() =>
+                    document
+                      .getElementById("first-thread-devtools-tab-elements")
+                      ?.focus(),
+                  );
                 }}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -445,6 +429,80 @@ function NoticeboardPage({
   );
 }
 
+function FirstThreadSourcesPanel({
+  content,
+  state,
+  dispatch,
+}: {
+  content: Content;
+  state: FirstThreadState;
+  dispatch: Dispatch<FirstThreadAction>;
+}) {
+  const activeFile = state.activeFile === "page" ? undefined : state.activeFile;
+
+  return (
+    <div className="first-thread-sources">
+      <nav className="sources-navigator" aria-label={content.sourcesTreeLabel}>
+        <h2>{content.sourcesTreeLabel}</h2>
+        <div className="sources-tree-label sources-tree-label--root">
+          <svg aria-hidden="true" viewBox="0 0 16 16">
+            <path d="m5 3 5 5-5 5" />
+          </svg>
+          <span>{content.pageRootLabel}</span>
+        </div>
+        <div className="sources-tree-label sources-tree-label--origin">
+          <svg aria-hidden="true" viewBox="0 0 20 20">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M3 10h14M10 3c2 2 3 4.2 3 7s-1 5-3 7M10 3c-2 2-3 4.2-3 7s1 5 3 7" />
+          </svg>
+          <span>{content.sourceOrigin}</span>
+        </div>
+        <div className="sources-file-list">
+          {SOURCE_FILE_IDS.map((fileId) => {
+            const available = canOpenFirstThreadFile(state, fileId);
+            if (!available) return null;
+            return (
+              <button
+                key={fileId}
+                type="button"
+                aria-current={state.activeFile === fileId ? "page" : undefined}
+                onClick={() => dispatch({ type: "open-file", fileId })}
+              >
+                <span className="mission-file-icon" aria-hidden="true" />
+                <span>{fileId}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      <section className="sources-editor" aria-label={content.editorLabel}>
+        {activeFile ? (
+          <>
+            <header>
+              <span className="mission-file-icon" aria-hidden="true" />
+              <strong>{activeFile}</strong>
+            </header>
+            <SourceViewer
+              content={content}
+              fileId={activeFile}
+              state={state}
+              dispatch={dispatch}
+            />
+          </>
+        ) : (
+          <div className="sources-editor__empty">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8M8 17h6" />
+            </svg>
+            <p>{content.selectFileInstruction}</p>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
 function SourceViewer({
   content,
   fileId,
@@ -569,7 +627,9 @@ function FirstThreadSuccess({
         </span>
       </div>
       <div>
-        <h2>{content.successTitle}</h2>
+        <h2 data-phase-focus tabIndex={-1}>
+          {content.successTitle}
+        </h2>
         <p>{content.successBody}</p>
       </div>
       <div className="assembled-rule">

@@ -222,8 +222,7 @@
 }
 
 .cookie-brief,
-.cookie-tools,
-.devtools-shell {
+.cookie-tools {
   padding: 1.2rem;
   background: #202657;
   border-radius: 8px;
@@ -237,8 +236,7 @@
 }
 
 .cookie-brief h2,
-.cookie-tools h2,
-.devtools-shell h2 {
+.cookie-tools h2 {
   margin: 0 0 0.5rem;
   font:
     400 1.7rem/1 "Lilita One",
@@ -577,115 +575,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2;
-}
-
-.devtools-shell {
-  min-width: 0;
-  overflow: hidden;
-  padding: 0;
-  color: #e9ecff;
-  background: #171b33;
-}
-
-.devtools-shell--closed {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 0.8rem;
-  padding: 1.4rem;
-  text-align: center;
-}
-
-.devtools-shell--closed h2,
-.devtools-shell--closed p {
-  margin: 0;
-}
-
-.devtools-shell--closed p {
-  max-width: 32ch;
-  color: #c7cce8;
-  line-height: 1.5;
-}
-
-.devtools-closed-mark {
-  display: grid;
-  width: 3.3rem;
-  height: 3.3rem;
-  place-items: center;
-  color: var(--second-thread);
-  background: #292f57;
-  border-radius: 9px;
-}
-
-.devtools-closed-mark svg {
-  width: 1.8rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
-
-.devtools-tabs {
-  display: flex;
-  overflow-x: auto;
-  padding-inline: 0.35rem;
-  background: #20243d;
-  border-bottom: 1px solid #4f5678;
-  scrollbar-color: #727aa0 #20243d;
-  scrollbar-width: thin;
-}
-
-.devtools-tabs button {
-  flex: 0 0 auto;
-  padding: 0.75rem 0.72rem 0.65rem;
-  color: #c9cde1;
-  background: transparent;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  font: inherit;
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-
-.devtools-tabs button:hover {
-  color: #ffffff;
-  background: #292e4c;
-}
-
-.devtools-tabs button[aria-selected="true"] {
-  color: #ffffff;
-  border-bottom-color: var(--second-thread-strong);
-}
-
-.devtools-panel {
-  min-height: 0;
-}
-
-.devtools-placeholder {
-  display: grid;
-  min-height: 420px;
-  place-items: center;
-  align-content: center;
-  gap: 0.8rem;
-  padding: 1.5rem;
-  color: #c7cce8;
-  text-align: center;
-}
-
-.devtools-placeholder svg {
-  width: 2rem;
-  fill: none;
-  stroke: var(--second-thread);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
-}
-
-.devtools-placeholder p {
-  max-width: 30ch;
-  margin: 0;
-  line-height: 1.45;
 }
 
 .application-panel {
@@ -1119,7 +1008,7 @@
   }
 
   .cookie-tools,
-  .devtools-shell {
+  .second-thread-devtools {
     grid-column: 1 / -1;
   }
 }
@@ -1153,13 +1042,8 @@
   }
 
   .cookie-brief,
-  .cookie-tools,
-  .devtools-shell {
+  .cookie-tools {
     padding: 1rem;
-  }
-
-  .devtools-shell {
-    padding: 0;
   }
 
   .pantry-browser {

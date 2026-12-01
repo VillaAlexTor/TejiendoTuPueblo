@@ -1,3 +1,5 @@
+import { isDevToolsTab, type DevToolsTab } from "./devTools";
+
 export const SECOND_THREAD_SAVE_VERSION = 2;
 export const SECOND_THREAD_INITIAL_SESSION = Object.freeze({
   user: "weaver",
@@ -10,13 +12,10 @@ const BASE64_ALPHABET =
 export type SecondThreadPhase = "lesson" | "workspace" | "complete";
 export type SecondThreadStatus =
   "idle" | "decoded" | "invalid-json" | "saved" | "denied";
-export type SecondThreadDevToolsTab =
-  "elements" | "console" | "sources" | "network" | "application";
-
 export type SecondThreadState = Readonly<{
   phase: SecondThreadPhase;
   devToolsOpen: boolean;
-  activeDevToolsTab: SecondThreadDevToolsTab;
+  activeDevToolsTab: DevToolsTab;
   cookiesExpanded: boolean;
   cookieOriginSelected: boolean;
   cookieInspected: boolean;
@@ -29,7 +28,7 @@ export type SecondThreadState = Readonly<{
 export type SecondThreadAction =
   | Readonly<{ type: "start" }>
   | Readonly<{ type: "open-devtools" }>
-  | Readonly<{ type: "select-devtools-tab"; tab: SecondThreadDevToolsTab }>
+  | Readonly<{ type: "select-devtools-tab"; tab: DevToolsTab }>
   | Readonly<{ type: "toggle-cookies" }>
   | Readonly<{ type: "select-cookie-origin" }>
   | Readonly<{ type: "select-cookie" }>
@@ -231,13 +230,11 @@ export function parseSecondThreadState(
       parsed.version === 1
         ? legacyInspected
         : parsed.state.devToolsOpen === true;
-    const activeDevToolsTab: SecondThreadDevToolsTab =
+    const activeDevToolsTab: DevToolsTab =
       parsed.version === 1 && legacyInspected
         ? "application"
-        : ["elements", "console", "sources", "network", "application"].includes(
-              String(parsed.state.activeDevToolsTab),
-            )
-          ? (parsed.state.activeDevToolsTab as SecondThreadDevToolsTab)
+        : isDevToolsTab(parsed.state.activeDevToolsTab)
+          ? parsed.state.activeDevToolsTab
           : "elements";
     const cookiesExpanded =
       parsed.version === 1

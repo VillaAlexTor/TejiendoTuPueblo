@@ -27,12 +27,15 @@ export type FirstThreadContent = Readonly<{
   workspaceTitle: string;
   missionBrief: string;
   progressLabel: string;
-  filesLabel: string;
-  visiblePageLabel: string;
-  sourceLabel: string;
   inspectInstruction: string;
   inspectAction: string;
   inspectTargetLabel: string;
+  devToolsPlaceholder: string;
+  sourcesTreeLabel: string;
+  pageRootLabel: string;
+  sourceOrigin: string;
+  selectFileInstruction: string;
+  editorLabel: string;
   tutor: Readonly<{
     title: string;
     status: string;

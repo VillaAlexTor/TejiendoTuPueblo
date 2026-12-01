@@ -27,14 +27,6 @@ export type SecondThreadContent = Readonly<{
   lockedLabel: string;
   inspectInstruction: string;
   inspectAction: string;
-  devToolsTitle: string;
-  devToolsTabs: Readonly<{
-    elements: string;
-    console: string;
-    sources: string;
-    network: string;
-    application: string;
-  }>;
   devToolsPlaceholder: string;
   storageRootLabel: string;
   localStorageLabel: string;

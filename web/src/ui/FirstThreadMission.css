@@ -381,7 +381,7 @@
 
 .first-thread-primary:hover,
 .first-thread-exit:hover,
-.mission-files button:hover,
+.sources-file-list button:hover,
 .mission-tutor button:not(:disabled):hover,
 .source-viewer button:hover,
 .inspection-context-menu button:hover {
@@ -390,7 +390,7 @@
 
 .first-thread-primary:focus-visible,
 .first-thread-exit:focus-visible,
-.mission-files button:focus-visible,
+.sources-file-list button:focus-visible,
 .mission-tutor button:focus-visible,
 .mission-tutor textarea:focus-visible,
 .source-viewer button:focus-visible,
@@ -410,6 +410,14 @@
   gap: 0.9rem;
   min-height: 0;
   padding: 1rem;
+}
+
+.first-thread-stage {
+  display: grid;
+  grid-template-rows: minmax(15rem, 0.78fr) minmax(22rem, 1.22fr);
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 0;
 }
 
 .mission-brief-panel,
@@ -450,8 +458,7 @@
   background: #151a43;
 }
 
-.fragment-tray h3,
-.mission-files h3 {
+.fragment-tray h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -515,32 +522,6 @@
   background: #123b35;
 }
 
-.mission-files {
-  margin-top: 1rem;
-}
-
-.mission-files button {
-  display: grid;
-  grid-template-columns: 1.2rem minmax(0, 1fr);
-  align-items: center;
-  gap: 0.55rem;
-  width: 100%;
-  min-height: 2.45rem;
-  padding: 0.42rem 0.5rem;
-  border: 0;
-  border-radius: 3px;
-  color: rgba(246, 243, 255, 0.8);
-  background: transparent;
-  font: 700 0.78rem/1.15 var(--font-body);
-  text-align: left;
-  cursor: pointer;
-}
-
-.mission-files button[aria-current="page"] {
-  color: var(--indigo-noche);
-  background: var(--hilo-inicial-claro);
-}
-
 .mission-file-icon {
   width: 0.85rem;
   height: 1.05rem;
@@ -561,9 +542,179 @@
 .mission-browser {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
   background: #f6f3ff;
+}
+
+.first-thread-sources {
+  display: grid;
+  grid-template-columns: minmax(10.5rem, 0.34fr) minmax(0, 1fr);
+  min-width: 0;
+  min-height: 100%;
+}
+
+.sources-navigator {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.7rem 0.4rem;
+  background: #1d213c;
+  border-right: 1px solid #4f5678;
+  scrollbar-color: var(--hilo-inicial) #1d213c;
+  scrollbar-width: thin;
+}
+
+.sources-navigator h2 {
+  margin: 0 0 0.55rem;
+  padding: 0 0.45rem;
+  color: #ffffff;
+  font: 700 0.78rem/1.3 var(--font-body);
+}
+
+.sources-tree-label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.4rem;
+  color: #d8dcf0;
+  font-size: 0.76rem;
+}
+
+.sources-tree-label span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sources-tree-label svg {
+  width: 0.82rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.sources-tree-label--root svg {
+  transform: rotate(90deg);
+}
+
+.sources-tree-label--origin {
+  padding-left: 1.1rem;
+  color: var(--hilo-inicial-claro);
+}
+
+.sources-file-list {
+  display: grid;
+  padding-left: 1.45rem;
+}
+
+.sources-file-list button {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.42rem;
+  align-items: center;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0.32rem 0.42rem;
+  overflow: hidden;
+  color: #c8cde6;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  font: 500 0.75rem/1.2 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sources-file-list button > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sources-file-list button:hover,
+.sources-file-list button[aria-current="page"] {
+  color: #10142c;
+  background: var(--hilo-inicial-claro);
+}
+
+.sources-editor {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  background: #0b102d;
+}
+
+.sources-editor .source-viewer ol {
+  min-width: 0;
+}
+
+.sources-editor .source-viewer {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sources-editor .source-viewer li {
+  grid-template-columns: 2.7rem minmax(0, 1fr);
+}
+
+.sources-editor .source-viewer code {
+  display: block;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.sources-editor .source-viewer li > button {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.sources-editor .source-path {
+  grid-column: 2;
+}
+
+.sources-editor > header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.3rem;
+  padding: 0.38rem 0.7rem;
+  color: #eef1ff;
+  background: #252a48;
+  border-bottom: 1px solid #4f5678;
+  font-size: 0.78rem;
+}
+
+.sources-editor__empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.75rem;
+  padding: 1.2rem;
+  color: #c7cce8;
+  text-align: center;
+}
+
+.sources-editor__empty svg {
+  width: 2rem;
+  fill: none;
+  stroke: var(--hilo-inicial-claro);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.sources-editor__empty p {
+  max-width: 34ch;
+  margin: 0;
+  line-height: 1.45;
 }
 
 .mission-browser:focus-visible {
@@ -607,15 +758,6 @@
   font-size: 0.78rem;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.mission-browser__tab {
-  padding: 0.45rem 0.75rem;
-  border-bottom: 3px solid var(--indigo-noche);
-  color: var(--indigo-noche);
-  background: var(--hilo-inicial-claro);
-  font-size: 0.78rem;
-  font-weight: 700;
 }
 
 .noticeboard-page {
@@ -1447,8 +1589,13 @@
 
   .first-thread-workspace {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(34rem, 66svh) auto;
+    grid-template-rows: auto auto auto;
     overflow: visible;
+  }
+
+  .first-thread-stage {
+    grid-template-rows: 30rem 34rem;
+    min-height: 64.75rem;
   }
 
   .mission-brief-panel,
@@ -1460,23 +1607,6 @@
   .mission-help-panel.mission-tutor {
     min-height: 31rem;
     overflow: hidden;
-  }
-
-  .mission-files {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    overflow-x: auto;
-    padding-bottom: 0.35rem;
-  }
-
-  .mission-files h3 {
-    display: none;
-  }
-
-  .mission-files button {
-    width: auto;
-    min-width: max-content;
   }
 
   .fragment-tray ol {
@@ -1585,8 +1715,25 @@
   }
 
   .first-thread-workspace {
-    grid-template-rows: auto minmax(31rem, 62svh) auto;
+    grid-template-rows: auto auto auto;
     padding: 0.65rem;
+  }
+
+  .first-thread-stage {
+    grid-template-rows: 31rem 38rem;
+    min-height: 69.75rem;
+  }
+
+  .first-thread-sources {
+    grid-template-columns: minmax(7.5rem, 0.36fr) minmax(0, 1fr);
+  }
+
+  .sources-navigator {
+    padding-inline: 0.25rem;
+  }
+
+  .sources-file-list {
+    padding-left: 0.7rem;
   }
 
   .mission-tutor__heading {

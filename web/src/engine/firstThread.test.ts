@@ -14,6 +14,13 @@ function openInspector() {
   return firstThreadReducer(startMission(), { type: "open-inspector" });
 }
 
+function openSources() {
+  return firstThreadReducer(openInspector(), {
+    type: "select-devtools-tab",
+    tab: "sources",
+  });
+}
+
 describe("first thread mission", () => {
   it("starts in a guided lesson", () => {
     const state = createFirstThreadState();
@@ -32,7 +39,11 @@ describe("first thread mission", () => {
       fileId: "index.html",
     });
     const inspected = firstThreadReducer(state, { type: "open-inspector" });
-    const opened = firstThreadReducer(inspected, {
+    const sources = firstThreadReducer(inspected, {
+      type: "select-devtools-tab",
+      tab: "sources",
+    });
+    const opened = firstThreadReducer(sources, {
       type: "open-file",
       fileId: "index.html",
     });
@@ -47,8 +58,28 @@ describe("first thread mission", () => {
     expect(collected.collectedFragments).toEqual(["client"]);
   });
 
+  it("requires Sources before files can be opened", () => {
+    const inspected = openInspector();
+    const blocked = firstThreadReducer(inspected, {
+      type: "open-file",
+      fileId: "index.html",
+    });
+    const sources = firstThreadReducer(inspected, {
+      type: "select-devtools-tab",
+      tab: "sources",
+    });
+    const opened = firstThreadReducer(sources, {
+      type: "open-file",
+      fileId: "index.html",
+    });
+
+    expect(inspected.activeDevToolsTab).toBe("elements");
+    expect(blocked.activeFile).toBe("page");
+    expect(opened.activeFile).toBe("index.html");
+  });
+
   it("keeps the draft hidden until the robots.txt path is entered", () => {
-    const state = openInspector();
+    const state = openSources();
     const blocked = firstThreadReducer(state, {
       type: "open-file",
       fileId: "drafts/green-thread.txt",
@@ -78,7 +109,7 @@ describe("first thread mission", () => {
   });
 
   it("restores the thread after all three fragments", () => {
-    let state = openInspector();
+    let state = openSources();
     const steps = [
       ["index.html", "client"],
       ["style.css", "side"],
@@ -109,7 +140,7 @@ describe("first thread mission", () => {
   });
 
   it("round-trips a valid local save", () => {
-    const state = firstThreadReducer(openInspector(), {
+    const state = firstThreadReducer(openSources(), {
       type: "open-file",
       fileId: "index.html",
     });
@@ -151,6 +182,22 @@ describe("first thread mission", () => {
     );
 
     expect(migrated.inspectorOpen).toBe(true);
+    expect(migrated.activeDevToolsTab).toBe("sources");
     expect(migrated.activeFile).toBe("style.css");
+  });
+
+  it("migrates version 3 inspector progress into the shared DevTools tab", () => {
+    const legacyState = {
+      ...openInspector(),
+      activeFile: "robots.txt",
+      openedFiles: ["page", "robots.txt"],
+      activeDevToolsTab: undefined,
+    };
+    const migrated = parseFirstThreadState(
+      JSON.stringify({ version: 3, state: legacyState }),
+    );
+
+    expect(migrated.activeDevToolsTab).toBe("sources");
+    expect(migrated.activeFile).toBe("robots.txt");
   });
 });

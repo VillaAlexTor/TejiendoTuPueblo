@@ -9,12 +9,13 @@ import {
   getSecondThreadContent,
   type SecondThreadContent,
 } from "../data/secondThread";
+import { getDevToolsContent, type DevToolsContent } from "../data/devTools";
 import type {
   SecondThreadAction,
-  SecondThreadDevToolsTab,
   SecondThreadState,
 } from "../engine/secondThread";
 import type { Language } from "../i18n/translate";
+import { DeveloperToolsShell } from "./DeveloperToolsShell";
 import "./SecondThreadMission.css";
 
 type SecondThreadMissionProps = {
@@ -39,10 +40,15 @@ export function SecondThreadMission({
   controls,
 }: SecondThreadMissionProps) {
   const content = getSecondThreadContent(language);
+  const devTools = getDevToolsContent(language);
   const missionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    missionRef.current?.focus({ preventScroll: true });
+    window.requestAnimationFrame(() => {
+      missionRef.current
+        ?.querySelector<HTMLElement>("[data-phase-focus]")
+        ?.focus({ preventScroll: true });
+    });
   }, [state.phase]);
 
   useEffect(() => {
@@ -107,6 +113,7 @@ export function SecondThreadMission({
       ) : (
         <SecondThreadWorkspace
           content={content}
+          devTools={devTools}
           dispatch={dispatch}
           state={state}
         />
@@ -143,7 +150,9 @@ function SecondThreadLesson({
 
       <section className="cookie-flow">
         <header>
-          <h2>{content.lessonTitle}</h2>
+          <h2 data-phase-focus tabIndex={-1}>
+            {content.lessonTitle}
+          </h2>
           <p>{content.lessonBody}</p>
         </header>
         <ol>
@@ -175,10 +184,12 @@ function SecondThreadLesson({
 
 function SecondThreadWorkspace({
   content,
+  devTools,
   state,
   dispatch,
 }: {
   content: SecondThreadContent;
+  devTools: DevToolsContent;
   state: SecondThreadState;
   dispatch: Dispatch<SecondThreadAction>;
 }) {
@@ -228,7 +239,9 @@ function SecondThreadWorkspace({
     <main className="second-thread-workspace">
       <aside className="cookie-brief">
         <div>
-          <h2>{content.workspaceTitle}</h2>
+          <h2 data-phase-focus tabIndex={-1}>
+            {content.workspaceTitle}
+          </h2>
           <p>{content.missionBrief}</p>
         </div>
         <ol aria-label={content.progressLabel}>
@@ -346,7 +359,20 @@ function SecondThreadWorkspace({
         </article>
       </section>
 
-      <DevToolsPanel content={content} dispatch={dispatch} state={state} />
+      <DeveloperToolsShell
+        idPrefix="second-thread-devtools"
+        className="second-thread-devtools"
+        copy={devTools}
+        open={state.devToolsOpen}
+        activeTab={state.activeDevToolsTab}
+        targetTab="application"
+        closedMessage={content.inspectInstruction}
+        inactiveMessage={content.devToolsPlaceholder}
+        accentColor="#70e88c"
+        onTabChange={(tab) => dispatch({ type: "select-devtools-tab", tab })}
+      >
+        <ApplicationPanel content={content} dispatch={dispatch} state={state} />
+      </DeveloperToolsShell>
 
       {inspectMenu ? (
         <div
@@ -363,7 +389,9 @@ function SecondThreadWorkspace({
               setInspectMenu(undefined);
               dispatch({ type: "open-devtools" });
               window.requestAnimationFrame(() =>
-                document.getElementById("second-thread-tab-elements")?.focus(),
+                document
+                  .getElementById("second-thread-devtools-tab-elements")
+                  ?.focus(),
               );
             }}
           >
@@ -375,80 +403,6 @@ function SecondThreadWorkspace({
         </div>
       ) : null}
     </main>
-  );
-}
-
-const DEVTOOLS_TABS: readonly SecondThreadDevToolsTab[] = [
-  "elements",
-  "console",
-  "sources",
-  "network",
-  "application",
-];
-
-function DevToolsPanel({
-  content,
-  state,
-  dispatch,
-}: {
-  content: SecondThreadContent;
-  state: SecondThreadState;
-  dispatch: Dispatch<SecondThreadAction>;
-}) {
-  if (!state.devToolsOpen) {
-    return (
-      <aside className="devtools-shell devtools-shell--closed">
-        <div className="devtools-closed-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M8 5H5v14h3M16 5h3v14h-3M10 9l4 3-4 3" />
-          </svg>
-        </div>
-        <h2>{content.devToolsTitle}</h2>
-        <p>{content.inspectInstruction}</p>
-      </aside>
-    );
-  }
-
-  return (
-    <section className="devtools-shell" aria-label={content.devToolsTitle}>
-      <div className="devtools-tabs" role="tablist">
-        {DEVTOOLS_TABS.map((tab) => (
-          <button
-            key={tab}
-            id={`second-thread-tab-${tab}`}
-            type="button"
-            role="tab"
-            aria-controls="second-thread-devtools-panel"
-            aria-selected={state.activeDevToolsTab === tab}
-            onClick={() => dispatch({ type: "select-devtools-tab", tab })}
-          >
-            {content.devToolsTabs[tab]}
-          </button>
-        ))}
-      </div>
-
-      <div
-        id="second-thread-devtools-panel"
-        className="devtools-panel"
-        role="tabpanel"
-        aria-labelledby={`second-thread-tab-${state.activeDevToolsTab}`}
-      >
-        {state.activeDevToolsTab === "application" ? (
-          <ApplicationPanel
-            content={content}
-            dispatch={dispatch}
-            state={state}
-          />
-        ) : (
-          <div className="devtools-placeholder">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M5 5h14v14H5zM8 9h8M8 13h5" />
-            </svg>
-            <p>{content.devToolsPlaceholder}</p>
-          </div>
-        )}
-      </div>
-    </section>
   );
 }
 
@@ -641,7 +595,9 @@ function SecondThreadSuccess({
         <span className="mint-knot__label">{`{ }`}</span>
       </div>
       <div>
-        <h2>{content.successTitle}</h2>
+        <h2 data-phase-focus tabIndex={-1}>
+          {content.successTitle}
+        </h2>
         <p>{content.successBody}</p>
       </div>
       <section className="second-thread-rule">

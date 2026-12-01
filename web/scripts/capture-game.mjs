@@ -5,11 +5,15 @@ import path from "node:path";
 const edgePath =
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const outputDir = path.resolve("..", ".impeccable", "review");
-const targets = [
+const allTargets = [
   { name: "game-desktop.png", suffix: "desktop", width: 1440, height: 900 },
   { name: "game-compact.png", suffix: "compact", width: 1180, height: 720 },
   { name: "game-mobile.png", suffix: "mobile", width: 390, height: 844 },
 ];
+const captureTarget = process.env.CAPTURE_TARGET;
+const targets = captureTarget
+  ? allTargets.filter((target) => target.suffix === captureTarget)
+  : allTargets;
 
 async function walkToGreenHouse(page) {
   await page.keyboard.down("KeyA");
@@ -43,6 +47,13 @@ async function completeFirstThread(page, suffix) {
     fullPage: true,
   });
   await page.getByRole("button", { name: "Inspect the noticeboard" }).click();
+  const browserSurface = page.locator(".mission-browser");
+  const workspaceFocus = await browserSurface.evaluate(
+    (element) => document.activeElement === element,
+  );
+  if (!workspaceFocus) {
+    throw new Error(`Workspace focus did not move to the page at ${suffix}`);
+  }
   await page.screenshot({
     path: path.join(outputDir, `thread-workspace-${suffix}.png`),
     fullPage: true,
@@ -89,7 +100,6 @@ async function completeFirstThread(page, suffix) {
   if ((await page.getByRole("button", { name: "index.html" }).count()) !== 0) {
     throw new Error(`Source files appeared before inspection at ${suffix}`);
   }
-  const browserSurface = page.locator(".mission-browser");
   if (suffix !== "mobile") {
     await browserSurface.click({ button: "right" });
   } else {
@@ -119,6 +129,23 @@ async function completeFirstThread(page, suffix) {
     await inspectMenu.waitFor();
   }
   await page.getByRole("menuitem", { name: "Inspect" }).click();
+  const elementsTab = page.getByRole("tab", { name: "Elements" });
+  await elementsTab.waitFor();
+  const inspectFocus = await elementsTab.evaluate(
+    (element) => document.activeElement === element,
+  );
+  if (!inspectFocus) {
+    throw new Error(`Inspect did not focus DevTools at ${suffix}`);
+  }
+  if ((await page.getByRole("button", { name: "index.html" }).count()) !== 0) {
+    throw new Error(`Source files appeared before Sources at ${suffix}`);
+  }
+  const sourcesTab = page.getByRole("tab", { name: "Sources" });
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  if ((await sourcesTab.getAttribute("aria-selected")) !== "true") {
+    throw new Error(`Tablist arrow navigation failed at ${suffix}`);
+  }
   await page.getByRole("button", { name: "index.html" }).waitFor();
   await page.getByRole("button", { name: "index.html" }).click();
   const collectAction = page.getByRole("button", { name: "Collect fragment" });
@@ -160,6 +187,12 @@ async function completeFirstThread(page, suffix) {
     .locator(".first-thread-success")
     .getByRole("heading", { name: "First thread restored" })
     .waitFor();
+  const successHeadingHasFocus = await page
+    .getByRole("heading", { name: "First thread restored" })
+    .evaluate((element) => document.activeElement === element);
+  if (!successHeadingHasFocus) {
+    throw new Error(`Success focus transition failed at ${suffix}`);
+  }
   await page.screenshot({
     path: path.join(outputDir, `thread-success-${suffix}.png`),
     fullPage: true,

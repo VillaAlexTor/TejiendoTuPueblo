@@ -1,4 +1,6 @@
-export const FIRST_THREAD_SAVE_VERSION = 3;
+import { isDevToolsTab, type DevToolsTab } from "./devTools";
+
+export const FIRST_THREAD_SAVE_VERSION = 4;
 export const FIRST_THREAD_PUBLIC_PATH = "/drafts/";
 
 export const FIRST_THREAD_FILE_IDS = [
@@ -26,11 +28,13 @@ export type FirstThreadState = Readonly<{
   hintLevel: number;
   pathStatus: FirstThreadPathStatus;
   inspectorOpen: boolean;
+  activeDevToolsTab: DevToolsTab;
 }>;
 
 export type FirstThreadAction =
   | Readonly<{ type: "start" }>
   | Readonly<{ type: "open-inspector" }>
+  | Readonly<{ type: "select-devtools-tab"; tab: DevToolsTab }>
   | Readonly<{ type: "open-file"; fileId: FirstThreadFileId }>
   | Readonly<{ type: "open-public-path"; path: string }>
   | Readonly<{ type: "collect-fragment"; fragmentId: FirstThreadFragmentId }>
@@ -54,6 +58,7 @@ export function createFirstThreadState(): FirstThreadState {
     hintLevel: 0,
     pathStatus: "idle",
     inspectorOpen: false,
+    activeDevToolsTab: "elements",
   };
 }
 
@@ -67,6 +72,7 @@ export function canOpenFirstThreadFile(
 ): boolean {
   if (fileId === "page") return true;
   if (!state.inspectorOpen) return false;
+  if (state.activeDevToolsTab !== "sources") return false;
   if (fileId !== "drafts/green-thread.txt") return true;
   return state.openedFiles.includes(fileId);
 }
@@ -99,6 +105,7 @@ export function firstThreadReducer(
       hintLevel: 0,
       pathStatus: "idle",
       inspectorOpen: false,
+      activeDevToolsTab: "elements",
     };
   }
 
@@ -109,6 +116,16 @@ export function firstThreadReducer(
       ...state,
       activeFile: "page",
       inspectorOpen: true,
+      activeDevToolsTab: "elements",
+      pathStatus: "idle",
+    };
+  }
+
+  if (action.type === "select-devtools-tab") {
+    if (!state.inspectorOpen) return state;
+    return {
+      ...state,
+      activeDevToolsTab: action.tab,
       pathStatus: "idle",
     };
   }
@@ -125,6 +142,7 @@ export function firstThreadReducer(
 
   if (action.type === "open-public-path") {
     if (
+      state.activeDevToolsTab !== "sources" ||
       !state.openedFiles.includes("robots.txt") ||
       !isFirstThreadPublicPath(action.path)
     ) {
@@ -134,10 +152,7 @@ export function firstThreadReducer(
     return {
       ...state,
       activeFile: "drafts/green-thread.txt",
-      openedFiles: unique([
-        ...state.openedFiles,
-        "drafts/green-thread.txt",
-      ]),
+      openedFiles: unique([...state.openedFiles, "drafts/green-thread.txt"]),
       pathStatus: "idle",
     };
   }
@@ -148,6 +163,7 @@ export function firstThreadReducer(
 
   const expectedFile = FRAGMENT_SOURCES[action.fragmentId];
   if (
+    state.activeDevToolsTab !== "sources" ||
     state.activeFile !== expectedFile ||
     state.collectedFragments.includes(action.fragmentId)
   ) {
@@ -201,6 +217,7 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
     if (
       (parsed.version !== 1 &&
         parsed.version !== 2 &&
+        parsed.version !== 3 &&
         parsed.version !== FIRST_THREAD_SAVE_VERSION) ||
       !parsed.state
     ) {
@@ -228,19 +245,26 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
     const activeFile = isFileId(parsed.state.activeFile)
       ? parsed.state.activeFile
       : "page";
+    const activeDevToolsTab =
+      parsed.version === FIRST_THREAD_SAVE_VERSION &&
+      isDevToolsTab(parsed.state.activeDevToolsTab)
+        ? parsed.state.activeDevToolsTab
+        : inspectorOpen && activeFile !== "page"
+          ? "sources"
+          : "elements";
     const accessState = {
       ...createFirstThreadState(),
       openedFiles,
       inspectorOpen,
+      activeDevToolsTab,
     };
 
     return {
-      phase:
-        completed
-          ? "complete"
-          : parsed.state.phase === "inspect"
-            ? "inspect"
-            : "lesson",
+      phase: completed
+        ? "complete"
+        : parsed.state.phase === "inspect"
+          ? "inspect"
+          : "lesson",
       activeFile: canOpenFirstThreadFile(accessState, activeFile)
         ? activeFile
         : "page",
@@ -252,6 +276,7 @@ export function parseFirstThreadState(value: string | null): FirstThreadState {
           : 0,
       pathStatus: parsed.state.pathStatus === "invalid" ? "invalid" : "idle",
       inspectorOpen,
+      activeDevToolsTab,
     };
   } catch {
     return createFirstThreadState();
