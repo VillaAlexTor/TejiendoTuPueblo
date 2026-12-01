@@ -58,10 +58,16 @@ const BUILDING_TEXTURES: Readonly<Record<BuildingKind, string>> = {
 
 type GameCanvasProps = {
   onMissionStart?: (missionId: string) => void;
+  paused?: boolean;
 };
 
-export function GameCanvas({ onMissionStart }: GameCanvasProps) {
+export function GameCanvas({ onMissionStart, paused = false }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(paused);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -128,6 +134,7 @@ export function GameCanvas({ onMissionStart }: GameCanvasProps) {
         }
 
         update(time: number, delta: number) {
+          if (pausedRef.current) return;
           this.updatePlayer(time, delta);
           this.updateVillagers(time);
         }

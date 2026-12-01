@@ -1,0 +1,34 @@
+# First Thread Mission Surface Brief
+
+## Chosen direction
+
+An accessible, full-screen pixel workstation reached through the distant green house. It teaches one browser-security principle through a short lesson, a hands-on source inspection workspace, and a restored-thread success state without leaving the established village world.
+
+## Direction contract
+
+### FORM
+
+- Corroborated concept-roll seed key: `5856ef42/thread-1-workstation`. This surface is a precise extension of the user-approved top-down world associated with seed `5856ef42`, rather than a new visual direction.
+- Progression is lesson → three-column workstation → restored-knot success.
+- Desktop uses mission brief/files, simulated browser, and offline help columns. Narrow viewports stack the same hierarchy and keep source actions adjacent to their lines.
+
+### COLOR
+
+- Indigo Night is the dominant indoor field; Wool White carries readable text.
+- First Thread Green marks the route, recoverable fragments, clue geometry, and completion. Saffron remains the primary-action color.
+- State never relies on color alone: clue diamonds, labels, counts, and the assembled phrase provide redundant meaning.
+
+### TYPE
+
+- Lilita One carries display headings; Atkinson Hyperlegible carries instruction and interface copy.
+- Monospace is reserved for source code, recovered fragments, and the assembled browser rule.
+
+### MATERIAL
+
+- Pixel borders, stepped shadows, browser chrome, authored file icons, clue diamonds, and a three-strand geometric knot remain code-native.
+- No external illustration or copied challenge asset is introduced.
+
+### MOTION
+
+- Phase transitions are state-driven and restrained. Reduced-motion mode removes ambient thread animation without hiding state changes.
+- The mission contains keyboard focus while open, announces completion, and returns focus to the paused game surface when closed.

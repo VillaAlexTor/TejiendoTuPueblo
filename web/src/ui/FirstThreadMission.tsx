@@ -1,0 +1,408 @@
+import { useEffect, useRef, type Dispatch, type ReactNode } from "react";
+import { getFirstThreadContent } from "../data/firstThread";
+import {
+  FIRST_THREAD_FILE_IDS,
+  FIRST_THREAD_FRAGMENT_IDS,
+  canOpenFirstThreadFile,
+  getNextFirstThreadFragment,
+  type FirstThreadAction,
+  type FirstThreadFileId,
+  type FirstThreadState,
+} from "../engine/firstThread";
+import type { Language } from "../i18n/translate";
+import "./FirstThreadMission.css";
+
+type FirstThreadMissionProps = {
+  language: Language;
+  state: FirstThreadState;
+  dispatch: Dispatch<FirstThreadAction>;
+  onExit: () => void;
+  controls?: ReactNode;
+};
+
+const SOURCE_FILE_IDS = FIRST_THREAD_FILE_IDS.filter(
+  (fileId): fileId is Exclude<FirstThreadFileId, "page"> => fileId !== "page",
+);
+
+export function FirstThreadMission({
+  language,
+  state,
+  dispatch,
+  onExit,
+  controls,
+}: FirstThreadMissionProps) {
+  const content = getFirstThreadContent(language);
+  const missionRef = useRef<HTMLElement>(null);
+  const nextFragment = getNextFirstThreadFragment(state);
+  const activeSource =
+    state.activeFile === "page" ? undefined : content.files[state.activeFile];
+
+  useEffect(() => {
+    missionRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [state.phase]);
+
+  useEffect(() => {
+    const mission = missionRef.current;
+    if (!mission) return undefined;
+
+    mission.focus({ preventScroll: true });
+
+    const containFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+
+      const focusable = Array.from(
+        mission.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        mission.focus({ preventScroll: true });
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (
+        event.shiftKey &&
+        (document.activeElement === first || document.activeElement === mission)
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    mission.addEventListener("keydown", containFocus);
+    return () => mission.removeEventListener("keydown", containFocus);
+  }, []);
+
+  return (
+    <section
+      ref={missionRef}
+      className={`first-thread-mission first-thread-mission--${state.phase}`}
+      aria-labelledby="first-thread-title"
+      aria-modal="true"
+      role="dialog"
+      tabIndex={-1}
+    >
+      <p className="sr-only" role="status" aria-live="assertive">
+        {state.phase === "complete" ? content.successTitle : ""}
+      </p>
+      <header className="first-thread-header">
+        <button className="first-thread-exit" type="button" onClick={onExit}>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m15 6-6 6 6 6" />
+          </svg>
+          <span>{content.exitAction}</span>
+        </button>
+        <div className="first-thread-heading">
+          <h1 id="first-thread-title">{content.missionTitle}</h1>
+          <span>{content.difficulty}</span>
+        </div>
+        <div className="first-thread-controls">{controls}</div>
+      </header>
+
+      {state.phase === "lesson" ? (
+        <FirstThreadLesson content={content} dispatch={dispatch} />
+      ) : state.phase === "complete" ? (
+        <FirstThreadSuccess content={content} onExit={onExit} />
+      ) : (
+        <main className="first-thread-workspace">
+          <aside className="mission-brief-panel">
+            <h2>{content.workspaceTitle}</h2>
+            <p>{content.missionBrief}</p>
+            <FragmentTray content={content} state={state} />
+            <nav aria-label={content.filesLabel} className="mission-files">
+              <h3>{content.filesLabel}</h3>
+              <button
+                type="button"
+                aria-current={state.activeFile === "page" ? "page" : undefined}
+                onClick={() => dispatch({ type: "open-file", fileId: "page" })}
+              >
+                <span className="mission-file-icon" aria-hidden="true" />
+                <span>{content.visiblePageLabel}</span>
+              </button>
+              {SOURCE_FILE_IDS.map((fileId) => {
+                const available = canOpenFirstThreadFile(state, fileId);
+                if (!available) return null;
+                return (
+                  <button
+                    key={fileId}
+                    type="button"
+                    aria-current={state.activeFile === fileId ? "page" : undefined}
+                    onClick={() => dispatch({ type: "open-file", fileId })}
+                  >
+                    <span className="mission-file-icon" aria-hidden="true" />
+                    <span>{fileId}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
+
+          <section className="mission-browser" aria-live="polite">
+            <div className="mission-browser__chrome">
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
+              <div>{content.browserAddress}</div>
+            </div>
+            <div className="mission-browser__tab">
+              {state.activeFile === "page"
+                ? content.visiblePageLabel
+                : `${content.sourceLabel} · ${state.activeFile}`}
+            </div>
+            {state.activeFile === "page" ? (
+              <NoticeboardPage content={content} />
+            ) : activeSource ? (
+              <SourceViewer
+                content={content}
+                fileId={state.activeFile}
+                state={state}
+                dispatch={dispatch}
+              />
+            ) : null}
+          </section>
+
+          <aside className="mission-help-panel">
+            <div>
+              <h2>{content.hintTitle}</h2>
+              {nextFragment && state.hintLevel > 0 ? (
+                <ol className="mission-hints">
+                  {content.hints[nextFragment]
+                    .slice(0, state.hintLevel)
+                    .map((hint) => (
+                      <li key={hint}>{hint}</li>
+                    ))}
+                </ol>
+              ) : (
+                <p>{content.principleBody}</p>
+              )}
+            </div>
+            {state.hintLevel < 3 ? (
+              <button
+                className="mission-hint-action"
+                type="button"
+                onClick={() => dispatch({ type: "request-hint" })}
+              >
+                {content.hintAction}
+              </button>
+            ) : (
+              <p className="mission-hint-limit">{content.hintLimit}</p>
+            )}
+          </aside>
+        </main>
+      )}
+    </section>
+  );
+}
+
+type Content = ReturnType<typeof getFirstThreadContent>;
+
+function FirstThreadLesson({
+  content,
+  dispatch,
+}: {
+  content: Content;
+  dispatch: Dispatch<FirstThreadAction>;
+}) {
+  return (
+    <main className="first-thread-lesson">
+      <section className="lesson-story">
+        <div className="lesson-house" aria-hidden="true">
+          <span className="lesson-house__roof" />
+          <span className="lesson-house__window lesson-house__window--left" />
+          <span className="lesson-house__window lesson-house__window--right" />
+          <span className="lesson-house__door" />
+          <span className="lesson-house__thread" />
+        </div>
+        <div>
+          <p>{content.story}</p>
+          <aside className="lesson-principle">
+            <h2>{content.principleTitle}</h2>
+            <p>{content.principleBody}</p>
+          </aside>
+        </div>
+      </section>
+
+      <section className="lesson-browser-flow">
+        <div>
+          <h2>{content.lessonTitle}</h2>
+          <p>{content.lessonBody}</p>
+        </div>
+        <ol>
+          {content.requestFlow.map((step, index) => (
+            <li key={step}>
+              <span>{index + 1}</span>
+              {step}
+            </li>
+          ))}
+        </ol>
+        <dl>
+          {content.fileRoles.map((role) => (
+            <div key={role.label}>
+              <dt>{role.label}</dt>
+              <dd>{role.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <button
+        className="first-thread-primary"
+        type="button"
+        onClick={() => dispatch({ type: "start" })}
+      >
+        {content.startAction}
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </button>
+    </main>
+  );
+}
+
+function FragmentTray({
+  content,
+  state,
+}: {
+  content: Content;
+  state: FirstThreadState;
+}) {
+  return (
+    <div className="fragment-tray" aria-label={content.progressLabel}>
+      <h3>
+        {content.progressLabel}
+        <span>{state.collectedFragments.length}/3</span>
+      </h3>
+      <ol>
+        {FIRST_THREAD_FRAGMENT_IDS.map((fragmentId, index) => {
+          const found = state.collectedFragments.includes(fragmentId);
+          return (
+            <li key={fragmentId} className={found ? "fragment-slot--found" : undefined}>
+              <span aria-hidden="true">{found ? index + 1 : "?"}</span>
+              <code>{found ? content.fragmentLabels[fragmentId] : "••••"}</code>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+function NoticeboardPage({ content }: { content: Content }) {
+  return (
+    <article className="noticeboard-page">
+      <header>
+        <span className="noticeboard-page__mark" aria-hidden="true" />
+        <strong>{content.page.title}</strong>
+      </header>
+      <div className="noticeboard-page__intro">
+        <h2>{content.page.heading}</h2>
+        <p>{content.page.body}</p>
+      </div>
+      <ul>
+        {content.page.notices.map((notice) => (
+          <li key={notice}>{notice}</li>
+        ))}
+      </ul>
+      <footer>{content.page.footer}</footer>
+    </article>
+  );
+}
+
+function SourceViewer({
+  content,
+  fileId,
+  state,
+  dispatch,
+}: {
+  content: Content;
+  fileId: Exclude<FirstThreadFileId, "page">;
+  state: FirstThreadState;
+  dispatch: Dispatch<FirstThreadAction>;
+}) {
+  const source = content.files[fileId];
+  return (
+    <div className="source-viewer">
+      <p>{source.description}</p>
+      <ol>
+        {source.lines.map((line, index) => {
+          const collected = line.fragmentId
+            ? state.collectedFragments.includes(line.fragmentId)
+            : false;
+          return (
+            <li
+              key={`${index}-${line.text}`}
+              className={line.fragmentId ? "source-line--clue" : undefined}
+            >
+              <span>{index + 1}</span>
+              <code>{line.text}</code>
+              {line.fragmentId ? (
+                <button
+                  type="button"
+                  disabled={collected}
+                  onClick={() =>
+                    dispatch({
+                      type: "collect-fragment",
+                      fragmentId: line.fragmentId!,
+                    })
+                  }
+                >
+                  {collected ? content.collectedAction : content.collectAction}
+                </button>
+              ) : line.path ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    dispatch({ type: "open-file", fileId: line.path! })
+                  }
+                >
+                  {content.openPathAction}
+                </button>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+function FirstThreadSuccess({
+  content,
+  onExit,
+}: {
+  content: Content;
+  onExit: () => void;
+}) {
+  return (
+    <main className="first-thread-success">
+      <div className="restored-thread" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <i />
+      </div>
+      <div>
+        <h2>{content.successTitle}</h2>
+        <p>{content.successBody}</p>
+      </div>
+      <div className="assembled-rule">
+        <span>{content.assembledLabel}</span>
+        <code>
+          {FIRST_THREAD_FRAGMENT_IDS.map(
+            (fragmentId) => content.fragmentLabels[fragmentId],
+          ).join("")}
+        </code>
+        <p>{content.successRule}</p>
+      </div>
+      <button className="first-thread-primary" type="button" onClick={onExit}>
+        {content.successAction}
+      </button>
+    </main>
+  );
+}

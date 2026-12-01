@@ -101,7 +101,7 @@ The system places a compact, culturally neutral miniature world inside a wide, b
 
 Friendly casual-game forms keep actions immediate and legible, while semantic HTML, bilingual copy, strong focus treatment, and reduced-motion behavior keep the experience grounded. The rock, house, logo, and controls remain visually compact: open sky is a functional responsive material that protects hierarchy and allows the intact floating-world silhouette to reposition across viewports.
 
-The playable village translates that same identity into an original top-down pixel world. A strict low-resolution grid, indigo outlines, stepped highlights, and hard pixel shadows replace atmospheric softness without changing the brand: the woven network remains the loudest visual system, now crossing paths and landmarks as navigable game state.
+The playable village translates that same identity into an original top-down pixel world. A strict low-resolution grid, indigo outlines, stepped highlights, and hard pixel shadows replace atmospheric softness without changing the brand: the woven network remains the loudest visual system, now crossing paths and landmarks as navigable game state. Security challenges temporarily become contained full-screen workstations that reuse this pixel material while moving through a clear lesson, hands-on workspace, and restored-thread success rhythm.
 
 **Key Characteristics:**
 
@@ -112,6 +112,7 @@ The playable village translates that same identity into an original top-down pix
 - A soft 3D creator avatar used as an accessible guide, never as decorative chrome.
 - A full-screen 3200 × 2800 pixel village built from 16px and 32px units.
 - Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.
+- Contained security workstations that move from lesson to source inspection to restored-thread success.
 - Chunky display type paired with highly legible interface type.
 - Responsive, keyboard-operable controls with motion that yields to user preferences.
 
@@ -132,7 +133,7 @@ A restrained sky-and-indigo foundation lets the three woven thread colors carry 
 
 - **Alert Vermilion:** Reserved for danger, snapped connections, and attacks.
 - **Rock Brown and Leaf Green:** Supporting world colors for the floating rock and sparse planted details; neither competes with the thread network.
-- **First Thread Green:** Reserved for the opening objective route from the plaza to the waterfront home. Pale stitches and endpoint knots make it identifiable without color alone.
+- **First Thread Green:** Reserved for recoverable progress in the opening route and its early security challenges. Pair it with stitches, clue diamonds, knots, labels, or another explicit signal so the meaning never depends on green alone.
 - **Grass Base, Shadow, and Highlight:** The low-resolution ground field and its stepped texture variation.
 - **Water Base and Highlight:** The playable map's water tiles and readable shoreline glints.
 - **Path Sand:** The quiet path field beneath buildings, characters, and woven routes.
@@ -181,6 +182,8 @@ The presentation scene keeps the canvas full bleed but moves indoors. Desktop pl
 
 The playable scene is a continuous 3200 × 2800 top-down world that extends far beyond the camera. A central plaza connects several neighborhoods and thirteen buildings; the first green home sits beside the distant water edge. The canvas fills the viewport and leads; a compact status rail stays at the top, the objective stays at the lower-left, and movement guidance stays at the lower-right. At 780px and below, the HUD becomes a two-column compact grid, the objective and guidance span the lower width, and decorative keycaps disappear while the localized instruction remains. Camera zoom adapts separately for portrait and landscape while keeping pixel rendering crisp.
 
+Security challenges open above the paused game as full-screen contained workstations. Wide viewports keep the evidence workspace dominant with mission context and optional help nearby; narrow viewports stack the same hierarchy, retain a persistent exit and utility header, and keep each source action directly adjacent to the line it affects. The covered world is inert, focus remains inside the challenge, completion is announced, and focus returns to the game when the overlay closes.
+
 **The Intact Silhouette Rule.** The generated floating-home cutout uses containment, never cover cropping; reposition and scale the whole asset instead of cutting through the house, links, lock, or rock.
 
 **The Open-Sky Rule.** Preserve broad negative space around the focal objects. Open sky is responsive structure, not a gap to fill with panels or ornament.
@@ -189,6 +192,8 @@ The playable scene is a continuous 3200 × 2800 top-down world that extends far 
 
 **The World-Leads Rule.** In playable scenes, the map remains the full-screen primary surface. HUD elements hug the edges and never reorganize the world into cards.
 
+**The Contained Mission Rule.** A challenge may cover the world only as an accessible workstation: pause and inert the game, contain focus, preserve a visible exit, announce completion, and restore game focus on close.
+
 ## Elevation & Depth
 
 Depth is soft, downward, and atmospheric. Controls use blurred indigo shadows, the primary action adds a short saffron-brown physical edge, and the floating world receives a broad drop shadow plus a diffuse glow. The generated sky and cutout provide the dominant volumetric depth; UI shadows support hierarchy without creating a second visual world.
@@ -196,6 +201,8 @@ Depth is soft, downward, and atmospheric. Controls use blurred indigo shadows, t
 Indoor scenes use tonal architecture instead of extra decoration: angled walls, ceiling, and floor converge on a real light source while the avatar remains a transparent raster cutout with a broad ground shadow. The corridor's perspective must support movement and hierarchy, not imitate a detailed 3D engine.
 
 The pixel village uses explicit draw order, Indigo Night outlines, blocked highlights, and small cast-shadow rectangles instead of blur. Buildings, foliage, props, characters, and route nodes share this stepped depth language. Pixel HUD surfaces use a three-pixel indigo border and a five-pixel hard lower shadow so interface depth matches the rendered world.
+
+Challenge workstations extend that pixel depth into a source-and-browser material vocabulary: dark indigo editor wells, Wool White rendered-page surfaces, hard browser chrome, stepped panel shadows, and discrete green evidence highlights. Source code and recovered material use a monospace face; explanatory and action copy remains in the body face.
 
 ### Shadow Vocabulary
 
@@ -214,6 +221,8 @@ The pixel village uses explicit draw order, Indigo Night outlines, blocked highl
 The form language is rounded but not pill-heavy. Primary actions use friendly 16px corners, compact controls and panels stay in the 12–14px range, and full pills are reserved for the two-option language selector. The floating-world silhouette remains organic and intact; woven paths use thick round caps and overlapping loops rather than sharp vectors.
 
 Inside the playable world, geometry snaps to a 16px/32px low-resolution grid. World textures, characters, buildings, props, nodes, and status glyphs use square pixel clusters and stepped silhouettes with consistent indigo outlines. HUD panels use an 8px radius and compact controls may use 4px corners, retaining a small bridge to the presentation system without softening the pixel material.
+
+Browser chrome, file icons, clue diamonds, and restored-knot success marks are code-native pixel geometry. Keep them crisp and structural: each shape explains a state or source relationship and remains legible without decorative raster art.
 
 **The Reserved-Pill Rule.** Use the full pill only where the control is intrinsically binary or segmented; ordinary buttons and panels retain gently rounded corners.
 
@@ -261,6 +270,12 @@ The opening objective uses one bright green stitched thread from the central pla
 
 The presentation corridor provides four equivalent movement inputs: A/D keys, arrow keys, touch arrow buttons, and direct knot navigation. The full-body avatar moves on the floor-level woven path, flips only when changing direction, and alternates two transparent stride frames so the feet and arms move while traveling. The current knot changes both scale and color, and every navigation target keeps a visible focus ring. Reduced-motion mode removes the entrance reveal and stride cycle while preserving immediate positional updates.
 
+### Security Challenge Workstation
+
+Full-screen security challenges use a three-stage learning rhythm: a short lesson establishes the principle, the workstation asks the player to inspect source or code material, and success resolves with a restored-knot signal plus a concise takeaway. The source viewer uses monospace text, numbered lines, explicit file navigation, code-native file icons, and shape-coded clue diamonds; First Thread Green marks recoverable evidence and progress only when a label, shape, or readable state reinforces it.
+
+At narrow widths, panels stack without changing their semantic order. Source lines may scroll, but their collect or open action stays adjacent to the relevant line rather than moving into a detached action bar. Treat the overlay as a modal workstation: contain keyboard focus, keep an explicit exit, inert the covered world, announce completion, and restore focus to the paused game surface when closed.
+
 ### Thread Logo
 
 Localized semantic text sits above three authored SVG loops with round caps in magenta, turquoise, and saffron. The loops weave on once with staggered timing; reduced-motion mode renders them immediately. The title-screen logo is prominent but must remain balanced with the floating world and open sky.
@@ -290,6 +305,8 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** use authored knot, crossing, and lock nodes wherever woven routes meet or change stacking order.
 - **Do** pair safe, risk, and compromised colors with the diamond, triangle, and X geometries.
 - **Do** preserve keyboard and click/tap movement and keep the responsive HUD clear of the playable center.
+- **Do** progress guided security challenges from lesson to hands-on workspace to an announced restored-thread success state.
+- **Do** keep source actions beside the line they affect and pair recoverable green progress with shapes, labels, or readable state.
 
 ### Don't:
 
@@ -303,3 +320,4 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** smooth pixel textures, mix arbitrary resolutions, or replace textured terrain with large flat primitive fields.
 - **Don't** draw intersecting threads as an undifferentiated overlap; crossings must show over/under order or resolve into a node.
 - **Don't** use pills for ordinary actions, stack multiple outlined-and-shadowed surfaces, or let scenery compete with the thread network.
+- **Don't** let a challenge overlay leave the covered game interactive, leak keyboard focus, or communicate evidence through color alone.

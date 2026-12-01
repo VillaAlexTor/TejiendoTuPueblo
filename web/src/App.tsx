@@ -1,10 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { useAudioDirector } from "./audio/useAudioDirector";
+import {
+  firstThreadReducer,
+  parseFirstThreadState,
+  serializeFirstThreadState,
+} from "./engine/firstThread";
 import { GameCanvas } from "./game/GameCanvas";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
+import { FirstThreadMission } from "./ui/FirstThreadMission";
 import "./App.css";
+
+const FIRST_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:first-thread:v1";
 
 function SoundIcon({ muted }: { muted: boolean }) {
   return (
@@ -249,12 +257,28 @@ function GamePreview() {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
   const [missionOpen, setMissionOpen] = useState(false);
-  const missionCloseRef = useRef<HTMLButtonElement>(null);
+  const gameLayerRef = useRef<HTMLDivElement>(null);
+  const restoreGameFocusRef = useRef(false);
+  const [firstThreadState, dispatchFirstThread] = useReducer(
+    firstThreadReducer,
+    undefined,
+    () =>
+      parseFirstThreadState(
+        window.localStorage.getItem(FIRST_THREAD_STORAGE_KEY),
+      ),
+  );
   const openFirstMission = useCallback(() => setMissionOpen(true), []);
+  const firstThreadRestored = firstThreadState.phase === "complete";
 
   useEffect(() => {
-    if (!missionOpen) return;
-    missionCloseRef.current?.focus();
+    window.localStorage.setItem(
+      FIRST_THREAD_STORAGE_KEY,
+      serializeFirstThreadState(firstThreadState),
+    );
+  }, [firstThreadState]);
+
+  useEffect(() => {
+    if (!missionOpen) return undefined;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMissionOpen(false);
     };
@@ -262,87 +286,102 @@ function GamePreview() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [missionOpen]);
 
+  useEffect(() => {
+    const gameLayer = gameLayerRef.current;
+    if (!gameLayer) return;
+
+    gameLayer.inert = missionOpen;
+    if (missionOpen) {
+      restoreGameFocusRef.current = true;
+    } else if (restoreGameFocusRef.current) {
+      gameLayer.focus({ preventScroll: true });
+      restoreGameFocusRef.current = false;
+    }
+  }, [missionOpen]);
+
   return (
     <section className="game-preview" aria-labelledby="game-title">
       <h1 className="sr-only" id="game-title">
         {t(language, "game.title")}
       </h1>
-      <GameCanvas onMissionStart={openFirstMission} />
-      <button className="game-back" type="button" onClick={returnHome}>
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="m15 6-6 6 6 6" />
-        </svg>
-        <span>{t(language, "game.back")}</span>
-      </button>
-      <HeaderControls />
-      <div className="game-hud" aria-label={t(language, "game.status")}>
-        <div className="game-clock">
-          <span>{t(language, "game.day")}</span>
-          <strong>1</strong>
-          <time dateTime="06:00">06:00</time>
-        </div>
-        <dl className="game-stats">
-          <div className="game-stat game-stat--attention">
-            <dt>{t(language, "game.attention")}</dt>
-            <dd>5</dd>
+      <div
+        ref={gameLayerRef}
+        className="game-preview__world"
+        aria-label={t(language, "game.title")}
+        tabIndex={-1}
+      >
+        <GameCanvas paused={missionOpen} onMissionStart={openFirstMission} />
+        <button className="game-back" type="button" onClick={returnHome}>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m15 6-6 6 6 6" />
+          </svg>
+          <span>{t(language, "game.back")}</span>
+        </button>
+        <HeaderControls />
+        <div className="game-hud" aria-label={t(language, "game.status")}>
+          <div className="game-clock">
+            <span>{t(language, "game.day")}</span>
+            <strong>1</strong>
+            <time dateTime="06:00">06:00</time>
           </div>
-          <div className="game-stat game-stat--trust">
-            <dt>{t(language, "game.trust")}</dt>
-            <dd>100</dd>
-          </div>
-          <div className="game-stat game-stat--fabric">
-            <dt>{t(language, "game.fabric")}</dt>
-            <dd>100%</dd>
-          </div>
-          <div className="game-stat game-stat--threads">
-            <dt>{t(language, "game.threads")}</dt>
-            <dd>0/8</dd>
-          </div>
-        </dl>
-      </div>
-      <aside className="game-objective" aria-labelledby="game-objective-title">
-        <span className="game-objective__knot" aria-hidden="true" />
-        <div>
-          <h2 id="game-objective-title">
-            {t(language, "game.objective.title")}
-          </h2>
-          <p>{t(language, "game.objective.body")}</p>
-        </div>
-      </aside>
-      <p className="game-controls-hint" id="game-controls">
-        <span className="game-controls-hint__keys" aria-hidden="true">
-          <kbd>W</kbd>
-          <kbd>A</kbd>
-          <kbd>S</kbd>
-          <kbd>D</kbd>
-        </span>
-        {t(language, "game.controls")}
-      </p>
-      {missionOpen ? (
-        <div className="game-mission-backdrop">
-          <section
-            aria-labelledby="game-mission-title"
-            aria-describedby="game-mission-body"
-            aria-modal="true"
-            className="game-mission"
-            role="dialog"
-          >
-            <span className="game-mission__door" aria-hidden="true">
-              <span />
-            </span>
-            <div>
-              <h2 id="game-mission-title">{t(language, "game.mission.title")}</h2>
-              <p id="game-mission-body">{t(language, "game.mission.body")}</p>
+          <dl className="game-stats">
+            <div className="game-stat game-stat--attention">
+              <dt>{t(language, "game.attention")}</dt>
+              <dd>5</dd>
             </div>
-            <button
-              ref={missionCloseRef}
-              type="button"
-              onClick={() => setMissionOpen(false)}
-            >
-              {t(language, "game.mission.close")}
-            </button>
-          </section>
+            <div className="game-stat game-stat--trust">
+              <dt>{t(language, "game.trust")}</dt>
+              <dd>100</dd>
+            </div>
+            <div className="game-stat game-stat--fabric">
+              <dt>{t(language, "game.fabric")}</dt>
+              <dd>100%</dd>
+            </div>
+            <div className="game-stat game-stat--threads">
+              <dt>{t(language, "game.threads")}</dt>
+              <dd>{firstThreadRestored ? "1/8" : "0/8"}</dd>
+            </div>
+          </dl>
         </div>
+        <aside className="game-objective" aria-labelledby="game-objective-title">
+          <span className="game-objective__knot" aria-hidden="true" />
+          <div>
+            <h2 id="game-objective-title">
+              {t(
+                language,
+                firstThreadRestored
+                  ? "game.objective.completed.title"
+                  : "game.objective.title",
+              )}
+            </h2>
+            <p>
+              {t(
+                language,
+                firstThreadRestored
+                  ? "game.objective.completed.body"
+                  : "game.objective.body",
+              )}
+            </p>
+          </div>
+        </aside>
+        <p className="game-controls-hint" id="game-controls">
+          <span className="game-controls-hint__keys" aria-hidden="true">
+            <kbd>W</kbd>
+            <kbd>A</kbd>
+            <kbd>S</kbd>
+            <kbd>D</kbd>
+          </span>
+          {t(language, "game.controls")}
+        </p>
+      </div>
+      {missionOpen ? (
+        <FirstThreadMission
+          controls={<HeaderControls />}
+          dispatch={dispatchFirstThread}
+          language={language}
+          state={firstThreadState}
+          onExit={() => setMissionOpen(false)}
+        />
       ) : null}
     </section>
   );

@@ -10,6 +10,79 @@ const targets = [
   { name: "game-mobile.png", width: 390, height: 844 },
 ];
 
+async function walkToGreenHouse(page) {
+  await page.keyboard.down("KeyA");
+  await page.waitForTimeout(7200);
+  await page.keyboard.up("KeyA");
+  await page.keyboard.down("KeyS");
+  await page.waitForTimeout(4300);
+  await page.keyboard.up("KeyS");
+  await page.keyboard.down("KeyD");
+  await page.waitForTimeout(800);
+  await page.keyboard.up("KeyD");
+}
+
+async function completeFirstThread(page, suffix) {
+  await page
+    .getByRole("heading", { name: "Thread 1 — What the Browser Knows" })
+    .waitFor();
+  const missionDialog = page.getByRole("dialog");
+  const missionContainsFocus = await missionDialog.evaluate(
+    (element) => document.activeElement === element,
+  );
+  const villageIsInert = await page
+    .locator(".game-preview__world")
+    .evaluate((element) => element.inert);
+  if (!missionContainsFocus || !villageIsInert) {
+    throw new Error(`Mission focus containment failed at ${suffix}`);
+  }
+  await page.screenshot({
+    path: path.join(outputDir, `thread-lesson-${suffix}.png`),
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Inspect the noticeboard" }).click();
+  await page.screenshot({
+    path: path.join(outputDir, `thread-workspace-${suffix}.png`),
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "index.html" }).click();
+  const collectAction = page.getByRole("button", { name: "Collect fragment" });
+  const collectBounds = await collectAction.boundingBox();
+  const viewport = page.viewportSize();
+  if (
+    !collectBounds ||
+    !viewport ||
+    collectBounds.x < 0 ||
+    collectBounds.x + collectBounds.width > viewport.width
+  ) {
+    throw new Error(`Source action escaped the viewport at ${suffix}`);
+  }
+  await collectAction.click();
+  await page.getByRole("button", { name: "style.css" }).click();
+  await page.getByRole("button", { name: "Collect fragment" }).click();
+  await page.getByRole("button", { name: "robots.txt" }).click();
+  await page.getByRole("button", { name: "Follow the public path" }).click();
+  await page.getByRole("button", { name: "Collect fragment" }).click();
+  await page
+    .locator(".first-thread-success")
+    .getByRole("heading", { name: "First thread restored" })
+    .waitFor();
+  await page.screenshot({
+    path: path.join(outputDir, `thread-success-${suffix}.png`),
+    fullPage: true,
+  });
+  await page
+    .getByRole("button", { name: "Return to the restored village" })
+    .click();
+  await page.getByText("1/8", { exact: true }).waitFor();
+  const gameFocusRestored = await page
+    .locator(".game-preview__world")
+    .evaluate((element) => document.activeElement === element);
+  if (!gameFocusRestored) {
+    throw new Error(`Game focus restoration failed at ${suffix}`);
+  }
+}
+
 await mkdir(outputDir, { recursive: true });
 const browser = await chromium.launch({
   executablePath: edgePath,
@@ -60,22 +133,11 @@ for (const target of targets) {
     );
   }
 
-  if (target.name === "game-desktop.png") {
-    await page.keyboard.down("KeyA");
-    await page.waitForTimeout(7200);
-    await page.keyboard.up("KeyA");
-    await page.keyboard.down("KeyS");
-    await page.waitForTimeout(4300);
-    await page.keyboard.up("KeyS");
-    await page.keyboard.down("KeyD");
-    await page.waitForTimeout(800);
-    await page.keyboard.up("KeyD");
-    await page.getByRole("dialog", { name: "Mission 1 unlocked" }).waitFor();
-    await page.screenshot({
-      path: path.join(outputDir, "game-first-mission.png"),
-      fullPage: true,
-    });
-  }
+  await walkToGreenHouse(page);
+  await completeFirstThread(
+    page,
+    target.name === "game-desktop.png" ? "desktop" : "mobile",
+  );
   await page.close();
 }
 

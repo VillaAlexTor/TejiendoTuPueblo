@@ -1,0 +1,120 @@
+{
+  "missionTitle": "Thread 1 — What the Browser Knows",
+  "difficulty": "Introductory mission",
+  "story": "The green house hosts the village noticeboard. Mordibyte hid three pieces of its thread inside files that every visitor's browser receives.",
+  "principleTitle": "One rule before you begin",
+  "principleBody": "If a file reaches your browser, you can inspect it. A hidden comment is not a safe place for a password, key, or secret.",
+  "lessonTitle": "What does a browser download?",
+  "lessonBody": "A web page starts as text. The browser receives HTML, follows its links to other files, and turns everything into the page you see.",
+  "requestFlow": ["You request a page", "The server sends files", "The browser draws the result"],
+  "fileRoles": [
+    { "label": "HTML", "description": "Structure and content" },
+    { "label": "CSS", "description": "Colour, type, and layout" },
+    { "label": "JavaScript", "description": "Buttons and behaviour" }
+  ],
+  "startAction": "Inspect the noticeboard",
+  "exitAction": "Return to the village",
+  "workspaceTitle": "Green House workstation",
+  "missionBrief": "Recover the three green fragments. Inspect the HTML, check the linked files, then follow the public clue in robots.txt.",
+  "progressLabel": "Thread fragments",
+  "filesLabel": "Files received by the browser",
+  "visiblePageLabel": "Visible page",
+  "sourceLabel": "Source inspector",
+  "hintTitle": "Need a nudge?",
+  "hintAction": "Show next hint",
+  "hintLimit": "All guided hints are visible.",
+  "browserAddress": "https://noticeboard.village/",
+  "page": {
+    "title": "Village Noticeboard",
+    "heading": "What is happening today?",
+    "body": "A quiet place for public notices from around the village.",
+    "notices": [
+      "The network hub closes at 18:00 for maintenance.",
+      "Bring reusable containers to the community shop.",
+      "The waterfront path is open again."
+    ],
+    "footer": "Public information only — maintained at the green house."
+  },
+  "files": {
+    "index.html": {
+      "description": "The page structure sent by the server.",
+      "lines": [
+        { "text": "<!doctype html>" },
+        { "text": "<html lang=\"en\">" },
+        { "text": "  <head>" },
+        { "text": "    <link rel=\"stylesheet\" href=\"style.css\">" },
+        { "text": "    <script src=\"noticeboard.js\" defer></script>" },
+        { "text": "  </head>" },
+        { "text": "  <body>" },
+        { "text": "    <!-- green-thread: CLIENT_ -->", "fragmentId": "client" },
+        { "text": "    <main id=\"notices\"></main>" },
+        { "text": "  </body>" },
+        { "text": "</html>" }
+      ]
+    },
+    "style.css": {
+      "description": "The colours and layout downloaded by the page.",
+      "lines": [
+        { "text": ":root { --thread: #35bd63; }" },
+        { "text": "body { background: #f6f3ff; color: #1b1f4b; }" },
+        { "text": ".noticeboard { max-width: 64rem; margin: auto; }" },
+        { "text": "/* green-thread: SIDE_IS_ */", "fragmentId": "side" },
+        { "text": ".notice { border: 3px solid var(--thread); }" }
+      ]
+    },
+    "noticeboard.js": {
+      "description": "The behaviour used by the noticeboard.",
+      "lines": [
+        { "text": "const notices = document.querySelector('#notices');" },
+        { "text": "notices.dataset.ready = 'true';" },
+        { "text": "// No thread fragment here. Keep investigating." }
+      ]
+    },
+    "robots.txt": {
+      "description": "A public request telling search crawlers which paths to avoid.",
+      "lines": [
+        { "text": "User-agent: *" },
+        { "text": "Disallow: /drafts/", "path": "drafts/green-thread.txt" },
+        { "text": "Allow: /" }
+      ]
+    },
+    "drafts/green-thread.txt": {
+      "description": "A public draft discovered through robots.txt.",
+      "lines": [
+        { "text": "Green house maintenance notes" },
+        { "text": "Do not store secrets in public drafts." },
+        { "text": "green-thread: PUBLIC", "fragmentId": "public" }
+      ]
+    }
+  },
+  "fragmentLabels": {
+    "client": "CLIENT_",
+    "side": "SIDE_IS_",
+    "public": "PUBLIC"
+  },
+  "collectAction": "Collect fragment",
+  "collectedAction": "Fragment collected",
+  "openPathAction": "Follow the public path",
+  "hints": {
+    "client": [
+      "Start with the file that defines the page structure.",
+      "Open index.html and look for a note the browser does not draw.",
+      "HTML comments begin with <!-- and end with -->."
+    ],
+    "side": [
+      "The HTML links to other files that the browser also downloaded.",
+      "Open style.css and inspect its comments.",
+      "CSS comments appear between /* and */."
+    ],
+    "public": [
+      "Search crawlers receive a public list of paths they should avoid.",
+      "Open robots.txt and inspect every Disallow line.",
+      "Follow /drafts/ and inspect the green-thread draft."
+    ]
+  },
+  "assembledLabel": "Recovered lesson",
+  "successTitle": "First thread restored",
+  "successBody": "You recovered all three pieces and tied the green thread back into the village weave.",
+  "successRule": "Anything sent to a browser can be inspected. Real secrets belong on a protected server, never in HTML, CSS, JavaScript, or a public path.",
+  "successAction": "Return to the restored village"
+}

@@ -1,0 +1,120 @@
+{
+  "missionTitle": "Hilo 1 — Lo que sabe el navegador",
+  "difficulty": "Misión introductoria",
+  "story": "La casa verde mantiene el tablón digital del pueblo. Mordibyte escondió tres partes de su hilo dentro de archivos que recibe el navegador de cualquier visitante.",
+  "principleTitle": "Una regla antes de comenzar",
+  "principleBody": "Si un archivo llega a tu navegador, puedes inspeccionarlo. Un comentario oculto no es un lugar seguro para una contraseña, llave o secreto.",
+  "lessonTitle": "¿Qué descarga un navegador?",
+  "lessonBody": "Una página web comienza como texto. El navegador recibe HTML, sigue sus enlaces hacia otros archivos y convierte todo en la página que ves.",
+  "requestFlow": ["Solicitas una página", "El servidor envía archivos", "El navegador dibuja el resultado"],
+  "fileRoles": [
+    { "label": "HTML", "description": "Estructura y contenido" },
+    { "label": "CSS", "description": "Color, tipografía y diseño" },
+    { "label": "JavaScript", "description": "Botones y comportamiento" }
+  ],
+  "startAction": "Inspeccionar el tablón",
+  "exitAction": "Volver al pueblo",
+  "workspaceTitle": "Computadora de la casa verde",
+  "missionBrief": "Recupera los tres fragmentos verdes. Inspecciona el HTML, revisa los archivos enlazados y sigue la pista pública de robots.txt.",
+  "progressLabel": "Fragmentos del hilo",
+  "filesLabel": "Archivos recibidos por el navegador",
+  "visiblePageLabel": "Página visible",
+  "sourceLabel": "Inspector de código",
+  "hintTitle": "¿Necesitas una pista?",
+  "hintAction": "Mostrar la siguiente pista",
+  "hintLimit": "Ya están visibles todas las pistas guiadas.",
+  "browserAddress": "https://tablon.pueblo/",
+  "page": {
+    "title": "Tablón del pueblo",
+    "heading": "¿Qué sucede hoy?",
+    "body": "Un espacio tranquilo para los anuncios públicos del pueblo.",
+    "notices": [
+      "El centro de red cerrará a las 18:00 por mantenimiento.",
+      "Lleva recipientes reutilizables a la tienda comunitaria.",
+      "El camino junto al agua vuelve a estar abierto."
+    ],
+    "footer": "Solo información pública — mantenido desde la casa verde."
+  },
+  "files": {
+    "index.html": {
+      "description": "La estructura de la página enviada por el servidor.",
+      "lines": [
+        { "text": "<!doctype html>" },
+        { "text": "<html lang=\"es\">" },
+        { "text": "  <head>" },
+        { "text": "    <link rel=\"stylesheet\" href=\"style.css\">" },
+        { "text": "    <script src=\"noticeboard.js\" defer></script>" },
+        { "text": "  </head>" },
+        { "text": "  <body>" },
+        { "text": "    <!-- hilo-verde: CLIENT_ -->", "fragmentId": "client" },
+        { "text": "    <main id=\"avisos\"></main>" },
+        { "text": "  </body>" },
+        { "text": "</html>" }
+      ]
+    },
+    "style.css": {
+      "description": "Los colores y la distribución descargados por la página.",
+      "lines": [
+        { "text": ":root { --hilo: #35bd63; }" },
+        { "text": "body { background: #f6f3ff; color: #1b1f4b; }" },
+        { "text": ".tablon { max-width: 64rem; margin: auto; }" },
+        { "text": "/* hilo-verde: SIDE_IS_ */", "fragmentId": "side" },
+        { "text": ".aviso { border: 3px solid var(--hilo); }" }
+      ]
+    },
+    "noticeboard.js": {
+      "description": "El comportamiento utilizado por el tablón.",
+      "lines": [
+        { "text": "const avisos = document.querySelector('#avisos');" },
+        { "text": "avisos.dataset.ready = 'true';" },
+        { "text": "// Aquí no hay fragmentos. Sigue investigando." }
+      ]
+    },
+    "robots.txt": {
+      "description": "Una petición pública que indica a los buscadores qué rutas deberían evitar.",
+      "lines": [
+        { "text": "User-agent: *" },
+        { "text": "Disallow: /borradores/", "path": "drafts/green-thread.txt" },
+        { "text": "Allow: /" }
+      ]
+    },
+    "drafts/green-thread.txt": {
+      "description": "Un borrador público descubierto mediante robots.txt.",
+      "lines": [
+        { "text": "Notas de mantenimiento de la casa verde" },
+        { "text": "No guardes secretos en borradores públicos." },
+        { "text": "hilo-verde: PUBLIC", "fragmentId": "public" }
+      ]
+    }
+  },
+  "fragmentLabels": {
+    "client": "CLIENT_",
+    "side": "SIDE_IS_",
+    "public": "PUBLIC"
+  },
+  "collectAction": "Recoger fragmento",
+  "collectedAction": "Fragmento recogido",
+  "openPathAction": "Seguir la ruta pública",
+  "hints": {
+    "client": [
+      "Comienza con el archivo que define la estructura de la página.",
+      "Abre index.html y busca una nota que el navegador no dibuja.",
+      "Los comentarios HTML comienzan con <!-- y terminan con -->."
+    ],
+    "side": [
+      "El HTML enlaza otros archivos que también descargó el navegador.",
+      "Abre style.css e inspecciona sus comentarios.",
+      "Los comentarios CSS aparecen entre /* y */."
+    ],
+    "public": [
+      "Los buscadores reciben una lista pública de rutas que deberían evitar.",
+      "Abre robots.txt e inspecciona cada línea Disallow.",
+      "Sigue /borradores/ e inspecciona el borrador del hilo verde."
+    ]
+  },
+  "assembledLabel": "Lección recuperada",
+  "successTitle": "Primer hilo restaurado",
+  "successBody": "Recuperaste las tres partes y volviste a anudar el hilo verde al tejido del pueblo.",
+  "successRule": "Todo lo que recibe un navegador puede inspeccionarse. Los secretos reales deben permanecer en un servidor protegido, nunca en HTML, CSS, JavaScript o una ruta pública.",
+  "successAction": "Volver al pueblo restaurado"
+}
