@@ -10,15 +10,15 @@ related_targets:
 
 - Surface: responsive browser title screen, interactive presentation corridor, and the first empty Phaser scene.
 - Visitor mode: Experience.
-- Audience: Spanish- and English-speaking players aged 13+, plus hackathon judges seeing the game for the first time.
-- Job: understand the premise, meet the creator guide, learn why the game exists and how it works, then enter the playable village.
+- Audience: English- and Spanish-speaking players aged 13+, plus hackathon judges seeing the game for the first time. English loads by default.
+- Job: understand the CTF-inspired rescue premise, meet the creator guide, learn how challenges, flags, threads, the final key, and the logo lock fit together, then enter the playable village.
 
 ## Chosen direction
 
 - Title-screen approved comp: `.impeccable/mocks/neutral-realistic-final.png` (`approved: true` in its sidecar).
 - Title direction: a compact neutral floating home held by woven chain-like links in a large realistic-stylized sky.
 - Presentation direction: the door's black frame resolves into a deep-indigo interior corridor where the owner's soft 3D avatar walks between five story stops.
-- Memorable sequence: the door opens, the camera crosses the threshold, Villa appears inside, and each short walk reveals who he is, what the game is about, why it exists, how the player protects the village, and the village's history.
+- Memorable sequence: the door opens, the camera crosses the threshold, Villa appears inside, and each short walk reveals who he is, the progressively harder challenge path, the optional tutor, and the story of collecting flags to find the key that frees the locked village.
 
 ## Composition and component grammar
 
@@ -41,7 +41,7 @@ related_targets:
 
 ## Constraints and unresolved decisions
 
-- All player-facing text comes from `web/src/i18n/{es,en}.json`.
+- All player-facing text comes from `web/src/i18n/{es,en}.json`; English is the initial locale and Spanish remains selectable.
 - Respect reduced motion, keyboard navigation, visible focus, touch target size, and color-plus-shape state signals.
 - The creator cutout belongs to the presentation guide; Sprint 1 may still require separate top-down runtime character art.
 - Social marks remain placeholders until the owner supplies profile URLs.

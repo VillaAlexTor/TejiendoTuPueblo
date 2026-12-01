@@ -35,8 +35,12 @@ for (const target of targets) {
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
+  const defaultLanguage = await page.locator("html").getAttribute("lang");
+  if (defaultLanguage !== "en") {
+    throw new Error(`Expected English by default, received ${defaultLanguage}`);
+  }
   await page
-    .getByRole("button", { name: "Entrar por la puerta" })
+    .getByRole("button", { name: "Enter through the door" })
     .click({ force: true });
   await page.locator(".presentation-screen").waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -61,27 +65,29 @@ for (const target of targets) {
   });
   await page.waitForTimeout(600);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
   await page
-    .getByRole("heading", { name: "¿De qué trata este juego?" })
+    .getByRole("heading", { name: "What is this game about?" })
     .waitFor();
-  await page.getByRole("button", { name: "Ir a por qué existe" }).click();
+  await page.getByRole("button", { name: "Go to why it exists" }).click();
   await page
     .getByText(
-      "Porque cuidar la vida digital va mucho más allá de evitar estafas: también significa proteger cuentas, contraseñas, dispositivos, redes, pagos y relaciones de confianza.",
+      "Because protecting digital life goes far beyond avoiding scams: it also means securing accounts, passwords, devices, networks, payments, and trusted relationships.",
     )
     .waitFor();
-  await page.getByRole("button", { name: "Ir a cómo se juega" }).click();
+  await page.getByRole("button", { name: "Go to how to play" }).click();
   await page
-    .getByRole("heading", { name: "¿Cómo vas a protegerlo?" })
+    .getByRole("heading", { name: "How will you protect it?" })
     .waitFor();
-  await page.getByRole("button", { name: "Siguiente" }).click();
-  await page.getByRole("heading", { name: "La historia del pueblo" }).waitFor();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("heading", { name: "The village story" }).waitFor();
   await page.screenshot({
     path: path.join(outputDir, target.historyName),
     fullPage: true,
   });
-  await page.getByRole("button", { name: "Entrar al pueblo" }).click();
+  await page
+    .getByRole("button", { name: "Enter the village" })
+    .click({ force: true });
   await page.locator(".game-preview").waitFor();
   await page.close();
 }

@@ -46,7 +46,7 @@ await page.goto("http://127.0.0.1:5173/", {
 });
 await page.waitForFunction(() => window.__audioInstances?.length >= 3);
 
-await page.getByRole("button", { name: "Silenciar sonido" }).click();
+await page.getByRole("button", { name: "Mute sound" }).click();
 
 let allState = await page.evaluate(() =>
   window.__audioInstances.map((audio) => ({
@@ -66,7 +66,7 @@ assert.ok(state.every((audio) => audio.pauseCalls > 0));
 assert.ok(allState.every((audio) => audio.paused));
 
 await page
-  .getByRole("button", { name: "Entrar por la puerta" })
+  .getByRole("button", { name: "Enter through the door" })
   .click({ force: true });
 await page.waitForTimeout(80);
 

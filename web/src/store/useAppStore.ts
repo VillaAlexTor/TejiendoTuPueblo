@@ -12,7 +12,7 @@ interface AppStore {
 }
 
 export const useAppStore = create<AppStore>((set) => ({
-  language: "es",
+  language: "en",
   muted: false,
   started: false,
   setLanguage: (language) => {
