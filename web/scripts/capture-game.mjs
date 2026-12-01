@@ -55,7 +55,9 @@ async function completeFirstThread(page, suffix) {
   );
   await tutorQuestion.fill("What should I inspect first?");
   await mission.getByRole("button", { name: "Send question" }).click();
-  await mission.getByText("Offline guide", { exact: true }).waitFor();
+  await mission
+    .getByText(/^(Groq AI|Offline guide|Saved AI answer)$/)
+    .waitFor();
   await mission
     .locator(".mission-tutor__thinking")
     .waitFor({ state: "detached" });
@@ -69,7 +71,9 @@ async function completeFirstThread(page, suffix) {
   );
   await spanishQuestion.fill("¿Qué debería inspeccionar primero?");
   await mission.getByRole("button", { name: "Enviar pregunta" }).click();
-  await mission.getByText("Guía sin conexión", { exact: true }).waitFor();
+  await mission
+    .getByText(/^(IA de Groq|Guía sin conexión|Respuesta de IA guardada)$/)
+    .waitFor();
   await mission
     .locator(".mission-tutor__thinking")
     .waitFor({ state: "detached" });
