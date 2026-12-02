@@ -28,7 +28,6 @@
       "body": "Use a long unique passphrase and a slow password-hashing function such as Argon2id, bcrypt, or scrypt."
     }
   ],
-  "scopeNotice": "Offline fictional lab only. Never test passwords or accounts without explicit permission.",
   "startAction": "Enter Elio's training cave",
   "workbenchTitle": "Elio's hash workbench",
   "workbenchIntro": "Manually reconstruct a candidate from Elio's notes. The workbench will hash salt:candidate with SHA-256 and compare it with the captured record.",

@@ -16,7 +16,6 @@ export type ThirdThreadContent = Readonly<{
   lessonTitle: string;
   lessonBody: string;
   lessonSteps: readonly Readonly<{ title: string; body: string }>[];
-  scopeNotice: string;
   startAction: string;
   workbenchTitle: string;
   workbenchIntro: string;

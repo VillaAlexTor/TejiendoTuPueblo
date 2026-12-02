@@ -28,7 +28,6 @@
       "body": "Usa una frase larga y única, además de una función lenta para contraseñas como Argon2id, bcrypt o scrypt."
     }
   ],
-  "scopeNotice": "Laboratorio ficticio y sin conexión. Nunca pruebes contraseñas o cuentas sin permiso explícito.",
   "startAction": "Entrar al laboratorio de Elio",
   "workbenchTitle": "Mesa de hashes de Elio",
   "workbenchIntro": "Reconstruye manualmente un candidato a partir de las notas de Elio. La mesa generará el SHA-256 de sal:candidato y lo comparará con el registro capturado.",

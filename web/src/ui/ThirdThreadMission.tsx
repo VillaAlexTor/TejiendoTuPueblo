@@ -179,12 +179,6 @@ function ThirdThreadStory({
             ))}
           </ol>
         </div>
-        <p className="third-thread-scope">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7zM9 12l2 2 4-5" />
-          </svg>
-          {content.scopeNotice}
-        </p>
       </section>
 
       <button
@@ -253,7 +247,6 @@ function ThirdThreadWorkbench({
           <h3>{content.clueTitle}</h3>
           <p>{content.clueBody}</p>
         </aside>
-        <p className="third-thread-scope">{content.scopeNotice}</p>
       </section>
 
       <form

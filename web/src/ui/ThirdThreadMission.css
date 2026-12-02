@@ -309,26 +309,6 @@
   transform: rotate(45deg);
 }
 
-.third-thread-scope {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin: 0;
-  padding: 0.7rem 1rem;
-  color: #fff0c7 !important;
-  background: #4b3217;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.third-thread-scope svg {
-  width: 1.4rem;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: var(--third-thread-light);
-  stroke-width: 2;
-}
-
 .third-thread-primary {
   grid-column: 1 / -1;
   justify-self: center;
@@ -432,10 +412,6 @@
 .hash-evidence aside p {
   margin-top: 0.35rem;
   font-size: 0.85rem;
-}
-
-.hash-evidence > .third-thread-scope {
-  margin-top: 1rem;
 }
 
 .hash-candidates {
