@@ -892,6 +892,15 @@
   background: #ffb8df;
 }
 
+.game-objective--sixth {
+  border-color: #ff7b63;
+}
+
+.game-objective--sixth .game-objective__knot {
+  border-color: #ff7b63;
+  background: #ffc2b5;
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

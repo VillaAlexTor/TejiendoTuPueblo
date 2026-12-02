@@ -94,7 +94,12 @@ export const VILLAGE_BUILDINGS: readonly BuildingPlacement[] = Object.freeze([
   building("north-home", "home", 920, 330, 1.66, 222, 206),
   building("north-civic", "civic", 1600, 300, 1.62, 264, 232),
   building("northeast-home", "home", 2320, 350, 1.72, 230, 214),
-  building("east-shop", "shop", 2850, 700, 1.68, 246, 220),
+  building("east-shop", "shop", 2850, 700, 1.68, 246, 220, {
+    missionId: "sixth-thread",
+    x: 2850,
+    y: 850,
+    radius: 38,
+  }),
   building("west-home", "home", 420, 1060, 1.7, 226, 210),
   building("school-home", "home", 960, 930, 1.62, 216, 202),
   building("network-hub", "networkHub", 2580, 1000, 1.7, 260, 228),
@@ -155,6 +160,10 @@ export const FOURTH_MISSION_DOOR = VILLAGE_BUILDINGS.find(
 
 export const FIFTH_MISSION_DOOR = VILLAGE_BUILDINGS.find(
   (item) => item.id === "telenodo-mail",
+)?.door;
+
+export const SIXTH_MISSION_DOOR = VILLAGE_BUILDINGS.find(
+  (item) => item.id === "east-shop",
 )?.door;
 
 export const MISSION_DOORS: readonly DoorZone[] = Object.freeze(

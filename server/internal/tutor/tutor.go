@@ -279,6 +279,9 @@ func isMissionSpecificQuestion(request Request) bool {
 	if request.AttackID == "fifth_thread_phishing" {
 		return containsAny(lower, "phishing", "email", "correo", "sender", "remitente", "domain", "dominio", "urgent", "urgencia", "attachment", "adjunto", "link", "enlace")
 	}
+	if request.AttackID == "sixth_thread_transfer" {
+		return containsAny(lower, "transfer", "payment", "pago", "money", "dinero", "trust", "confianza", "verify", "verificar", "saved contact", "contacto guardado", "account takeover", "cuenta robada", "identity", "identidad", "writing style", "forma de escribir", "familiar")
+	}
 	if request.AttackID != "fourth_thread_cia" {
 		return false
 	}
@@ -306,6 +309,12 @@ func missionNextStep(lang, attackID, fragment string) string {
 			return "compara la dirección completa, el dominio, el contexto, el tono y la acción solicitada antes de decidir."
 		}
 		return "compare the full address, domain, context, tone, and requested action before deciding."
+	}
+	if attackID == "sixth_thread_transfer" {
+		if lang == "es" {
+			return "separa lo que el mensaje parece demostrar de una prueba independiente de identidad y usa un canal confiable anterior a la solicitud."
+		}
+		return "separate what the message appears to prove from independent identity evidence, then use a trusted channel that existed before the request."
 	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
@@ -376,7 +385,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
-	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" {
+	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
 	}
@@ -400,6 +409,12 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 			return []string{"Lee la dirección completa y aísla el dominio después de la arroba.", "Compara el dominio y el contexto esperado; luego busca urgencia, secreto, enlaces o adjuntos inesperados.", "No confíes en el nombre visible: verifica por una ruta guardada y nunca entregues contraseñas o datos de tarjeta por correo."}
 		}
 		return []string{"Read the full sender address and isolate the domain after the at sign.", "Compare the domain and expected context, then look for urgency, secrecy, unexpected links, or attachments.", "Do not trust the display name: verify through a saved route and never send passwords or card details by email."}
+	}
+	if attackID == "sixth_thread_transfer" {
+		if lang == "es" {
+			return []string{"Un mensaje tranquilo desde una cuenta conocida todavía puede venir de otra persona. Pregunta qué prueba la identidad fuera del chat.", "La actividad del contacto y el destino plausible son contexto, no confirmación. Usa un número guardado antes de la solicitud.", "Antes de usar la tarjeta, contacta a Mara mediante el canal previamente guardado y confirma la petición de dinero."}
+		}
+		return []string{"A calm message from a familiar account can still come from someone else. Ask what proves identity outside the chat.", "Contact activity and a plausible destination are context, not confirmation. Use a number saved before the request.", "Before using the card, contact Mara through the previously saved channel and confirm the money request."}
 	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
@@ -529,6 +544,12 @@ func offlineFollowUps(lang, attackID string) []string {
 		}
 		return []string{"What should I inspect in the sender?", "Why does urgency matter?"}
 	}
+	if attackID == "sixth_thread_transfer" {
+		if lang == "es" {
+			return []string{"¿La forma de escribir demuestra identidad?", "¿Por qué usar un contacto guardado?"}
+		}
+		return []string{"Does writing style prove identity?", "Why use a saved contact?"}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
@@ -594,6 +615,11 @@ func leaksSolution(answer string, request Request) bool {
 		"este mensaje es legítimo", "este mensaje es legitimo", "clasifícalo como", "clasificalo como") {
 		return true
 	}
+	if request.AttackID == "sixth_thread_transfer" && containsAny(lower,
+		"verify with mara first", "do not send", "don't send", "stop the payment",
+		"verifica primero con mara", "no envíes", "no envies", "detén el pago", "deten el pago") {
+		return true
+	}
 	return false
 }
 
@@ -634,8 +660,8 @@ func containsChallengeMarker(question string) bool {
 		"storage", "almacenamiento", "session", "sesión", "role", "rol", "json",
 		"hash", "salt", "sal", "candidate", "candidato", "password", "contraseña", "contrasena",
 		"phishing", "email", "correo", "sender", "remitente", "domain", "dominio", "urgency", "urgencia",
-		"attachment", "adjunto", "link", "enlace")
-
+		"attachment", "adjunto", "link", "enlace", "transfer", "payment", "pago", "money", "dinero",
+		"trust", "confianza", "verify", "verificar", "saved contact", "contacto guardado")
 }
 
 func containsAny(value string, markers ...string) bool {

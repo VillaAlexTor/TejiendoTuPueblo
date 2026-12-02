@@ -595,6 +595,13 @@ export function GameCanvas({
             new Phaser.Math.Vector2(3460, 1140),
             new Phaser.Math.Vector2(3860, 1195),
           ];
+          const sixthThread = [
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(1850, 1140),
+            new Phaser.Math.Vector2(2130, 990),
+            new Phaser.Math.Vector2(2440, 900),
+            new Phaser.Math.Vector2(2850, 850),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -717,6 +724,28 @@ export function GameCanvas({
             envelope.setAngle(index % 2 === 0 ? -12 : 12);
           });
 
+          const sixthThreadSpline = new Phaser.Curves.Spline(sixthThread);
+          shadow.lineStyle(26, 0x1b1f4b, 0.7);
+          sixthThreadSpline.draw(shadow, 112);
+          lower.lineStyle(13, 0xff7b63, 1);
+          sixthThreadSpline.draw(lower, 112);
+          lower.lineStyle(3, 0xffc2b5, 1);
+          sixthThreadSpline.draw(lower, 112);
+          sixthThreadSpline.getSpacedPoints(14).forEach((point, index) => {
+            if (index === 0 || index === 14) return;
+            this.add
+              .rectangle(
+                point.x,
+                point.y,
+                8,
+                8,
+                index % 2 === 0 ? 0xffc2b5 : 0xf4a81d,
+              )
+              .setStrokeStyle(2, 0x1b1f4b, 1)
+              .setAngle(45)
+              .setDepth(4.74);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -782,6 +811,16 @@ export function GameCanvas({
                 .setStrokeStyle(7, 0x1b1f4b, 1)
                 .setAngle(45)
                 .setDepth(5.4)
+                .setScale(index === 0 ? 1.25 : 1.55);
+            },
+          );
+          [sixthThread[0], sixthThread[sixthThread.length - 1]].forEach(
+            (point, index) => {
+              this.add
+                .rectangle(point.x, point.y, 32, 32, 0xff7b63)
+                .setStrokeStyle(7, 0x1b1f4b, 1)
+                .setAngle(45)
+                .setDepth(5.42)
                 .setScale(index === 0 ? 1.25 : 1.55);
             },
           );

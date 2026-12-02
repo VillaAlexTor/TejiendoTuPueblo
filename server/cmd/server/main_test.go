@@ -117,6 +117,18 @@ func TestHintHandlerSupportsFifthThreadPhishingTutor(t *testing.T) {
 	}
 }
 
+func TestHintHandlerSupportsSixthThreadTransferTutor(t *testing.T) {
+	payload := []byte(`{"lang":"es","attackId":"sixth_thread_transfer","level":2,"situation":{"stage":"decision"},"question":"¿Qué demuestra la identidad fuera del chat?"}`)
+	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+	request.Header.Set("X-Game-Session", "sixth-thread-session")
+	recorder := httptest.NewRecorder()
+	testApp().hintHandler(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d: %s", http.StatusOK, recorder.Code, recorder.Body.String())
+	}
+}
+
 func TestHintHandlerRejectsUnknownFields(t *testing.T) {
 	payload := []byte(`{"lang":"en","attackId":"first_thread_browser","level":1,"situation":{},"question":"Help","secret":"no"}`)
 	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))

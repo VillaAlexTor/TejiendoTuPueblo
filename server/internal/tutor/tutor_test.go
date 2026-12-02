@@ -127,6 +127,48 @@ func TestServiceUsesFifthThreadPhishingOfflineGuidance(t *testing.T) {
 	}
 }
 
+func TestServiceUsesSixthThreadTransferOfflineGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "sixth_thread_transfer"
+	request.Situation = map[string]any{"stage": "decision"}
+	request.Question = "Does a familiar writing style prove identity?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "outside the chat") {
+		t.Fatalf("expected transfer-specific offline guidance, got %#v", response)
+	}
+}
+
+func TestServiceRecognizesSixthThreadSpanishSuggestedQuestionOffline(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "sixth_thread_transfer"
+	request.Situation = map[string]any{"stage": "decision"}
+	request.Question = "¿La forma de escribir demuestra identidad?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "fuera del chat") {
+		t.Fatalf("expected Spanish transfer guidance, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlySixthThreadDecisionLeak(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "Do not send; verify with Mara first.",
+	}})
+	request := testRequest()
+	request.AttackID = "sixth_thread_transfer"
+	request.Question = "Which button should I choose?"
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "verify with mara first") {
+		t.Fatalf("expected guarded sixth-thread answer, got %#v", response)
+	}
+}
+
 func TestServiceBlocksEarlySolutionLeak(t *testing.T) {
 	service := NewService(fakeProvider{completion: Completion{
 		Relevant: boolPointer(true),
