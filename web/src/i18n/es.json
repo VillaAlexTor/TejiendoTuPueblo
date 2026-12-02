@@ -37,6 +37,7 @@
   "game.objective.third.completed.title": "Tres hilos y una pieza recuperados",
   "game.objective.third.completed.body": "La cueva de Elio está conectada y ya tienes la primera de ocho piezas del rompecabezas.",
   "game.controls": "Muévete con W, A, S, D o las flechas, o haz clic o toca el mapa.",
+  "game.water.respawn": "Caíste al agua y regresaste a la plaza del pueblo.",
   "presentation.back": "Volver al cielo",
   "presentation.progress": "Recorrido de presentación",
   "presentation.step": "Parada {current} de {total}",

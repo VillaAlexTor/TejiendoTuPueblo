@@ -263,7 +263,7 @@ function outlinedRect(
   width: number,
   height: number,
   fill: number,
-  outline = PALETTE.night,
+  outline: number = PALETTE.night,
   thickness = 2,
 ) {
   pixelRect(graphics, outline, x, y, width, height);
@@ -859,9 +859,21 @@ function drawCharacter(
     );
   }
   if (player) {
-    pixelRect(graphics, PALETTE.wool, 19, 26 + bob, 3, 14);
-    pixelRect(graphics, PALETTE.saffron, 16, 30 + bob, 9, 3);
-    pixelRect(graphics, PALETTE.turquoise, 18, 34 + bob, 5, 5);
+    pixelRect(graphics, PALETTE.turquoise, 12, 26 + bob, 3, 13);
+    pixelRect(graphics, PALETTE.turquoise, 26, 26 + bob, 3, 13);
+    outlinedRect(
+      graphics,
+      14,
+      28 + bob,
+      13,
+      10,
+      PALETTE.night,
+      PALETTE.turquoiseLight,
+      2,
+    );
+    pixelRect(graphics, PALETTE.turquoiseLight, 17, 31 + bob, 3, 2);
+    pixelRect(graphics, PALETTE.turquoiseLight, 20, 33 + bob, 3, 2);
+    pixelRect(graphics, PALETTE.saffron, 27, 39 + bob, 4, 3);
   }
 
   pixelRect(graphics, PALETTE.night, 8, 11 + bob, 4, 10);
@@ -940,6 +952,17 @@ function drawCharacter(
     pixelRect(graphics, PALETTE.night, 29, 8 + bob, 3, 10);
     pixelRect(graphics, PALETTE.turquoiseLight, 8, 13 + bob, 5, 7);
     pixelRect(graphics, PALETTE.turquoiseLight, 28, 13 + bob, 5, 7);
+  }
+  if (player) {
+    pixelRect(graphics, PALETTE.turquoise, 9, 8 + bob, 3, 11);
+    pixelRect(graphics, PALETTE.turquoise, 29, 8 + bob, 3, 11);
+    pixelRect(graphics, PALETTE.turquoiseLight, 8, 14 + bob, 5, 6);
+    pixelRect(graphics, PALETTE.turquoiseLight, 28, 14 + bob, 5, 6);
+    pixelRect(graphics, PALETTE.turquoiseLight, 12, 11 + bob, 7, 2);
+    pixelRect(graphics, PALETTE.turquoiseLight, 21, 11 + bob, 7, 2);
+    pixelRect(graphics, PALETTE.turquoise, 18, 12 + bob, 4, 1);
+    pixelRect(graphics, PALETTE.turquoiseLight, 29, 19 + bob, 2, 4);
+    pixelRect(graphics, PALETTE.turquoiseLight, 26, 22 + bob, 5, 2);
   }
 }
 
@@ -1084,8 +1107,8 @@ export function createPixelTextures(scene: Phaser.Scene): void {
   makeTexture(scene, PIXEL_TEXTURES.characters.elder, 48, 72, drawElder);
 
   const playerPalette: CharacterPalette = {
-    shirt: PALETTE.magenta,
-    shirtLight: PALETTE.magentaLight,
+    shirt: PALETTE.nightLight,
+    shirtLight: PALETTE.slate,
     trousers: PALETTE.night,
     skin: 0xd99b78,
     skinShade: 0xaa694f,

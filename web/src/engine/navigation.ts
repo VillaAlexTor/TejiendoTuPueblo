@@ -43,6 +43,24 @@ export const PLAYER_START: Point = Object.freeze({ x: 1600, y: 1360 });
 export const PLAZA_CENTER: Point = Object.freeze({ x: 1600, y: 1300 });
 export const PLAYER_RADIUS = 22;
 
+export const WATER_HAZARD: SolidRect = Object.freeze({
+  id: "southwest-water",
+  x: 550,
+  y: 2550,
+  width: 1100,
+  height: 500,
+});
+
+const WATER_SAFE_SURFACES: readonly SolidRect[] = Object.freeze([
+  Object.freeze({
+    id: "waterfront-dock",
+    x: 396,
+    y: 2324,
+    width: 184,
+    height: 160,
+  }),
+]);
+
 function building(
   id: string,
   kind: BuildingKind,
@@ -135,6 +153,31 @@ function pointInsideExpandedRect(
   );
 }
 
+function pointInsideRect(point: Point, rect: SolidRect): boolean {
+  return (
+    point.x >= rect.x - rect.width / 2 &&
+    point.x <= rect.x + rect.width / 2 &&
+    point.y >= rect.y - rect.height / 2 &&
+    point.y <= rect.y + rect.height / 2
+  );
+}
+
+function circleTouchesRect(
+  position: Point,
+  radius: number,
+  rect: SolidRect,
+): boolean {
+  const left = rect.x - rect.width / 2;
+  const right = rect.x + rect.width / 2;
+  const top = rect.y - rect.height / 2;
+  const bottom = rect.y + rect.height / 2;
+  const nearestX = clamp(position.x, left, right);
+  const nearestY = clamp(position.y, top, bottom);
+  const dx = position.x - nearestX;
+  const dy = position.y - nearestY;
+  return dx * dx + dy * dy <= radius * radius;
+}
+
 function resolveAxis(
   current: Point,
   amount: number,
@@ -203,4 +246,14 @@ export function touchesDoor(
   const dy = position.y - door.y;
   const contactDistance = actorRadius + door.radius;
   return dx * dx + dy * dy <= contactDistance * contactDistance;
+}
+
+export function touchesWater(position: Point, actorRadius: number): boolean {
+  const standingOnSafeSurface = WATER_SAFE_SURFACES.some((surface) =>
+    pointInsideRect(position, surface),
+  );
+  return (
+    !standingOnSafeSurface &&
+    circleTouchesRect(position, actorRadius, WATER_HAZARD)
+  );
 }

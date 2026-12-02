@@ -37,6 +37,7 @@
   "game.objective.third.completed.title": "Three threads and one piece recovered",
   "game.objective.third.completed.body": "Elio's cave is connected and you now hold the first of eight puzzle pieces.",
   "game.controls": "Move with W, A, S, D, the arrow keys, or click or tap the map.",
+  "game.water.respawn": "You fell into the water and returned to the village plaza.",
   "presentation.back": "Back to the sky",
   "presentation.progress": "Presentation journey",
   "presentation.step": "Stop {current} of {total}",

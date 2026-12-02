@@ -4,8 +4,10 @@ import {
   PLAZA_CENTER,
   SECOND_MISSION_DOOR,
   THIRD_MISSION_DOOR,
+  WATER_HAZARD,
   moveWithCollisions,
   touchesDoor,
+  touchesWater,
   type DoorZone,
   type SolidRect,
 } from "./navigation";
@@ -73,6 +75,15 @@ describe("village navigation", () => {
 
     expect(touchesDoor({ x: 250, y: 300 }, 16, door)).toBe(true);
     expect(touchesDoor({ x: 250, y: 310 }, 16, door)).toBe(false);
+  });
+
+  it("detects water contact while keeping the waterfront dock safe", () => {
+    expect(touchesWater({ x: WATER_HAZARD.x, y: WATER_HAZARD.y }, 22)).toBe(
+      true,
+    );
+    expect(touchesWater({ x: 1118, y: 2350 }, 22)).toBe(true);
+    expect(touchesWater({ x: 1130, y: 2200 }, 22)).toBe(false);
+    expect(touchesWater({ x: 396, y: 2350 }, 22)).toBe(false);
   });
 
   it("places the second mission farther from the plaza than the first", () => {

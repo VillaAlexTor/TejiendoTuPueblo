@@ -9,6 +9,7 @@ import {
   VILLAGE_WORLD,
   moveWithCollisions,
   touchesDoor,
+  touchesWater,
   type BuildingKind,
 } from "../engine/navigation";
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
@@ -96,17 +97,20 @@ const BUILDING_TEXTURES: Readonly<Record<BuildingKind, string>> = {
 type GameCanvasProps = {
   availableMissionIds?: readonly string[];
   onMissionStart?: (missionId: string) => void;
+  onPlayerDrowned?: () => void;
   paused?: boolean;
 };
 
 export function GameCanvas({
   availableMissionIds = ["first-thread"],
   onMissionStart,
+  onPlayerDrowned,
   paused = false,
 }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
   const availableMissionIdsRef = useRef(availableMissionIds);
+  const onPlayerDrownedRef = useRef(onPlayerDrowned);
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -115,6 +119,10 @@ export function GameCanvas({
   useEffect(() => {
     availableMissionIdsRef.current = availableMissionIds;
   }, [availableMissionIds]);
+
+  useEffect(() => {
+    onPlayerDrownedRef.current = onPlayerDrowned;
+  }, [onPlayerDrowned]);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -135,6 +143,7 @@ export function GameCanvas({
         private villagers: Phaser.GameObjects.Container[] = [];
         private missionDoorLatched = false;
         private keyboardCapturePaused = false;
+        private drowning = false;
         private readonly reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
@@ -197,6 +206,7 @@ export function GameCanvas({
           const player = this.player;
           const sprite = this.playerSprite;
           if (!player || !sprite) return;
+          if (this.drowning) return;
 
           const direction = new Phaser.Math.Vector2(0, 0);
           if (this.cursors?.left.isDown || this.keys?.A.isDown)
@@ -234,6 +244,10 @@ export function GameCanvas({
               BUILDING_SOLIDS,
             );
             player.setPosition(nextPosition.x, nextPosition.y);
+            if (touchesWater(nextPosition, PLAYER_RADIUS)) {
+              this.startDrowning();
+              return;
+            }
             sprite.setFlipX(direction.x < 0);
             const frame = Math.floor(time / 145) % 2 === 0 ? "walkA" : "walkB";
             sprite.setTexture(PIXEL_TEXTURES.characters.player[frame]);
@@ -258,6 +272,63 @@ export function GameCanvas({
           } else {
             this.missionDoorLatched = false;
           }
+        }
+
+        private startDrowning() {
+          const player = this.player;
+          const sprite = this.playerSprite;
+          if (!player || !sprite || this.drowning) return;
+
+          this.drowning = true;
+          this.moveTarget = undefined;
+          this.missionDoorLatched = false;
+          this.playerMarker?.setVisible(false);
+          sprite.setTexture(PIXEL_TEXTURES.characters.player.idle);
+          onPlayerDrownedRef.current?.();
+
+          const ripple = this.add
+            .ellipse(player.x, player.y + 30, 62, 24, 0x83d5ee, 0.16)
+            .setStrokeStyle(4, 0x83d5ee, 0.95)
+            .setDepth(18 + player.y / 100);
+          const duration = this.reducedMotion ? 120 : 520;
+
+          if (this.reducedMotion) {
+            sprite.setAlpha(0.25);
+          } else {
+            this.tweens.add({
+              targets: sprite,
+              y: 15,
+              alpha: 0,
+              scaleX: 0.72,
+              scaleY: 0.72,
+              duration,
+              ease: "Quad.easeIn",
+            });
+            this.tweens.add({
+              targets: ripple,
+              scaleX: 1.7,
+              scaleY: 1.7,
+              alpha: 0,
+              duration,
+              ease: "Quad.easeOut",
+            });
+          }
+
+          this.time.delayedCall(duration, () => {
+            ripple.destroy();
+            player.setPosition(PLAYER_START.x, PLAYER_START.y);
+            player.setDepth(18 + PLAYER_START.y / 100);
+            sprite
+              .setPosition(0, 0)
+              .setScale(2.02)
+              .setAlpha(1)
+              .setFlipX(false)
+              .setTexture(PIXEL_TEXTURES.characters.player.idle);
+            this.playerMarker
+              ?.setPosition(PLAYER_START.x, PLAYER_START.y + 40)
+              .setVisible(true);
+            this.drowning = false;
+          });
         }
 
         private updateVillagers(time: number) {

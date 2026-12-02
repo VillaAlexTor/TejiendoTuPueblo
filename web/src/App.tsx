@@ -277,6 +277,7 @@ function GamePreview() {
   const [activeMissionId, setActiveMissionId] = useState<MissionId>();
   const gameLayerRef = useRef<HTMLDivElement>(null);
   const restoreGameFocusRef = useRef(false);
+  const [waterHazardEvent, setWaterHazardEvent] = useState(0);
   const [firstThreadState, dispatchFirstThread] = useReducer(
     firstThreadReducer,
     undefined,
@@ -386,7 +387,11 @@ function GamePreview() {
           availableMissionIds={availableMissionIds}
           paused={missionOpen}
           onMissionStart={openMission}
+          onPlayerDrowned={() => setWaterHazardEvent((event) => event + 1)}
         />
+        <p className="sr-only" aria-live="polite">
+          {waterHazardEvent > 0 ? t(language, "game.water.respawn") : ""}
+        </p>
         <button className="game-back" type="button" onClick={returnHome}>
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="m15 6-6 6 6 6" />

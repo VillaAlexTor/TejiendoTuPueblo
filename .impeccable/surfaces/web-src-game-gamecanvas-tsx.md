@@ -58,6 +58,8 @@ related_targets:
 - Character frames use individual hair silhouettes, face details, clothing accents, and contemporary accessories so inhabitants remain recognizable at gameplay scale.
 - Pointer/touch targets produce direct travel. Keyboard movement stays immediate.
 - Pure engine navigation resolves player movement against building volumes and world bounds; vegetation and villagers remain non-blocking. Touching the separate green-house door zone unlocks the first mission panel.
+- The player reads as a friendly security specialist through a dark technical jacket, cyan terminal badge, glasses, and headset while retaining the approved face and hair silhouette.
+- The southwest water field is a real engine-owned hazard: touching it triggers a brief ripple-and-sink state, announces the event, and returns the player to the plaza. The waterfront dock remains safe.
 - Reduced motion removes idle cycles and secondary pulse effects while preserving position changes and complete controls.
 
 ## Composition and interaction

@@ -272,11 +272,13 @@ The top status rail combines a saffron day/time block with indigo stat cells, in
 
 ### Pixel Village
 
-The game world uses texture-driven grass, path, water, and shoreline tiles rather than flat geometry. Detailed neutral shop, civic, home, and network-hub textures combine contemporary forms with shared indigo outlines and stepped light. Trees, rocks, flowers, fences, and docks form navigable neighborhoods without regional markers. The player and eight villagers each use an idle frame plus two alternating walk frames, producing 27 authored character textures in total. Faces, hair silhouettes, clothes, and contemporary accessories distinguish the inhabitants without caricature.
+The game world uses texture-driven grass, path, water, and shoreline tiles rather than flat geometry. Detailed neutral shop, civic, home, and network-hub textures combine contemporary forms with shared indigo outlines and stepped light. Trees, rocks, flowers, fences, and docks form navigable neighborhoods without regional markers. The player and eight villagers each use an idle frame plus two alternating walk frames, producing 27 authored character textures in total. Faces, hair silhouettes, clothes, and contemporary accessories distinguish the inhabitants without caricature. Villa's player sprite uses a compact headset, cyan display badge, and dark technical jacket to communicate a friendly security specialist at gameplay scale.
 
 Keyboard movement supports WASD and arrow keys; click or tap sets a direct world target. The camera follows with gentle positional easing while keeping `pixelArt`, disabled antialiasing, and rounded pixels. Reduced motion stops ambient villager travel and idle cycles while preserving player movement and complete controls.
 
 Every building stands on a visible stepped foundation and owns a solid rectangle in the pure navigation engine. Player movement resolves separately on each axis so the character stops at walls and can slide around corners; trees, props, and villagers remain intentionally non-blocking. The green waterfront home exposes a separate door-contact zone outside its solid footprint, allowing touch interaction without letting the player cross the structure.
+
+The southwest water tile field is a deterministic hazard owned by the navigation engine. Entering the water plays a short ripple-and-sink response before returning the player to the plaza, while the authored dock remains a safe traversable surface. Reduced-motion mode shortens the response without removing the state change or accessible announcement.
 
 ### Woven Routes and Status
 
