@@ -627,6 +627,14 @@
   border-inline-start: 3px solid #303b69;
 }
 
+.repair-builder__guide {
+  max-width: 62ch;
+  margin: 0.35rem 0 0.8rem;
+  color: rgba(246, 243, 255, 0.82);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
 .repair-builder label {
   position: relative;
   display: grid;
@@ -651,6 +659,13 @@
   line-height: 1.4;
 }
 
+.repair-builder label > small {
+  grid-column: 2;
+  color: rgba(246, 243, 255, 0.72);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+
 .repair-builder input:checked + span {
   border-color: var(--fourth-thread-light);
   background: var(--fourth-thread-blue);
@@ -658,6 +673,10 @@
 
 .repair-builder input:checked ~ strong {
   color: var(--fourth-thread-light);
+}
+
+.repair-builder input:checked ~ small {
+  color: rgba(217, 247, 255, 0.86);
 }
 
 .archive-tests {

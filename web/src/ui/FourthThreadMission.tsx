@@ -369,6 +369,7 @@ function FourthThreadRepair({
         <div className="repair-builder">
           <fieldset>
             <legend>{content.queryLegend}</legend>
+            <p className="repair-builder__guide">{content.queryHelp}</p>
             {FOURTH_THREAD_QUERY_OPTIONS.map((option) => (
               <label key={option}>
                 <input
@@ -378,12 +379,14 @@ function FourthThreadRepair({
                   onChange={() => dispatch({ type: "choose-query", option })}
                 />
                 <span aria-hidden="true" />
-                <strong>{content.queryOptions[option]}</strong>
+                <strong>{content.queryOptions[option].label}</strong>
+                <small>{content.queryOptions[option].body}</small>
               </label>
             ))}
           </fieldset>
           <fieldset>
             <legend>{content.valueLegend}</legend>
+            <p className="repair-builder__guide">{content.valueHelp}</p>
             {FOURTH_THREAD_VALUE_OPTIONS.map((option) => (
               <label key={option}>
                 <input
@@ -393,7 +396,8 @@ function FourthThreadRepair({
                   onChange={() => dispatch({ type: "choose-values", option })}
                 />
                 <span aria-hidden="true" />
-                <strong>{content.valueOptions[option]}</strong>
+                <strong>{content.valueOptions[option].label}</strong>
+                <small>{content.valueOptions[option].body}</small>
               </label>
             ))}
           </fieldset>

@@ -68,16 +68,36 @@
   "vulnerableTitle": "Controlador actual",
   "vulnerableCode": "consulta = \"SELECT id FROM personal WHERE usuario = '\" + usuario + \"' AND hash = '\" + hash + \"'\"",
   "queryLegend": "Elige la consulta para la base de datos",
+  "queryHelp": "Una consulta SQL es la pregunta que el servidor envía a la base de datos. Su estructura debería seguir siendo la misma aunque el formulario contenga comillas o palabras parecidas a SQL.",
   "queryOptions": {
-    "concatenated-query": "Continuar uniendo el usuario y la contraseña dentro del texto SQL.",
-    "escaped-query": "Agregar barras manualmente antes de unir los valores con el SQL.",
-    "parameterized-query": "Usar una consulta fija con marcadores para el usuario y el hash."
+    "concatenated-query": {
+      "label": "Continuar uniendo el usuario y el hash dentro del texto SQL.",
+      "body": "El servidor construye una sola cadena al pegar instrucciones y valores. Así, los datos del formulario pueden confundirse con parte de la consulta."
+    },
+    "escaped-query": {
+      "label": "Agregar barras manualmente antes de unir los valores con el SQL.",
+      "body": "El servidor intenta modificar caracteres especiales antes de pegarlos. Es fácil omitir un caso o depender de reglas distintas entre bases de datos."
+    },
+    "parameterized-query": {
+      "label": "Usar una consulta fija con marcadores para el usuario y el hash.",
+      "body": "El servidor prepara una plantilla que no cambia. Los marcadores reservan el lugar de cada valor sin convertirlo en una instrucción."
+    }
   },
   "valueLegend": "Elige cómo viajan los valores del formulario",
+  "valueHelp": "Los valores son los datos que llegan desde el formulario, como el usuario y el hash. Aunque se revise su formato, el servidor todavía debe decidir cómo entregarlos a la base de datos.",
   "valueOptions": {
-    "append-values": "Agregar los valores a la consulta después de validarlos.",
-    "bind-values": "Enviar los valores por separado como parámetros enlazados.",
-    "trust-browser-role": "Omitir la consulta y aceptar el rol informado por el navegador."
+    "append-values": {
+      "label": "Agregar los valores a la consulta después de validarlos.",
+      "body": "La validación revisa el formato, pero después los valores vuelven a formar parte del mismo texto SQL."
+    },
+    "bind-values": {
+      "label": "Enviar los valores por separado como parámetros enlazados.",
+      "body": "El controlador recibe la plantilla y los valores por separado, y asocia cada dato con su marcador correspondiente."
+    },
+    "trust-browser-role": {
+      "label": "Omitir la consulta y aceptar el rol informado por el navegador.",
+      "body": "El navegador declara qué permiso tiene. Como la persona controla su navegador, el servidor no debería usar esa declaración como prueba."
+    }
   },
   "runTestsAction": "Aplicar reparación y ejecutar tres pruebas",
   "chooseQueryError": "Elige la estructura de la consulta reparada.",

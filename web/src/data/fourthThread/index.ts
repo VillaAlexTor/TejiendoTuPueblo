@@ -10,6 +10,7 @@ import en from "./en.json";
 import es from "./es.json";
 
 type IncidentCopy = Readonly<{ title: string; evidence: string }>;
+type RepairChoiceCopy = Readonly<{ label: string; body: string }>;
 
 export type FourthThreadContent = Readonly<{
   missionTitle: string;
@@ -40,9 +41,11 @@ export type FourthThreadContent = Readonly<{
   vulnerableTitle: string;
   vulnerableCode: string;
   queryLegend: string;
-  queryOptions: Readonly<Record<FourthThreadQueryOption, string>>;
+  queryHelp: string;
+  queryOptions: Readonly<Record<FourthThreadQueryOption, RepairChoiceCopy>>;
   valueLegend: string;
-  valueOptions: Readonly<Record<FourthThreadValueOption, string>>;
+  valueHelp: string;
+  valueOptions: Readonly<Record<FourthThreadValueOption, RepairChoiceCopy>>;
   runTestsAction: string;
   chooseQueryError: string;
   chooseValuesError: string;

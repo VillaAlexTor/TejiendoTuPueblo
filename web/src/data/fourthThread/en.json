@@ -68,16 +68,36 @@
   "vulnerableTitle": "Current handler",
   "vulnerableCode": "query = \"SELECT id FROM staff WHERE user = '\" + user + \"' AND pass_hash = '\" + hash + \"'\"",
   "queryLegend": "Choose the database question",
+  "queryHelp": "A SQL query is the question the server sends to the database. Its structure should stay the same even when the form contains quotes or SQL-like words.",
   "queryOptions": {
-    "concatenated-query": "Keep joining user and password values into the SQL text.",
-    "escaped-query": "Add backslashes manually before joining the values into SQL.",
-    "parameterized-query": "Use a fixed query with placeholders for user and password hash."
+    "concatenated-query": {
+      "label": "Keep joining user and password hash values into the SQL text.",
+      "body": "The server builds one string by joining instructions and values. Form data can then be confused with part of the query."
+    },
+    "escaped-query": {
+      "label": "Add backslashes manually before joining the values into SQL.",
+      "body": "The server tries to modify special characters before joining them. It is easy to miss a case or depend on rules that differ between databases."
+    },
+    "parameterized-query": {
+      "label": "Use a fixed query with placeholders for user and password hash.",
+      "body": "The server prepares a template that never changes. Placeholders reserve each value's position without turning it into an instruction."
+    }
   },
   "valueLegend": "Choose how form values travel",
+  "valueHelp": "Values are the data arriving from the form, such as the user and password hash. Even after checking their format, the server must decide how to deliver them to the database.",
   "valueOptions": {
-    "append-values": "Append the values to the query string after validation.",
-    "bind-values": "Send the values separately as bound query parameters.",
-    "trust-browser-role": "Skip the lookup and accept the role reported by the browser."
+    "append-values": {
+      "label": "Append the values to the query string after validation.",
+      "body": "Validation checks the format, but the values still become part of the same SQL text afterward."
+    },
+    "bind-values": {
+      "label": "Send the values separately as bound query parameters.",
+      "body": "The database driver receives the template and values separately, then associates each value with its placeholder."
+    },
+    "trust-browser-role": {
+      "label": "Skip the lookup and accept the role reported by the browser.",
+      "body": "The browser declares its permission. Because the player controls the browser, the server should not treat that claim as proof."
+    }
   },
   "runTestsAction": "Apply patch and run three tests",
   "chooseQueryError": "Choose the structure of the repaired database question.",
