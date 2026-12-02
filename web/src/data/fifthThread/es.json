@@ -1,0 +1,170 @@
+{
+  "missionTitle": "Hilo 5 — La bandeja prestada",
+  "difficulty": "Misión intermedia",
+  "exitAction": "Volver al pueblo",
+  "storyTitle": "Mordibyte aprendió a sonar familiar",
+  "storyBody": "El correo de TeleNodo atrapó cinco mensajes dirigidos al pueblo. Algunos son avisos normales; otros imitan servicios de confianza para robar atención, credenciales o dinero. El nombre del remitente no basta para diferenciarlos.",
+  "principleTitle": "El phishing ataca la confianza antes que la tecnología",
+  "principleBody": "Un mensaje de phishing intenta que actúes antes de verificar. Lee la dirección completa, revisa el dominio, cuestiona la urgencia y trata los enlaces o adjuntos inesperados como evidencia, no como instrucciones.",
+  "recommendationsTitle": "Un hábito de revisión más seguro",
+  "recommendations": [
+    "Lee la dirección completa del remitente, no solo el nombre visible.",
+    "Compara el dominio con el dominio ficticio conocido del servicio.",
+    "Detente cuando un mensaje use urgencia, miedo, secreto o un premio extraño.",
+    "Abre una aplicación confiable o una dirección guardada por separado, en vez de usar un enlace inesperado.",
+    "Verifica solicitudes inusuales por otro canal y reporta los mensajes sospechosos."
+  ],
+  "startAction": "Abrir la bandeja de cinco mensajes",
+  "inboxTitle": "Correo TeleNodo",
+  "inboxSubtitle": "Bandeja de cuarentena del pueblo",
+  "mailAddress": "correo.telenodo.pueblo/cuarentena",
+  "progressLabel": "Revisiones correctas",
+  "messageLabel": "Mensaje",
+  "fromLabel": "De",
+  "subjectLabel": "Asunto",
+  "attachmentLabel": "Adjunto",
+  "legitimateAction": "Parece legítimo",
+  "suspiciousAction": "Parece sospechoso",
+  "correctTitle": "Buena decisión",
+  "incorrectTitle": "Mira otra vez",
+  "nextAction": "Revisar el siguiente mensaje",
+  "retryAction": "Intentar otra vez este mensaje",
+  "emails": {
+    "telenodo-receipt": {
+      "senderName": "Facturación TeleNodo",
+      "senderAddress": "receipts@billing.telenodo.pueblo",
+      "subject": "Tu recibo de noviembre está listo",
+      "received": "08:14",
+      "body": [
+        "Hola Mara, el recibo de noviembre de tu internet doméstico ya está disponible en la aplicación de TeleNodo.",
+        "Este mensaje no solicita una contraseña ni un pago inmediato. Abre la aplicación desde tu dispositivo si deseas revisar el recibo."
+      ],
+      "correctClassification": "legitimate",
+      "explanation": "La dirección completa usa el dominio ficticio conocido de TeleNodo, el mensaje coincide con un servicio esperado y pide abrir la aplicación confiable por separado en vez de seguir un enlace.",
+      "tutorEvidence": {
+        "senderDomain": "billing.telenodo.pueblo",
+        "signals": [
+          "recibo mensual esperado",
+          "no solicita credenciales",
+          "abre la aplicación confiable por separado"
+        ]
+      }
+    },
+    "marea-alert": {
+      "senderName": "Seguridad Banco Marea",
+      "senderAddress": "security@banco-marea.support",
+      "subject": "AVISO FINAL: tu cuenta cierra en 18 minutos",
+      "received": "09:37",
+      "body": [
+        "Detectamos una compra imposible. Confirma tu identidad de inmediato o se bloquearán todos los pagos del pueblo.",
+        "Responde con el número de tu tarjeta y el código de seguridad para cancelar el cargo."
+      ],
+      "correctClassification": "suspicious",
+      "explanation": "El dominio parecido no es el dominio ficticio de Banco Marea, el plazo provoca pánico y un servicio legítimo no pediría los datos de la tarjeta mediante una respuesta por correo.",
+      "tutorEvidence": {
+        "senderDomain": "banco-marea.support",
+        "signals": [
+          "dominio parecido",
+          "plazo de 18 minutos",
+          "pide datos de tarjeta por respuesta"
+        ]
+      }
+    },
+    "pagoqr-report": {
+      "senderName": "Reportes PagoQR Nudo",
+      "senderAddress": "reports@merchant.pagoqr.nudo",
+      "subject": "Resumen semanal de pagos del puesto",
+      "received": "11:05",
+      "body": [
+        "El resumen semanal de pagos fue añadido al panel del comercio.",
+        "No necesitas hacer nada. Ingresa desde tu marcador guardado cuando quieras revisarlo."
+      ],
+      "correctClassification": "legitimate",
+      "explanation": "El dominio coincide con el servicio comercial ficticio, el aviso es esperado y tranquilo, y dirige a una ruta confiable guardada sin incluir un enlace.",
+      "tutorEvidence": {
+        "senderDomain": "merchant.pagoqr.nudo",
+        "signals": [
+          "reporte semanal esperado",
+          "no exige una acción",
+          "usa un marcador comercial guardado"
+        ]
+      }
+    },
+    "archive-share": {
+      "senderName": "Documentos del Archivo Digital",
+      "senderAddress": "digital-archive@share-docs.click",
+      "subject": "Nora compartió el mapa final de Mordibyte",
+      "received": "13:22",
+      "body": [
+        "La archivista marcó este documento como secreto. Abre el visor seguro adjunto antes de que expire.",
+        "No le preguntes a Nora porque la auditoría será cancelada."
+      ],
+      "attachment": "Mapa-Mordibyte-seguro.html",
+      "correctClassification": "suspicious",
+      "explanation": "El dominio ajeno, el archivo HTML inesperado, el plazo breve y la petición de guardar secreto son varias señales independientes de phishing.",
+      "tutorEvidence": {
+        "senderDomain": "share-docs.click",
+        "signals": [
+          "dominio ajeno",
+          "adjunto HTML inesperado",
+          "plazo y petición de secreto"
+        ]
+      }
+    },
+    "teacher-reset": {
+      "senderName": "Soporte de la Escuela del Pueblo",
+      "senderAddress": "support@school-reset.help",
+      "subject": "La actualización del correo necesita tu contraseña anterior",
+      "received": "15:48",
+      "body": [
+        "El correo escolar se actualizará esta noche. Responde con tu contraseña actual para que soporte copie tus mensajes.",
+        "Las cuentas que no respondan hoy perderán sus clases y contactos."
+      ],
+      "correctClassification": "suspicious",
+      "explanation": "El dominio no pertenece a la escuela, soporte nunca debería pedir una contraseña existente y la amenaza de perder datos intenta impedir una verificación tranquila.",
+      "tutorEvidence": {
+        "senderDomain": "school-reset.help",
+        "signals": [
+          "dominio de soporte ajeno",
+          "solicita la contraseña actual",
+          "amenaza con pérdida inmediata de datos"
+        ]
+      }
+    }
+  },
+  "tutor": {
+    "title": "Guía del Hilo IA",
+    "status": "Pregunta sobre remitentes, dominios, urgencia, enlaces o adjuntos.",
+    "welcome": "Podemos inspeccionar cada mensaje sin regalar el veredicto. Dime qué señal te parece ambigua.",
+    "thinking": "La Guía del Hilo está pensando.",
+    "inputLabel": "Tu pregunta para la Guía del Hilo",
+    "placeholder": "¿Qué parte del remitente debería verificar?",
+    "sendAction": "Enviar pregunta",
+    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
+    "offlineAnswer": "Lee la dirección completa, compara el dominio con el servicio ficticio esperado y busca presión, secreto, enlaces o adjuntos inesperados y solicitudes de credenciales.",
+    "suggestionsLabel": "Preguntas sugeridas",
+    "questionBudgetLabel": "Preguntas",
+    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Sigue comparando el remitente, el contexto y la acción solicitada.",
+    "suggestions": [
+      "¿Qué debo revisar en la dirección del remitente?",
+      "¿Por qué la urgencia ayuda al atacante?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta guardada de IA"
+    }
+  },
+  "hints": [
+    "Empieza por la dirección completa y separa el dominio que aparece después de la arroba.",
+    "Compara el dominio, el contexto esperado, el tono y la acción solicitada en vez de confiar en el nombre visible.",
+    "Los avisos legítimos usan el dominio ficticio conocido y no recopilan secretos por respuesta; los dominios parecidos, la presión, el secreto, las contraseñas solicitadas y los adjuntos HTML son sospechosos."
+  ],
+  "successTitle": "Cinco mensajes, cinco decisiones cuidadosas",
+  "successBody": "Separaste los avisos normales de las imitaciones de Mordibyte sin confiar en nombres ni urgencia. TeleNodo puede liberar el correo del pueblo y reconectar el quinto hilo.",
+  "successRule": "VERIFICA_EL_CONTEXTO_ANTES_DE_ACTUAR",
+  "successExplanation": "Resistir el phishing es un hábito repetible: inspecciona el remitente real, verifica mediante una ruta confiable y nunca permitas que la urgencia reemplace la evidencia.",
+  "threadRewardTitle": "Quinto hilo restaurado",
+  "threadRewardBody": "La ruta fucsia de correo conecta ahora TeleNodo con el centro del pueblo.",
+  "successAction": "Volver con el correo restaurado"
+}

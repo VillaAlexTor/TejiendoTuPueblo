@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FIRST_THREAD_STORAGE_KEY,
+  FIFTH_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
@@ -25,6 +26,7 @@ describe("thread progress storage", () => {
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -38,6 +40,7 @@ describe("thread progress storage", () => {
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -53,6 +56,7 @@ describe("thread progress storage", () => {
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -69,6 +73,7 @@ describe("thread progress storage", () => {
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -87,6 +92,7 @@ describe("thread progress storage", () => {
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
     };
     const storage = createStorage(entries);
 
@@ -102,6 +108,7 @@ describe("thread progress storage", () => {
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       "tejiendo-tu-pueblo:settings": "keep-me",
     });
 

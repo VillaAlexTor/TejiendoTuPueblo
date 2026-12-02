@@ -337,6 +337,18 @@
   padding: 1rem;
 }
 
+.third-thread-guidance {
+  display: grid;
+  grid-template-rows: minmax(10rem, 0.72fr) minmax(22rem, 1.28fr);
+  gap: 1rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+.third-thread-guidance .mission-tutor {
+  min-height: 0;
+}
+
 .hash-evidence__heading {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
@@ -611,7 +623,10 @@
 
 .third-thread-defense {
   display: grid;
-  grid-template-columns: minmax(20rem, 0.78fr) minmax(30rem, 1.22fr);
+  grid-template-columns: minmax(18rem, 0.68fr) minmax(27rem, 1.08fr) minmax(
+      20rem,
+      0.74fr
+    );
   gap: 1rem;
   overflow: auto;
   padding: 1rem;
@@ -870,6 +885,10 @@
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     overflow: visible;
+  }
+
+  .third-thread-guidance {
+    grid-template-rows: auto;
   }
 
   .elder-story {

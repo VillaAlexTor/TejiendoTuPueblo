@@ -1,0 +1,170 @@
+{
+  "missionTitle": "Thread 5 — The Borrowed Inbox",
+  "difficulty": "Intermediate mission",
+  "exitAction": "Return to the village",
+  "storyTitle": "Mordibyte learned to sound familiar",
+  "storyBody": "TeleNodo's mail relay caught five messages headed for the village. Some are ordinary notices; others imitate trusted services to steal attention, credentials, or money. The sender name alone cannot tell them apart.",
+  "principleTitle": "Phishing attacks trust before technology",
+  "principleBody": "A phishing message tries to make you act before you verify. Read the complete sender address, inspect the domain, question urgency, and treat unexpected links or attachments as evidence—not instructions.",
+  "recommendationsTitle": "A safer review habit",
+  "recommendations": [
+    "Read the complete sender address, not only the display name.",
+    "Compare the domain with the service's known fictional domain.",
+    "Pause when a message creates urgency, fear, secrecy, or an unusual reward.",
+    "Open a trusted app or saved address separately instead of using an unexpected link.",
+    "Verify unusual requests through another channel and report suspicious messages."
+  ],
+  "startAction": "Open the five-message inbox",
+  "inboxTitle": "TeleNodo Mail",
+  "inboxSubtitle": "Village quarantine inbox",
+  "mailAddress": "mail.telenodo.pueblo/quarantine",
+  "progressLabel": "Correct reviews",
+  "messageLabel": "Message",
+  "fromLabel": "From",
+  "subjectLabel": "Subject",
+  "attachmentLabel": "Attachment",
+  "legitimateAction": "Looks legitimate",
+  "suspiciousAction": "Looks suspicious",
+  "correctTitle": "Good call",
+  "incorrectTitle": "Look again",
+  "nextAction": "Review next message",
+  "retryAction": "Try this message again",
+  "emails": {
+    "telenodo-receipt": {
+      "senderName": "TeleNodo Billing",
+      "senderAddress": "receipts@billing.telenodo.pueblo",
+      "subject": "Your November service receipt is ready",
+      "received": "08:14",
+      "body": [
+        "Hello Mara, your November home-internet receipt is now available in the TeleNodo app.",
+        "This message does not ask for a password or immediate payment. Open the app from your device if you want to review the receipt."
+      ],
+      "correctClassification": "legitimate",
+      "explanation": "The full sender uses TeleNodo's known fictional domain, the message matches an expected service, and it asks you to open the trusted app separately instead of following a link.",
+      "tutorEvidence": {
+        "senderDomain": "billing.telenodo.pueblo",
+        "signals": [
+          "expected monthly receipt",
+          "no credential request",
+          "opens trusted app separately"
+        ]
+      }
+    },
+    "marea-alert": {
+      "senderName": "Banco Marea Security",
+      "senderAddress": "security@banco-marea.support",
+      "subject": "FINAL WARNING: account closes in 18 minutes",
+      "received": "09:37",
+      "body": [
+        "We detected an impossible purchase. Confirm your identity immediately or every village payment will be blocked.",
+        "Reply with your card number and security code to cancel the charge."
+      ],
+      "correctClassification": "suspicious",
+      "explanation": "The look-alike domain is not Banco Marea's fictional domain, the deadline creates panic, and a legitimate service would not request card details by email reply.",
+      "tutorEvidence": {
+        "senderDomain": "banco-marea.support",
+        "signals": [
+          "look-alike domain",
+          "18-minute deadline",
+          "requests card details by reply"
+        ]
+      }
+    },
+    "pagoqr-report": {
+      "senderName": "PagoQR Nudo Reports",
+      "senderAddress": "reports@merchant.pagoqr.nudo",
+      "subject": "Weekly stall settlement summary",
+      "received": "11:05",
+      "body": [
+        "Your weekly settlement summary has been added to the merchant dashboard.",
+        "No action is required. Sign in through your saved merchant bookmark whenever you are ready to review it."
+      ],
+      "correctClassification": "legitimate",
+      "explanation": "The sender domain matches the fictional merchant service, the notice is expected and calm, and it directs the reader to a saved trusted route without embedding a link.",
+      "tutorEvidence": {
+        "senderDomain": "merchant.pagoqr.nudo",
+        "signals": [
+          "expected weekly report",
+          "no action required",
+          "uses saved merchant bookmark"
+        ]
+      }
+    },
+    "archive-share": {
+      "senderName": "Digital Archive Share",
+      "senderAddress": "digital-archive@share-docs.click",
+      "subject": "Nora shared the final Mordibyte map with you",
+      "received": "13:22",
+      "body": [
+        "The archivist marked this document secret. Open the attached secure viewer before the share expires.",
+        "Do not ask Nora about it because the audit will be cancelled."
+      ],
+      "attachment": "Mordibyte-map-secure.html",
+      "correctClassification": "suspicious",
+      "explanation": "The unrelated domain, unexpected HTML attachment, short deadline, and request for secrecy are several independent phishing signals.",
+      "tutorEvidence": {
+        "senderDomain": "share-docs.click",
+        "signals": [
+          "unrelated domain",
+          "unexpected HTML attachment",
+          "deadline and secrecy request"
+        ]
+      }
+    },
+    "teacher-reset": {
+      "senderName": "Village School Support",
+      "senderAddress": "support@school-reset.help",
+      "subject": "Mailbox upgrade requires your old password",
+      "received": "15:48",
+      "body": [
+        "The school mailbox will be upgraded tonight. Reply with your current password so support can copy your messages.",
+        "Accounts that do not respond today will lose their classes and contacts."
+      ],
+      "correctClassification": "suspicious",
+      "explanation": "The domain is unrelated to the village school, support should never request an existing password, and the threat of immediate data loss pressures the reader to bypass verification.",
+      "tutorEvidence": {
+        "senderDomain": "school-reset.help",
+        "signals": [
+          "unrelated support domain",
+          "requests current password",
+          "threatens immediate data loss"
+        ]
+      }
+    }
+  },
+  "tutor": {
+    "title": "Thread Guide AI",
+    "status": "Ask about senders, domains, urgency, links, or attachments.",
+    "welcome": "We can inspect each message together without giving the verdict away. Tell me which signal feels ambiguous.",
+    "thinking": "The Thread Guide is thinking.",
+    "inputLabel": "Your question for the Thread Guide",
+    "placeholder": "Which part of this sender should I verify?",
+    "sendAction": "Send question",
+    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
+    "offlineAnswer": "Read the entire sender address, compare its domain with the expected fictional service, and then look for pressure, secrecy, unexpected links, attachments, or requests for credentials.",
+    "suggestionsLabel": "Suggested questions",
+    "questionBudgetLabel": "Questions",
+    "questionLimitReached": "You used all 6 questions for this mission. Keep comparing the sender, context, and requested action.",
+    "suggestions": [
+      "What should I inspect in the sender address?",
+      "Why is urgency useful to a phisher?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
+  },
+  "hints": [
+    "Start with the full sender address and isolate the domain after the @ sign.",
+    "Compare the domain, expected context, tone, and requested action instead of trusting the display name.",
+    "Legitimate notices use the known fictional domain and avoid collecting secrets by reply; look-alike domains, pressure, secrecy, password requests, and HTML attachments are suspicious."
+  ],
+  "successTitle": "Five messages, five careful decisions",
+  "successBody": "You separated ordinary notices from Mordibyte's imitations without trusting names or urgency. TeleNodo can release the village inbox and reconnect the fifth thread.",
+  "successRule": "VERIFY_CONTEXT_BEFORE_ACTION",
+  "successExplanation": "Phishing resistance is a repeatable habit: inspect the real sender, verify through a trusted route, and never let urgency replace evidence.",
+  "threadRewardTitle": "Fifth thread restored",
+  "threadRewardBody": "The fuchsia mail route now connects TeleNodo with the village center.",
+  "successAction": "Return with the restored inbox"
+}

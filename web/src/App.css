@@ -730,17 +730,44 @@
   font-variant-numeric: tabular-nums;
 }
 
-.bank-card-reveal__notice {
-  align-self: start;
-  margin: 0;
-  color: #8ff5e9;
+.bank-card-reveal__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.bank-card-reveal__copy-action {
+  min-height: 3rem;
+  padding: 0.72rem 1rem;
+  border: 3px solid #8bdcf5;
+  border-radius: 8px;
+  color: #f6f3ff;
+  background: #151a45;
+  font: 700 0.95rem/1.1 var(--font-body);
+  cursor: pointer;
+}
+
+.bank-card-reveal__copy-action:hover {
+  background: #22295f;
+}
+
+.bank-card-reveal__copy-action:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.bank-card-reveal__copy-status {
+  grid-column: 1 / -1;
+  min-height: 1.2rem;
+  margin: -0.2rem 0 0;
+  color: #a9efa3;
   font-size: 0.8rem;
-  line-height: 1.4;
+  font-weight: 700;
 }
 
 .bank-card-reveal__continue {
-  grid-column: 1 / -1;
-  justify-self: start;
   min-height: 3rem;
   padding: 0.72rem 1rem;
   border: 3px solid var(--lana);
@@ -854,6 +881,15 @@
 
 .game-objective--fourth .game-objective__knot {
   border-color: #66c9f2;
+}
+
+.game-objective--fifth {
+  border-color: #e4499d;
+}
+
+.game-objective--fifth .game-objective__knot {
+  border-color: #e4499d;
+  background: #ffb8df;
 }
 
 .game-objective h2 {

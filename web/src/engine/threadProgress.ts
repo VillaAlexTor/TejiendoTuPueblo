@@ -3,6 +3,7 @@ export const SECOND_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:second-thread:v1";
 export const THIRD_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:third-thread:v1";
 export const FOURTH_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:fourth-thread:v1";
 export const PLAZA_CARD_STORAGE_KEY = "tejiendo-tu-pueblo:plaza-card:v1";
+export const FIFTH_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:fifth-thread:v1";
 
 export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   FIRST_THREAD_STORAGE_KEY,
@@ -10,6 +11,7 @@ export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   THIRD_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
+  FIFTH_THREAD_STORAGE_KEY,
 ]);
 
 export type ThreadProgressStorage = Pick<Storage, "getItem" | "removeItem">;
@@ -22,6 +24,7 @@ export function reconcileThreadProgressStorage(
     storage.removeItem(THIRD_THREAD_STORAGE_KEY);
     storage.removeItem(FOURTH_THREAD_STORAGE_KEY);
     storage.removeItem(PLAZA_CARD_STORAGE_KEY);
+    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
     return;
   }
 
@@ -29,17 +32,25 @@ export function reconcileThreadProgressStorage(
     storage.removeItem(THIRD_THREAD_STORAGE_KEY);
     storage.removeItem(FOURTH_THREAD_STORAGE_KEY);
     storage.removeItem(PLAZA_CARD_STORAGE_KEY);
+    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
     return;
   }
 
   if (storage.getItem(THIRD_THREAD_STORAGE_KEY) === null) {
     storage.removeItem(FOURTH_THREAD_STORAGE_KEY);
     storage.removeItem(PLAZA_CARD_STORAGE_KEY);
+    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
     return;
   }
 
   if (storage.getItem(FOURTH_THREAD_STORAGE_KEY) === null) {
     storage.removeItem(PLAZA_CARD_STORAGE_KEY);
+    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
+    return;
+  }
+
+  if (storage.getItem(PLAZA_CARD_STORAGE_KEY) === null) {
+    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
   }
 }
 

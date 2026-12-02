@@ -1,5 +1,6 @@
 import type { ThirdThreadDefenseId } from "../../engine/thirdThread";
 import type { Language } from "../../i18n/translate";
+import type { MissionTutorCopy } from "../tutor";
 import en from "./en.json";
 import es from "./es.json";
 
@@ -45,6 +46,8 @@ export type ThirdThreadContent = Readonly<{
   defenseAction: string;
   chooseTwoDefensesError: string;
   wrongDefenseError: string;
+  tutor: MissionTutorCopy;
+  hints: readonly string[];
   successTitle: string;
   successBody: string;
   successRule: string;

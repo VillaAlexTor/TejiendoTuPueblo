@@ -13,6 +13,7 @@ import {
   type ThirdThreadState,
 } from "../engine/thirdThread";
 import type { Language } from "../i18n/translate";
+import { MissionTutorPanel } from "./MissionTutorPanel";
 import "./ThirdThreadMission.css";
 
 type ThirdThreadMissionProps = {
@@ -102,12 +103,14 @@ export function ThirdThreadMission({
         <ThirdThreadWorkbench
           content={content}
           dispatch={dispatch}
+          language={language}
           state={state}
         />
       ) : state.phase === "defense" ? (
         <ThirdThreadDefense
           content={content}
           dispatch={dispatch}
+          language={language}
           state={state}
         />
       ) : (
@@ -199,10 +202,12 @@ function ThirdThreadWorkbench({
   content,
   state,
   dispatch,
+  language,
 }: {
   content: ThirdThreadContent;
   state: ThirdThreadState;
   dispatch: Dispatch<ThirdThreadAction>;
+  language: Language;
 }) {
   const error =
     state.status === "enter-candidate"
@@ -290,22 +295,36 @@ function ThirdThreadWorkbench({
         </p>
       </form>
 
-      <aside className="hash-attempts" aria-labelledby="hash-attempts-title">
-        <h2 id="hash-attempts-title">{content.attemptsLabel}</h2>
-        {state.attemptedCandidates.length === 0 ? (
-          <p>{content.noAttempts}</p>
-        ) : (
-          <ol>
-            {state.attemptedCandidates.map((attempt) => (
-              <li key={attempt.candidate}>
-                <code>{attempt.candidate}</code>
-                <small>{content.attemptedHashLabel}</small>
-                <span>{attempt.hash}</span>
-              </li>
-            ))}
-          </ol>
-        )}
-      </aside>
+      <div className="third-thread-guidance">
+        <aside className="hash-attempts" aria-labelledby="hash-attempts-title">
+          <h2 id="hash-attempts-title">{content.attemptsLabel}</h2>
+          {state.attemptedCandidates.length === 0 ? (
+            <p>{content.noAttempts}</p>
+          ) : (
+            <ol>
+              {state.attemptedCandidates.map((attempt) => (
+                <li key={attempt.candidate}>
+                  <code>{attempt.candidate}</code>
+                  <small>{content.attemptedHashLabel}</small>
+                  <span>{attempt.hash}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </aside>
+        <MissionTutorPanel
+          key={language}
+          attackId="third_thread_hash"
+          language={language}
+          offlineAnswers={content.hints}
+          situation={{
+            phase: state.phase,
+            stage: "candidate",
+            attempts: state.attemptedCandidates.length,
+          }}
+          tutor={content.tutor}
+        />
+      </div>
     </main>
   );
 }
@@ -314,10 +333,12 @@ function ThirdThreadDefense({
   content,
   state,
   dispatch,
+  language,
 }: {
   content: ThirdThreadContent;
   state: ThirdThreadState;
   dispatch: Dispatch<ThirdThreadAction>;
+  language: Language;
 }) {
   const error =
     state.status === "choose-two-defenses"
@@ -379,6 +400,18 @@ function ThirdThreadDefense({
           {error ?? ""}
         </p>
       </form>
+      <MissionTutorPanel
+        key={language}
+        attackId="third_thread_hash"
+        language={language}
+        offlineAnswers={content.hints}
+        situation={{
+          phase: state.phase,
+          stage: "defense",
+          selections: state.selectedDefenses.length,
+        }}
+        tutor={content.tutor}
+      />
     </main>
   );
 }

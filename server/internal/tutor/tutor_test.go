@@ -100,6 +100,33 @@ func TestServiceUsesFourthThreadCIAOfflineGuidance(t *testing.T) {
 	}
 }
 
+func TestServiceUsesThirdThreadHashOfflineGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "third_thread_hash"
+	request.Situation = map[string]any{"stage": "candidate"}
+	request.Question = "Why does the salt matter?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "hash") {
+		t.Fatalf("expected hash-specific offline guidance, got %#v", response)
+	}
+}
+
+func TestServiceUsesFifthThreadPhishingOfflineGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "fifth_thread_phishing"
+	request.Situation = map[string]any{"stage": "message-review"}
+	request.Question = "¿Qué reviso en el remitente?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "dominio") {
+		t.Fatalf("expected phishing-specific offline guidance, got %#v", response)
+	}
+}
+
 func TestServiceBlocksEarlySolutionLeak(t *testing.T) {
 	service := NewService(fakeProvider{completion: Completion{
 		Relevant: boolPointer(true),
@@ -109,6 +136,36 @@ func TestServiceBlocksEarlySolutionLeak(t *testing.T) {
 
 	if response.Source != "offline" || strings.Contains(response.Answer, "CLIENT_") {
 		t.Fatalf("expected guarded offline answer, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlyThirdThreadCandidateLeak(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "The candidate is mordibyte2026.",
+	}})
+	request := testRequest()
+	request.AttackID = "third_thread_hash"
+	request.Question = "What exact candidate should I enter?"
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "mordibyte2026") {
+		t.Fatalf("expected guarded third-thread answer, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlyFifthThreadVerdictLeak(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "This message is suspicious.",
+	}})
+	request := testRequest()
+	request.AttackID = "fifth_thread_phishing"
+	request.Question = "Is this message safe?"
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "this message is suspicious") {
+		t.Fatalf("expected guarded fifth-thread answer, got %#v", response)
 	}
 }
 

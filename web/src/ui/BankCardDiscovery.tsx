@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PLAZA_CARD_DETAILS } from "../data/plazaCard";
 import { t, type Language } from "../i18n/translate";
 
@@ -11,24 +11,58 @@ export function BankCardDiscovery({
   language,
   onClose,
 }: BankCardDiscoveryProps) {
+  const panelRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
+    "idle",
+  );
 
   useEffect(() => {
     closeButtonRef.current?.focus();
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
       if (event.key === "Tab") {
-        event.preventDefault();
-        closeButtonRef.current?.focus();
+        const focusable = Array.from(
+          panelRef.current?.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+          ) ?? [],
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [onClose]);
 
+  const copyCard = async () => {
+    const text = [
+      t(language, "game.card.bank"),
+      `${t(language, "game.card.number")}: ${PLAZA_CARD_DETAILS.number}`,
+      `${t(language, "game.card.expiry")}: ${PLAZA_CARD_DETAILS.expiry}`,
+      `${t(language, "game.card.security")}: ${PLAZA_CARD_DETAILS.securityCode}`,
+      `${t(language, "game.card.holder")}: ${t(language, "game.card.holder.value")}`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+  };
+
   return (
     <div className="bank-card-reveal" role="presentation">
       <section
+        ref={panelRef}
         className="bank-card-reveal__panel"
         role="dialog"
         aria-modal="true"
@@ -78,17 +112,30 @@ export function BankCardDiscovery({
           </dl>
         </div>
 
-        <p className="bank-card-reveal__notice">
-          {t(language, "game.card.notice")}
+        <div className="bank-card-reveal__actions">
+          <button
+            ref={closeButtonRef}
+            className="bank-card-reveal__copy-action"
+            type="button"
+            onClick={() => void copyCard()}
+          >
+            {t(language, "game.card.copy")}
+          </button>
+          <button
+            className="bank-card-reveal__continue"
+            type="button"
+            onClick={onClose}
+          >
+            {t(language, "game.card.continue")}
+          </button>
+        </div>
+        <p className="bank-card-reveal__copy-status" role="status">
+          {copyStatus === "copied"
+            ? t(language, "game.card.copied")
+            : copyStatus === "failed"
+              ? t(language, "game.card.copy.failed")
+              : ""}
         </p>
-        <button
-          ref={closeButtonRef}
-          className="bank-card-reveal__continue"
-          type="button"
-          onClick={onClose}
-        >
-          {t(language, "game.card.continue")}
-        </button>
       </section>
     </div>
   );

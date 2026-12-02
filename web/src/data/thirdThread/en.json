@@ -62,6 +62,34 @@
   "defenseAction": "Apply the defense plan",
   "chooseTwoDefensesError": "Select exactly two measures before presenting the plan.",
   "wrongDefenseError": "That plan keeps a weakness. Look for a slow function and a practice that prevents secret reuse.",
+  "tutor": {
+    "title": "Thread Guide AI",
+    "status": "Ask about salts, hashes, candidates, or safer password storage.",
+    "welcome": "I can help you reason through Elio's evidence without revealing the candidate. Tell me which step feels unclear.",
+    "thinking": "The Thread Guide is thinking.",
+    "inputLabel": "Your question for the Thread Guide",
+    "placeholder": "Why does the salt matter?",
+    "sendAction": "Send question",
+    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
+    "offlineAnswer": "Separate the evidence into salt, candidate clues, and input format. A defender hashes each plausible candidate in exactly that format and compares the result; the hash is not decrypted.",
+    "suggestionsLabel": "Suggested questions",
+    "questionBudgetLabel": "Questions",
+    "questionLimitReached": "You used all 6 questions for this mission. Keep checking the format, capitalization, and defense choices.",
+    "suggestions": [
+      "What does a salt change?",
+      "Why should password hashing be slow?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
+  },
+  "hints": [
+    "A hash is compared, not decrypted. Start by reading the exact salt:candidate format.",
+    "Build the candidate only from Elio's two clues, preserving lowercase text and the year with no separators.",
+    "After the match, choose a deliberately slow password-hashing function and a habit that prevents password reuse."
+  ],
   "successTitle": "The yellow thread remembers",
   "successBody": "You matched the weak password without decrypting the hash. Elio can now reconnect the third thread and trust you with a fragment of the final path.",
   "successRule": "HASH_GUESSES_NOT_PASSWORDS",

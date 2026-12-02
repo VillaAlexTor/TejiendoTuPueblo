@@ -62,6 +62,34 @@
   "defenseAction": "Aplicar el plan defensivo",
   "chooseTwoDefensesError": "Selecciona exactamente dos medidas antes de presentar el plan.",
   "wrongDefenseError": "Ese plan conserva una debilidad. Busca una función lenta y una práctica que evite reutilizar secretos.",
+  "tutor": {
+    "title": "Guía del Hilo IA",
+    "status": "Pregunta sobre sales, hashes, candidatos o almacenamiento seguro.",
+    "welcome": "Puedo ayudarte a razonar con la evidencia de Elio sin revelar el candidato. Dime qué paso no está claro.",
+    "thinking": "La Guía del Hilo está pensando.",
+    "inputLabel": "Tu pregunta para la Guía del Hilo",
+    "placeholder": "¿Por qué importa la sal?",
+    "sendAction": "Enviar pregunta",
+    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
+    "offlineAnswer": "Separa la evidencia en sal, pistas del candidato y formato de entrada. Un defensor calcula cada candidato exactamente con ese formato y compara el resultado; el hash no se descifra.",
+    "suggestionsLabel": "Preguntas sugeridas",
+    "questionBudgetLabel": "Preguntas",
+    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Sigue comprobando el formato, las mayúsculas y las defensas.",
+    "suggestions": [
+      "¿Qué cambia una sal?",
+      "¿Por qué el hash de contraseñas debe ser lento?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta guardada de IA"
+    }
+  },
+  "hints": [
+    "Un hash se compara, no se descifra. Empieza leyendo el formato exacto sal:candidato.",
+    "Construye el candidato solo con las dos pistas de Elio, conservando el alias en minúsculas y el año sin separadores.",
+    "Después de la coincidencia, elige una función de hash deliberadamente lenta y un hábito que evite reutilizar contraseñas."
+  ],
   "successTitle": "El hilo amarillo recuerda",
   "successBody": "Encontraste la contraseña débil sin descifrar el hash. Elio ya puede reconectar el tercer hilo y confiarte un fragmento del camino final.",
   "successRule": "SE_ADIVINAN_ENTRADAS_NO_HASHES",

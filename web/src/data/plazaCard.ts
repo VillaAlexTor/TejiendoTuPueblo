@@ -1,5 +1,5 @@
 export const PLAZA_CARD_DETAILS = Object.freeze({
-  number: "0000 0000 0000 0424",
-  expiry: "00/00",
-  securityCode: "000",
+  number: "4875 9565 1245 3262",
+  expiry: "00/01",
+  securityCode: "555",
 });

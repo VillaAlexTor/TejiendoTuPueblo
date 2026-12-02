@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { useAudioDirector } from "./audio/useAudioDirector";
 import {
+  fifthThreadReducer,
+  parseFifthThreadState,
+  serializeFifthThreadState,
+} from "./engine/fifthThread";
+import {
   fourthThreadReducer,
   parseFourthThreadState,
   serializeFourthThreadState,
@@ -27,6 +32,7 @@ import {
 } from "./engine/plazaCard";
 import {
   FIRST_THREAD_STORAGE_KEY,
+  FIFTH_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
@@ -38,6 +44,7 @@ import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
 import { FirstThreadMission } from "./ui/FirstThreadMission";
+import { FifthThreadMission } from "./ui/FifthThreadMission";
 import { BankCardDiscovery } from "./ui/BankCardDiscovery";
 import { FourthThreadMission } from "./ui/FourthThreadMission";
 import { SecondThreadMission } from "./ui/SecondThreadMission";
@@ -45,7 +52,11 @@ import { ThirdThreadMission } from "./ui/ThirdThreadMission";
 import "./App.css";
 
 type MissionId =
-  "first-thread" | "second-thread" | "third-thread" | "fourth-thread";
+  | "first-thread"
+  | "second-thread"
+  | "third-thread"
+  | "fourth-thread"
+  | "fifth-thread";
 
 function SoundIcon({ muted }: { muted: boolean }) {
   return (
@@ -335,6 +346,14 @@ function GamePreview() {
     () =>
       parsePlazaCardState(window.localStorage.getItem(PLAZA_CARD_STORAGE_KEY)),
   );
+  const [fifthThreadState, dispatchFifthThread] = useReducer(
+    fifthThreadReducer,
+    undefined,
+    () =>
+      parseFifthThreadState(
+        window.localStorage.getItem(FIFTH_THREAD_STORAGE_KEY),
+      ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
@@ -342,6 +361,10 @@ function GamePreview() {
     secondThreadRestored && thirdThreadState.phase === "complete";
   const fourthThreadRestored =
     thirdThreadRestored && fourthThreadState.phase === "complete";
+  const fifthThreadRestored =
+    fourthThreadRestored &&
+    plazaCardState.collected &&
+    fifthThreadState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
   const overlayOpen = missionOpen || cardRevealOpen;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
@@ -353,7 +376,9 @@ function GamePreview() {
         ? ["third-thread"]
         : !fourthThreadRestored
           ? ["fourth-thread"]
-          : [];
+          : plazaCardState.collected && !fifthThreadRestored
+            ? ["fifth-thread"]
+            : [];
   const openMission = useCallback((missionId: string) => {
     if (missionId === "first-thread") {
       dispatchFirstThread({ type: "close-inspector" });
@@ -364,6 +389,8 @@ function GamePreview() {
     } else if (missionId === "third-thread") {
       setActiveMissionId(missionId);
     } else if (missionId === "fourth-thread") {
+      setActiveMissionId(missionId);
+    } else if (missionId === "fifth-thread") {
       setActiveMissionId(missionId);
     }
   }, []);
@@ -402,6 +429,13 @@ function GamePreview() {
       serializePlazaCardState(plazaCardState),
     );
   }, [plazaCardState]);
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      FIFTH_THREAD_STORAGE_KEY,
+      serializeFifthThreadState(fifthThreadState),
+    );
+  }, [fifthThreadState]);
 
   useEffect(() => {
     if (!missionOpen) return undefined;
@@ -485,15 +519,17 @@ function GamePreview() {
             <div className="game-stat game-stat--threads">
               <dt>{t(language, "game.threads")}</dt>
               <dd>
-                {fourthThreadRestored
-                  ? "4/8"
-                  : thirdThreadRestored
-                    ? "3/8"
-                    : secondThreadRestored
-                      ? "2/8"
-                      : firstThreadRestored
-                        ? "1/8"
-                        : "0/8"}
+                {fifthThreadRestored
+                  ? "5/8"
+                  : fourthThreadRestored
+                    ? "4/8"
+                    : thirdThreadRestored
+                      ? "3/8"
+                      : secondThreadRestored
+                        ? "2/8"
+                        : firstThreadRestored
+                          ? "1/8"
+                          : "0/8"}
               </dd>
             </div>
             <div className="game-stat game-stat--puzzles">
@@ -514,13 +550,15 @@ function GamePreview() {
         </div>
         <aside
           className={`game-objective ${
-            thirdThreadRestored
-              ? "game-objective--fourth"
-              : secondThreadRestored
-                ? "game-objective--third"
-                : firstThreadRestored
-                  ? "game-objective--second"
-                  : "game-objective--first"
+            plazaCardState.collected
+              ? "game-objective--fifth"
+              : thirdThreadRestored
+                ? "game-objective--fourth"
+                : secondThreadRestored
+                  ? "game-objective--third"
+                  : firstThreadRestored
+                    ? "game-objective--second"
+                    : "game-objective--first"
           }`}
           aria-labelledby="game-objective-title"
         >
@@ -529,33 +567,37 @@ function GamePreview() {
             <h2 id="game-objective-title">
               {t(
                 language,
-                plazaCardState.collected
-                  ? "game.objective.card.completed.title"
-                  : fourthThreadRestored
-                    ? "game.objective.card.title"
-                    : thirdThreadRestored
-                      ? "game.objective.fourth.title"
-                      : secondThreadRestored
-                        ? "game.objective.third.title"
-                        : firstThreadRestored
-                          ? "game.objective.second.title"
-                          : "game.objective.title",
+                fifthThreadRestored
+                  ? "game.objective.fifth.completed.title"
+                  : plazaCardState.collected
+                    ? "game.objective.fifth.title"
+                    : fourthThreadRestored
+                      ? "game.objective.card.title"
+                      : thirdThreadRestored
+                        ? "game.objective.fourth.title"
+                        : secondThreadRestored
+                          ? "game.objective.third.title"
+                          : firstThreadRestored
+                            ? "game.objective.second.title"
+                            : "game.objective.title",
               )}
             </h2>
             <p>
               {t(
                 language,
-                plazaCardState.collected
-                  ? "game.objective.card.completed.body"
-                  : fourthThreadRestored
-                    ? "game.objective.card.body"
-                    : thirdThreadRestored
-                      ? "game.objective.fourth.body"
-                      : secondThreadRestored
-                        ? "game.objective.third.body"
-                        : firstThreadRestored
-                          ? "game.objective.second.body"
-                          : "game.objective.body",
+                fifthThreadRestored
+                  ? "game.objective.fifth.completed.body"
+                  : plazaCardState.collected
+                    ? "game.objective.fifth.body"
+                    : fourthThreadRestored
+                      ? "game.objective.card.body"
+                      : thirdThreadRestored
+                        ? "game.objective.fourth.body"
+                        : secondThreadRestored
+                          ? "game.objective.third.body"
+                          : firstThreadRestored
+                            ? "game.objective.second.body"
+                            : "game.objective.body",
               )}
             </p>
           </div>
@@ -600,6 +642,14 @@ function GamePreview() {
           dispatch={dispatchFourthThread}
           language={language}
           state={fourthThreadState}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "fifth-thread" ? (
+        <FifthThreadMission
+          controls={<HeaderControls />}
+          dispatch={dispatchFifthThread}
+          language={language}
+          state={fifthThreadState}
           onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}

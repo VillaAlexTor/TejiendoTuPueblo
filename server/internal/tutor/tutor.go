@@ -95,7 +95,7 @@ func (service *Service) Answer(ctx context.Context, request Request) Response {
 			answer = cleanText(answer+" Back to the challenge: "+missionNextStep(request.Lang, request.AttackID, nextFragment), maxAnswerRunes)
 		}
 	}
-	if answer == "" || leaksSolution(answer, request.Level) || exposesInstructions(answer) {
+	if answer == "" || leaksSolution(answer, request) || exposesInstructions(answer) {
 		return offlineResponse(request)
 	}
 
@@ -265,17 +265,23 @@ func conversationalResponse(request Request) (Response, bool) {
 }
 
 func fallbackResponse(request Request) Response {
-	if likelyChallengeQuestion(request.Question) || isFourthThreadQuestion(request) {
+	if likelyChallengeQuestion(request.Question) || isMissionSpecificQuestion(request) {
 		return offlineResponse(request)
 	}
 	return offTopicResponse(request)
 }
 
-func isFourthThreadQuestion(request Request) bool {
+func isMissionSpecificQuestion(request Request) bool {
+	lower := normalizeQuestion(request.Question)
+	if request.AttackID == "third_thread_hash" {
+		return containsAny(lower, "hash", "salt", "sal", "candidate", "candidato", "password", "contraseña", "contrasena", "argon2", "bcrypt", "scrypt")
+	}
+	if request.AttackID == "fifth_thread_phishing" {
+		return containsAny(lower, "phishing", "email", "correo", "sender", "remitente", "domain", "dominio", "urgent", "urgencia", "attachment", "adjunto", "link", "enlace")
+	}
 	if request.AttackID != "fourth_thread_cia" {
 		return false
 	}
-	lower := normalizeQuestion(request.Question)
 	return containsAny(lower,
 		"cia", "confidentiality", "confidencialidad", "integrity", "integridad",
 		"availability", "disponibilidad", "sql", "query", "consulta", "parameter",
@@ -283,6 +289,24 @@ func isFourthThreadQuestion(request Request) bool {
 }
 
 func missionNextStep(lang, attackID, fragment string) string {
+	if attackID == "third_thread_hash" {
+		if lang == "es" {
+			if fragment == "defense" {
+				return "elige una función de hash lenta con una sal aleatoria y una práctica que evite reutilizar contraseñas."
+			}
+			return "lee el formato sal:candidato, reconstruye un candidato solo con las pistas de Elio y compara su hash."
+		}
+		if fragment == "defense" {
+			return "choose a slow password-hashing function with a random salt and a habit that prevents password reuse."
+		}
+		return "read the salt:candidate format, reconstruct one candidate only from Elio's clues, and compare its hash."
+	}
+	if attackID == "fifth_thread_phishing" {
+		if lang == "es" {
+			return "compara la dirección completa, el dominio, el contexto, el tono y la acción solicitada antes de decidir."
+		}
+		return "compare the full address, domain, context, tone, and requested action before deciding."
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			switch fragment {
@@ -352,7 +376,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
-	if request.AttackID == "fourth_thread_cia" {
+	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
 	}
@@ -365,6 +389,18 @@ func missionStep(request Request) string {
 }
 
 func offlineAnswers(lang, attackID, fragment string) []string {
+	if attackID == "third_thread_hash" {
+		if lang == "es" {
+			return []string{"Un hash se compara, no se descifra. Separa la sal, el formato y las pistas del candidato.", "Calcula exactamente sal:candidato y conserva mayúsculas, espacios y símbolos tal como indican las pistas.", "Para defender, combina una función lenta como Argon2id con sales aleatorias y contraseñas largas y únicas."}
+		}
+		return []string{"A hash is compared, not decrypted. Separate the salt, input format, and candidate clues.", "Hash exactly salt:candidate and preserve capitalization, spaces, and symbols from the clues.", "For defense, combine a slow function such as Argon2id with random salts and long unique passwords."}
+	}
+	if attackID == "fifth_thread_phishing" {
+		if lang == "es" {
+			return []string{"Lee la dirección completa y aísla el dominio después de la arroba.", "Compara el dominio y el contexto esperado; luego busca urgencia, secreto, enlaces o adjuntos inesperados.", "No confíes en el nombre visible: verifica por una ruta guardada y nunca entregues contraseñas o datos de tarjeta por correo."}
+		}
+		return []string{"Read the full sender address and isolate the domain after the at sign.", "Compare the domain and expected context, then look for urgency, secrecy, unexpected links, or attachments.", "Do not trust the display name: verify through a saved route and never send passwords or card details by email."}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			switch fragment {
@@ -481,6 +517,18 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 }
 
 func offlineFollowUps(lang, attackID string) []string {
+	if attackID == "third_thread_hash" {
+		if lang == "es" {
+			return []string{"¿Qué cambia una sal?", "¿Por qué el hash debe ser lento?"}
+		}
+		return []string{"What does a salt change?", "Why should hashing be slow?"}
+	}
+	if attackID == "fifth_thread_phishing" {
+		if lang == "es" {
+			return []string{"¿Qué reviso en el remitente?", "¿Por qué importa la urgencia?"}
+		}
+		return []string{"What should I inspect in the sender?", "Why does urgency matter?"}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
@@ -526,15 +574,25 @@ func cleanFollowUps(values []string) []string {
 	return result
 }
 
-func leaksSolution(answer string, level int) bool {
-	if level >= 3 {
+func leaksSolution(answer string, request Request) bool {
+	if request.Level >= 3 {
 		return false
 	}
 	upper := strings.ToUpper(answer)
+	lower := strings.ToLower(answer)
 	for _, secret := range []string{"CLIENT_SIDE_IS_PUBLIC", "CLIENT_STATE_IS_NOT_AUTH", "CLIENT_", "SIDE_IS_"} {
 		if strings.Contains(upper, secret) {
 			return true
 		}
+	}
+	if request.AttackID == "third_thread_hash" && strings.Contains(lower, "mordibyte2026") {
+		return true
+	}
+	if request.AttackID == "fifth_thread_phishing" && containsAny(lower,
+		"this message is suspicious", "the message is suspicious", "this message is legitimate", "the message is legitimate",
+		"classify it as", "classify this as", "este mensaje es sospechoso", "este correo es sospechoso",
+		"este mensaje es legítimo", "este mensaje es legitimo", "clasifícalo como", "clasificalo como") {
+		return true
 	}
 	return false
 }
@@ -573,7 +631,11 @@ func containsChallengeMarker(question string) bool {
 		"inspect", "inspeccion", "inspección", "inspeccionar", "noticeboard", "tablón", "tablon",
 		"comment", "comentario", "fragment", "fragmento", "file", "archivo", "route", "ruta",
 		"client_side", "hilo", "thread", "mordibyte", "cookie", "base64", "application", "aplicación",
-		"storage", "almacenamiento", "session", "sesión", "role", "rol", "json")
+		"storage", "almacenamiento", "session", "sesión", "role", "rol", "json",
+		"hash", "salt", "sal", "candidate", "candidato", "password", "contraseña", "contrasena",
+		"phishing", "email", "correo", "sender", "remitente", "domain", "dominio", "urgency", "urgencia",
+		"attachment", "adjunto", "link", "enlace")
+
 }
 
 func containsAny(value string, markers ...string) bool {
