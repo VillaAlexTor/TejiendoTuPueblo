@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T17:50:00.0000000Z",
+  "generatedAt": "2026-12-02T00:20:00.000Z",
   "title": "Design System: Tejiendo tu Pueblo",
   "extensions": {
     "colorMeta": {
@@ -312,6 +312,11 @@
         "purpose": "Alternates the two player walk textures while keyboard or pointer movement is active."
       },
       {
+        "name": "pixel-water-hazard-response",
+        "value": "520ms Quad.easeIn; 120ms reduced-motion fallback",
+        "purpose": "Sinks the player through a widening shoreline ripple, then restores the full sprite at the village plaza without leaving pending tweens."
+      },
+      {
         "name": "pixel-villager-stride",
         "value": "210ms steps(1, end)",
         "purpose": "Alternates villager walk textures during ambient routes; disabled for reduced motion."
@@ -422,7 +427,7 @@
       "Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.",
       "Deep-indigo interiors that turn woven paths into walkable wayfinding.",
       "A soft 3D creator avatar used as an accessible guide, never as decorative chrome.",
-      "A full-screen 3200 × 2800 pixel village built from 16px and 32px units.",
+      "A full-screen 5200 × 2800 pixel village built from 16px and 32px units.",
       "Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.",
       "Contained security workstations that move from lesson to source inspection to restored-thread success.",
       "A conversational Thread Guide with a persistent composer, localized source labels, and a stitched knot identity.",
