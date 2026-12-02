@@ -21,8 +21,14 @@ import {
   thirdThreadReducer,
 } from "./engine/thirdThread";
 import {
+  parsePlazaCardState,
+  plazaCardReducer,
+  serializePlazaCardState,
+} from "./engine/plazaCard";
+import {
   FIRST_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
+  PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   THIRD_THREAD_STORAGE_KEY,
   reconcileThreadProgressStorage,
@@ -32,16 +38,14 @@ import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
 import { FirstThreadMission } from "./ui/FirstThreadMission";
+import { BankCardDiscovery } from "./ui/BankCardDiscovery";
 import { FourthThreadMission } from "./ui/FourthThreadMission";
 import { SecondThreadMission } from "./ui/SecondThreadMission";
 import { ThirdThreadMission } from "./ui/ThirdThreadMission";
 import "./App.css";
 
 type MissionId =
-  | "first-thread"
-  | "second-thread"
-  | "third-thread"
-  | "fourth-thread";
+  "first-thread" | "second-thread" | "third-thread" | "fourth-thread";
 
 function SoundIcon({ muted }: { muted: boolean }) {
   return (
@@ -289,6 +293,8 @@ function GamePreview() {
   const gameLayerRef = useRef<HTMLDivElement>(null);
   const restoreGameFocusRef = useRef(false);
   const [waterHazardEvent, setWaterHazardEvent] = useState(0);
+  const [cardRevealOpen, setCardRevealOpen] = useState(false);
+  const [cardPickupEvent, setCardPickupEvent] = useState(0);
   const [firstThreadState, dispatchFirstThread] = useReducer(
     firstThreadReducer,
     undefined,
@@ -323,6 +329,12 @@ function GamePreview() {
         window.localStorage.getItem(FOURTH_THREAD_STORAGE_KEY),
       ),
   );
+  const [plazaCardState, dispatchPlazaCard] = useReducer(
+    plazaCardReducer,
+    undefined,
+    () =>
+      parsePlazaCardState(window.localStorage.getItem(PLAZA_CARD_STORAGE_KEY)),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
@@ -331,6 +343,8 @@ function GamePreview() {
   const fourthThreadRestored =
     thirdThreadRestored && fourthThreadState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
+  const overlayOpen = missionOpen || cardRevealOpen;
+  const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
   const availableMissionIds: readonly MissionId[] = !firstThreadRestored
     ? ["first-thread"]
     : !secondThreadRestored
@@ -383,6 +397,13 @@ function GamePreview() {
   }, [fourthThreadState]);
 
   useEffect(() => {
+    window.localStorage.setItem(
+      PLAZA_CARD_STORAGE_KEY,
+      serializePlazaCardState(plazaCardState),
+    );
+  }, [plazaCardState]);
+
+  useEffect(() => {
     if (!missionOpen) return undefined;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveMissionId(undefined);
@@ -395,14 +416,20 @@ function GamePreview() {
     const gameLayer = gameLayerRef.current;
     if (!gameLayer) return;
 
-    gameLayer.inert = missionOpen;
-    if (missionOpen) {
+    gameLayer.inert = overlayOpen;
+    if (overlayOpen) {
       restoreGameFocusRef.current = true;
     } else if (restoreGameFocusRef.current) {
       gameLayer.focus({ preventScroll: true });
       restoreGameFocusRef.current = false;
     }
-  }, [missionOpen]);
+  }, [overlayOpen]);
+
+  const collectPlazaCard = useCallback(() => {
+    dispatchPlazaCard({ type: "collect" });
+    setCardPickupEvent((event) => event + 1);
+    setCardRevealOpen(true);
+  }, []);
 
   return (
     <section className="game-preview" aria-labelledby="game-title">
@@ -417,12 +444,17 @@ function GamePreview() {
       >
         <GameCanvas
           availableMissionIds={availableMissionIds}
-          paused={missionOpen}
+          paused={overlayOpen}
+          plazaCardAvailable={plazaCardAvailable}
           onMissionStart={openMission}
+          onPlazaCardCollect={collectPlazaCard}
           onPlayerDrowned={() => setWaterHazardEvent((event) => event + 1)}
         />
         <p className="sr-only" aria-live="polite">
           {waterHazardEvent > 0 ? t(language, "game.water.respawn") : ""}
+        </p>
+        <p className="sr-only" aria-live="polite">
+          {cardPickupEvent > 0 ? t(language, "game.card.collected") : ""}
         </p>
         <button className="game-back" type="button" onClick={returnHome}>
           <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -457,11 +489,11 @@ function GamePreview() {
                   ? "4/8"
                   : thirdThreadRestored
                     ? "3/8"
-                  : secondThreadRestored
-                    ? "2/8"
-                    : firstThreadRestored
-                      ? "1/8"
-                      : "0/8"}
+                    : secondThreadRestored
+                      ? "2/8"
+                      : firstThreadRestored
+                        ? "1/8"
+                        : "0/8"}
               </dd>
             </div>
             <div className="game-stat game-stat--puzzles">
@@ -474,6 +506,10 @@ function GamePreview() {
                     : "0/8"}
               </dd>
             </div>
+            <div className="game-stat game-stat--cards">
+              <dt>{t(language, "game.cards")}</dt>
+              <dd>{plazaCardState.collected ? "1/1" : "0/1"}</dd>
+            </div>
           </dl>
         </div>
         <aside
@@ -482,9 +518,9 @@ function GamePreview() {
               ? "game-objective--fourth"
               : secondThreadRestored
                 ? "game-objective--third"
-              : firstThreadRestored
-                ? "game-objective--second"
-                : "game-objective--first"
+                : firstThreadRestored
+                  ? "game-objective--second"
+                  : "game-objective--first"
           }`}
           aria-labelledby="game-objective-title"
         >
@@ -493,29 +529,33 @@ function GamePreview() {
             <h2 id="game-objective-title">
               {t(
                 language,
-                fourthThreadRestored
-                  ? "game.objective.fourth.completed.title"
-                  : thirdThreadRestored
-                    ? "game.objective.fourth.title"
-                  : secondThreadRestored
-                    ? "game.objective.third.title"
-                    : firstThreadRestored
-                      ? "game.objective.second.title"
-                      : "game.objective.title",
+                plazaCardState.collected
+                  ? "game.objective.card.completed.title"
+                  : fourthThreadRestored
+                    ? "game.objective.card.title"
+                    : thirdThreadRestored
+                      ? "game.objective.fourth.title"
+                      : secondThreadRestored
+                        ? "game.objective.third.title"
+                        : firstThreadRestored
+                          ? "game.objective.second.title"
+                          : "game.objective.title",
               )}
             </h2>
             <p>
               {t(
                 language,
-                fourthThreadRestored
-                  ? "game.objective.fourth.completed.body"
-                  : thirdThreadRestored
-                    ? "game.objective.fourth.body"
-                  : secondThreadRestored
-                    ? "game.objective.third.body"
-                    : firstThreadRestored
-                      ? "game.objective.second.body"
-                      : "game.objective.body",
+                plazaCardState.collected
+                  ? "game.objective.card.completed.body"
+                  : fourthThreadRestored
+                    ? "game.objective.card.body"
+                    : thirdThreadRestored
+                      ? "game.objective.fourth.body"
+                      : secondThreadRestored
+                        ? "game.objective.third.body"
+                        : firstThreadRestored
+                          ? "game.objective.second.body"
+                          : "game.objective.body",
               )}
             </p>
           </div>
@@ -561,6 +601,12 @@ function GamePreview() {
           language={language}
           state={fourthThreadState}
           onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : null}
+      {cardRevealOpen ? (
+        <BankCardDiscovery
+          language={language}
+          onClose={() => setCardRevealOpen(false)}
         />
       ) : null}
     </section>

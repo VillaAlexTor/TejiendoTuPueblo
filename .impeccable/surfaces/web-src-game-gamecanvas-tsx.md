@@ -57,6 +57,7 @@ related_targets:
 - The player and villagers use discrete alternating stride frames while traversing the map. Camera following eases gently without smoothing the pixel rendering.
 - Character frames use individual hair silhouettes, face details, clothing accents, and contemporary accessories so inhabitants remain recognizable at gameplay scale.
 - Pointer/touch targets produce direct travel. Keyboard movement stays immediate.
+- Completing the fourth thread reveals a floating Banco Marea training card at the exact plaza crossing. Its card silhouette and four directional light marks make the reward readable without color alone; proximity collects it, a focused bilingual reveal confirms the fictional unusable details, and the compact HUD persists `Cards 1/1` alongside threads and pieces.
 - Pure engine navigation resolves player movement against building volumes and world bounds; vegetation and villagers remain non-blocking. Touching the separate green-house door zone unlocks the first mission panel.
 - The player reads as a friendly security specialist through a dark technical jacket, cyan terminal badge, glasses, and headset while retaining the approved face and hair silhouette.
 - The southwest water field is a real engine-owned hazard: touching it triggers a brief ripple-and-sink state, announces the event, and returns the player to the plaza. The waterfront dock remains safe.
@@ -75,5 +76,6 @@ related_targets:
 - This is original placeholder art authored with Phaser geometry and must remain swappable through the game rendering layer.
 - No game rules live in the scene. HUD values are illustrative until the deterministic engine supplies state.
 - No copied or externally sourced sprites ship in this slice, so no new art dependency or license is introduced.
+- Financial-looking rewards use fictional Banco Marea branding and deliberately unusable values; they never imitate real payment brands or personal financial data.
 - All visible interface copy stays in the two locale files.
 - Buildings and characters remain contemporary and culturally neutral, with no Andean, rural-national, or geographic markers.

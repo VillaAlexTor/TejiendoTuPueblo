@@ -347,6 +347,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** pair safe, risk, and compromised colors with the diamond, triangle, and X geometries.
 - **Do** preserve keyboard and click/tap movement and keep the responsive HUD clear of the playable center.
 - **Do** progress guided security challenges from lesson to hands-on workspace to an announced restored-thread success state.
+- **Do** stage recovered world objects as authored pixel silhouettes at meaningful map landmarks, announce collection accessibly, and persist their own compact HUD count.
 - **Do** separate evidence discovery from answer submission: reveal exact fragments only in source comments, then accept recalled values through labeled mission fields with inline validation.
 - **Do** center pending unresolved evidence in the shared source viewer when its file opens, and keep the full clue visible on desktop, compact, and mobile layouts in both languages.
 - **Do** preserve the second route's indigo outline, pale mint strand, Wool White highlight, alternating stitch diamonds, and farther southeast destination as one complete wayfinding system.
@@ -382,3 +383,4 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** let transcript growth push the question composer out of reach or make the entire workstation scroll just to send a message.
 - **Don't** let movement shortcuts escape from the tutor textarea or use animated thinking stitches when reduced motion is requested.
 - **Don't** encode one mission's question allowance as a universal Thread Guide limit; budget values belong to mission policy, while the component owns only their presentation and states.
+- **Don't** imitate real payment-card brands or plausible financial data; use fictional village institutions and unmistakably unusable training values.

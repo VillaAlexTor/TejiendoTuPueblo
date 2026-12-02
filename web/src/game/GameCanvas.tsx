@@ -12,6 +12,7 @@ import {
   touchesWater,
   type BuildingKind,
 } from "../engine/navigation";
+import { canCollectPlazaCard } from "../engine/plazaCard";
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
 
 const PATHS = [
@@ -100,20 +101,26 @@ const BUILDING_TEXTURES: Readonly<Record<BuildingKind, string>> = {
 type GameCanvasProps = {
   availableMissionIds?: readonly string[];
   onMissionStart?: (missionId: string) => void;
+  onPlazaCardCollect?: () => void;
   onPlayerDrowned?: () => void;
   paused?: boolean;
+  plazaCardAvailable?: boolean;
 };
 
 export function GameCanvas({
   availableMissionIds = ["first-thread"],
   onMissionStart,
+  onPlazaCardCollect,
   onPlayerDrowned,
   paused = false,
+  plazaCardAvailable = false,
 }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
   const availableMissionIdsRef = useRef(availableMissionIds);
   const onPlayerDrownedRef = useRef(onPlayerDrowned);
+  const onPlazaCardCollectRef = useRef(onPlazaCardCollect);
+  const plazaCardAvailableRef = useRef(plazaCardAvailable);
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -126,6 +133,14 @@ export function GameCanvas({
   useEffect(() => {
     onPlayerDrownedRef.current = onPlayerDrowned;
   }, [onPlayerDrowned]);
+
+  useEffect(() => {
+    onPlazaCardCollectRef.current = onPlazaCardCollect;
+  }, [onPlazaCardCollect]);
+
+  useEffect(() => {
+    plazaCardAvailableRef.current = plazaCardAvailable;
+  }, [plazaCardAvailable]);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -143,6 +158,7 @@ export function GameCanvas({
         private player?: Phaser.GameObjects.Container;
         private playerSprite?: Phaser.GameObjects.Image;
         private playerMarker?: Phaser.GameObjects.Rectangle;
+        private plazaCard?: Phaser.GameObjects.Container;
         private villagers: Phaser.GameObjects.Container[] = [];
         private missionDoorLatched = false;
         private keyboardCapturePaused = false;
@@ -163,6 +179,7 @@ export function GameCanvas({
           this.drawThreadNetwork();
           this.drawVillage();
           this.drawScenery();
+          this.createPlazaCard();
           this.createVillagers();
           this.createPlayer();
 
@@ -201,6 +218,7 @@ export function GameCanvas({
             this.keyboardCapturePaused = pausedRef.current;
           }
           if (pausedRef.current) return;
+          this.plazaCard?.setVisible(plazaCardAvailableRef.current);
           this.updatePlayer(time, delta);
           this.updateVillagers(time);
         }
@@ -261,6 +279,21 @@ export function GameCanvas({
           player.setDepth(18 + player.y / 100);
           this.playerMarker?.setPosition(player.x, player.y + 40);
 
+          if (
+            canCollectPlazaCard(
+              { x: player.x, y: player.y },
+              PLAYER_RADIUS,
+              plazaCardAvailableRef.current,
+              false,
+            )
+          ) {
+            plazaCardAvailableRef.current = false;
+            this.plazaCard?.setVisible(false);
+            this.moveTarget = undefined;
+            onPlazaCardCollectRef.current?.();
+            return;
+          }
+
           const touchingDoor = MISSION_DOORS.find(
             (door) =>
               availableMissionIdsRef.current.includes(door.missionId) &&
@@ -297,9 +330,7 @@ export function GameCanvas({
 
           if (this.reducedMotion) {
             sprite.setAlpha(0.25);
-            this.time.delayedCall(duration, () =>
-              this.finishDrowning(ripple),
-            );
+            this.time.delayedCall(duration, () => this.finishDrowning(ripple));
           } else {
             this.tweens.add({
               targets: sprite,
@@ -368,6 +399,68 @@ export function GameCanvas({
               );
             }
           });
+        }
+
+        private createPlazaCard() {
+          const shadow = this.add
+            .ellipse(0, 16, 76, 26, 0x101739, 0.34)
+            .setStrokeStyle(3, 0x1b1f4b, 0.62);
+          const northRay = this.add.rectangle(0, -50, 8, 18, 0xf6f3ff, 0.96);
+          const southRay = this.add.rectangle(0, 48, 8, 18, 0x66c9f2, 0.96);
+          const westRay = this.add.rectangle(-52, -1, 18, 8, 0x66c9f2, 0.96);
+          const eastRay = this.add.rectangle(52, -1, 18, 8, 0xf6f3ff, 0.96);
+          const cardBody = this.add
+            .rectangle(0, -10, 74, 46, 0x1b1f4b, 1)
+            .setStrokeStyle(5, 0x66c9f2, 1)
+            .setAngle(-7);
+          const cardFace = this.add
+            .rectangle(0, -10, 62, 34, 0x273166, 1)
+            .setAngle(-7);
+          const chip = this.add
+            .rectangle(-19, -12, 15, 12, 0xf4a81d, 1)
+            .setStrokeStyle(2, 0xffd36a, 1)
+            .setAngle(-7);
+          const accountLine = this.add
+            .rectangle(10, -2, 27, 4, 0xf6f3ff, 0.9)
+            .setAngle(-7);
+          const detailLine = this.add
+            .rectangle(16, 8, 16, 3, 0x8ff5e9, 0.9)
+            .setAngle(-7);
+
+          this.plazaCard = this.add
+            .container(PLAZA_CENTER.x, PLAZA_CENTER.y, [
+              shadow,
+              northRay,
+              southRay,
+              westRay,
+              eastRay,
+              cardBody,
+              cardFace,
+              chip,
+              accountLine,
+              detailLine,
+            ])
+            .setDepth(17.2)
+            .setVisible(plazaCardAvailableRef.current);
+
+          if (!this.reducedMotion) {
+            this.tweens.add({
+              targets: [cardBody, cardFace, chip, accountLine, detailLine],
+              y: "-=8",
+              duration: 880,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            });
+            this.tweens.add({
+              targets: [northRay, southRay, westRay, eastRay],
+              alpha: 0.34,
+              duration: 620,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            });
+          }
         }
 
         private updateCamera = () => {
@@ -679,7 +772,7 @@ export function GameCanvas({
                     ? 0xf4a81d
                     : kind === "archive"
                       ? 0x66c9f2
-                    : 0xc98b4e;
+                      : 0xc98b4e;
             foundations.fillStyle(foundationColor, 1);
             foundations.fillRect(
               solid.x - solid.width / 2 - 4,

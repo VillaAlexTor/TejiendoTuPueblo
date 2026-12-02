@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   FIRST_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
+  PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   THIRD_THREAD_STORAGE_KEY,
   clearThreadProgressStorage,
@@ -23,6 +24,7 @@ describe("thread progress storage", () => {
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -35,6 +37,7 @@ describe("thread progress storage", () => {
       [FIRST_THREAD_STORAGE_KEY]: "green-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -49,6 +52,7 @@ describe("thread progress storage", () => {
       [FIRST_THREAD_STORAGE_KEY]: "green-complete",
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -59,12 +63,30 @@ describe("thread progress storage", () => {
     });
   });
 
+  it("removes the plaza card when the archive save is missing", () => {
+    const storage = createStorage({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+    });
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+    });
+  });
+
   it("keeps an intact ordered progression", () => {
     const entries = {
       [FIRST_THREAD_STORAGE_KEY]: "green-complete",
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
     };
     const storage = createStorage(entries);
 
@@ -79,6 +101,7 @@ describe("thread progress storage", () => {
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
       [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
       "tejiendo-tu-pueblo:settings": "keep-me",
     });
 
