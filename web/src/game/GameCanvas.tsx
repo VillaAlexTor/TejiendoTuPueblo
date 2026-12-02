@@ -294,6 +294,9 @@ export function GameCanvas({
 
           if (this.reducedMotion) {
             sprite.setAlpha(0.25);
+            this.time.delayedCall(duration, () =>
+              this.finishDrowning(ripple),
+            );
           } else {
             this.tweens.add({
               targets: sprite,
@@ -303,6 +306,7 @@ export function GameCanvas({
               scaleY: 0.72,
               duration,
               ease: "Quad.easeIn",
+              onComplete: () => this.finishDrowning(ripple),
             });
             this.tweens.add({
               targets: ripple,
@@ -313,22 +317,28 @@ export function GameCanvas({
               ease: "Quad.easeOut",
             });
           }
+        }
 
-          this.time.delayedCall(duration, () => {
-            ripple.destroy();
-            player.setPosition(PLAYER_START.x, PLAYER_START.y);
-            player.setDepth(18 + PLAYER_START.y / 100);
-            sprite
-              .setPosition(0, 0)
-              .setScale(2.02)
-              .setAlpha(1)
-              .setFlipX(false)
-              .setTexture(PIXEL_TEXTURES.characters.player.idle);
-            this.playerMarker
-              ?.setPosition(PLAYER_START.x, PLAYER_START.y + 40)
-              .setVisible(true);
-            this.drowning = false;
-          });
+        private finishDrowning(ripple: Phaser.GameObjects.Ellipse) {
+          const player = this.player;
+          const sprite = this.playerSprite;
+          if (!player || !sprite || !this.drowning) return;
+
+          this.tweens.killTweensOf(sprite);
+          this.tweens.killTweensOf(ripple);
+          ripple.destroy();
+          player.setPosition(PLAYER_START.x, PLAYER_START.y);
+          player.setDepth(18 + PLAYER_START.y / 100);
+          sprite
+            .setPosition(0, 0)
+            .setScale(2.02)
+            .setAlpha(1)
+            .setFlipX(false)
+            .setTexture(PIXEL_TEXTURES.characters.player.idle);
+          this.playerMarker
+            ?.setPosition(PLAYER_START.x, PLAYER_START.y + 40)
+            .setVisible(true);
+          this.drowning = false;
         }
 
         private updateVillagers(time: number) {
