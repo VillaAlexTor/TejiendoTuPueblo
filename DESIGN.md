@@ -14,6 +14,8 @@ colors:
   second-thread-mint: "#B8FFB1"
   third-thread-yellow: "#F4A81D"
   third-thread-yellow-light: "#FFD15C"
+  fourth-thread-blue: "#66C9F2"
+  fourth-thread-blue-light: "#D9F7FF"
   sky-blue: "#8AD3F5"
   focus-gold: "#FFF3A6"
   grass-base: "#66BD5A"
@@ -146,6 +148,7 @@ A restrained sky-and-indigo foundation lets the three woven thread colors carry 
 - **First Thread Green:** Reserved for recoverable progress in the opening route and its early security challenges. Pair it with stitches, clue diamonds, knots, labels, or another explicit signal so the meaning never depends on green alone.
 - **Second Thread Mint:** Reserved for the second route, its southeast destination, staged investigation progress, and restored-thread confirmation. Pair the pale strand with Indigo Night structure, Wool White highlights, alternating stitch diamonds, labels, or another explicit signal.
 - **Third Thread Yellow:** Reserved for the long eastern route, Elio's cave, the hash-comparison lab, and its thread-plus-puzzle reward. Pair saffron with a light stepped highlight, diamond stitches, explicit labels, and the 1/8 puzzle count.
+- **Fourth Thread Blue:** Reserved for the Digital Archive route, CIA incident triage, the defensive query-repair workstation, and its thread-plus-puzzle reward. Pair the blue strand with a pale stepped highlight, square stitches, explicit CIA labels, pass/fail geometry, and the 2/8 puzzle count.
 - **Grass Base, Shadow, and Highlight:** The low-resolution ground field and its stepped texture variation.
 - **Water Base and Highlight:** The playable map's water tiles and readable shoreline glints.
 - **Path Sand:** The quiet path field beneath buildings, characters, and woven routes.
@@ -290,6 +293,8 @@ The second objective extends farther from the plaza to the far southeast mint ho
 
 The third objective travels substantially farther than both homes to Elio's cave at the remote eastern edge. Its saffron route uses the same Indigo Night outline discipline but adds a light-yellow stepped highlight, denser alternating diamonds, and a larger terminal marker. The repo-authored cave texture, blocked rock silhouette, yellow threshold, and white-bearded elder form one readable destination without cultural or regional markers. Elio's mission moves from witness story to defensive hash lesson, a manually reconstructed SHA-256 comparison, and a second remediation decision requiring two complementary defenses. Completion awards two separately labeled objects: the third restored thread and puzzle piece 1 of 8.
 
+The fourth objective branches north and then travels to the far eastern Digital Archive. Its light-blue route uses an Indigo Night outline, pale highlight, square stitches, and explicit endpoint markers so it never depends on hue alone. Nora's archive mission moves from CIA evidence classification to a defensive SQL trust-boundary repair and a three-case local verification suite. The fixed query and bound values are selected independently; completion awards the fourth restored thread and puzzle piece 2 of 8.
+
 ### Guided Walk
 
 The presentation corridor provides four equivalent movement inputs: A/D keys, arrow keys, touch arrow buttons, and direct knot navigation. The full-body avatar moves on the floor-level woven path, flips only when changing direction, and alternates two transparent stride frames so the feet and arms move while traveling. The current knot changes both scale and color, and every navigation target keeps a visible focus ring. Reduced-motion mode removes the entrance reveal and stride cycle while preserving immediate positional updates.
@@ -347,6 +352,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** preserve the second route's indigo outline, pale mint strand, Wool White highlight, alternating stitch diamonds, and farther southeast destination as one complete wayfinding system.
 - **Do** place the third saffron route farther than both homes, end it at Elio's cave, and show its restored-thread and 1/8 puzzle rewards as distinct labeled outcomes.
 - **Do** explain that password hashes are compared against candidate hashes rather than magically decrypted, and keep the training record fictional, offline, and explicitly authorized.
+- **Do** teach the CIA triad through observable evidence, then repair the fictional archive with a fixed parameterized query, separately bound values, and three behavior-focused verification cases.
 - **Do** keep client-state investigation steps in an inspect, transform, save, and verify sequence with inline validation and reachable keyboard controls.
 - **Do** render the shared Developer Tools shell as nothing while closed; after Inspect, dock it over the relevant evidence region and use the localized X to close and restore focus. In Thread 1, keep its mission brief and fragment fields exposed and operable while the dock covers the page and guide. Persist mission evidence separately, but reset shell visibility and active tab on every entry, re-entry, and reload. Preserve its roving Arrow/Home/End tabs and equivalent pointer, touch, and keyboard Inspect gestures.
 - **Do** isolate sticky mission headers inside the overlay so compact layouts never visually collide with the paused game.
@@ -372,6 +378,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** turn a discovered source clue into a one-click collection action; the player must interpret and enter the evidence.
 - **Don't** present encoded or editable client state as proof of authority; the workstation must end with an explicit verification result and concise trust-boundary takeaway.
 - **Don't** use the hash lesson against live accounts, imply permission to test real credentials, or hide the defensive scope notice.
+- **Don't** provide a functional SQL injection payload, connect the archive lab to a live database, or let browser-controlled values become database instructions or proof of authorization.
 - **Don't** let transcript growth push the question composer out of reach or make the entire workstation scroll just to send a message.
 - **Don't** let movement shortcuts escape from the tutor textarea or use animated thinking stitches when reduced motion is requested.
 - **Don't** encode one mission's question allowance as a universal Thread Guide limit; budget values belong to mission policy, while the component owns only their presentation and states.

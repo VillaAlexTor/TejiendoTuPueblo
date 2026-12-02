@@ -1,0 +1,134 @@
+{
+  "missionTitle": "Thread 4 — The Three Promises",
+  "difficulty": "Intermediate mission",
+  "exitAction": "Return to the village",
+  "archivistName": "Archivist Nora",
+  "storyTitle": "The archive is awake, but it is lying",
+  "storyBody": "The Digital Archive keeps the village's public records and service catalog. Mordibyte crossed its login boundary: some records became visible, others changed, and the catalog stopped answering when the village needed it.",
+  "witnessQuote": "Security is not one lock. It is a promise that information stays private, stays true, and stays available.",
+  "principleTitle": "The CIA triad",
+  "principleBody": "Confidentiality, integrity, and availability describe three different promises a secure system must keep. One incident may threaten more than one, but evidence usually reveals which promise failed first.",
+  "pillars": {
+    "confidentiality": {
+      "label": "Confidentiality",
+      "body": "Only authorized people and systems can read protected information."
+    },
+    "integrity": {
+      "label": "Integrity",
+      "body": "Records remain accurate, complete, and traceable when they change."
+    },
+    "availability": {
+      "label": "Availability",
+      "body": "People can reach the service when they legitimately need it."
+    }
+  },
+  "lessonTitle": "A login can break all three promises",
+  "lessonBody": "The archive glued browser input directly into a database question. Your job is defensive: diagnose the damage, separate data from code, and prove the repaired login still behaves correctly.",
+  "lessonSteps": [
+    {
+      "title": "Classify the evidence",
+      "body": "Match each observed failure to the CIA promise it directly violates."
+    },
+    {
+      "title": "Inspect the trust boundary",
+      "body": "Find where untrusted form values are being assembled into database instructions."
+    },
+    {
+      "title": "Separate code from data",
+      "body": "Choose a fixed query template and send user values through bound parameters."
+    },
+    {
+      "title": "Verify behavior",
+      "body": "Run normal, hostile-shaped, and invalid-login cases before restoring the archive."
+    }
+  ],
+  "startAction": "Open the archive incident console",
+  "triageTitle": "Classify the broken promises",
+  "triageIntro": "Read the three observations from Nora's incident log. Assign the promise each observation most directly breaks.",
+  "incidents": {
+    "exposed-records": {
+      "title": "Restricted addresses appeared in a public response",
+      "evidence": "The access log shows an anonymous visitor reading fields reserved for archive staff."
+    },
+    "altered-records": {
+      "title": "A permit owner changed without an approved edit",
+      "evidence": "The audit trail and the signed nightly copy disagree about the stored owner."
+    },
+    "offline-catalog": {
+      "title": "The service catalog stopped responding",
+      "evidence": "Legitimate requests timed out for twelve minutes while the login worker was overloaded."
+    }
+  },
+  "triageLegend": "Choose one primary CIA promise for each incident",
+  "triageAction": "Confirm incident triage",
+  "classifyEveryIncidentError": "Classify all three observations before sending the triage report.",
+  "incorrectClassificationError": "At least one promise does not match the evidence. Ask what was exposed, changed, or made unreachable.",
+  "repairTitle": "Repair the archive login boundary",
+  "repairIntro": "The old handler mixes untrusted values with SQL instructions. Choose one query structure and one value-handling method, then run the archive's local verification suite.",
+  "vulnerableTitle": "Current handler",
+  "vulnerableCode": "query = \"SELECT id FROM staff WHERE user = '\" + user + \"' AND pass_hash = '\" + hash + \"'\"",
+  "queryLegend": "Choose the database question",
+  "queryOptions": {
+    "concatenated-query": "Keep joining user and password values into the SQL text.",
+    "escaped-query": "Add backslashes manually before joining the values into SQL.",
+    "parameterized-query": "Use a fixed query with placeholders for user and password hash."
+  },
+  "valueLegend": "Choose how form values travel",
+  "valueOptions": {
+    "append-values": "Append the values to the query string after validation.",
+    "bind-values": "Send the values separately as bound query parameters.",
+    "trust-browser-role": "Skip the lookup and accept the role reported by the browser."
+  },
+  "runTestsAction": "Apply patch and run three tests",
+  "chooseQueryError": "Choose the structure of the repaired database question.",
+  "chooseValuesError": "Choose how the form values are sent to the database.",
+  "repairIncompleteError": "The patch failed at least one case. Keep the SQL instructions fixed and treat every form value only as data.",
+  "verificationTitle": "The repaired boundary holds",
+  "verificationIntro": "All three local cases passed. Review what the patch proved before sealing the archive.",
+  "verificationTests": {
+    "validLogin": "A valid staff login still succeeds.",
+    "untrustedInputIsData": "Input containing quotes and SQL words remains inert data.",
+    "wrongPasswordRejected": "A wrong password is still rejected."
+  },
+  "passedLabel": "Passed",
+  "failedLabel": "Failed",
+  "verificationRule": "QUERY_CODE_SEPARATE_FROM_VALUES",
+  "sealAction": "Seal the archive and restore the thread",
+  "tutor": {
+    "title": "Thread Guide AI",
+    "status": "Ask about CIA, SQL, or the evidence on screen.",
+    "welcome": "I can help you reason about the archive incident. Tell me which promise or repair choice feels unclear.",
+    "thinking": "The Thread Guide is thinking.",
+    "inputLabel": "Your question for the Thread Guide",
+    "placeholder": "Why does separating values protect the query?",
+    "sendAction": "Send question",
+    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
+    "offlineAnswer": "Start with the evidence: exposed information points to confidentiality, changed records to integrity, and an unreachable service to availability. In the repair, keep SQL fixed and bind values separately.",
+    "suggestionsLabel": "Suggested questions",
+    "questionBudgetLabel": "Questions",
+    "questionLimitReached": "You used all 6 questions for this mission. Keep reasoning with the evidence and verification cases.",
+    "suggestions": [
+      "Which CIA promise does this evidence break?",
+      "Why is manual escaping not the best repair?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
+  },
+  "hints": [
+    "Ask whether the evidence shows information being seen, changed, or made unreachable.",
+    "A secure database API receives the SQL template and the values through separate channels.",
+    "Choose the fixed placeholder query together with bound values, then run all three cases."
+  ],
+  "successTitle": "The blue thread keeps its promises",
+  "successBody": "You restored the archive without trusting browser input as database code. Nora reconnects the fourth thread and reveals another part of Mordibyte's hidden path.",
+  "successRule": "CIA_PROTECTED_BY_TRUST_BOUNDARIES",
+  "successExplanation": "Confidentiality, integrity, and availability depend on design choices. Parameterized queries protect the database boundary by keeping instructions separate from untrusted values.",
+  "threadRewardTitle": "Fourth thread restored",
+  "threadRewardBody": "The light-blue route now connects the Digital Archive with the village center.",
+  "puzzleRewardTitle": "Puzzle piece 2 of 8",
+  "puzzleRewardBody": "The second fragment reveals a sharp edge of the lock that guards Mordibyte's final trail.",
+  "successAction": "Return with the restored archive"
+}

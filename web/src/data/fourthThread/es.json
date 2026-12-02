@@ -1,0 +1,134 @@
+{
+  "missionTitle": "Hilo 4 — Las tres promesas",
+  "difficulty": "Misión intermedia",
+  "exitAction": "Volver al pueblo",
+  "archivistName": "Archivista Nora",
+  "storyTitle": "El archivo está despierto, pero está mintiendo",
+  "storyBody": "El Archivo Digital conserva los registros públicos y el catálogo de servicios del pueblo. Mordibyte cruzó el límite de su inicio de sesión: algunos datos quedaron visibles, otros cambiaron y el catálogo dejó de responder cuando el pueblo lo necesitaba.",
+  "witnessQuote": "La seguridad no es un solo candado. Es la promesa de que la información seguirá privada, seguirá siendo verdadera y estará disponible.",
+  "principleTitle": "La tríada CIA",
+  "principleBody": "Confidencialidad, integridad y disponibilidad representan tres promesas distintas de un sistema seguro. Un incidente puede amenazar más de una, pero la evidencia suele mostrar cuál falló primero.",
+  "pillars": {
+    "confidentiality": {
+      "label": "Confidencialidad",
+      "body": "Solo personas y sistemas autorizados pueden leer información protegida."
+    },
+    "integrity": {
+      "label": "Integridad",
+      "body": "Los registros permanecen correctos, completos y trazables cuando cambian."
+    },
+    "availability": {
+      "label": "Disponibilidad",
+      "body": "Las personas pueden acceder al servicio cuando lo necesitan legítimamente."
+    }
+  },
+  "lessonTitle": "Un inicio de sesión puede romper las tres promesas",
+  "lessonBody": "El archivo unía directamente los datos del navegador con una consulta a la base de datos. Tu trabajo es defensivo: diagnostica el daño, separa los datos del código y demuestra que el acceso reparado todavía funciona correctamente.",
+  "lessonSteps": [
+    {
+      "title": "Clasifica la evidencia",
+      "body": "Relaciona cada falla observada con la promesa CIA que viola directamente."
+    },
+    {
+      "title": "Inspecciona el límite de confianza",
+      "body": "Encuentra dónde los valores del formulario se están mezclando con instrucciones para la base de datos."
+    },
+    {
+      "title": "Separa código y datos",
+      "body": "Elige una consulta fija y envía los valores mediante parámetros enlazados."
+    },
+    {
+      "title": "Verifica el comportamiento",
+      "body": "Prueba un acceso normal, una entrada con forma hostil y una contraseña incorrecta antes de restaurar el archivo."
+    }
+  ],
+  "startAction": "Abrir la consola de incidentes",
+  "triageTitle": "Clasifica las promesas rotas",
+  "triageIntro": "Lee las tres observaciones del registro de Nora. Asigna la promesa que cada una incumple de manera más directa.",
+  "incidents": {
+    "exposed-records": {
+      "title": "Direcciones restringidas aparecieron en una respuesta pública",
+      "evidence": "El registro de acceso muestra a una visita anónima leyendo campos reservados para el personal del archivo."
+    },
+    "altered-records": {
+      "title": "El dueño de un permiso cambió sin una edición aprobada",
+      "evidence": "El historial de auditoría y la copia nocturna firmada no coinciden sobre el propietario guardado."
+    },
+    "offline-catalog": {
+      "title": "El catálogo de servicios dejó de responder",
+      "evidence": "Las solicitudes legítimas agotaron su tiempo durante doce minutos mientras el proceso de acceso estaba sobrecargado."
+    }
+  },
+  "triageLegend": "Elige una promesa CIA principal para cada incidente",
+  "triageAction": "Confirmar diagnóstico",
+  "classifyEveryIncidentError": "Clasifica las tres observaciones antes de enviar el diagnóstico.",
+  "incorrectClassificationError": "Al menos una promesa no coincide con la evidencia. Pregunta qué quedó expuesto, qué cambió o qué dejó de estar disponible.",
+  "repairTitle": "Repara el límite de acceso del archivo",
+  "repairIntro": "El controlador anterior mezcla valores no confiables con instrucciones SQL. Elige una estructura de consulta y una forma de enviar los valores; después ejecuta las pruebas locales del archivo.",
+  "vulnerableTitle": "Controlador actual",
+  "vulnerableCode": "consulta = \"SELECT id FROM personal WHERE usuario = '\" + usuario + \"' AND hash = '\" + hash + \"'\"",
+  "queryLegend": "Elige la consulta para la base de datos",
+  "queryOptions": {
+    "concatenated-query": "Continuar uniendo el usuario y la contraseña dentro del texto SQL.",
+    "escaped-query": "Agregar barras manualmente antes de unir los valores con el SQL.",
+    "parameterized-query": "Usar una consulta fija con marcadores para el usuario y el hash."
+  },
+  "valueLegend": "Elige cómo viajan los valores del formulario",
+  "valueOptions": {
+    "append-values": "Agregar los valores a la consulta después de validarlos.",
+    "bind-values": "Enviar los valores por separado como parámetros enlazados.",
+    "trust-browser-role": "Omitir la consulta y aceptar el rol informado por el navegador."
+  },
+  "runTestsAction": "Aplicar reparación y ejecutar tres pruebas",
+  "chooseQueryError": "Elige la estructura de la consulta reparada.",
+  "chooseValuesError": "Elige cómo se enviarán los valores a la base de datos.",
+  "repairIncompleteError": "La reparación falló al menos una prueba. Mantén fijas las instrucciones SQL y trata cada valor del formulario únicamente como dato.",
+  "verificationTitle": "El límite reparado resiste",
+  "verificationIntro": "Las tres pruebas locales pasaron. Revisa lo que demostró la reparación antes de sellar el archivo.",
+  "verificationTests": {
+    "validLogin": "Un acceso válido del personal continúa funcionando.",
+    "untrustedInputIsData": "Una entrada con comillas y palabras SQL permanece como un dato inerte.",
+    "wrongPasswordRejected": "Una contraseña incorrecta continúa siendo rechazada."
+  },
+  "passedLabel": "Aprobada",
+  "failedLabel": "Fallida",
+  "verificationRule": "CODIGO_SQL_SEPARADO_DE_VALORES",
+  "sealAction": "Sellar el archivo y restaurar el hilo",
+  "tutor": {
+    "title": "Guía del Hilo IA",
+    "status": "Pregunta sobre CIA, SQL o la evidencia en pantalla.",
+    "welcome": "Puedo ayudarte a razonar sobre el incidente del archivo. Dime qué promesa o qué decisión de reparación no está clara.",
+    "thinking": "La Guía del Hilo está pensando.",
+    "inputLabel": "Tu pregunta para la Guía del Hilo",
+    "placeholder": "¿Por qué separar los valores protege la consulta?",
+    "sendAction": "Enviar pregunta",
+    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
+    "offlineAnswer": "Empieza por la evidencia: información expuesta indica confidencialidad, registros cambiados indican integridad y un servicio inaccesible indica disponibilidad. En la reparación, conserva fijo el SQL y enlaza los valores por separado.",
+    "suggestionsLabel": "Preguntas sugeridas",
+    "questionBudgetLabel": "Preguntas",
+    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Continúa razonando con la evidencia y las pruebas de verificación.",
+    "suggestions": [
+      "¿Qué promesa CIA rompe esta evidencia?",
+      "¿Por qué el escape manual no es la mejor reparación?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta guardada de IA"
+    }
+  },
+  "hints": [
+    "Pregunta si la evidencia muestra información vista, modificada o inaccesible.",
+    "Una API segura recibe la plantilla SQL y sus valores por canales separados.",
+    "Elige la consulta fija con marcadores junto con los valores enlazados y ejecuta las tres pruebas."
+  ],
+  "successTitle": "El hilo azul cumple sus promesas",
+  "successBody": "Restauraste el archivo sin tratar los datos del navegador como código de la base de datos. Nora reconecta el cuarto hilo y revela otra parte del camino oculto de Mordibyte.",
+  "successRule": "LIMITES_DE_CONFIANZA_PROTEGEN_CIA",
+  "successExplanation": "La confidencialidad, integridad y disponibilidad dependen de decisiones de diseño. Las consultas parametrizadas protegen el límite de la base de datos al separar las instrucciones de los valores no confiables.",
+  "threadRewardTitle": "Cuarto hilo restaurado",
+  "threadRewardBody": "La ruta azul clara conecta ahora el Archivo Digital con el centro del pueblo.",
+  "puzzleRewardTitle": "Pieza 2 de 8",
+  "puzzleRewardBody": "El segundo fragmento revela un borde del candado que protege el rastro final de Mordibyte.",
+  "successAction": "Volver con el archivo restaurado"
+}

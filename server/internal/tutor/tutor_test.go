@@ -84,6 +84,22 @@ func TestServiceUsesCookieSpecificOfflineGuidance(t *testing.T) {
 	}
 }
 
+func TestServiceUsesFourthThreadCIAOfflineGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "en"
+	request.AttackID = "fourth_thread_cia"
+	request.Level = 2
+	request.Situation = map[string]any{"stage": "values"}
+	request.Question = "Why should the values travel separately?"
+
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "offline" || !strings.Contains(response.Answer, "separately") || strings.Contains(response.Answer, "robots.txt") {
+		t.Fatalf("expected fourth-thread-specific offline guidance, got %#v", response)
+	}
+}
+
 func TestServiceBlocksEarlySolutionLeak(t *testing.T) {
 	service := NewService(fakeProvider{completion: Completion{
 		Relevant: boolPointer(true),

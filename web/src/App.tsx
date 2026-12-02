@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { useAudioDirector } from "./audio/useAudioDirector";
 import {
+  fourthThreadReducer,
+  parseFourthThreadState,
+  serializeFourthThreadState,
+} from "./engine/fourthThread";
+import {
   firstThreadReducer,
   parseFirstThreadState,
   serializeFirstThreadState,
@@ -17,6 +22,7 @@ import {
 } from "./engine/thirdThread";
 import {
   FIRST_THREAD_STORAGE_KEY,
+  FOURTH_THREAD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   THIRD_THREAD_STORAGE_KEY,
   reconcileThreadProgressStorage,
@@ -26,11 +32,16 @@ import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
 import { FirstThreadMission } from "./ui/FirstThreadMission";
+import { FourthThreadMission } from "./ui/FourthThreadMission";
 import { SecondThreadMission } from "./ui/SecondThreadMission";
 import { ThirdThreadMission } from "./ui/ThirdThreadMission";
 import "./App.css";
 
-type MissionId = "first-thread" | "second-thread" | "third-thread";
+type MissionId =
+  | "first-thread"
+  | "second-thread"
+  | "third-thread"
+  | "fourth-thread";
 
 function SoundIcon({ muted }: { muted: boolean }) {
   return (
@@ -304,11 +315,21 @@ function GamePreview() {
         window.localStorage.getItem(THIRD_THREAD_STORAGE_KEY),
       ),
   );
+  const [fourthThreadState, dispatchFourthThread] = useReducer(
+    fourthThreadReducer,
+    undefined,
+    () =>
+      parseFourthThreadState(
+        window.localStorage.getItem(FOURTH_THREAD_STORAGE_KEY),
+      ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
   const thirdThreadRestored =
     secondThreadRestored && thirdThreadState.phase === "complete";
+  const fourthThreadRestored =
+    thirdThreadRestored && fourthThreadState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
   const availableMissionIds: readonly MissionId[] = !firstThreadRestored
     ? ["first-thread"]
@@ -316,7 +337,9 @@ function GamePreview() {
       ? ["second-thread"]
       : !thirdThreadRestored
         ? ["third-thread"]
-        : [];
+        : !fourthThreadRestored
+          ? ["fourth-thread"]
+          : [];
   const openMission = useCallback((missionId: string) => {
     if (missionId === "first-thread") {
       dispatchFirstThread({ type: "close-inspector" });
@@ -325,6 +348,8 @@ function GamePreview() {
       dispatchSecondThread({ type: "close-devtools" });
       setActiveMissionId(missionId);
     } else if (missionId === "third-thread") {
+      setActiveMissionId(missionId);
+    } else if (missionId === "fourth-thread") {
       setActiveMissionId(missionId);
     }
   }, []);
@@ -349,6 +374,13 @@ function GamePreview() {
       serializeThirdThreadState(thirdThreadState),
     );
   }, [thirdThreadState]);
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      FOURTH_THREAD_STORAGE_KEY,
+      serializeFourthThreadState(fourthThreadState),
+    );
+  }, [fourthThreadState]);
 
   useEffect(() => {
     if (!missionOpen) return undefined;
@@ -421,8 +453,10 @@ function GamePreview() {
             <div className="game-stat game-stat--threads">
               <dt>{t(language, "game.threads")}</dt>
               <dd>
-                {thirdThreadRestored
-                  ? "3/8"
+                {fourthThreadRestored
+                  ? "4/8"
+                  : thirdThreadRestored
+                    ? "3/8"
                   : secondThreadRestored
                     ? "2/8"
                     : firstThreadRestored
@@ -432,14 +466,22 @@ function GamePreview() {
             </div>
             <div className="game-stat game-stat--puzzles">
               <dt>{t(language, "game.puzzles")}</dt>
-              <dd>{thirdThreadRestored ? "1/8" : "0/8"}</dd>
+              <dd>
+                {fourthThreadRestored
+                  ? "2/8"
+                  : thirdThreadRestored
+                    ? "1/8"
+                    : "0/8"}
+              </dd>
             </div>
           </dl>
         </div>
         <aside
           className={`game-objective ${
-            secondThreadRestored
-              ? "game-objective--third"
+            thirdThreadRestored
+              ? "game-objective--fourth"
+              : secondThreadRestored
+                ? "game-objective--third"
               : firstThreadRestored
                 ? "game-objective--second"
                 : "game-objective--first"
@@ -451,8 +493,10 @@ function GamePreview() {
             <h2 id="game-objective-title">
               {t(
                 language,
-                thirdThreadRestored
-                  ? "game.objective.third.completed.title"
+                fourthThreadRestored
+                  ? "game.objective.fourth.completed.title"
+                  : thirdThreadRestored
+                    ? "game.objective.fourth.title"
                   : secondThreadRestored
                     ? "game.objective.third.title"
                     : firstThreadRestored
@@ -463,8 +507,10 @@ function GamePreview() {
             <p>
               {t(
                 language,
-                thirdThreadRestored
-                  ? "game.objective.third.completed.body"
+                fourthThreadRestored
+                  ? "game.objective.fourth.completed.body"
+                  : thirdThreadRestored
+                    ? "game.objective.fourth.body"
                   : secondThreadRestored
                     ? "game.objective.third.body"
                     : firstThreadRestored
@@ -506,6 +552,14 @@ function GamePreview() {
           dispatch={dispatchThirdThread}
           language={language}
           state={thirdThreadState}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "fourth-thread" ? (
+        <FourthThreadMission
+          controls={<HeaderControls />}
+          dispatch={dispatchFourthThread}
+          language={language}
+          state={fourthThreadState}
           onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FIRST_MISSION_DOOR,
+  FOURTH_MISSION_DOOR,
   PLAZA_CENTER,
   SECOND_MISSION_DOOR,
   THIRD_MISSION_DOOR,
@@ -105,6 +106,17 @@ describe("village navigation", () => {
 
     expect(distanceFromPlaza(THIRD_MISSION_DOOR!)).toBeGreaterThan(
       distanceFromPlaza(SECOND_MISSION_DOOR!) + 1400,
+    );
+  });
+
+  it("places the digital archive beyond the elder cave route", () => {
+    expect(THIRD_MISSION_DOOR).toBeDefined();
+    expect(FOURTH_MISSION_DOOR).toBeDefined();
+    const distanceFromPlaza = (door: DoorZone) =>
+      Math.hypot(door.x - PLAZA_CENTER.x, door.y - PLAZA_CENTER.y);
+
+    expect(distanceFromPlaza(FOURTH_MISSION_DOOR!)).toBeGreaterThan(
+      distanceFromPlaza(THIRD_MISSION_DOOR!),
     );
   });
 });

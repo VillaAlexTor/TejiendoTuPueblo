@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T00:20:00.000Z",
+  "generatedAt": "2026-12-02T00:42:00.000Z",
   "title": "Design System: Tejiendo tu Pueblo",
   "extensions": {
     "colorMeta": {
@@ -152,6 +152,66 @@
           "oklch(72% 0.09 140)",
           "oklch(84% 0.06 140)",
           "oklch(95% 0.03 140)"
+        ]
+      },
+      "third-thread-yellow": {
+        "role": "tertiary",
+        "displayName": "Third Thread Yellow",
+        "canonical": "#F4A81D",
+        "tonalRamp": [
+          "oklch(15% 0.13 75)",
+          "oklch(25% 0.13 75)",
+          "oklch(36% 0.13 75)",
+          "oklch(48% 0.13 75)",
+          "oklch(60% 0.13 75)",
+          "oklch(72% 0.12 75)",
+          "oklch(84% 0.08 75)",
+          "oklch(95% 0.03 75)"
+        ]
+      },
+      "third-thread-yellow-light": {
+        "role": "tertiary",
+        "displayName": "Third Thread Yellow Light",
+        "canonical": "#FFD15C",
+        "tonalRamp": [
+          "oklch(15% 0.10 85)",
+          "oklch(25% 0.10 85)",
+          "oklch(36% 0.10 85)",
+          "oklch(48% 0.10 85)",
+          "oklch(60% 0.10 85)",
+          "oklch(72% 0.09 85)",
+          "oklch(84% 0.06 85)",
+          "oklch(95% 0.03 85)"
+        ]
+      },
+      "fourth-thread-blue": {
+        "role": "tertiary",
+        "displayName": "Fourth Thread Blue",
+        "canonical": "#66C9F2",
+        "tonalRamp": [
+          "oklch(15% 0.10 230)",
+          "oklch(25% 0.10 230)",
+          "oklch(36% 0.10 230)",
+          "oklch(48% 0.10 230)",
+          "oklch(60% 0.10 230)",
+          "oklch(72% 0.09 230)",
+          "oklch(84% 0.06 230)",
+          "oklch(95% 0.03 230)"
+        ]
+      },
+      "fourth-thread-blue-light": {
+        "role": "tertiary",
+        "displayName": "Fourth Thread Blue Light",
+        "canonical": "#D9F7FF",
+        "tonalRamp": [
+          "oklch(15% 0.05 220)",
+          "oklch(25% 0.05 220)",
+          "oklch(36% 0.05 220)",
+          "oklch(48% 0.05 220)",
+          "oklch(60% 0.05 220)",
+          "oklch(72% 0.05 220)",
+          "oklch(84% 0.04 220)",
+          "oklch(95% 0.02 220)"
         ]
       },
       "sky-blue": {

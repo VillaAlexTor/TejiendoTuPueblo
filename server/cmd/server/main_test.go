@@ -86,6 +86,25 @@ func TestHintHandlerSupportsSecondThreadCookieTutor(t *testing.T) {
 	}
 }
 
+func TestHintHandlerSupportsFourthThreadCIATutor(t *testing.T) {
+	payload := []byte(`{"lang":"en","attackId":"fourth_thread_cia","level":2,"situation":{"stage":"query"},"question":"How should I repair this boundary?"}`)
+	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+	request.Header.Set("X-Game-Session", "fourth-thread-session")
+	recorder := httptest.NewRecorder()
+	testApp().hintHandler(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d: %s", http.StatusOK, recorder.Code, recorder.Body.String())
+	}
+	var response tutor.Response
+	if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil {
+		t.Fatal(err)
+	}
+	if response.Source != "offline" || !strings.Contains(response.Answer, "placeholders") {
+		t.Fatalf("unexpected response: %#v", response)
+	}
+}
+
 func TestHintHandlerRejectsUnknownFields(t *testing.T) {
 	payload := []byte(`{"lang":"en","attackId":"first_thread_browser","level":1,"situation":{},"question":"Help","secret":"no"}`)
 	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))

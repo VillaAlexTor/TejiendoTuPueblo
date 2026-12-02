@@ -265,13 +265,48 @@ func conversationalResponse(request Request) (Response, bool) {
 }
 
 func fallbackResponse(request Request) Response {
-	if likelyChallengeQuestion(request.Question) {
+	if likelyChallengeQuestion(request.Question) || isFourthThreadQuestion(request) {
 		return offlineResponse(request)
 	}
 	return offTopicResponse(request)
 }
 
+func isFourthThreadQuestion(request Request) bool {
+	if request.AttackID != "fourth_thread_cia" {
+		return false
+	}
+	lower := normalizeQuestion(request.Question)
+	return containsAny(lower,
+		"cia", "confidentiality", "confidencialidad", "integrity", "integridad",
+		"availability", "disponibilidad", "sql", "query", "consulta", "parameter",
+		"parámetro", "parametro", "bound", "enlazado", "values", "valores", "evidence", "evidencia")
+}
+
 func missionNextStep(lang, attackID, fragment string) string {
+	if attackID == "fourth_thread_cia" {
+		if lang == "es" {
+			switch fragment {
+			case "query":
+				return "elige una consulta fija con marcadores para que la estructura SQL no dependa de lo escrito en el formulario."
+			case "values":
+				return "envía el usuario y el hash como parámetros enlazados, separados de la consulta."
+			case "verify":
+				return "ejecuta los tres casos locales y comprueba que el acceso válido funciona, la entrada no se vuelve código y la contraseña incorrecta falla."
+			default:
+				return "clasifica cada evidencia según lo que quedó expuesto, fue alterado o dejó de estar disponible."
+			}
+		}
+		switch fragment {
+		case "query":
+			return "choose a fixed query with placeholders so the SQL structure never depends on form input."
+		case "values":
+			return "send the user and password hash as bound parameters, separate from the query."
+		case "verify":
+			return "run all three local cases and confirm valid access works, input never becomes code, and a wrong password fails."
+		default:
+			return "classify each piece of evidence by what was exposed, altered, or made unavailable."
+		}
+	}
 	if attackID == "second_thread_cookie" {
 		if lang == "es" {
 			switch fragment {
@@ -317,6 +352,10 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
+	if request.AttackID == "fourth_thread_cia" {
+		stage, _ := request.Situation["stage"].(string)
+		return stage
+	}
 	if request.AttackID == "second_thread_cookie" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
@@ -326,6 +365,62 @@ func missionStep(request Request) string {
 }
 
 func offlineAnswers(lang, attackID, fragment string) []string {
+	if attackID == "fourth_thread_cia" {
+		if lang == "es" {
+			switch fragment {
+			case "query":
+				return []string{
+					"Busca una estructura que no cambie aunque la entrada contenga comillas o palabras de SQL.",
+					"La consulta debe conservar marcadores fijos; la entrada del formulario no debe concatenarse ni escaparse a mano.",
+					"Elige la consulta parametrizada con marcadores para usuario y hash.",
+				}
+			case "values":
+				return []string{
+					"Ahora decide por qué canal deben viajar los valores que no son de confianza.",
+					"Si la consulta queda fija, el usuario y el hash deben enviarse por separado mediante la API de la base de datos.",
+					"Elige parámetros enlazados: la base de datos recibirá instrucciones y valores por separado.",
+				}
+			case "verify":
+				return []string{
+					"Una reparación necesita pruebas normales y adversas, no solo una revisión visual.",
+					"Comprueba un acceso válido, una entrada con forma de SQL y una contraseña incorrecta.",
+					"Ejecuta los tres casos locales; los tres deben pasar antes de sellar el archivo.",
+				}
+			default:
+				return []string{
+					"Pregunta qué ocurrió primero: ¿alguien vio información, cambió un registro o no pudo acceder al servicio?",
+					"Información expuesta apunta a confidencialidad, datos alterados a integridad y un servicio inaccesible a disponibilidad.",
+					"Asigna confidencialidad a los registros expuestos, integridad al propietario alterado y disponibilidad al catálogo caído.",
+				}
+			}
+		}
+		switch fragment {
+		case "query":
+			return []string{
+				"Look for a structure that does not change when input contains quotes or SQL words.",
+				"Keep placeholders in the query; do not concatenate or manually escape form input.",
+				"Choose the parameterized query with placeholders for the user and password hash.",
+			}
+		case "values":
+			return []string{
+				"Now decide which channel should carry values you do not trust.",
+				"With a fixed query, send the user and hash separately through the database API.",
+				"Choose bound parameters so the database receives instructions and values separately.",
+			}
+		case "verify":
+			return []string{
+				"A repair needs normal and adversarial tests, not only visual review.",
+				"Check a valid login, SQL-shaped input, and a wrong password.",
+				"Run all three local cases; all must pass before sealing the archive.",
+			}
+		default:
+			return []string{
+				"Ask what happened first: was information seen, was a record changed, or could people not reach the service?",
+				"Exposed information points to confidentiality, altered data to integrity, and an unreachable service to availability.",
+				"Assign confidentiality to exposed records, integrity to the changed owner, and availability to the offline catalog.",
+			}
+		}
+	}
 	if attackID == "second_thread_cookie" {
 		if lang == "es" {
 			return []string{
@@ -386,6 +481,12 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 }
 
 func offlineFollowUps(lang, attackID string) []string {
+	if attackID == "fourth_thread_cia" {
+		if lang == "es" {
+			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
+		}
+		return []string{"Which CIA promise did this evidence break?", "Why do we separate the query and values?"}
+	}
 	if attackID == "second_thread_cookie" {
 		if lang == "es" {
 			return []string{"¿Qué valor debo copiar?", "¿Por qué Base64 no es cifrado?"}

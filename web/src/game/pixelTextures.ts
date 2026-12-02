@@ -66,9 +66,11 @@ export const PIXEL_TEXTURES = {
     mintHome: "pixel-building-mint-home",
     networkHub: "pixel-building-network-hub",
     cave: "pixel-building-elder-cave",
+    archive: "pixel-building-digital-archive",
   },
   characters: {
     elder: "pixel-character-elder",
+    archivist: "pixel-character-archivist",
     player: {
       idle: "pixel-character-player-idle",
       walkA: "pixel-character-player-walk-a",
@@ -768,6 +770,35 @@ function drawNetworkHub(graphics: Graphics) {
   pixelRect(graphics, PALETTE.magenta, 110, 122, 34, 8);
 }
 
+function drawArchive(graphics: Graphics) {
+  const width = 176;
+  const height = 152;
+  drawBuildingBase(graphics, width, height, 0xd8e3e7);
+  drawShingles(graphics, 8, 18, 160, 3, PALETTE.nightLight, PALETTE.slate);
+  pixelRect(graphics, PALETTE.night, 17, 45, 142, 28);
+  pixelRect(graphics, PALETTE.water, 24, 51, 128, 15);
+  for (let x = 29; x < 148; x += 18) {
+    pixelRect(
+      graphics,
+      x % 36 === 11 ? PALETTE.saffron : PALETTE.waterLight,
+      x,
+      55,
+      8,
+      4,
+    );
+  }
+  drawWindow(graphics, 23, 84, 38, 27);
+  drawWindow(graphics, 115, 84, 38, 27);
+  drawDoor(graphics, 69, 83, 38, 60, PALETTE.water);
+  pixelRect(graphics, PALETTE.waterLight, 77, 94, 22, 14);
+  pixelRect(graphics, PALETTE.night, 83, 98, 10, 6);
+  outlinedRect(graphics, 61, 3, 54, 22, PALETTE.wool, PALETTE.night, 3);
+  pixelRect(graphics, PALETTE.water, 70, 10, 36, 4);
+  pixelRect(graphics, PALETTE.waterLight, 81, 7, 14, 3);
+  pixelRect(graphics, PALETTE.night, 133, 0, 7, 21);
+  pixelRect(graphics, PALETTE.waterLight, 135, 0, 3, 12);
+}
+
 function drawCharacter(
   graphics: Graphics,
   palette: CharacterPalette,
@@ -1104,7 +1135,22 @@ export function createPixelTextures(scene: Phaser.Scene): void {
     drawNetworkHub,
   );
   makeTexture(scene, PIXEL_TEXTURES.buildings.cave, 224, 168, drawCave);
+  makeTexture(scene, PIXEL_TEXTURES.buildings.archive, 176, 152, drawArchive);
   makeTexture(scene, PIXEL_TEXTURES.characters.elder, 48, 72, drawElder);
+
+  const archivistPalette: CharacterPalette = {
+    shirt: PALETTE.water,
+    shirtLight: PALETTE.waterLight,
+    trousers: PALETTE.night,
+    skin: 0xb9785e,
+    skinShade: 0x8e533f,
+    hair: PALETTE.night,
+    hairStyle: "bob",
+    accessory: "glasses",
+  };
+  makeTexture(scene, PIXEL_TEXTURES.characters.archivist, 40, 56, (graphics) =>
+    drawCharacter(graphics, archivistPalette, "idle", false),
+  );
 
   const playerPalette: CharacterPalette = {
     shirt: PALETTE.nightLight,

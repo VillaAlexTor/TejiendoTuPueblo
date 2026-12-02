@@ -585,6 +585,14 @@
   border-color: var(--azafran);
 }
 
+.game-objective--fourth {
+  border-top-color: #66c9f2;
+}
+
+.game-objective--fourth .game-objective__knot {
+  border-color: #66c9f2;
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

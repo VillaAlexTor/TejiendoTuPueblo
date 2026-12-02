@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FIRST_THREAD_STORAGE_KEY,
+  FOURTH_THREAD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   THIRD_THREAD_STORAGE_KEY,
   clearThreadProgressStorage,
@@ -21,6 +22,7 @@ describe("thread progress storage", () => {
     const storage = createStorage({
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -32,6 +34,7 @@ describe("thread progress storage", () => {
     const storage = createStorage({
       [FIRST_THREAD_STORAGE_KEY]: "green-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -41,11 +44,27 @@ describe("thread progress storage", () => {
     });
   });
 
+  it("removes the archive save when the elder save is missing", () => {
+    const storage = createStorage({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+    });
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+    });
+  });
+
   it("keeps an intact ordered progression", () => {
     const entries = {
       [FIRST_THREAD_STORAGE_KEY]: "green-complete",
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
     };
     const storage = createStorage(entries);
 
@@ -59,6 +78,7 @@ describe("thread progress storage", () => {
       [FIRST_THREAD_STORAGE_KEY]: "green-complete",
       [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
       [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
       "tejiendo-tu-pueblo:settings": "keep-me",
     });
 

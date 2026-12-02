@@ -25,6 +25,8 @@ const PATHS = [
   { x: 2200, y: 500, width: 112, height: 820 },
   { x: 3160, y: 500, width: 1780, height: 112 },
   { x: 4824, y: 500, width: 116, height: 800 },
+  { x: 4824, y: 1236, width: 116, height: 990 },
+  { x: 2940, y: 2110, width: 2260, height: 116 },
 ] as const;
 
 const TREE_LAYOUT = [
@@ -92,6 +94,7 @@ const BUILDING_TEXTURES: Readonly<Record<BuildingKind, string>> = {
   mintHome: PIXEL_TEXTURES.buildings.mintHome,
   networkHub: PIXEL_TEXTURES.buildings.networkHub,
   cave: PIXEL_TEXTURES.buildings.cave,
+  archive: PIXEL_TEXTURES.buildings.archive,
 };
 
 type GameCanvasProps = {
@@ -482,6 +485,15 @@ export function GameCanvas({
             new Phaser.Math.Vector2(4300, 590),
             new Phaser.Math.Vector2(4880, 565),
           ];
+          const fourthThread = [
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(2200, 1400),
+            new Phaser.Math.Vector2(2800, 1550),
+            new Phaser.Math.Vector2(3420, 1740),
+            new Phaser.Math.Vector2(4020, 1930),
+            new Phaser.Math.Vector2(4500, 2070),
+            new Phaser.Math.Vector2(4880, 2125),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -566,6 +578,28 @@ export function GameCanvas({
             stitch.setStrokeStyle(2, 0xf6f3ff, 0.82);
           });
 
+          const fourthThreadSpline = new Phaser.Curves.Spline(fourthThread);
+          shadow.lineStyle(26, 0x1b1f4b, 0.7);
+          fourthThreadSpline.draw(shadow, 128);
+          lower.lineStyle(13, 0x66c9f2, 1);
+          fourthThreadSpline.draw(lower, 128);
+          lower.lineStyle(3, 0xd9f7ff, 1);
+          fourthThreadSpline.draw(lower, 128);
+          fourthThreadSpline.getSpacedPoints(18).forEach((point, index) => {
+            if (index === 0 || index === 18) return;
+            const stitch = this.add
+              .rectangle(
+                point.x,
+                point.y,
+                index % 2 === 0 ? 8 : 5,
+                index % 2 === 0 ? 8 : 5,
+                index % 2 === 0 ? 0x1b1f4b : 0xd9f7ff,
+              )
+              .setAngle(45)
+              .setDepth(4.65);
+            stitch.setStrokeStyle(2, 0x66c9f2, 0.9);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -614,6 +648,16 @@ export function GameCanvas({
                 .setScale(index === 0 ? 1.25 : 1.55);
             },
           );
+          [fourthThread[0], fourthThread[fourthThread.length - 1]].forEach(
+            (point, index) => {
+              this.add
+                .rectangle(point.x, point.y, 32, 32, 0x66c9f2)
+                .setStrokeStyle(7, 0x1b1f4b, 1)
+                .setAngle(45)
+                .setDepth(5.35)
+                .setScale(index === 0 ? 1.25 : 1.55);
+            },
+          );
         }
 
         private drawVillage() {
@@ -633,6 +677,8 @@ export function GameCanvas({
                   ? 0xb8ffb1
                   : kind === "cave"
                     ? 0xf4a81d
+                    : kind === "archive"
+                      ? 0x66c9f2
                     : 0xc98b4e;
             foundations.fillStyle(foundationColor, 1);
             foundations.fillRect(
@@ -667,6 +713,20 @@ export function GameCanvas({
               )
               .setScale(1.8)
               .setDepth(17 + elderCave.door.y / 100);
+          }
+
+          const digitalArchive = VILLAGE_BUILDINGS.find(
+            (building) => building.kind === "archive",
+          );
+          if (digitalArchive?.door) {
+            this.add
+              .image(
+                digitalArchive.door.x + 26,
+                digitalArchive.door.y - 8,
+                PIXEL_TEXTURES.characters.archivist,
+              )
+              .setScale(2)
+              .setDepth(17 + digitalArchive.door.y / 100);
           }
 
           const square = this.add.graphics().setDepth(6);

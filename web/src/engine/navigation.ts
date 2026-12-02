@@ -22,7 +22,14 @@ export type DoorZone = Readonly<{
 }>;
 
 export type BuildingKind =
-  "shop" | "civic" | "home" | "greenHome" | "mintHome" | "networkHub" | "cave";
+  | "shop"
+  | "civic"
+  | "home"
+  | "greenHome"
+  | "mintHome"
+  | "networkHub"
+  | "cave"
+  | "archive";
 
 export type BuildingPlacement = Readonly<{
   id: string;
@@ -112,6 +119,12 @@ export const VILLAGE_BUILDINGS: readonly BuildingPlacement[] = Object.freeze([
     y: 565,
     radius: 42,
   }),
+  building("digital-archive", "archive", 4880, 1960, 1.7, 286, 236, {
+    missionId: "fourth-thread",
+    x: 4880,
+    y: 2125,
+    radius: 40,
+  }),
 ]);
 
 export const BUILDING_SOLIDS: readonly SolidRect[] = Object.freeze(
@@ -128,6 +141,10 @@ export const SECOND_MISSION_DOOR = VILLAGE_BUILDINGS.find(
 
 export const THIRD_MISSION_DOOR = VILLAGE_BUILDINGS.find(
   (item) => item.id === "elder-cave",
+)?.door;
+
+export const FOURTH_MISSION_DOOR = VILLAGE_BUILDINGS.find(
+  (item) => item.id === "digital-archive",
 )?.door;
 
 export const MISSION_DOORS: readonly DoorZone[] = Object.freeze(
