@@ -177,6 +177,18 @@ func TestHintHandlerSupportsSixthPiecePhotoPrivacyTutor(t *testing.T) {
 	}
 }
 
+func TestHintHandlerSupportsSeventhThreadQRPaymentTutor(t *testing.T) {
+	payload := []byte(`{"lang":"en","attackId":"seventh_thread_qr_payment","level":2,"situation":{"stage":"payment"},"question":"Why compare the recipient?"}`)
+	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+	request.Header.Set("X-Game-Session", "seventh-thread-session")
+	recorder := httptest.NewRecorder()
+	testApp().hintHandler(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d: %s", http.StatusOK, recorder.Code, recorder.Body.String())
+	}
+}
+
 func TestHintHandlerRejectsUnknownFields(t *testing.T) {
 	payload := []byte(`{"lang":"en","attackId":"first_thread_browser","level":1,"situation":{},"question":"Help","secret":"no"}`)
 	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))

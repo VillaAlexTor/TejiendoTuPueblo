@@ -966,6 +966,24 @@
   content: "";
 }
 
+.game-objective--seventh {
+  border-color: #ff9f32;
+}
+
+.game-objective--seventh .game-objective__knot {
+  border-color: #ffe0a3;
+  background: #ff9f32;
+  box-shadow: inset 0 0 0 5px #1b1f4b;
+}
+
+.game-objective--seventh .game-objective__knot::after {
+  width: 0.72rem;
+  height: 0.72rem;
+  border: 2px solid #1b1f4b;
+  background: #4fd5c7;
+  content: "";
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

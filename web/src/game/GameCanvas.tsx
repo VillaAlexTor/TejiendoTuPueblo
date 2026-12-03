@@ -631,6 +631,13 @@ export function GameCanvas({
             new Phaser.Math.Vector2(4525, 1290),
             new Phaser.Math.Vector2(4540, 1510),
           ];
+          const seventhThreadTrail = [
+            new Phaser.Math.Vector2(4540, 1510),
+            new Phaser.Math.Vector2(4460, 1690),
+            new Phaser.Math.Vector2(4320, 1900),
+            new Phaser.Math.Vector2(4160, 2110),
+            new Phaser.Math.Vector2(3980, 2480),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -855,6 +862,32 @@ export function GameCanvas({
               .setDepth(4.82);
           });
 
+          const seventhThreadTrailSpline = new Phaser.Curves.Spline(
+            seventhThreadTrail,
+          );
+          shadow.lineStyle(24, 0x1b1f4b, 0.7);
+          seventhThreadTrailSpline.draw(shadow, 78);
+          upper.lineStyle(7, 0xff9f32, 0.98);
+          seventhThreadTrailSpline.draw(upper, 78);
+          upper.lineStyle(2, 0xffe0a3, 0.72);
+          seventhThreadTrailSpline.draw(upper, 78);
+          seventhThreadTrailSpline
+            .getSpacedPoints(10)
+            .forEach((point, index) => {
+              if (index === 0 || index === 10) return;
+              this.add
+                .rectangle(
+                  point.x,
+                  point.y,
+                  index % 3 === 0 ? 16 : 10,
+                  index % 3 === 0 ? 16 : 10,
+                  index % 2 === 0 ? 0x2bd6c4 : 0xffba55,
+                )
+                .setStrokeStyle(3, 0x1b1f4b, 1)
+                .setAngle(index % 2 === 0 ? 45 : 0)
+                .setDepth(4.84);
+            });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -961,6 +994,20 @@ export function GameCanvas({
             .setAngle(45)
             .setDepth(5.5)
             .setScale(1.55);
+          const seventhThreadGoal =
+            seventhThreadTrail[seventhThreadTrail.length - 1];
+          this.add
+            .rectangle(
+              seventhThreadGoal.x,
+              seventhThreadGoal.y,
+              36,
+              36,
+              0xff9f32,
+            )
+            .setStrokeStyle(8, 0x1b1f4b, 1)
+            .setAngle(45)
+            .setDepth(5.52)
+            .setScale(1.58);
         }
 
         private drawVillage() {

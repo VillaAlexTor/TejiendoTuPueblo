@@ -294,6 +294,9 @@ func isMissionSpecificQuestion(request Request) bool {
 	if request.AttackID == "sixth_piece_photo_privacy" {
 		return containsAny(lower, "privacy", "privacidad", "photo", "foto", "location", "ubicación", "ubicacion", "audience", "público", "publico", "metadata", "metadatos", "profile", "perfil", "clone", "clon", "handle", "usuario", "background", "fondo", "trip", "viaje")
 	}
+	if request.AttackID == "seventh_thread_qr_payment" {
+		return containsAny(lower, "qr", "recipient", "destinatario", "merchant", "comercio", "sticker", "adhesivo", "tampering", "manipulación", "manipulacion", "payment", "pago", "amount", "monto", "logo", "identity", "identidad", "vendor", "vendedor")
+	}
 	if request.AttackID != "fourth_thread_cia" {
 		return false
 	}
@@ -432,6 +435,30 @@ func missionNextStep(lang, attackID, fragment string) string {
 			return "review the whole frame and ask what can combine to identify a person, place, or routine."
 		}
 	}
+	if attackID == "seventh_thread_qr_payment" {
+		if lang == "es" {
+			switch fragment {
+			case "stall":
+				return "separa las señales físicas de manipulación de los detalles normales del puesto y busca qué superficie u original quedó cubierto."
+			case "payment":
+				return "compara la identidad esperada del comercio con el destinatario y el código comercial mostrados antes de confirmar."
+			case "decision":
+				return "detén el pago, avisa al vendedor y usa solo un QR de reemplazo cuya identidad pueda verificarse."
+			default:
+				return "trata el QR como una dirección de pago: revisa su estado físico y confirma quién recibirá el dinero."
+			}
+		}
+		switch fragment {
+		case "stall":
+			return "separate physical tampering signs from ordinary stall details and look for the surface or original code that was covered."
+		case "payment":
+			return "compare the expected merchant identity with the recipient and merchant code shown before confirmation."
+		case "decision":
+			return "stop the payment, tell the vendor, and use only a verified replacement QR."
+		default:
+			return "treat the QR as a payment address: inspect its physical state and confirm who will receive the money."
+		}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			switch fragment {
@@ -501,7 +528,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
-	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" || request.AttackID == "sixth_piece_photo_privacy" {
+	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" || request.AttackID == "sixth_piece_photo_privacy" || request.AttackID == "seventh_thread_qr_payment" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
 	}
@@ -555,6 +582,12 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 			return []string{"Pregunta qué detalle cambia identidad, ubicación, rutina o ausencia; no todo lo que aparece en una foto es privado.", "Protege la imagen y la publicación: revisa fondo y ubicación, luego limita público y momento.", "Una foto de perfil se copia fácilmente. Compara usuario exacto, antigüedad e historial y verifica mediante un contacto guardado."}
 		}
 		return []string{"Ask which detail changes identity, location, routine, or absence; not everything in a photo is private.", "Protect both the image and the post: review background and location, then limit audience and timing.", "A profile photo is easy to copy. Compare the exact handle, account age, and history, then verify through a saved contact."}
+	}
+	if attackID == "seventh_thread_qr_payment" {
+		if lang == "es" {
+			return []string{"Un QR de pago es una dirección: el logo o el monto correcto no demuestran quién recibe el dinero.", "Revisa si hay una etiqueta elevada, otro adhesivo o un código original cubierto; luego compara destinatario y código comercial.", "Si la identidad no coincide, detén el pago, avisa al vendedor y pide un QR verificado de reemplazo."}
+		}
+		return []string{"A payment QR is an address: a familiar logo or matching amount does not prove who receives the money.", "Check for a raised label, extra adhesive, or a covered original code, then compare recipient and merchant code.", "If the identity does not match, stop the payment, tell the vendor, and request a verified replacement QR."}
 	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
@@ -714,6 +747,12 @@ func offlineFollowUps(lang, attackID string) []string {
 		}
 		return []string{"What can a background reveal?", "Why does a copied photo not prove identity?"}
 	}
+	if attackID == "seventh_thread_qr_payment" {
+		if lang == "es" {
+			return []string{"¿Qué señales indican una etiqueta superpuesta?", "¿Por qué el monto correcto no prueba identidad?"}
+		}
+		return []string{"Which signs suggest an overlaid sticker?", "Why does a matching amount not prove identity?"}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
@@ -799,8 +838,13 @@ func leaksSolution(answer string, request Request) bool {
 		return true
 	}
 	if request.AttackID == "sixth_piece_photo_privacy" && containsAny(lower,
-		"select house number school badge trip note and live location", "choose crop remove location trusted contacts and after return",
+		"select house number school badge trip note and live location", "choose crop remove location trusted contacts and after return", "choose crop, remove location, trusted contacts, and after return",
 		"selecciona número credencial nota de viaje y ubicación", "elige recortar eliminar ubicación contactos de confianza y después de volver") {
+		return true
+	}
+	if request.AttackID == "seventh_thread_qr_payment" && containsAny(lower,
+		"select raised corner second adhesive and covered original", "choose recipient mismatch and merchant code mismatch", "choose stop tell vendor and verified replacement",
+		"selecciona esquina levantada segundo adhesivo y original cubierto", "elige destinatario y código comercial distintos", "elige detener avisar al vendedor y reemplazo verificado") {
 		return true
 	}
 	return false
@@ -848,7 +892,8 @@ func containsChallengeMarker(question string) bool {
 		containsAny(question, "update", "actualizar", "pin", "lock", "bloqueo", "permission", "permiso", "backup", "copia", "flashlight", "linterna") ||
 		containsAny(question, "reuse", "reutilización", "reutilizacion", "fingerprint", "huella", "passphrase", "frase", "2fa", "second factor", "segundo factor", "recovery", "recuperación", "recuperacion", "authenticator", "autenticador") ||
 		containsAny(question, "http", "https", "tls", "certificate", "certificado", "hostname", "issuer", "emisor", "hsts", "downgrade", "degradación", "degradacion", "padlock", "candado") ||
-		containsAny(question, "privacy", "privacidad", "photo", "foto", "location", "ubicación", "ubicacion", "audience", "público", "publico", "metadata", "metadatos", "profile", "perfil", "clone", "clon")
+		containsAny(question, "privacy", "privacidad", "photo", "foto", "location", "ubicación", "ubicacion", "audience", "público", "publico", "metadata", "metadatos", "profile", "perfil", "clone", "clon") ||
+		containsAny(question, "qr", "recipient", "destinatario", "merchant", "comercio", "sticker", "adhesivo", "tampering", "manipulación", "manipulacion", "amount", "monto", "logo")
 }
 
 func containsAny(value string, markers ...string) bool {

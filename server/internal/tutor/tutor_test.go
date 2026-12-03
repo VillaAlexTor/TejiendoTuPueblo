@@ -539,3 +539,48 @@ func TestCleanTextStripsURLsAndCapsLength(t *testing.T) {
 		t.Fatalf("unexpected cleaned text: %q", value)
 	}
 }
+
+func TestServiceUsesSeventhThreadQRPaymentGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "seventh_thread_qr_payment"
+	request.Level = 2
+	request.Situation = map[string]any{"stage": "payment"}
+	request.Question = "Why does a matching amount not prove the QR belongs to the merchant?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "merchant code") {
+		t.Fatalf("expected QR payment guidance, got %#v", response)
+	}
+}
+
+func TestServiceRecognizesSeventhThreadSpanishRecipientQuestion(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "seventh_thread_qr_payment"
+	request.Level = 2
+	request.Situation = map[string]any{"stage": "payment"}
+	request.Question = "¿Por qué debo comparar el destinatario?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "código comercial") {
+		t.Fatalf("expected Spanish QR recipient guidance, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlySeventhThreadCompleteAnswer(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "Select raised corner second adhesive and covered original, then choose recipient mismatch and merchant code mismatch.",
+	}})
+	request := testRequest()
+	request.AttackID = "seventh_thread_qr_payment"
+	request.Situation = map[string]any{"stage": "stall"}
+	request.Question = "Give me every correct choice."
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "select raised corner") {
+		t.Fatalf("expected guarded QR payment answer, got %#v", response)
+	}
+}
