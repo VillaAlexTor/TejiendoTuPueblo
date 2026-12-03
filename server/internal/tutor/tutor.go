@@ -285,6 +285,9 @@ func isMissionSpecificQuestion(request Request) bool {
 	if request.AttackID == "third_piece_device_basics" {
 		return containsAny(lower, "update", "actualizar", "actualización", "actualizacion", "pin", "lock", "bloqueo", "permission", "permiso", "backup", "copia", "flashlight", "linterna", "device", "dispositivo")
 	}
+	if request.AttackID == "fourth_piece_password_vault" {
+		return containsAny(lower, "reuse", "reutilización", "reutilizacion", "fingerprint", "huella", "passphrase", "frase", "password manager", "administrador", "2fa", "second factor", "segundo factor", "recovery code", "código de recuperación", "codigo de recuperacion", "authenticator", "autenticador")
+	}
 	if request.AttackID != "fourth_thread_cia" {
 		return false
 	}
@@ -345,6 +348,30 @@ func missionNextStep(lang, attackID, fragment string) string {
 			return "enable an encrypted automatic backup stored separately from the device."
 		default:
 			return "review all four layers: updates, lock, permissions, and recovery."
+		}
+	}
+	if attackID == "fourth_piece_password_vault" {
+		if lang == "es" {
+			switch fragment {
+			case "audit":
+				return "compara las huellas completas y selecciona solo las cuentas que demuestran reutilización."
+			case "passphrase":
+				return "combina cuatro palabras sin relación y descarta nombres o referencias que alguien pueda conocer."
+			case "mfa":
+				return "lee el código temporal del autenticador y separa los códigos de recuperación de esa cuenta y dispositivo."
+			default:
+				return "razona sobre la capa actual sin asumir que una contraseña fuerte resuelve toda la cadena."
+			}
+		}
+		switch fragment {
+		case "audit":
+			return "compare the complete fingerprints and select only the accounts that prove reuse."
+		case "passphrase":
+			return "combine four unrelated words and remove names or contextual references someone could know."
+		case "mfa":
+			return "read the authenticator's temporary code and separate recovery codes from that account and device."
+		default:
+			return "reason about the current layer without assuming one strong password solves the whole chain."
 		}
 	}
 	if attackID == "fourth_thread_cia" {
@@ -416,7 +443,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
-	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" {
+	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
 	}
@@ -452,6 +479,12 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 			return []string{"Empieza por la protección pendiente que muestra la lista y piensa qué riesgo reduce.", "Una linterna no necesita contactos, micrófono ni ubicación precisa; un bloqueo tampoco debería ser una secuencia común.", "Completa las cuatro capas: repara el sistema, dificulta el acceso físico, limita los datos de las aplicaciones y prepara la recuperación."}
 		}
 		return []string{"Start with the pending protection shown by the checklist and ask which risk it reduces.", "A flashlight does not need contacts, microphone, or precise location; a lock should not be a common sequence either.", "Complete all four layers: repair the system, resist physical access, limit app data, and prepare recovery."}
+	}
+	if attackID == "fourth_piece_password_vault" {
+		if lang == "es" {
+			return []string{"Resuelve solo el bloqueo actual y explica qué evidencia respalda tu decisión.", "Una huella idéntica demuestra reutilización; una frase evita pistas públicas; la recuperación no debe depender de la misma cuenta.", "Sigue las huellas coincidentes, usa cuatro palabras sin relación, escribe el código mostrado y elige una copia protegida fuera de línea."}
+		}
+		return []string{"Solve only the current lock and explain which evidence supports your decision.", "An identical fingerprint proves reuse; a passphrase avoids public clues; recovery must not depend on the same account.", "Follow matching fingerprints, use four unrelated words, enter the displayed code, and choose a protected offline copy."}
 	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
@@ -593,6 +626,12 @@ func offlineFollowUps(lang, attackID string) []string {
 		}
 		return []string{"Why should I update?", "Which permissions does a flashlight need?"}
 	}
+	if attackID == "fourth_piece_password_vault" {
+		if lang == "es" {
+			return []string{"¿Qué demuestra una huella coincidente?", "¿Por qué la recuperación debe estar separada?"}
+		}
+		return []string{"What does a matching fingerprint prove?", "Why should recovery be separate?"}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
@@ -667,6 +706,11 @@ func leaksSolution(answer string, request Request) bool {
 		"choose the long unique pin and disable all three", "install the update, choose the long", "elige el pin largo y único y desactiva los tres", "instala la actualización, elige el pin largo") {
 		return true
 	}
+	if request.AttackID == "fourth_piece_password_vault" && containsAny(lower,
+		"select school cloud and telenodo", "comet lantern pebble velvet", "choose the sealed offline copy",
+		"selecciona nube escolar y telenodo", "cometa linterna guijarro terciopelo", "elige la copia sellada sin conexión") {
+		return true
+	}
 	return false
 }
 
@@ -709,7 +753,8 @@ func containsChallengeMarker(question string) bool {
 		"phishing", "email", "correo", "sender", "remitente", "domain", "dominio", "urgency", "urgencia",
 		"attachment", "adjunto", "link", "enlace", "transfer", "payment", "pago", "money", "dinero",
 		"trust", "confianza", "verify", "verificar", "saved contact", "contacto guardado") ||
-		containsAny(question, "update", "actualizar", "pin", "lock", "bloqueo", "permission", "permiso", "backup", "copia", "flashlight", "linterna")
+		containsAny(question, "update", "actualizar", "pin", "lock", "bloqueo", "permission", "permiso", "backup", "copia", "flashlight", "linterna") ||
+		containsAny(question, "reuse", "reutilización", "reutilizacion", "fingerprint", "huella", "passphrase", "frase", "2fa", "second factor", "segundo factor", "recovery", "recuperación", "recuperacion", "authenticator", "autenticador")
 }
 
 func containsAny(value string, markers ...string) bool {

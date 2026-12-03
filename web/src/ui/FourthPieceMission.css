@@ -1,0 +1,611 @@
+.fourth-piece-mission {
+  --vault-blue: #70a7ff;
+  --vault-violet: #9078e8;
+  --vault-pale: #dce8ff;
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--lana);
+  background: #091129;
+}
+.fourth-piece-mission::before {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background:
+    linear-gradient(90deg, transparent 49%, #70a7ff 50%, transparent 51%) 0
+      0/44px 44px,
+    linear-gradient(transparent 49%, #9078e8 50%, transparent 51%) 0 0/44px 44px;
+  content: "";
+  pointer-events: none;
+}
+.fourth-piece-mission:focus,
+.fourth-piece-mission [data-phase-focus]:focus {
+  outline: none;
+}
+.fourth-piece-header {
+  border-bottom-color: rgba(112, 167, 255, 0.6);
+}
+.fourth-piece-header .first-thread-heading > span {
+  color: var(--vault-pale);
+  border-color: var(--vault-blue);
+}
+.fourth-piece-lesson,
+.fourth-piece-workspace,
+.fourth-piece-success {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+}
+.fourth-piece-lesson {
+  display: grid;
+  grid-template-columns: minmax(22rem, 0.92fr) minmax(34rem, 1.08fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1rem;
+  overflow: auto;
+  padding: 1rem;
+}
+.vault-scene,
+.vault-principle,
+.vault-progress,
+.vault-task,
+.fourth-piece-success > section,
+.fourth-piece-success > aside {
+  border: 3px solid #344475;
+  border-radius: 8px;
+  background: #17224b;
+  box-shadow: 0 6px 0 #05091d;
+}
+.vault-scene {
+  display: grid;
+  grid-template-rows: minmax(17rem, 1fr) auto;
+  overflow: hidden;
+}
+.vault-scene > div:last-child,
+.vault-principle {
+  padding: 1.1rem;
+}
+.vault-scene h2,
+.vault-principle h2,
+.vault-task h2,
+.fourth-piece-success h2 {
+  margin: 0;
+  font: 400 clamp(1.55rem, 3vw, 2.25rem)/1 var(--font-display);
+}
+.vault-scene p,
+.vault-principle p,
+.vault-task p,
+.fourth-piece-success p {
+  color: rgba(246, 243, 255, 0.84);
+  line-height: 1.5;
+}
+.vault-door {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 17rem;
+  background: #0d1736;
+}
+.vault-door::before {
+  position: absolute;
+  width: min(70%, 18rem);
+  aspect-ratio: 1;
+  border: 1rem solid #283762;
+  background: repeating-radial-gradient(
+    circle,
+    #17224b 0 12%,
+    #344475 13% 15%,
+    #17224b 16% 27%
+  );
+  box-shadow: 0.8rem 0.85rem 0 #05091d;
+  content: "";
+}
+.vault-door > span {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border: 0.55rem solid var(--vault-blue);
+  background: #091129;
+  transform: rotate(45deg);
+}
+.vault-door svg {
+  width: 2.7rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  transform: rotate(-45deg);
+}
+.vault-door > i {
+  position: absolute;
+  z-index: 2;
+  width: 1rem;
+  aspect-ratio: 1;
+  background: var(--vault-violet);
+  transform: rotate(45deg);
+}
+.vault-door > i:nth-child(1) {
+  top: 16%;
+}
+.vault-door > i:nth-child(2) {
+  right: 24%;
+}
+.vault-door > i:nth-child(3) {
+  bottom: 16%;
+}
+.vault-door > i:nth-child(4) {
+  left: 24%;
+}
+.vault-principle {
+  min-height: 0;
+  overflow: auto;
+}
+.vault-principle ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vault-principle li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.65rem;
+  padding: 0.72rem;
+  background: #0d1736;
+}
+.vault-principle li > span {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  color: #091129;
+  background: var(--vault-blue);
+  font-weight: 900;
+}
+.vault-principle h3,
+.vault-principle li p {
+  margin: 0;
+}
+.vault-principle li p {
+  font-size: 0.9rem;
+}
+.fourth-piece-primary {
+  grid-column: 1/-1;
+  justify-self: center;
+}
+.fourth-piece-primary svg {
+  width: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.fourth-piece-workspace {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.55fr) minmax(30rem, 1.5fr) minmax(
+      19rem,
+      0.75fr
+    );
+  gap: 0.8rem;
+  overflow: hidden;
+  padding: 0.8rem;
+}
+.vault-progress,
+.vault-task,
+.fourth-piece-tutor {
+  min-height: 0;
+  overflow: auto;
+}
+.vault-progress {
+  padding: 1rem;
+}
+.vault-progress__lock {
+  display: grid;
+  place-items: center;
+  gap: 0.25rem;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0 auto 1rem;
+  border: 0.6rem solid #344475;
+  background: #091129;
+  box-shadow: 0.5rem 0.55rem 0 #05091d;
+  transform: rotate(45deg);
+}
+.vault-progress__lock svg {
+  width: 2.6rem;
+  fill: none;
+  stroke: var(--vault-blue);
+  stroke-width: 2;
+  transform: rotate(-45deg);
+}
+.vault-progress__lock span {
+  font-weight: 900;
+  transform: rotate(-45deg);
+}
+.vault-progress h2 {
+  font: 400 1.4rem/1 var(--font-display);
+}
+.vault-progress ol {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vault-progress li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.65rem;
+  border: 2px solid #344475;
+  background: #0d1736;
+}
+.vault-progress li > span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid #6e7ca8;
+}
+.vault-progress li div {
+  display: grid;
+  gap: 0.12rem;
+}
+.vault-progress small {
+  color: #b9c4ea;
+}
+.vault-progress li.is-current {
+  border-color: var(--vault-blue);
+  box-shadow: inset 0.3rem 0 0 var(--vault-blue);
+}
+.vault-progress li.is-complete {
+  border-color: #54d890;
+}
+.vault-progress li.is-complete > span {
+  color: #071c18;
+  border-color: #54d890;
+  background: #54d890;
+}
+.vault-progress li.is-complete > span svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.vault-task {
+  padding: 1rem;
+}
+.vault-step {
+  display: grid;
+  gap: 1rem;
+}
+.vault-step > header {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.8rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid #344475;
+}
+.vault-step__number {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  color: #091129;
+  background: var(--vault-blue);
+  font-weight: 900;
+}
+.vault-step header p {
+  margin: 0.35rem 0 0;
+}
+.vault-step fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.vault-step legend {
+  margin-bottom: 0.65rem;
+  font-weight: 900;
+}
+.account-audit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.account-audit-grid label {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 3px solid #344475;
+  background: #0d1736;
+  cursor: pointer;
+}
+.account-audit-grid label:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.account-audit-grid label.is-selected {
+  border-color: var(--vault-blue);
+  background: #202f61;
+}
+.account-audit-grid input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--vault-blue);
+}
+.account-audit-grid dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+.account-audit-grid dl div {
+  padding-top: 0.45rem;
+  border-top: 1px solid #344475;
+}
+.account-audit-grid dt {
+  color: #b9c4ea;
+  font-size: 0.75rem;
+}
+.account-audit-grid dd {
+  margin: 0.15rem 0 0;
+  font-family: monospace;
+  font-weight: 900;
+}
+.passphrase-rule {
+  margin: 0;
+  padding: 0.7rem;
+  border: 2px solid var(--vault-violet);
+  background: #25245b;
+  font-weight: 900;
+}
+.word-bank {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.word-bank button {
+  padding: 0.8rem;
+  border: 3px solid #344475;
+  color: #fff;
+  background: #0d1736;
+  font-weight: 900;
+}
+.word-bank button.is-selected {
+  color: #091129;
+  border-color: var(--vault-blue);
+  background: var(--vault-pale);
+}
+.passphrase-preview {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 5rem;
+  padding: 0.8rem;
+  border: 3px dashed #566996;
+  background: #0d1736;
+}
+.passphrase-preview small {
+  color: #b9c4ea;
+}
+.passphrase-preview strong {
+  color: var(--vault-pale);
+  font: 700 1rem/1.5 monospace;
+  overflow-wrap: anywhere;
+}
+.authenticator-card {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem;
+  border: 3px solid #344475;
+  background: #0d1736;
+}
+.authenticator-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3rem;
+  padding: 0.55rem;
+  border: 3px solid var(--vault-violet);
+}
+.authenticator-mark i {
+  aspect-ratio: 1;
+  background: var(--vault-blue);
+}
+.authenticator-mark i:nth-child(2),
+.authenticator-mark i:nth-child(3) {
+  background: var(--vault-violet);
+}
+.authenticator-card > div:last-child {
+  display: grid;
+  gap: 0.2rem;
+}
+.authenticator-card small {
+  color: #b9c4ea;
+}
+.authenticator-card output {
+  margin-top: 0.4rem;
+  color: var(--vault-pale);
+  font: 900 clamp(1.7rem, 4vw, 2.5rem)/1 monospace;
+  letter-spacing: 0.12em;
+}
+.mfa-code-field {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 900;
+}
+.mfa-code-field input {
+  min-height: 3.2rem;
+  padding: 0.6rem 0.75rem;
+  border: 3px solid #566996;
+  color: #fff;
+  background: #091129;
+  font: 900 1.35rem/1 monospace;
+  letter-spacing: 0.22em;
+}
+.recovery-options {
+  display: grid !important;
+  gap: 0.5rem;
+}
+.recovery-options > p {
+  margin: 0;
+}
+.recovery-options label {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.7rem;
+  border: 2px solid #344475;
+  background: #0d1736;
+}
+.recovery-options label.is-selected {
+  border-color: var(--vault-blue);
+  background: #202f61;
+}
+.recovery-options label span {
+  display: grid;
+  gap: 0.2rem;
+}
+.recovery-options label small {
+  color: #c3cbed;
+  line-height: 1.35;
+}
+.recovery-options input {
+  accent-color: var(--vault-blue);
+}
+.vault-feedback {
+  margin: 1rem 0 0 !important;
+  padding: 0.75rem;
+  border: 2px solid #ffcf5b;
+  color: #fff !important;
+  background: #4a351c;
+}
+.fourth-piece-tutor {
+  border-color: #4b5f9b !important;
+}
+.fourth-piece-success {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  overflow: auto;
+  padding: 2rem;
+  text-align: center;
+}
+.vault-open {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  border: 0.7rem solid var(--vault-blue);
+  background: #17224b;
+  box-shadow: 0.7rem 0.75rem 0 #05091d;
+  transform: rotate(45deg);
+}
+.vault-open span {
+  transform: rotate(-45deg);
+}
+.vault-open svg {
+  width: 3rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.vault-open i {
+  position: absolute;
+  width: 3rem;
+  height: 0.4rem;
+  background: var(--vault-violet);
+}
+.vault-open i:nth-child(2) {
+  right: -3.4rem;
+}
+.vault-open i:nth-child(3) {
+  bottom: -2.1rem;
+  transform: rotate(90deg);
+}
+.fourth-piece-success > p {
+  max-width: 48rem;
+  margin: 0;
+}
+.fourth-piece-success > section,
+.fourth-piece-success > aside {
+  width: min(50rem, 100%);
+  padding: 1rem;
+}
+.fourth-piece-success > section small {
+  color: #ffcf5b;
+  font: 700 1rem/1.4 monospace;
+}
+.fourth-piece-success > aside strong {
+  color: var(--vault-blue);
+  font: 400 1.5rem/1 var(--font-display);
+}
+.fourth-piece-mission button:focus-visible,
+.fourth-piece-mission input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (max-width: 1080px) {
+  .fourth-piece-workspace {
+    grid-template-columns: minmax(12rem, 0.5fr) minmax(28rem, 1.5fr);
+    overflow: auto;
+  }
+  .fourth-piece-tutor {
+    grid-column: 1/-1;
+    min-height: 25rem;
+  }
+  .fourth-piece-lesson {
+    grid-template-columns: 1fr;
+  }
+  .vault-principle ol {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .fourth-piece-workspace {
+    display: block;
+    overflow: auto;
+  }
+  .vault-progress,
+  .vault-task,
+  .fourth-piece-tutor {
+    margin-bottom: 0.8rem;
+    overflow: visible;
+  }
+  .account-audit-grid,
+  .word-bank {
+    grid-template-columns: 1fr;
+  }
+  .fourth-piece-lesson {
+    display: flex;
+    flex-direction: column;
+  }
+  .fourth-piece-lesson > .fourth-piece-primary {
+    order: 2;
+    justify-content: center;
+    width: 100%;
+    box-shadow: 0 0.45rem 0 #05091d;
+  }
+  .vault-principle {
+    order: 3;
+  }
+  .vault-scene,
+  .vault-principle {
+    margin-bottom: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fourth-piece-mission * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "missionTitle": "Puzzle Piece 4 — The Key Vault",
+  "difficulty": "Intermediate security mission",
+  "exitAction": "Return to the village",
+  "storyTitle": "One stolen password should not open every door",
+  "storyBody": "The village network hub found a sealed vault built by Mordibyte. Its audit shows that one credential was reused, and its second lock has never been configured. Repair the whole access chain to reveal the map piece inside.",
+  "principleTitle": "Strong accounts use independent layers",
+  "principleBody": "A password manager creates separation, a long passphrase protects the manager, a second factor resists a stolen password, and recovery codes prevent permanent lockout.",
+  "lessons": [
+    {
+      "title": "Find reuse",
+      "body": "A matching password fingerprint across services means one breach can spread to another account."
+    },
+    {
+      "title": "Build a passphrase",
+      "body": "Several unrelated words are easier to remember and harder to guess than names, dates, or short substitutions."
+    },
+    {
+      "title": "Add a second factor",
+      "body": "A temporary code adds proof from another device; it must never be shared with someone asking for it."
+    },
+    {
+      "title": "Plan recovery",
+      "body": "Recovery codes belong somewhere separate and protected—not in a screenshot, chat, or the same unlocked device."
+    }
+  ],
+  "startAction": "Begin the vault audit",
+  "progressTitle": "Vault sequence",
+  "progressComplete": "Complete",
+  "progressCurrent": "Current step",
+  "progressPending": "Locked",
+  "steps": ["Reuse audit", "Passphrase", "Second factor", "Recovery"],
+  "auditTitle": "Trace the reused credential",
+  "auditBody": "The manager compares privacy-safe password fingerprints. Select every account that shares the compromised fingerprint 7C-41. Do not select accounts with a different fingerprint.",
+  "fingerprintLabel": "Password fingerprint",
+  "lastChangedLabel": "Last changed",
+  "accountLabels": {
+    "school-cloud": "School Cloud",
+    "telenodo": "TeleNodo Community",
+    "banco-marea": "Banco Marea"
+  },
+  "accountDetails": {
+    "school-cloud": { "fingerprint": "7C-41", "changed": "14 months ago" },
+    "telenodo": { "fingerprint": "7C-41", "changed": "14 months ago" },
+    "banco-marea": { "fingerprint": "A9-20", "changed": "3 weeks ago" }
+  },
+  "auditInstruction": "Select the accounts exposed by reuse",
+  "auditAction": "Confirm affected accounts",
+  "auditIncomplete": "Select the accounts that the report connects before continuing.",
+  "auditIncorrect": "That selection does not match the fingerprint evidence. Compare the full fingerprint, not the service name or date alone.",
+  "passphraseTitle": "Build the vault's master passphrase",
+  "passphraseBody": "Choose exactly four unrelated words. Avoid words connected to this village or its people; an attacker can learn public context.",
+  "passphraseRule": "Four unrelated words · no names · no local references",
+  "wordLabels": {
+    "comet": "comet",
+    "lantern": "lantern",
+    "pebble": "pebble",
+    "velvet": "velvet",
+    "village": "village",
+    "mara": "Mara"
+  },
+  "selectedWordsLabel": "Passphrase pieces",
+  "passphraseAction": "Seal the master passphrase",
+  "passphraseIncomplete": "The passphrase needs exactly four independent words.",
+  "passphrasePersonal": "A selected word is tied to the village or a person. Replace contextual clues with unrelated words.",
+  "mfaTitle": "Pair and verify the second factor",
+  "mfaBody": "The vault is paired with a fictional authenticator. Enter the six-digit training code it currently displays, then decide where its one-use recovery codes belong.",
+  "authenticatorTitle": "Nudo Authenticator",
+  "authenticatorAccount": "Village Key Vault",
+  "authenticatorCode": "482 731",
+  "codeLabel": "Current six-digit code",
+  "codePlaceholder": "000000",
+  "recoveryTitle": "Store the recovery codes",
+  "recoveryBody": "Choose a location that remains available if this device is lost or the account is locked.",
+  "recoveryOptions": {
+    "chat": {
+      "label": "Send them to my own chat",
+      "body": "Convenient, but the same compromised account could expose them."
+    },
+    "gallery": {
+      "label": "Keep a screenshot in the gallery",
+      "body": "Easy to find, but anyone with the unlocked device can copy it."
+    },
+    "sealed-copy": {
+      "label": "Store a sealed offline copy",
+      "body": "A separate protected copy stays available without sharing the same account or device."
+    }
+  },
+  "mfaAction": "Verify and lock the vault",
+  "mfaCodeIncorrect": "The training code does not match the authenticator display. Read all six digits and try again.",
+  "recoveryRequired": "Choose where the one-use recovery codes will be stored.",
+  "recoveryUnsafe": "That location shares the risk of the account or device. Recovery needs a separate protected place.",
+  "tutor": {
+    "title": "Thread Guide AI",
+    "status": "Ask about reuse, passphrases, 2FA, or recovery.",
+    "welcome": "I can help you reason about each lock without opening the vault for you. Ask what a clue means or what risk a choice creates.",
+    "thinking": "The Thread Guide is thinking.",
+    "inputLabel": "Your question for the Thread Guide",
+    "placeholder": "Why is reusing one strong password still risky?",
+    "sendAction": "Send question",
+    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
+    "offlineAnswer": "Treat each layer independently: find matching evidence, avoid personal clues, keep the second factor private, and separate recovery from the protected account.",
+    "suggestionsLabel": "Suggested questions",
+    "questionBudgetLabel": "Questions",
+    "questionLimitReached": "You used all 6 questions for this mission. Continue with the evidence in the vault.",
+    "suggestions": [
+      "What does a matching fingerprint prove?",
+      "Why should recovery be separate?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
+  },
+  "hints": [
+    "Follow the evidence for the current lock; do not solve every stage at once.",
+    "Matching fingerprints reveal reuse. For the passphrase, remove words an attacker could connect to the village or a person.",
+    "Use the displayed six-digit training code and place recovery codes somewhere protected outside the same account and device."
+  ],
+  "successTitle": "The key vault is resilient",
+  "successBody": "A stolen password can no longer travel across the selected accounts, and losing one device will not destroy the recovery path.",
+  "successRule": "UNIQUE + LONG + SECOND FACTOR + SEPARATE RECOVERY",
+  "successExplanation": "Account security is a chain. Unique credentials contain a breach, a master passphrase protects the manager, 2FA adds another proof, and separate recovery prevents lockout.",
+  "rewardTitle": "Puzzle piece 4 of 8",
+  "rewardBody": "The vault opens and releases another section of Mordibyte's map.",
+  "successAction": "Return with the fourth piece"
+}

@@ -148,8 +148,50 @@ func TestServiceUsesThirdPieceDeviceGuidance(t *testing.T) {
 	request.Question = "Which permissions does a flashlight need?"
 
 	response := service.Answer(context.Background(), request)
-	if response.Source != "offline" || !strings.Contains(response.Answer, "flashlight") {
+	if response.Source != "offline" || !strings.Contains(response.Answer, "risk") {
 		t.Fatalf("expected device-specific offline guidance, got %#v", response)
+	}
+}
+
+func TestServiceUsesFourthPieceVaultGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "fourth_piece_password_vault"
+	request.Situation = map[string]any{"stage": "audit"}
+	request.Question = "What does a matching fingerprint prove?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "evidence") {
+		t.Fatalf("expected vault-specific offline guidance, got %#v", response)
+	}
+}
+
+func TestServiceRecognizesFourthPieceSpanishRecoveryQuestion(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "fourth_piece_password_vault"
+	request.Situation = map[string]any{"stage": "mfa"}
+	request.Question = "¿Por qué la recuperación debe estar separada?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "evidencia") {
+		t.Fatalf("expected Spanish recovery guidance, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlyFourthPieceExactSolution(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "Select School Cloud and TeleNodo, then choose the sealed offline copy.",
+	}})
+	request := testRequest()
+	request.AttackID = "fourth_piece_password_vault"
+	request.Question = "Give me the exact choices."
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "select school cloud and telenodo") {
+		t.Fatalf("expected guarded vault answer, got %#v", response)
 	}
 }
 

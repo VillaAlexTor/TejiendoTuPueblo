@@ -36,6 +36,12 @@ import {
   thirdPieceReducer,
 } from "./engine/thirdPiece";
 import {
+  createFourthPieceState,
+  fourthPieceReducer,
+  parseFourthPieceState,
+  serializeFourthPieceState,
+} from "./engine/fourthPiece";
+import {
   parsePlazaCardState,
   plazaCardReducer,
   serializePlazaCardState,
@@ -44,6 +50,7 @@ import {
   FIRST_THREAD_STORAGE_KEY,
   FIFTH_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
+  FOURTH_PIECE_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   SIXTH_THREAD_STORAGE_KEY,
@@ -63,6 +70,7 @@ import { SecondThreadMission } from "./ui/SecondThreadMission";
 import { SixthThreadMission } from "./ui/SixthThreadMission";
 import { ThirdThreadMission } from "./ui/ThirdThreadMission";
 import { ThirdPieceMission } from "./ui/ThirdPieceMission";
+import { FourthPieceMission } from "./ui/FourthPieceMission";
 import "./App.css";
 
 type MissionId =
@@ -72,7 +80,27 @@ type MissionId =
   | "fourth-thread"
   | "fifth-thread"
   | "sixth-thread"
-  | "third-piece";
+  | "third-piece"
+  | "fourth-piece";
+
+const MISSION_IDS: readonly MissionId[] = [
+  "first-thread",
+  "second-thread",
+  "third-thread",
+  "fourth-thread",
+  "fifth-thread",
+  "sixth-thread",
+  "third-piece",
+  "fourth-piece",
+];
+
+function readDevelopmentMissionPreview(): MissionId | undefined {
+  if (!import.meta.env.DEV) return undefined;
+  const candidate = new URLSearchParams(window.location.search).get("preview");
+  return MISSION_IDS.includes(candidate as MissionId)
+    ? (candidate as MissionId)
+    : undefined;
+}
 
 function SoundIcon({ muted }: { muted: boolean }) {
   return (
@@ -313,10 +341,14 @@ function TitleScreen({
   );
 }
 
-function GamePreview() {
+function GamePreview({
+  previewMissionId,
+}: Readonly<{ previewMissionId?: MissionId }> = {}) {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
-  const [activeMissionId, setActiveMissionId] = useState<MissionId>();
+  const [activeMissionId, setActiveMissionId] = useState<MissionId | undefined>(
+    previewMissionId,
+  );
   const gameLayerRef = useRef<HTMLDivElement>(null);
   const restoreGameFocusRef = useRef(false);
   const [waterHazardEvent, setWaterHazardEvent] = useState(0);
@@ -386,6 +418,16 @@ function GamePreview() {
         window.localStorage.getItem(THIRD_PIECE_STORAGE_KEY),
       ),
   );
+  const [fourthPieceState, dispatchFourthPiece] = useReducer(
+    fourthPieceReducer,
+    undefined,
+    () =>
+      previewMissionId === "fourth-piece"
+        ? createFourthPieceState()
+        : parseFourthPieceState(
+            window.localStorage.getItem(FOURTH_PIECE_STORAGE_KEY),
+          ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
@@ -401,6 +443,8 @@ function GamePreview() {
     fifthThreadRestored && sixthThreadState.phase === "complete";
   const thirdPieceRecovered =
     sixthThreadRestored && thirdPieceState.phase === "complete";
+  const fourthPieceRecovered =
+    thirdPieceRecovered && fourthPieceState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
   const overlayOpen = missionOpen || cardRevealOpen;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
@@ -418,7 +462,9 @@ function GamePreview() {
               ? ["sixth-thread"]
               : sixthThreadRestored && !thirdPieceRecovered
                 ? ["third-piece"]
-                : [];
+                : thirdPieceRecovered && !fourthPieceRecovered
+                  ? ["fourth-piece"]
+                  : [];
   const openMission = useCallback((missionId: string) => {
     if (missionId === "first-thread") {
       dispatchFirstThread({ type: "close-inspector" });
@@ -435,6 +481,8 @@ function GamePreview() {
     } else if (missionId === "sixth-thread") {
       setActiveMissionId(missionId);
     } else if (missionId === "third-piece") {
+      setActiveMissionId(missionId);
+    } else if (missionId === "fourth-piece") {
       setActiveMissionId(missionId);
     }
   }, []);
@@ -494,6 +542,14 @@ function GamePreview() {
       serializeThirdPieceState(thirdPieceState),
     );
   }, [thirdPieceState]);
+
+  useEffect(() => {
+    if (previewMissionId === "fourth-piece") return;
+    window.localStorage.setItem(
+      FOURTH_PIECE_STORAGE_KEY,
+      serializeFourthPieceState(fourthPieceState),
+    );
+  }, [fourthPieceState, previewMissionId]);
 
   useEffect(() => {
     if (!missionOpen) return undefined;
@@ -595,13 +651,15 @@ function GamePreview() {
             <div className="game-stat game-stat--puzzles">
               <dt>{t(language, "game.puzzles")}</dt>
               <dd>
-                {thirdPieceRecovered
-                  ? "3/8"
-                  : fourthThreadRestored
-                    ? "2/8"
-                    : thirdThreadRestored
-                      ? "1/8"
-                      : "0/8"}
+                {fourthPieceRecovered
+                  ? "4/8"
+                  : thirdPieceRecovered
+                    ? "3/8"
+                    : fourthThreadRestored
+                      ? "2/8"
+                      : thirdThreadRestored
+                        ? "1/8"
+                        : "0/8"}
               </dd>
             </div>
             <div className="game-stat game-stat--cards">
@@ -612,19 +670,21 @@ function GamePreview() {
         </div>
         <aside
           className={`game-objective ${
-            sixthThreadRestored
-              ? "game-objective--piece"
-              : fifthThreadRestored
-                ? "game-objective--sixth"
-                : plazaCardState.collected
-                  ? "game-objective--fifth"
-                  : thirdThreadRestored
-                    ? "game-objective--fourth"
-                    : secondThreadRestored
-                      ? "game-objective--third"
-                      : firstThreadRestored
-                        ? "game-objective--second"
-                        : "game-objective--first"
+            thirdPieceRecovered
+              ? "game-objective--piece-four"
+              : sixthThreadRestored
+                ? "game-objective--piece"
+                : fifthThreadRestored
+                  ? "game-objective--sixth"
+                  : plazaCardState.collected
+                    ? "game-objective--fifth"
+                    : thirdThreadRestored
+                      ? "game-objective--fourth"
+                      : secondThreadRestored
+                        ? "game-objective--third"
+                        : firstThreadRestored
+                          ? "game-objective--second"
+                          : "game-objective--first"
           }`}
           aria-labelledby="game-objective-title"
         >
@@ -633,45 +693,49 @@ function GamePreview() {
             <h2 id="game-objective-title">
               {t(
                 language,
-                thirdPieceRecovered
-                  ? "game.objective.thirdPiece.completed.title"
-                  : sixthThreadRestored
-                    ? "game.objective.thirdPiece.title"
-                    : fifthThreadRestored
-                      ? "game.objective.sixth.title"
-                      : plazaCardState.collected
-                        ? "game.objective.fifth.title"
-                        : fourthThreadRestored
-                          ? "game.objective.card.title"
-                          : thirdThreadRestored
-                            ? "game.objective.fourth.title"
-                            : secondThreadRestored
-                              ? "game.objective.third.title"
-                              : firstThreadRestored
-                                ? "game.objective.second.title"
-                                : "game.objective.title",
+                fourthPieceRecovered
+                  ? "game.objective.fourthPiece.completed.title"
+                  : thirdPieceRecovered
+                    ? "game.objective.fourthPiece.title"
+                    : sixthThreadRestored
+                      ? "game.objective.thirdPiece.title"
+                      : fifthThreadRestored
+                        ? "game.objective.sixth.title"
+                        : plazaCardState.collected
+                          ? "game.objective.fifth.title"
+                          : fourthThreadRestored
+                            ? "game.objective.card.title"
+                            : thirdThreadRestored
+                              ? "game.objective.fourth.title"
+                              : secondThreadRestored
+                                ? "game.objective.third.title"
+                                : firstThreadRestored
+                                  ? "game.objective.second.title"
+                                  : "game.objective.title",
               )}
             </h2>
             <p>
               {t(
                 language,
-                thirdPieceRecovered
-                  ? "game.objective.thirdPiece.completed.body"
-                  : sixthThreadRestored
-                    ? "game.objective.thirdPiece.body"
-                    : fifthThreadRestored
-                      ? "game.objective.sixth.body"
-                      : plazaCardState.collected
-                        ? "game.objective.fifth.body"
-                        : fourthThreadRestored
-                          ? "game.objective.card.body"
-                          : thirdThreadRestored
-                            ? "game.objective.fourth.body"
-                            : secondThreadRestored
-                              ? "game.objective.third.body"
-                              : firstThreadRestored
-                                ? "game.objective.second.body"
-                                : "game.objective.body",
+                fourthPieceRecovered
+                  ? "game.objective.fourthPiece.completed.body"
+                  : thirdPieceRecovered
+                    ? "game.objective.fourthPiece.body"
+                    : sixthThreadRestored
+                      ? "game.objective.thirdPiece.body"
+                      : fifthThreadRestored
+                        ? "game.objective.sixth.body"
+                        : plazaCardState.collected
+                          ? "game.objective.fifth.body"
+                          : fourthThreadRestored
+                            ? "game.objective.card.body"
+                            : thirdThreadRestored
+                              ? "game.objective.fourth.body"
+                              : secondThreadRestored
+                                ? "game.objective.third.body"
+                                : firstThreadRestored
+                                  ? "game.objective.second.body"
+                                  : "game.objective.body",
               )}
             </p>
           </div>
@@ -740,6 +804,14 @@ function GamePreview() {
           dispatch={dispatchThirdPiece}
           language={language}
           state={thirdPieceState}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "fourth-piece" ? (
+        <FourthPieceMission
+          controls={<HeaderControls />}
+          dispatch={dispatchFourthPiece}
+          language={language}
+          state={fourthPieceState}
           onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}
@@ -1003,6 +1075,7 @@ function App() {
   const startGame = useAppStore((state) => state.startGame);
   const [presentationComplete, setPresentationComplete] = useState(false);
   const { playEntrySounds } = useAudioDirector({ started });
+  const previewMissionId = readDevelopmentMissionPreview();
 
   const startPresentation = () => {
     setPresentationComplete(false);
@@ -1011,7 +1084,9 @@ function App() {
 
   return (
     <main className="app-shell">
-      {started && presentationComplete ? (
+      {previewMissionId ? (
+        <GamePreview previewMissionId={previewMissionId} />
+      ) : started && presentationComplete ? (
         <GamePreview />
       ) : started ? (
         <PresentationScreen onComplete={() => setPresentationComplete(true)} />

@@ -1,0 +1,128 @@
+{
+  "missionTitle": "Pieza 4 — La bóveda de las llaves",
+  "difficulty": "Misión de seguridad intermedia",
+  "exitAction": "Volver al pueblo",
+  "storyTitle": "Una contraseña robada no debería abrir todas las puertas",
+  "storyBody": "El centro de red encontró una bóveda sellada por Mordibyte. Su auditoría muestra que una credencial fue reutilizada y su segundo bloqueo nunca fue configurado. Repara toda la cadena de acceso para revelar la pieza del mapa.",
+  "principleTitle": "Las cuentas fuertes usan capas independientes",
+  "principleBody": "Un administrador separa las contraseñas, una frase larga protege el administrador, un segundo factor resiste una contraseña robada y los códigos de recuperación evitan perder el acceso.",
+  "lessons": [
+    {
+      "title": "Encuentra la reutilización",
+      "body": "Una huella de contraseña coincidente entre servicios significa que una filtración puede extenderse a otra cuenta."
+    },
+    {
+      "title": "Construye una frase",
+      "body": "Varias palabras sin relación son más fáciles de recordar y más difíciles de adivinar que nombres, fechas o sustituciones cortas."
+    },
+    {
+      "title": "Añade un segundo factor",
+      "body": "Un código temporal agrega una prueba desde otro dispositivo y nunca debe compartirse con quien lo solicite."
+    },
+    {
+      "title": "Prepara la recuperación",
+      "body": "Los códigos de recuperación deben estar separados y protegidos, no en una captura, chat o el mismo dispositivo desbloqueado."
+    }
+  ],
+  "startAction": "Iniciar la auditoría de la bóveda",
+  "progressTitle": "Secuencia de la bóveda",
+  "progressComplete": "Completado",
+  "progressCurrent": "Paso actual",
+  "progressPending": "Bloqueado",
+  "steps": ["Auditoría", "Frase de acceso", "Segundo factor", "Recuperación"],
+  "auditTitle": "Rastrea la credencial reutilizada",
+  "auditBody": "El administrador compara huellas de contraseña que no revelan el secreto. Selecciona todas las cuentas que comparten la huella comprometida 7C-41. No selecciones las que tengan otra huella.",
+  "fingerprintLabel": "Huella de contraseña",
+  "lastChangedLabel": "Último cambio",
+  "accountLabels": {
+    "school-cloud": "Nube Escolar",
+    "telenodo": "Comunidad TeleNodo",
+    "banco-marea": "Banco Marea"
+  },
+  "accountDetails": {
+    "school-cloud": { "fingerprint": "7C-41", "changed": "Hace 14 meses" },
+    "telenodo": { "fingerprint": "7C-41", "changed": "Hace 14 meses" },
+    "banco-marea": { "fingerprint": "A9-20", "changed": "Hace 3 semanas" }
+  },
+  "auditInstruction": "Selecciona las cuentas expuestas por reutilización",
+  "auditAction": "Confirmar cuentas afectadas",
+  "auditIncomplete": "Selecciona las cuentas que conecta el informe antes de continuar.",
+  "auditIncorrect": "La selección no coincide con la evidencia. Compara la huella completa, no solo el nombre del servicio o la fecha.",
+  "passphraseTitle": "Construye la frase maestra de la bóveda",
+  "passphraseBody": "Elige exactamente cuatro palabras sin relación. Evita palabras conectadas con este pueblo o sus habitantes; un atacante puede conocer el contexto público.",
+  "passphraseRule": "Cuatro palabras sin relación · sin nombres · sin referencias locales",
+  "wordLabels": {
+    "comet": "cometa",
+    "lantern": "linterna",
+    "pebble": "guijarro",
+    "velvet": "terciopelo",
+    "village": "pueblo",
+    "mara": "Mara"
+  },
+  "selectedWordsLabel": "Piezas de la frase",
+  "passphraseAction": "Sellar la frase maestra",
+  "passphraseIncomplete": "La frase necesita exactamente cuatro palabras independientes.",
+  "passphrasePersonal": "Una palabra está relacionada con el pueblo o una persona. Reemplaza esas pistas por palabras sin relación.",
+  "mfaTitle": "Vincula y verifica el segundo factor",
+  "mfaBody": "La bóveda está vinculada a un autenticador ficticio. Escribe el código de entrenamiento de seis dígitos que muestra y decide dónde guardar sus códigos de recuperación de un solo uso.",
+  "authenticatorTitle": "Autenticador Nudo",
+  "authenticatorAccount": "Bóveda de llaves del pueblo",
+  "authenticatorCode": "482 731",
+  "codeLabel": "Código actual de seis dígitos",
+  "codePlaceholder": "000000",
+  "recoveryTitle": "Guarda los códigos de recuperación",
+  "recoveryBody": "Elige un lugar que siga disponible si pierdes este dispositivo o la cuenta queda bloqueada.",
+  "recoveryOptions": {
+    "chat": {
+      "label": "Enviarlos a mi propio chat",
+      "body": "Es cómodo, pero la misma cuenta comprometida podría exponerlos."
+    },
+    "gallery": {
+      "label": "Guardar una captura en la galería",
+      "body": "Es fácil de encontrar, pero cualquiera con el dispositivo desbloqueado puede copiarla."
+    },
+    "sealed-copy": {
+      "label": "Guardar una copia sellada sin conexión",
+      "body": "Una copia separada y protegida sigue disponible sin compartir la misma cuenta o dispositivo."
+    }
+  },
+  "mfaAction": "Verificar y cerrar la bóveda",
+  "mfaCodeIncorrect": "El código de entrenamiento no coincide con el autenticador. Lee los seis dígitos e inténtalo otra vez.",
+  "recoveryRequired": "Elige dónde guardar los códigos de recuperación de un solo uso.",
+  "recoveryUnsafe": "Ese lugar comparte el riesgo de la cuenta o del dispositivo. La recuperación necesita un sitio separado y protegido.",
+  "tutor": {
+    "title": "Guía del Hilo IA",
+    "status": "Pregunta sobre reutilización, frases, 2FA o recuperación.",
+    "welcome": "Puedo ayudarte a razonar sobre cada bloqueo sin abrir la bóveda por ti. Pregunta qué significa una pista o qué riesgo crea una decisión.",
+    "thinking": "La Guía del Hilo está pensando.",
+    "inputLabel": "Tu pregunta para la Guía del Hilo",
+    "placeholder": "¿Por qué sigue siendo riesgoso reutilizar una contraseña fuerte?",
+    "sendAction": "Enviar pregunta",
+    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
+    "offlineAnswer": "Trata cada capa por separado: sigue la evidencia coincidente, evita pistas personales, mantén privado el segundo factor y separa la recuperación de la cuenta protegida.",
+    "suggestionsLabel": "Preguntas sugeridas",
+    "questionBudgetLabel": "Preguntas",
+    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Continúa con la evidencia de la bóveda.",
+    "suggestions": [
+      "¿Qué demuestra una huella coincidente?",
+      "¿Por qué la recuperación debe estar separada?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta de IA guardada"
+    }
+  },
+  "hints": [
+    "Sigue la evidencia del bloqueo actual; no intentes resolver todas las etapas a la vez.",
+    "Las huellas coincidentes revelan reutilización. Para la frase, quita palabras que un atacante pueda relacionar con el pueblo o una persona.",
+    "Usa el código de entrenamiento de seis dígitos mostrado y guarda los códigos de recuperación fuera de la misma cuenta y dispositivo."
+  ],
+  "successTitle": "La bóveda de llaves es resistente",
+  "successBody": "Una contraseña robada ya no puede viajar entre las cuentas seleccionadas y perder un dispositivo no destruirá la ruta de recuperación.",
+  "successRule": "ÚNICA + LARGA + SEGUNDO FACTOR + RECUPERACIÓN SEPARADA",
+  "successExplanation": "La seguridad de una cuenta es una cadena. Las credenciales únicas contienen una filtración, la frase maestra protege el administrador, el 2FA añade otra prueba y la recuperación separada evita el bloqueo permanente.",
+  "rewardTitle": "Pieza 4 de 8",
+  "rewardBody": "La bóveda se abre y libera otra sección del mapa de Mordibyte.",
+  "successAction": "Volver con la cuarta pieza"
+}

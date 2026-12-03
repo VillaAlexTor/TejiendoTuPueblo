@@ -609,6 +609,13 @@ export function GameCanvas({
             new Phaser.Math.Vector2(1110, 1080),
             new Phaser.Math.Vector2(960, 1065),
           ];
+          const fourthPieceTrail = [
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(1810, 1340),
+            new Phaser.Math.Vector2(2050, 1320),
+            new Phaser.Math.Vector2(2320, 1240),
+            new Phaser.Math.Vector2(2580, 1150),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -767,6 +774,28 @@ export function GameCanvas({
               .setDepth(4.76);
           });
 
+          const fourthPieceTrailSpline = new Phaser.Curves.Spline(
+            fourthPieceTrail,
+          );
+          shadow.lineStyle(20, 0x1b1f4b, 0.66);
+          fourthPieceTrailSpline.draw(shadow, 80);
+          lower.lineStyle(5, 0x70a7ff, 0.92);
+          fourthPieceTrailSpline.draw(lower, 80);
+          fourthPieceTrailSpline.getSpacedPoints(9).forEach((point, index) => {
+            if (index === 0 || index === 9) return;
+            this.add
+              .rectangle(
+                point.x,
+                point.y,
+                index % 2 === 0 ? 13 : 9,
+                index % 2 === 0 ? 13 : 9,
+                index % 2 === 0 ? 0xdce8ff : 0x9078e8,
+              )
+              .setStrokeStyle(3, 0x1b1f4b, 1)
+              .setAngle(45)
+              .setDepth(4.78);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -852,6 +881,13 @@ export function GameCanvas({
             .setAngle(45)
             .setDepth(5.44)
             .setScale(1.45);
+          const fourthPieceGoal = fourthPieceTrail[fourthPieceTrail.length - 1];
+          this.add
+            .rectangle(fourthPieceGoal.x, fourthPieceGoal.y, 32, 32, 0x70a7ff)
+            .setStrokeStyle(7, 0x1b1f4b, 1)
+            .setAngle(45)
+            .setDepth(5.46)
+            .setScale(1.5);
         }
 
         private drawVillage() {
