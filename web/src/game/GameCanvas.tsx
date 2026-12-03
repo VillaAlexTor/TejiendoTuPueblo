@@ -638,6 +638,13 @@ export function GameCanvas({
             new Phaser.Math.Vector2(4160, 2110),
             new Phaser.Math.Vector2(3980, 2480),
           ];
+          const seventhPieceTrail = [
+            new Phaser.Math.Vector2(3980, 2480),
+            new Phaser.Math.Vector2(3820, 2350),
+            new Phaser.Math.Vector2(3630, 2210),
+            new Phaser.Math.Vector2(3450, 2070),
+            new Phaser.Math.Vector2(3350, 2005),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -888,6 +895,30 @@ export function GameCanvas({
                 .setDepth(4.84);
             });
 
+          const seventhPieceTrailSpline = new Phaser.Curves.Spline(
+            seventhPieceTrail,
+          );
+          shadow.lineStyle(24, 0x1b1f4b, 0.72);
+          seventhPieceTrailSpline.draw(shadow, 76);
+          lower.lineStyle(7, 0xb58cff, 0.98);
+          seventhPieceTrailSpline.draw(lower, 76);
+          lower.lineStyle(2, 0xefe4ff, 0.78);
+          seventhPieceTrailSpline.draw(lower, 76);
+          seventhPieceTrailSpline.getSpacedPoints(9).forEach((point, index) => {
+            if (index === 0 || index === 9) return;
+            this.add
+              .rectangle(
+                point.x,
+                point.y,
+                index % 3 === 0 ? 16 : 10,
+                index % 3 === 0 ? 16 : 10,
+                index % 2 === 0 ? 0x63dfd2 : 0xefe4ff,
+              )
+              .setStrokeStyle(3, 0x1b1f4b, 1)
+              .setAngle(45)
+              .setDepth(4.86);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -1008,6 +1039,20 @@ export function GameCanvas({
             .setAngle(45)
             .setDepth(5.52)
             .setScale(1.58);
+          const seventhPieceGoal =
+            seventhPieceTrail[seventhPieceTrail.length - 1];
+          this.add
+            .rectangle(
+              seventhPieceGoal.x,
+              seventhPieceGoal.y,
+              36,
+              36,
+              0xb58cff,
+            )
+            .setStrokeStyle(8, 0x1b1f4b, 1)
+            .setAngle(45)
+            .setDepth(5.54)
+            .setScale(1.6);
         }
 
         private drawVillage() {

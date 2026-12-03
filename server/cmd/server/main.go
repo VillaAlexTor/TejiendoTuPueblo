@@ -110,6 +110,7 @@ func validateHintRequest(request tutor.Request) error {
 		request.AttackID != "fifth_piece_secure_bridge" &&
 		request.AttackID != "sixth_piece_photo_privacy" &&
 		request.AttackID != "seventh_thread_qr_payment" &&
+		request.AttackID != "seventh_piece_account_sessions" &&
 		request.AttackID != "fourth_thread_cia" {
 		return errors.New("Unknown challenge.")
 	}

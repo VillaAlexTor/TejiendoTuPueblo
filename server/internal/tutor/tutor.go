@@ -297,6 +297,9 @@ func isMissionSpecificQuestion(request Request) bool {
 	if request.AttackID == "seventh_thread_qr_payment" {
 		return containsAny(lower, "qr", "recipient", "destinatario", "merchant", "comercio", "sticker", "adhesivo", "tampering", "manipulación", "manipulacion", "payment", "pago", "amount", "monto", "logo", "identity", "identidad", "vendor", "vendedor")
 	}
+	if request.AttackID == "seventh_piece_account_sessions" {
+		return containsAny(lower, "session", "sesión", "sesion", "device", "dispositivo", "login", "inicio de sesión", "location", "ubicación", "ubicacion", "recovery", "recuperación", "recuperacion", "sign out", "cerrar sesión", "cerrar sesion", "password", "contraseña", "contrasena", "account", "cuenta")
+	}
 	if request.AttackID != "fourth_thread_cia" {
 		return false
 	}
@@ -459,6 +462,30 @@ func missionNextStep(lang, attackID, fragment string) string {
 			return "treat the QR as a payment address: inspect its physical state and confirm who will receive the money."
 		}
 	}
+	if attackID == "seventh_piece_account_sessions" {
+		if lang == "es" {
+			switch fragment {
+			case "session":
+				return "compara el historial del dispositivo y las acciones de la cuenta; la ubicación y la hora solo aportan contexto."
+			case "contain":
+				return "elimina el acceso actual, sustituye la credencial expuesta y devuelve la recuperación a un destino verificado."
+			case "verify":
+				return "comprueba otra vez la lista de sesiones y el destino de recuperación para demostrar que regresó el control."
+			default:
+				return "separa el contexto impreciso de la evidencia que demuestra quién controla el dispositivo y la recuperación."
+			}
+		}
+		switch fragment {
+		case "session":
+			return "compare device history and account actions; location and time provide context rather than identity proof."
+		case "contain":
+			return "remove current access, replace the exposed credential, and return recovery to a verified destination."
+		case "verify":
+			return "check the session list and recovery destination again to prove that control returned."
+		default:
+			return "separate noisy context from evidence that proves who controls the device and recovery path."
+		}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			switch fragment {
@@ -528,7 +555,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
-	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" || request.AttackID == "sixth_piece_photo_privacy" || request.AttackID == "seventh_thread_qr_payment" {
+	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" || request.AttackID == "sixth_piece_photo_privacy" || request.AttackID == "seventh_thread_qr_payment" || request.AttackID == "seventh_piece_account_sessions" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
 	}
@@ -588,6 +615,12 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 			return []string{"Un QR de pago es una dirección: el logo o el monto correcto no demuestran quién recibe el dinero.", "Revisa si hay una etiqueta elevada, otro adhesivo o un código original cubierto; luego compara destinatario y código comercial.", "Si la identidad no coincide, detén el pago, avisa al vendedor y pide un QR verificado de reemplazo."}
 		}
 		return []string{"A payment QR is an address: a familiar logo or matching amount does not prove who receives the money.", "Check for a raised label, extra adhesive, or a covered original code, then compare recipient and merchant code.", "If the identity does not match, stop the payment, tell the vendor, and request a verified replacement QR."}
+	}
+	if attackID == "seventh_piece_account_sessions" {
+		if lang == "es" {
+			return []string{"La ubicación y la hora pueden ser imprecisas. Busca un dispositivo desconocido junto con una acción de cuenta no solicitada.", "Contén tres rutas: elimina la sesión, cambia la contraseña por una única y restaura la recuperación verificada.", "Comprueba el resultado: la sesión desconocida debe desaparecer y el destino de recuperación debe volver a la persona."}
+		}
+		return []string{"Location and time can be noisy. Look for an unknown device paired with an account action the owner did not request.", "Contain three paths: remove the session, set a unique password, and restore verified recovery.", "Verify the result: the unknown session must be gone and the recovery destination must belong to the owner again."}
 	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
@@ -753,6 +786,12 @@ func offlineFollowUps(lang, attackID string) []string {
 		}
 		return []string{"Which signs suggest an overlaid sticker?", "Why does a matching amount not prove identity?"}
 	}
+	if attackID == "seventh_piece_account_sessions" {
+		if lang == "es" {
+			return []string{"¿Puede equivocarse una ubicación de acceso?", "¿Cómo demuestro que recuperé la cuenta?"}
+		}
+		return []string{"Can a login location be wrong?", "How do I prove the account was recovered?"}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
@@ -847,6 +886,11 @@ func leaksSolution(answer string, request Request) bool {
 		"selecciona esquina levantada segundo adhesivo y original cubierto", "elige destinatario y código comercial distintos", "elige detener avisar al vendedor y reemplazo verificado") {
 		return true
 	}
+	if request.AttackID == "seventh_piece_account_sessions" && containsAny(lower,
+		"choose unknown device and recovery change", "select sign out unknown unique password and restore recovery", "choose unknown session gone and recovery restored",
+		"elige dispositivo desconocido y cambio de recuperación", "selecciona cerrar sesión contraseña única y restaurar recuperación", "elige sesión desconocida eliminada y recuperación restaurada") {
+		return true
+	}
 	return false
 }
 
@@ -893,7 +937,8 @@ func containsChallengeMarker(question string) bool {
 		containsAny(question, "reuse", "reutilización", "reutilizacion", "fingerprint", "huella", "passphrase", "frase", "2fa", "second factor", "segundo factor", "recovery", "recuperación", "recuperacion", "authenticator", "autenticador") ||
 		containsAny(question, "http", "https", "tls", "certificate", "certificado", "hostname", "issuer", "emisor", "hsts", "downgrade", "degradación", "degradacion", "padlock", "candado") ||
 		containsAny(question, "privacy", "privacidad", "photo", "foto", "location", "ubicación", "ubicacion", "audience", "público", "publico", "metadata", "metadatos", "profile", "perfil", "clone", "clon") ||
-		containsAny(question, "qr", "recipient", "destinatario", "merchant", "comercio", "sticker", "adhesivo", "tampering", "manipulación", "manipulacion", "amount", "monto", "logo")
+		containsAny(question, "qr", "recipient", "destinatario", "merchant", "comercio", "sticker", "adhesivo", "tampering", "manipulación", "manipulacion", "amount", "monto", "logo") ||
+		containsAny(question, "session", "sesión", "sesion", "device", "dispositivo", "login", "inicio de sesión", "location", "ubicación", "ubicacion", "recovery", "recuperación", "recuperacion", "sign out", "cerrar sesión", "cerrar sesion", "account", "cuenta")
 }
 
 func containsAny(value string, markers ...string) bool {

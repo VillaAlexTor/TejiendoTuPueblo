@@ -984,6 +984,24 @@
   content: "";
 }
 
+.game-objective--piece-seven {
+  border-color: #b58cff;
+}
+
+.game-objective--piece-seven .game-objective__knot {
+  border-color: #efe4ff;
+  background: #b58cff;
+  box-shadow: inset 0 0 0 5px #1b1f4b;
+}
+
+.game-objective--piece-seven .game-objective__knot::after {
+  width: 0.72rem;
+  height: 0.72rem;
+  border: 2px solid #1b1f4b;
+  background: #63dfd2;
+  content: "";
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

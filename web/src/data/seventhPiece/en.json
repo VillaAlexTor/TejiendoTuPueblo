@@ -1,0 +1,122 @@
+{
+  "missionTitle": "Piece Seven — A Door Was Left Open",
+  "difficulty": "Intermediate account mission",
+  "exitAction": "Return to the village",
+  "storyTitle": "An alert is a clue, not a verdict",
+  "storyBody": "The account watchtower reports a new TeleNodo ID session. Its location looks unfamiliar, but networks can place a familiar device in the wrong area. Follow the device and account activity, contain the intrusion, and prove that the owner is back in control.",
+  "sampleLabel": "Sample · fictional account activity",
+  "principleTitle": "Follow actions that only an account user could perform",
+  "principleBody": "Location and time provide context, but they can be noisy. An unknown device combined with an unrequested recovery change is stronger evidence. Recovery is complete only when the unwanted access is removed and trusted recovery details are restored.",
+  "lessons": [
+    { "title": "Identify", "body": "Compare the device and activity before deciding whether a session belongs to you." },
+    { "title": "Contain", "body": "Remove the unwanted session, replace the password, and repair changed recovery settings." },
+    { "title": "Verify", "body": "Check the session list and recovery details again instead of assuming the warning is gone." }
+  ],
+  "startAction": "Review the account alert",
+  "progressTitle": "Account recovery chain",
+  "progressComplete": "Confirmed",
+  "progressCurrent": "Review now",
+  "progressPending": "Waiting",
+  "steps": ["Identify the session", "Contain access", "Verify recovery"],
+  "sessionTitle": "Decide which evidence is reliable",
+  "sessionBody": "Select exactly two details that together show the second session is not the owner's. Do not treat location or timing as proof by themselves.",
+  "knownSessionTitle": "Current trusted session",
+  "suspiciousSessionTitle": "New session under review",
+  "deviceLabel": "Device",
+  "locationLabel": "Network location",
+  "timeLabel": "First seen",
+  "activityLabel": "Account activity",
+  "knownSession": {
+    "device": "Nova tablet · recognized",
+    "location": "Village center relay",
+    "time": "Today · 18:20",
+    "activity": "Opened the account center"
+  },
+  "suspiciousSession": {
+    "device": "LoomBook 14 · unknown",
+    "location": "North relay",
+    "time": "Today · 18:26",
+    "activity": "Recovery address changed"
+  },
+  "sessionInstruction": "Which details are strong evidence of account takeover?",
+  "sessionEvidence": {
+    "unknown-device": { "label": "The device has never been recognized", "body": "The owner does not use a LoomBook 14 and it is absent from trusted-device history." },
+    "recovery-change": { "label": "The recovery address changed without permission", "body": "This action can redirect future password resets away from the owner." },
+    "different-location": { "label": "The network location says North relay", "body": "Providers can estimate location incorrectly or route traffic through another area." },
+    "recent-time": { "label": "The session appeared six minutes later", "body": "A recent time is context, but it does not identify who opened the session." }
+  },
+  "sessionSelectedLabel": "Selected evidence",
+  "sessionAction": "Confirm account evidence",
+  "sessionIncomplete": "Choose two pieces of evidence that identify both an unfamiliar device and an unauthorized account action.",
+  "sessionIncorrect": "That selection relies on noisy context. Look for evidence tied to the device and a setting the owner did not change.",
+  "containTitle": "Close the access path",
+  "containBody": "Select exactly three actions that remove the unwanted access and prevent it from returning. Waiting or trusting the location does not repair the account.",
+  "accountLabel": "Account under recovery",
+  "accountName": "Nova · TeleNodo ID",
+  "alertLabel": "Unresolved change",
+  "alertBody": "Recovery address no longer matches the owner's verified record.",
+  "containmentInstruction": "Build the immediate containment plan",
+  "containmentActions": {
+    "sign-out-unknown": { "label": "Sign out the unknown session", "body": "Remove the LoomBook session and invalidate its current access." },
+    "unique-password": { "label": "Set a new unique password", "body": "Replace the exposed secret with one that is not used by any other account." },
+    "restore-recovery": { "label": "Restore and verify the recovery address", "body": "Return password-reset control to the owner and confirm the destination." },
+    "wait-and-watch": { "label": "Wait for another alert", "body": "The unwanted session remains active while the account stays exposed." },
+    "trust-location": { "label": "Keep the session because the relay is nearby", "body": "A plausible location cannot override the unknown device and account change." }
+  },
+  "containmentSelectedLabel": "Selected actions",
+  "containmentAction": "Apply the containment plan",
+  "containIncomplete": "The recovery plan needs three complementary actions: remove access, replace the exposed secret, and repair recovery control.",
+  "containUnsafe": "That plan leaves either the unwanted session or a changed recovery path available. Contain all three account risks.",
+  "verifyTitle": "Prove that control was restored",
+  "verifyBody": "The actions completed. Select exactly two results that demonstrate the unwanted access is gone and the owner controls recovery again.",
+  "beforeTitle": "Before containment",
+  "afterTitle": "After containment",
+  "beforeRows": [
+    { "label": "Active sessions", "value": "2 · one unknown" },
+    { "label": "Recovery address", "value": "Changed · unverified" },
+    { "label": "Password", "value": "Previous credential" }
+  ],
+  "afterRows": [
+    { "label": "Active sessions", "value": "1 · Nova tablet" },
+    { "label": "Recovery address", "value": "Owner record · verified" },
+    { "label": "Password", "value": "New unique credential" }
+  ],
+  "verificationInstruction": "Which results prove recovery?",
+  "recoveryProof": {
+    "unknown-session-gone": { "label": "The unknown session no longer appears", "body": "Only the owner's recognized tablet remains active." },
+    "recovery-restored": { "label": "The recovery address matches the verified owner record", "body": "Future reset messages return to a destination the owner controls." },
+    "quiet-minute": { "label": "No alert appeared for one minute", "body": "A short quiet period does not prove that access or recovery settings were repaired." },
+    "location-changed": { "label": "The displayed network location changed", "body": "Location can move without changing who controls the account." }
+  },
+  "verificationAction": "Seal the recovered account",
+  "verifyIncomplete": "Choose the two account states that directly prove unwanted access ended and recovery control returned.",
+  "verifyIncorrect": "That result can change without restoring control. Verify the session list and the trusted recovery destination.",
+  "tutor": {
+    "title": "Piece Guide AI",
+    "status": "Ask about sessions, account recovery, or strong evidence.",
+    "welcome": "I can help you weigh account evidence without selecting the answers for you. Ask what a session detail proves and what it cannot prove.",
+    "thinking": "The Piece Guide is tracing account control.",
+    "inputLabel": "Your question for the Piece Guide",
+    "placeholder": "Why is location not enough?",
+    "sendAction": "Send question",
+    "disclosure": "Questions may be sent to Groq AI. Do not include personal information, passwords, or recovery codes.",
+    "offlineAnswer": "Compare the device and account activity first. Then remove the unwanted session, replace the password, restore recovery details, and verify both states again.",
+    "suggestionsLabel": "Suggested questions",
+    "questionBudgetLabel": "Questions",
+    "questionLimitReached": "You used all 6 questions for this mission. Continue with the visible account evidence.",
+    "suggestions": ["Can a login location be wrong?", "How do I know recovery worked?"],
+    "sources": { "ai": "Groq AI", "offline": "Built-in guide", "cache": "Saved AI answer" }
+  },
+  "hints": [
+    "Location can be approximate. Compare whether the device is recognized and whether it performed an action the owner requested.",
+    "Containment needs three layers: remove current access, replace the exposed credential, and repair the recovery path.",
+    "Recovery is proven by account state, not silence: the unknown session is gone and the verified owner controls resets again."
+  ],
+  "successTitle": "The open account door is sealed",
+  "successBody": "The unknown session is gone, Nova controls the recovery path again, and the watchtower can distinguish context from reliable identity evidence.",
+  "successRule": "IDENTIFY THE DEVICE + CONTAIN ACCESS + VERIFY CONTROL",
+  "successExplanation": "A location alert can help start an investigation, but device history and unrequested account changes provide stronger evidence. Recovery ends only after checking the final account state.",
+  "rewardTitle": "Puzzle piece 7 of 8 recovered",
+  "rewardBody": "A violet lock fragment rises from the account watchtower and joins the village puzzle.",
+  "successAction": "Return with the seventh piece"
+}

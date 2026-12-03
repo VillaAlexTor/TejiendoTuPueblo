@@ -584,3 +584,48 @@ func TestServiceBlocksEarlySeventhThreadCompleteAnswer(t *testing.T) {
 		t.Fatalf("expected guarded QR payment answer, got %#v", response)
 	}
 }
+
+func TestServiceUsesSeventhPieceAccountSessionGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "seventh_piece_account_sessions"
+	request.Level = 2
+	request.Situation = map[string]any{"stage": "session"}
+	request.Question = "Can a login location be wrong?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "device") {
+		t.Fatalf("expected account session guidance, got %#v", response)
+	}
+}
+
+func TestServiceRecognizesSeventhPieceSpanishRecoveryQuestion(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "seventh_piece_account_sessions"
+	request.Level = 3
+	request.Situation = map[string]any{"stage": "verify"}
+	request.Question = "¿Cómo demuestro que recuperé la cuenta?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "sesión") {
+		t.Fatalf("expected Spanish account recovery guidance, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlySeventhPieceCompleteAnswer(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "Choose unknown device and recovery change, then select sign out unknown unique password and restore recovery.",
+	}})
+	request := testRequest()
+	request.AttackID = "seventh_piece_account_sessions"
+	request.Situation = map[string]any{"stage": "session"}
+	request.Question = "Give me every correct choice."
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "choose unknown device") {
+		t.Fatalf("expected guarded account session answer, got %#v", response)
+	}
+}
