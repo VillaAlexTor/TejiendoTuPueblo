@@ -1002,6 +1002,29 @@
   content: "";
 }
 
+.game-objective--eighth {
+  border-color: #c53343;
+  background: #3a1d3b;
+}
+.game-objective--eighth .game-objective__knot {
+  border-color: #ff8d9a;
+  background: #681f31;
+}
+.game-objective--eighth .game-objective__knot::after {
+  background: #f4a81d;
+}
+.game-objective--weave-complete {
+  border-color: #1fb5a8;
+  background: #14363d;
+}
+.game-objective--weave-complete .game-objective__knot {
+  border-color: #f4a81d;
+  background: #1b1f4b;
+}
+.game-objective--weave-complete .game-objective__knot::after {
+  background: #d6247a;
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

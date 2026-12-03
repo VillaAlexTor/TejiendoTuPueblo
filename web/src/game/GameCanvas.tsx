@@ -645,6 +645,14 @@ export function GameCanvas({
             new Phaser.Math.Vector2(3450, 2070),
             new Phaser.Math.Vector2(3350, 2005),
           ];
+          const eighthThreadTrail = [
+            new Phaser.Math.Vector2(3350, 2005),
+            new Phaser.Math.Vector2(3500, 1810),
+            new Phaser.Math.Vector2(3740, 1530),
+            new Phaser.Math.Vector2(3980, 1220),
+            new Phaser.Math.Vector2(3880, 850),
+            new Phaser.Math.Vector2(3600, 495),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -919,6 +927,30 @@ export function GameCanvas({
               .setDepth(4.86);
           });
 
+          const eighthThreadTrailSpline = new Phaser.Curves.Spline(
+            eighthThreadTrail,
+          );
+          shadow.lineStyle(26, 0x1b1f4b, 0.74);
+          eighthThreadTrailSpline.draw(shadow, 88);
+          upper.lineStyle(9, 0xc53343, 1);
+          eighthThreadTrailSpline.draw(upper, 88);
+          upper.lineStyle(3, 0xffa0aa, 0.82);
+          eighthThreadTrailSpline.draw(upper, 88);
+          eighthThreadTrailSpline.getSpacedPoints(12).forEach((point, index) => {
+            if (index === 0 || index === 12) return;
+            this.add
+              .rectangle(
+                point.x,
+                point.y,
+                index % 4 === 0 ? 18 : 10,
+                index % 4 === 0 ? 18 : 10,
+                index % 2 === 0 ? 0xf4a81d : 0xff8794,
+              )
+              .setStrokeStyle(3, 0x1b1f4b, 1)
+              .setAngle(45)
+              .setDepth(4.88);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -1053,6 +1085,20 @@ export function GameCanvas({
             .setAngle(45)
             .setDepth(5.54)
             .setScale(1.6);
+          const eighthThreadGoal =
+            eighthThreadTrail[eighthThreadTrail.length - 1];
+          this.add
+            .rectangle(
+              eighthThreadGoal.x,
+              eighthThreadGoal.y,
+              38,
+              38,
+              0xc53343,
+            )
+            .setStrokeStyle(8, 0x1b1f4b, 1)
+            .setAngle(45)
+            .setDepth(5.56)
+            .setScale(1.65);
         }
 
         private drawVillage() {

@@ -629,3 +629,48 @@ func TestServiceBlocksEarlySeventhPieceCompleteAnswer(t *testing.T) {
 		t.Fatalf("expected guarded account session answer, got %#v", response)
 	}
 }
+
+func TestServiceUsesEighthThreadRansomwareGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "eighth_thread_ransomware"
+	request.Level = 2
+	request.Situation = map[string]any{"stage": "response"}
+	request.Question = "Why should I disconnect the network first?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "disconnect") {
+		t.Fatalf("expected ransomware containment guidance, got %#v", response)
+	}
+}
+
+func TestServiceRecognizesEighthThreadSpanishBackupQuestion(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "eighth_thread_ransomware"
+	request.Level = 3
+	request.Situation = map[string]any{"stage": "restore"}
+	request.Question = "¿Por qué una copia conectada puede fallar?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "copia") {
+		t.Fatalf("expected Spanish backup guidance, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlyEighthThreadCompleteAnswer(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "Choose renamed files ransom note and unreadable files, then select disconnect report preserve and check devices.",
+	}})
+	request := testRequest()
+	request.AttackID = "eighth_thread_ransomware"
+	request.Situation = map[string]any{"stage": "evidence"}
+	request.Question = "Give me every correct choice."
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "choose renamed files") {
+		t.Fatalf("expected guarded ransomware answer, got %#v", response)
+	}
+}

@@ -66,6 +66,12 @@ import {
   seventhPieceReducer,
 } from "./engine/seventhPiece";
 import {
+  createEighthThreadState,
+  eighthThreadReducer,
+  parseEighthThreadState,
+  serializeEighthThreadState,
+} from "./engine/eighthThread";
+import {
   parsePlazaCardState,
   plazaCardReducer,
   serializePlazaCardState,
@@ -79,6 +85,7 @@ import {
   SIXTH_PIECE_STORAGE_KEY,
   SEVENTH_THREAD_STORAGE_KEY,
   SEVENTH_PIECE_STORAGE_KEY,
+  EIGHTH_THREAD_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   SIXTH_THREAD_STORAGE_KEY,
@@ -103,6 +110,7 @@ import { FifthPieceMission } from "./ui/FifthPieceMission";
 import { SixthPieceMission } from "./ui/SixthPieceMission";
 import { SeventhThreadMission } from "./ui/SeventhThreadMission";
 import { SeventhPieceMission } from "./ui/SeventhPieceMission";
+import { EighthThreadMission } from "./ui/EighthThreadMission";
 import "./App.css";
 
 type MissionId =
@@ -117,7 +125,8 @@ type MissionId =
   | "fifth-piece"
   | "sixth-piece"
   | "seventh-thread"
-  | "seventh-piece";
+  | "seventh-piece"
+  | "eighth-thread";
 
 const MISSION_IDS: readonly MissionId[] = [
   "first-thread",
@@ -132,6 +141,7 @@ const MISSION_IDS: readonly MissionId[] = [
   "sixth-piece",
   "seventh-thread",
   "seventh-piece",
+  "eighth-thread",
 ];
 
 function readDevelopmentMissionPreview(): MissionId | undefined {
@@ -508,6 +518,16 @@ function GamePreview({
             window.localStorage.getItem(SEVENTH_PIECE_STORAGE_KEY),
           ),
   );
+  const [eighthThreadState, dispatchEighthThread] = useReducer(
+    eighthThreadReducer,
+    undefined,
+    () =>
+      previewMissionId === "eighth-thread"
+        ? createEighthThreadState()
+        : parseEighthThreadState(
+            window.localStorage.getItem(EIGHTH_THREAD_STORAGE_KEY),
+          ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
@@ -533,6 +553,8 @@ function GamePreview({
     sixthPieceRecovered && seventhThreadState.phase === "complete";
   const seventhPieceRecovered =
     seventhThreadRestored && seventhPieceState.phase === "complete";
+  const eighthThreadRestored =
+    seventhPieceRecovered && eighthThreadState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
   const overlayOpen = missionOpen || cardRevealOpen;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
@@ -560,7 +582,9 @@ function GamePreview({
                         ? ["seventh-thread"]
                         : seventhThreadRestored && !seventhPieceRecovered
                           ? ["seventh-piece"]
-                          : [];
+                          : seventhPieceRecovered && !eighthThreadRestored
+                            ? ["eighth-thread"]
+                            : [];
   const openMission = useCallback((missionId: string) => {
     if (missionId === "first-thread") {
       dispatchFirstThread({ type: "close-inspector" });
@@ -587,6 +611,8 @@ function GamePreview({
     } else if (missionId === "seventh-thread") {
       setActiveMissionId(missionId);
     } else if (missionId === "seventh-piece") {
+      setActiveMissionId(missionId);
+    } else if (missionId === "eighth-thread") {
       setActiveMissionId(missionId);
     }
   }, []);
@@ -688,6 +714,14 @@ function GamePreview({
   }, [seventhPieceState, previewMissionId]);
 
   useEffect(() => {
+    if (previewMissionId === "eighth-thread") return;
+    window.localStorage.setItem(
+      EIGHTH_THREAD_STORAGE_KEY,
+      serializeEighthThreadState(eighthThreadState),
+    );
+  }, [eighthThreadState, previewMissionId]);
+
+  useEffect(() => {
     if (!missionOpen) return undefined;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveMissionId(undefined);
@@ -769,8 +803,10 @@ function GamePreview({
             <div className="game-stat game-stat--threads">
               <dt>{t(language, "game.threads")}</dt>
               <dd>
-                {seventhThreadRestored
-                  ? "7/8"
+                {eighthThreadRestored
+                  ? "8/8"
+                  : seventhThreadRestored
+                    ? "7/8"
                   : sixthThreadRestored
                     ? "6/8"
                   : fifthThreadRestored
@@ -814,8 +850,12 @@ function GamePreview({
         </div>
         <aside
           className={`game-objective ${
-            seventhThreadRestored
-              ? "game-objective--piece-seven"
+            eighthThreadRestored
+              ? "game-objective--weave-complete"
+              : seventhPieceRecovered
+                ? "game-objective--eighth"
+              : seventhThreadRestored
+                ? "game-objective--piece-seven"
               : sixthPieceRecovered
                 ? "game-objective--seventh"
               : fifthPieceRecovered
@@ -845,8 +885,10 @@ function GamePreview({
             <h2 id="game-objective-title">
               {t(
                 language,
-                seventhPieceRecovered
-                  ? "game.objective.seventhPiece.completed.title"
+                eighthThreadRestored
+                  ? "game.objective.eighth.completed.title"
+                  : seventhPieceRecovered
+                    ? "game.objective.eighth.title"
                   : seventhThreadRestored
                     ? "game.objective.seventhPiece.title"
                   : sixthPieceRecovered
@@ -877,8 +919,10 @@ function GamePreview({
             <p>
               {t(
                 language,
-                seventhPieceRecovered
-                  ? "game.objective.seventhPiece.completed.body"
+                eighthThreadRestored
+                  ? "game.objective.eighth.completed.body"
+                  : seventhPieceRecovered
+                    ? "game.objective.eighth.body"
                   : seventhThreadRestored
                     ? "game.objective.seventhPiece.body"
                   : sixthPieceRecovered
@@ -1012,6 +1056,14 @@ function GamePreview({
           dispatch={dispatchSeventhPiece}
           language={language}
           state={seventhPieceState}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "eighth-thread" ? (
+        <EighthThreadMission
+          controls={<HeaderControls />}
+          dispatch={dispatchEighthThread}
+          language={language}
+          state={eighthThreadState}
           onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}

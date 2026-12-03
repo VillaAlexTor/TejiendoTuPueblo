@@ -300,6 +300,9 @@ func isMissionSpecificQuestion(request Request) bool {
 	if request.AttackID == "seventh_piece_account_sessions" {
 		return containsAny(lower, "session", "sesión", "sesion", "device", "dispositivo", "login", "inicio de sesión", "location", "ubicación", "ubicacion", "recovery", "recuperación", "recuperacion", "sign out", "cerrar sesión", "cerrar sesion", "password", "contraseña", "contrasena", "account", "cuenta")
 	}
+	if request.AttackID == "eighth_thread_ransomware" {
+		return containsAny(lower, "ransomware", "ransom", "rescate", "encrypt", "cifrar", "cifrado", "backup", "copia", "restore", "restaurar", "disconnect", "desconectar", "network", "red", "evidence", "evidencia", "incident", "incidente", "3-2-1")
+	}
 	if request.AttackID != "fourth_thread_cia" {
 		return false
 	}
@@ -486,6 +489,30 @@ func missionNextStep(lang, attackID, fragment string) string {
 			return "separate noisy context from evidence that proves who controls the device and recovery path."
 		}
 	}
+	if attackID == "eighth_thread_ransomware" {
+		if lang == "es" {
+			switch fragment {
+			case "evidence":
+				return "busca cambios coordinados en muchos archivos, contenido ilegible y una exigencia; un síntoma común aislado no confirma ransomware."
+			case "response":
+				return "limita primero la propagación; después coordina la respuesta, conserva evidencia y revisa el resto del entorno."
+			case "restore":
+				return "elige una copia anterior al incidente que permaneció separada y superó una verificación antes de restaurarla."
+			default:
+				return "construye una línea de tiempo del incidente y separa contención, investigación y recuperación."
+			}
+		}
+		switch fragment {
+		case "evidence":
+			return "look for coordinated changes across many files, unreadable content, and a demand; one ordinary symptom does not confirm ransomware."
+		case "response":
+			return "limit spread first, then coordinate the response, preserve evidence, and check the wider environment."
+		case "restore":
+			return "choose a copy from before the incident that stayed separate and passed verification before restoration."
+		default:
+			return "build an incident timeline and keep containment, investigation, and recovery as separate steps."
+		}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			switch fragment {
@@ -555,7 +582,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
-	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" || request.AttackID == "sixth_piece_photo_privacy" || request.AttackID == "seventh_thread_qr_payment" || request.AttackID == "seventh_piece_account_sessions" {
+	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" || request.AttackID == "sixth_piece_photo_privacy" || request.AttackID == "seventh_thread_qr_payment" || request.AttackID == "seventh_piece_account_sessions" || request.AttackID == "eighth_thread_ransomware" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
 	}
@@ -620,7 +647,13 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 		if lang == "es" {
 			return []string{"La ubicación y la hora pueden ser imprecisas. Busca un dispositivo desconocido junto con una acción de cuenta no solicitada.", "Contén tres rutas: elimina la sesión, cambia la contraseña por una única y restaura la recuperación verificada.", "Comprueba el resultado: la sesión desconocida debe desaparecer y el destino de recuperación debe volver a la persona."}
 		}
-		return []string{"Location and time can be noisy. Look for an unknown device paired with an account action the owner did not request.", "Contain three paths: remove the session, set a unique password, and restore verified recovery.", "Verify the result: the unknown session must be gone and the recovery destination must belong to the owner again."}
+		return []string{"Location and time can be noisy. Look for an unknown device paired with an account action the owner did not request.", "Contain three paths: remove the unknown device session, set a unique password, and restore verified recovery.", "Verify the result: the unknown session must be gone and the recovery destination must belong to the owner again."}
+	}
+	if attackID == "eighth_thread_ransomware" {
+		if lang == "es" {
+			return []string{"Busca un patrón coordinado: muchos archivos renombrados, contenido ilegible y una exigencia de pago.", "Primero desconecta la red; después reporta, conserva evidencia y revisa otros dispositivos antes de recuperar.", "Restaura desde una copia anterior al incidente que estuvo desconectada y superó una verificación de solo lectura."}
+		}
+		return []string{"Look for a coordinated pattern: many renamed files, unreadable content, and a payment demand.", "Disconnect the network first, then report, preserve evidence, and check other devices before recovery.", "Restore from a pre-incident copy that stayed disconnected and passed a read-only verification."}
 	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
@@ -792,6 +825,12 @@ func offlineFollowUps(lang, attackID string) []string {
 		}
 		return []string{"Can a login location be wrong?", "How do I prove the account was recovered?"}
 	}
+	if attackID == "eighth_thread_ransomware" {
+		if lang == "es" {
+			return []string{"¿Qué señales confirman ransomware?", "¿Por qué una copia conectada puede fallar?"}
+		}
+		return []string{"Which signs confirm ransomware?", "Why can a connected backup fail?"}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
@@ -889,6 +928,11 @@ func leaksSolution(answer string, request Request) bool {
 	if request.AttackID == "seventh_piece_account_sessions" && containsAny(lower,
 		"choose unknown device and recovery change", "select sign out unknown unique password and restore recovery", "choose unknown session gone and recovery restored",
 		"elige dispositivo desconocido y cambio de recuperación", "selecciona cerrar sesión contraseña única y restaurar recuperación", "elige sesión desconocida eliminada y recuperación restaurada") {
+		return true
+	}
+	if request.AttackID == "eighth_thread_ransomware" && containsAny(lower,
+		"choose renamed files ransom note and unreadable files", "select disconnect report preserve and check devices", "choose offsite verified backup",
+		"elige archivos renombrados nota de rescate y archivos ilegibles", "selecciona desconectar reportar conservar y revisar dispositivos", "elige copia separada verificada") {
 		return true
 	}
 	return false

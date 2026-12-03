@@ -291,3 +291,15 @@ func TestCORSAllowsConfiguredOriginsAndRejectsUnknownOrigins(t *testing.T) {
 		t.Fatalf("expected status %d, got %d", http.StatusForbidden, recorder.Code)
 	}
 }
+
+func TestHintHandlerSupportsEighthThreadRansomwareTutor(t *testing.T) {
+	payload := []byte(`{"lang":"en","attackId":"eighth_thread_ransomware","level":2,"situation":{"stage":"restore"},"question":"Why can a connected backup fail?"}`)
+	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+	request.Header.Set("X-Game-Session", "eighth-thread-session")
+	recorder := httptest.NewRecorder()
+	testApp().hintHandler(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d", http.StatusOK, recorder.Code)
+	}
+}

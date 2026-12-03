@@ -137,6 +137,12 @@ export const VILLAGE_BUILDINGS: readonly BuildingPlacement[] = Object.freeze([
     y: 2005,
     radius: 40,
   }),
+  building("memory-vault", "archive", 3600, 330, 1.72, 286, 236, {
+    missionId: "eighth-thread",
+    x: 3600,
+    y: 495,
+    radius: 42,
+  }),
   building("telenodo-mail", "networkHub", 3860, 1040, 1.72, 270, 232, {
     missionId: "fifth-thread",
     x: 3860,
@@ -222,6 +228,10 @@ export const SEVENTH_THREAD_DOOR = VILLAGE_BUILDINGS.find(
 
 export const SEVENTH_PIECE_DOOR = VILLAGE_BUILDINGS.find(
   (item) => item.id === "account-watchtower",
+)?.door;
+
+export const EIGHTH_THREAD_DOOR = VILLAGE_BUILDINGS.find(
+  (item) => item.id === "memory-vault",
 )?.door;
 
 export const MISSION_DOORS: readonly DoorZone[] = Object.freeze(
