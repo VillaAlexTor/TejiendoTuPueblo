@@ -105,6 +105,7 @@ func validateHintRequest(request tutor.Request) error {
 		request.AttackID != "third_thread_hash" &&
 		request.AttackID != "fifth_thread_phishing" &&
 		request.AttackID != "sixth_thread_transfer" &&
+		request.AttackID != "third_piece_device_basics" &&
 		request.AttackID != "fourth_thread_cia" {
 		return errors.New("Unknown challenge.")
 	}

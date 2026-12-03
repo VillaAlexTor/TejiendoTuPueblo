@@ -1,0 +1,104 @@
+{
+  "missionTitle": "Pieza 3 — La tableta olvidada",
+  "difficulty": "Lección de seguridad básica",
+  "exitAction": "Volver al pueblo",
+  "storyTitle": "Un dispositivo es una puerta a tu información",
+  "storyBody": "La escuela encontró una tableta compartida antigua. Todavía funciona, pero nadie la ha mantenido. Antes de abrir el fragmento del mapa que guarda, prepara el dispositivo para usarlo con seguridad.",
+  "principleTitle": "Cuatro hábitos protegen la mayoría de los dispositivos",
+  "principleBody": "Las actualizaciones reparan debilidades conocidas, un bloqueo fuerte protege un equipo perdido, los permisos limitados reducen accesos innecesarios y una copia permite recuperarse.",
+  "lessons": [
+    {
+      "title": "Actualiza",
+      "body": "Las actualizaciones de seguridad reparan debilidades que los atacantes ya saben aprovechar."
+    },
+    {
+      "title": "Bloquea",
+      "body": "Un PIN largo es más difícil de adivinar que una fecha, una secuencia o un patrón simple."
+    },
+    {
+      "title": "Limita",
+      "body": "Una aplicación debe acceder únicamente a la información que realmente necesita."
+    },
+    {
+      "title": "Respalda",
+      "body": "Una copia separada ayuda ante pérdida, daño, robo o cambios maliciosos."
+    }
+  ],
+  "startAction": "Abrir los ajustes de la tableta",
+  "tabletTitle": "Tableta del Pueblo",
+  "tabletSubtitle": "Ajustes de protección del dispositivo",
+  "checklistTitle": "Lista de protección",
+  "completeLabel": "Protegido",
+  "pendingLabel": "Necesita atención",
+  "updateTitle": "Actualización del sistema",
+  "updateBody": "A esta tableta le faltan las últimas reparaciones de seguridad. Instalarlas no elimina sus archivos.",
+  "updateVersion": "Actualización de seguridad PuebloOS 6.4",
+  "updateAction": "Instalar actualización de seguridad",
+  "updatedLabel": "Actualización de seguridad instalada",
+  "lockTitle": "Bloqueo de pantalla",
+  "lockBody": "Elige un bloqueo que no dependa de una secuencia fácil, una fecha de cumpleaños o una figura simple.",
+  "lockOptions": {
+    "short-pin": {
+      "label": "PIN 1234",
+      "body": "Una secuencia común que se adivina rápidamente."
+    },
+    "simple-pattern": {
+      "label": "Patrón simple en las esquinas",
+      "body": "Una figura corta que puede observarse o descubrirse por las marcas."
+    },
+    "long-pin": {
+      "label": "PIN largo y único",
+      "body": "Un PIN privado de al menos seis dígitos que no utiliza fechas personales."
+    }
+  },
+  "permissionsTitle": "Permisos de aplicaciones",
+  "permissionsBody": "Linterna del Pueblo solamente controla la luz. Decide si necesita acceso a la siguiente información.",
+  "appName": "Linterna del Pueblo",
+  "permissionLabels": {
+    "contacts": "Contactos",
+    "microphone": "Micrófono",
+    "location": "Ubicación precisa"
+  },
+  "permissionAllowed": "Permitido",
+  "permissionBlocked": "No permitido",
+  "backupTitle": "Copia de seguridad automática",
+  "backupBody": "Conserva una copia cifrada separada de la tableta para poder recuperar los archivos de la escuela.",
+  "backupToggle": "Copia automática cifrada",
+  "reviewAction": "Comprobar protección de la tableta",
+  "needsReviewError": "La tableta todavía tiene un ajuste inseguro. Revisa las explicaciones y completa las cuatro áreas.",
+  "tutor": {
+    "title": "Guía del Hilo IA",
+    "status": "Pregunta sobre actualizaciones, bloqueos, permisos o copias.",
+    "welcome": "Podemos revisar cada ajuste. Pregunta qué protege un control o por qué una aplicación necesita un permiso.",
+    "thinking": "La Guía del Hilo está pensando.",
+    "inputLabel": "Tu pregunta para la Guía del Hilo",
+    "placeholder": "¿Por qué una linterna no necesita mis contactos?",
+    "sendAction": "Enviar pregunta",
+    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
+    "offlineAnswer": "Usa el menor acceso necesario: actualiza debilidades conocidas, elige un bloqueo largo y único, niega permisos ajenos y conserva una copia cifrada separada.",
+    "suggestionsLabel": "Preguntas sugeridas",
+    "questionBudgetLabel": "Preguntas",
+    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Revisa el propósito de cada área de protección.",
+    "suggestions": [
+      "¿Por qué son importantes las actualizaciones?",
+      "¿Qué permisos necesita una linterna?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta guardada de IA"
+    }
+  },
+  "hints": [
+    "Completa un área a la vez: actualización, bloqueo, permisos y copia.",
+    "Una linterna no necesita contactos, micrófono ni ubicación precisa. El bloqueo debe evitar secuencias comunes y fechas personales.",
+    "Instala la actualización, elige el PIN largo y único, desactiva los tres permisos innecesarios y activa la copia cifrada."
+  ],
+  "successTitle": "La tableta está preparada para el pueblo",
+  "successBody": "Protegiste el dispositivo sin instalar nada innecesario ni depender de la guía de IA. El fragmento oculto del mapa ya puede abrirse con seguridad.",
+  "successRule": "ACTUALIZA_BLOQUEA_LIMITA_RESPALDA",
+  "successExplanation": "La seguridad cotidiana nace de un mantenimiento repetible: repara debilidades conocidas, controla el acceso físico, reduce el acceso de aplicaciones y prepárate para recuperarte.",
+  "rewardTitle": "Pieza 3 de 8",
+  "rewardBody": "La tableta revela otra sección del mapa de Mordibyte y la guarda junto a las piezas recuperadas.",
+  "successAction": "Volver con la tercera pieza"
+}

@@ -901,6 +901,21 @@
   background: #ffc2b5;
 }
 
+.game-objective--piece {
+  border-color: #ad8cff;
+}
+
+.game-objective--piece .game-objective__knot {
+  border-color: #ad8cff;
+  border-radius: 0;
+  background: #2b285c;
+  transform: rotate(45deg);
+}
+
+.game-objective--piece .game-objective__knot::after {
+  transform: translate(-50%, -50%);
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

@@ -140,6 +140,48 @@ func TestServiceUsesSixthThreadTransferOfflineGuidance(t *testing.T) {
 	}
 }
 
+func TestServiceUsesThirdPieceDeviceGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "third_piece_device_basics"
+	request.Situation = map[string]any{"stage": "permissions"}
+	request.Question = "Which permissions does a flashlight need?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "flashlight") {
+		t.Fatalf("expected device-specific offline guidance, got %#v", response)
+	}
+}
+
+func TestServiceRecognizesThirdPieceSpanishQuestion(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "third_piece_device_basics"
+	request.Situation = map[string]any{"stage": "update"}
+	request.Question = "¿Por qué debo actualizar?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "protección") {
+		t.Fatalf("expected Spanish device guidance, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlyThirdPieceCompleteAnswer(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "Install the update, choose the long unique PIN, and disable all three permissions.",
+	}})
+	request := testRequest()
+	request.AttackID = "third_piece_device_basics"
+	request.Question = "Tell me every correct setting."
+	response := service.Answer(context.Background(), request)
+
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "install the update, choose the long") {
+		t.Fatalf("expected guarded third-piece answer, got %#v", response)
+	}
+}
+
 func TestServiceRecognizesSixthThreadSpanishSuggestedQuestionOffline(t *testing.T) {
 	service := NewService(nil)
 	request := testRequest()

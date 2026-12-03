@@ -6,6 +6,7 @@ import {
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   SIXTH_THREAD_STORAGE_KEY,
+  THIRD_PIECE_STORAGE_KEY,
   THIRD_THREAD_STORAGE_KEY,
   clearThreadProgressStorage,
   reconcileThreadProgressStorage,
@@ -29,6 +30,7 @@ describe("thread progress storage", () => {
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -44,6 +46,7 @@ describe("thread progress storage", () => {
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -61,6 +64,7 @@ describe("thread progress storage", () => {
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -79,6 +83,7 @@ describe("thread progress storage", () => {
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -99,12 +104,37 @@ describe("thread progress storage", () => {
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
     };
     const storage = createStorage(entries);
 
     reconcileThreadProgressStorage(storage);
 
     expect(storage.snapshot()).toEqual(entries);
+  });
+
+  it("removes the tablet piece when the sixth thread save is missing", () => {
+    const entries = {
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
+    };
+    const storage = createStorage(entries);
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
+    });
   });
 
   it("clears every thread save without touching preferences", () => {
@@ -116,6 +146,7 @@ describe("thread progress storage", () => {
       [PLAZA_CARD_STORAGE_KEY]: "card-collected",
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
       "tejiendo-tu-pueblo:settings": "keep-me",
     });
 

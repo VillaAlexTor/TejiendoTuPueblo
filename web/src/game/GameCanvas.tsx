@@ -602,6 +602,13 @@ export function GameCanvas({
             new Phaser.Math.Vector2(2440, 900),
             new Phaser.Math.Vector2(2850, 850),
           ];
+          const thirdPieceTrail = [
+            new Phaser.Math.Vector2(1600, 1300),
+            new Phaser.Math.Vector2(1450, 1200),
+            new Phaser.Math.Vector2(1280, 1125),
+            new Phaser.Math.Vector2(1110, 1080),
+            new Phaser.Math.Vector2(960, 1065),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -746,6 +753,20 @@ export function GameCanvas({
               .setDepth(4.74);
           });
 
+          const pieceTrailSpline = new Phaser.Curves.Spline(thirdPieceTrail);
+          shadow.lineStyle(20, 0x1b1f4b, 0.64);
+          pieceTrailSpline.draw(shadow, 80);
+          upper.lineStyle(5, 0xad8cff, 0.88);
+          pieceTrailSpline.draw(upper, 80);
+          thirdPieceTrail.forEach((point, index) => {
+            if (index === 0) return;
+            this.add
+              .rectangle(point.x, point.y, 13, 13, 0xeadfff)
+              .setStrokeStyle(3, 0x5a4d8a, 1)
+              .setAngle(45)
+              .setDepth(4.76);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -824,6 +845,13 @@ export function GameCanvas({
                 .setScale(index === 0 ? 1.25 : 1.55);
             },
           );
+          const pieceGoal = thirdPieceTrail[thirdPieceTrail.length - 1];
+          this.add
+            .rectangle(pieceGoal.x, pieceGoal.y, 30, 30, 0xad8cff)
+            .setStrokeStyle(7, 0x1b1f4b, 1)
+            .setAngle(45)
+            .setDepth(5.44)
+            .setScale(1.45);
         }
 
         private drawVillage() {

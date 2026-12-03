@@ -1,0 +1,104 @@
+{
+  "missionTitle": "Puzzle Piece 3 — The Forgotten Tablet",
+  "difficulty": "Basic security lesson",
+  "exitAction": "Return to the village",
+  "storyTitle": "A device is a door to your information",
+  "storyBody": "The village school found an old shared tablet. It still works, but it has not been maintained. Before opening the map fragment stored inside, make the device safe for everyday use.",
+  "principleTitle": "Four habits protect most everyday devices",
+  "principleBody": "Updates repair known weaknesses, a strong lock protects a lost device, limited permissions reduce unnecessary access, and a backup makes recovery possible.",
+  "lessons": [
+    {
+      "title": "Update",
+      "body": "Security updates repair weaknesses that attackers already know how to use."
+    },
+    {
+      "title": "Lock",
+      "body": "A longer PIN is harder to guess than birthdays, sequences, or simple patterns."
+    },
+    {
+      "title": "Limit",
+      "body": "An application should access only the information it genuinely needs."
+    },
+    {
+      "title": "Back up",
+      "body": "A separate copy helps after loss, damage, theft, or malicious changes."
+    }
+  ],
+  "startAction": "Open the tablet settings",
+  "tabletTitle": "Village Tablet",
+  "tabletSubtitle": "Device protection settings",
+  "checklistTitle": "Protection checklist",
+  "completeLabel": "Protected",
+  "pendingLabel": "Needs attention",
+  "updateTitle": "System update",
+  "updateBody": "This tablet is missing the latest security repairs. Installing them does not delete its files.",
+  "updateVersion": "VillageOS security update 6.4",
+  "updateAction": "Install security update",
+  "updatedLabel": "Security update installed",
+  "lockTitle": "Screen lock",
+  "lockBody": "Choose a lock that does not rely on an easy sequence, a birthday, or a simple shape.",
+  "lockOptions": {
+    "short-pin": {
+      "label": "PIN 1234",
+      "body": "A common sequence that is quick to guess."
+    },
+    "simple-pattern": {
+      "label": "Simple corner pattern",
+      "body": "A short shape that can be observed or inferred from marks."
+    },
+    "long-pin": {
+      "label": "Long unique PIN",
+      "body": "A private PIN with at least six digits and no personal date."
+    }
+  },
+  "permissionsTitle": "Application permissions",
+  "permissionsBody": "Village Lantern only controls the flashlight. Decide whether it needs access to the following information.",
+  "appName": "Village Lantern",
+  "permissionLabels": {
+    "contacts": "Contacts",
+    "microphone": "Microphone",
+    "location": "Precise location"
+  },
+  "permissionAllowed": "Allowed",
+  "permissionBlocked": "Not allowed",
+  "backupTitle": "Automatic backup",
+  "backupBody": "Keep an encrypted recovery copy separate from the tablet so school files can be restored.",
+  "backupToggle": "Encrypted automatic backup",
+  "reviewAction": "Check tablet protection",
+  "needsReviewError": "The tablet still has an unsafe setting. Review the explanations and complete all four areas.",
+  "tutor": {
+    "title": "Thread Guide AI",
+    "status": "Ask about updates, locks, permissions, or backups.",
+    "welcome": "We can review each setting together. Ask what a control protects or why an application needs a permission.",
+    "thinking": "The Thread Guide is thinking.",
+    "inputLabel": "Your question for the Thread Guide",
+    "placeholder": "Why does a flashlight not need my contacts?",
+    "sendAction": "Send question",
+    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
+    "offlineAnswer": "Use the least access necessary: update known weaknesses, choose a long unique lock, deny unrelated permissions, and keep a separate encrypted backup.",
+    "suggestionsLabel": "Suggested questions",
+    "questionBudgetLabel": "Questions",
+    "questionLimitReached": "You used all 6 questions for this mission. Review the purpose of each protection area.",
+    "suggestions": [
+      "Why are security updates important?",
+      "Which permissions does a flashlight need?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
+  },
+  "hints": [
+    "Complete one area at a time: update, screen lock, permissions, and backup.",
+    "A flashlight does not need contacts, microphone, or precise location. A lock should avoid common sequences and personal dates.",
+    "Install the security update, choose the long unique PIN, disable all three unrelated permissions, and enable the encrypted backup."
+  ],
+  "successTitle": "The tablet is ready for the village",
+  "successBody": "You protected the device without installing anything unnecessary or depending on the AI guide. The hidden map fragment can now be opened safely.",
+  "successRule": "UPDATE_LOCK_LIMIT_BACK_UP",
+  "successExplanation": "Everyday security is built from repeatable maintenance: repair known weaknesses, control physical access, reduce application access, and prepare for recovery.",
+  "rewardTitle": "Puzzle piece 3 of 8",
+  "rewardBody": "The tablet reveals another section of Mordibyte's map and stores it with the recovered pieces.",
+  "successAction": "Return with the third piece"
+}
