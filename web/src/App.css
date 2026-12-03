@@ -932,6 +932,22 @@
   transform: translate(-50%, -50%);
 }
 
+.game-objective--piece-five {
+  border-color: #53d7d0;
+}
+
+.game-objective--piece-five .game-objective__knot {
+  border-color: #53d7d0;
+  border-radius: 0;
+  background: #123342;
+  transform: rotate(45deg);
+}
+
+.game-objective--piece-five .game-objective__knot::after {
+  background: #c8fffb;
+  transform: translate(-50%, -50%);
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

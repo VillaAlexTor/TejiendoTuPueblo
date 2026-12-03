@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FIRST_THREAD_STORAGE_KEY,
+  FIFTH_PIECE_STORAGE_KEY,
   FIFTH_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
   FOURTH_PIECE_STORAGE_KEY,
@@ -33,6 +34,7 @@ describe("thread progress storage", () => {
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
       [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
       [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -50,6 +52,7 @@ describe("thread progress storage", () => {
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
       [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
       [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -69,6 +72,7 @@ describe("thread progress storage", () => {
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
       [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
       [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -89,6 +93,7 @@ describe("thread progress storage", () => {
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
       [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
       [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
     });
 
     reconcileThreadProgressStorage(storage);
@@ -111,6 +116,7 @@ describe("thread progress storage", () => {
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
       [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
       [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
     };
     const storage = createStorage(entries);
 
@@ -129,6 +135,7 @@ describe("thread progress storage", () => {
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
       [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
     };
     const storage = createStorage(entries);
 
@@ -154,6 +161,7 @@ describe("thread progress storage", () => {
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
       [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
     };
     const storage = createStorage(entries);
 
@@ -181,6 +189,7 @@ describe("thread progress storage", () => {
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
       [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
       [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
       "tejiendo-tu-pueblo:settings": "keep-me",
     });
 
@@ -188,6 +197,34 @@ describe("thread progress storage", () => {
 
     expect(storage.snapshot()).toEqual({
       "tejiendo-tu-pueblo:settings": "keep-me",
+    });
+  });
+
+  it("removes the secure-bridge piece when the vault piece is missing", () => {
+    const entries = {
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
+      [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
+    };
+    const storage = createStorage(entries);
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
+      [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
     });
   });
 });

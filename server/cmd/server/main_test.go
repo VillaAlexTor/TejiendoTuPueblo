@@ -153,6 +153,18 @@ func TestHintHandlerSupportsFourthPieceVaultTutor(t *testing.T) {
 	}
 }
 
+func TestHintHandlerSupportsFifthPieceSecureBridgeTutor(t *testing.T) {
+	payload := []byte(`{"lang":"en","attackId":"fifth_piece_secure_bridge","level":2,"situation":{"stage":"certificate"},"question":"What does the certificate hostname prove?"}`)
+	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+	request.Header.Set("X-Game-Session", "fifth-piece-session")
+	recorder := httptest.NewRecorder()
+	testApp().hintHandler(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d: %s", http.StatusOK, recorder.Code, recorder.Body.String())
+	}
+}
+
 func TestHintHandlerRejectsUnknownFields(t *testing.T) {
 	payload := []byte(`{"lang":"en","attackId":"first_thread_browser","level":1,"situation":{},"question":"Help","secret":"no"}`)
 	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))

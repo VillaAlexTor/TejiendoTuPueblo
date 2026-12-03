@@ -7,6 +7,7 @@ export const FIFTH_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:fifth-thread:v1";
 export const SIXTH_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:sixth-thread:v1";
 export const THIRD_PIECE_STORAGE_KEY = "tejiendo-tu-pueblo:third-piece:v1";
 export const FOURTH_PIECE_STORAGE_KEY = "tejiendo-tu-pueblo:fourth-piece:v1";
+export const FIFTH_PIECE_STORAGE_KEY = "tejiendo-tu-pueblo:fifth-piece:v1";
 
 export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   FIRST_THREAD_STORAGE_KEY,
@@ -18,6 +19,7 @@ export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   SIXTH_THREAD_STORAGE_KEY,
   THIRD_PIECE_STORAGE_KEY,
   FOURTH_PIECE_STORAGE_KEY,
+  FIFTH_PIECE_STORAGE_KEY,
 ]);
 
 export type ThreadProgressStorage = Pick<Storage, "getItem" | "removeItem">;
@@ -34,6 +36,7 @@ export function reconcileThreadProgressStorage(
     storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
     storage.removeItem(THIRD_PIECE_STORAGE_KEY);
     storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
     return;
   }
 
@@ -45,6 +48,7 @@ export function reconcileThreadProgressStorage(
     storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
     storage.removeItem(THIRD_PIECE_STORAGE_KEY);
     storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
     return;
   }
 
@@ -55,6 +59,7 @@ export function reconcileThreadProgressStorage(
     storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
     storage.removeItem(THIRD_PIECE_STORAGE_KEY);
     storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
     return;
   }
 
@@ -64,6 +69,7 @@ export function reconcileThreadProgressStorage(
     storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
     storage.removeItem(THIRD_PIECE_STORAGE_KEY);
     storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
     return;
   }
 
@@ -72,6 +78,7 @@ export function reconcileThreadProgressStorage(
     storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
     storage.removeItem(THIRD_PIECE_STORAGE_KEY);
     storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
     return;
   }
 
@@ -79,17 +86,25 @@ export function reconcileThreadProgressStorage(
     storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
     storage.removeItem(THIRD_PIECE_STORAGE_KEY);
     storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
     return;
   }
 
   if (storage.getItem(SIXTH_THREAD_STORAGE_KEY) === null) {
     storage.removeItem(THIRD_PIECE_STORAGE_KEY);
     storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
     return;
   }
 
   if (storage.getItem(THIRD_PIECE_STORAGE_KEY) === null) {
     storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
+    return;
+  }
+
+  if (storage.getItem(FOURTH_PIECE_STORAGE_KEY) === null) {
+    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
   }
 }
 

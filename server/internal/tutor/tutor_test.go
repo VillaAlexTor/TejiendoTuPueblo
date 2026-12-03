@@ -195,6 +195,51 @@ func TestServiceBlocksEarlyFourthPieceExactSolution(t *testing.T) {
 	}
 }
 
+func TestServiceUsesFifthPieceSecureBridgeGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "fifth_piece_secure_bridge"
+	request.Level = 2
+	request.Situation = map[string]any{"stage": "certificate"}
+	request.Question = "What does a certificate hostname prove?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "certificate") {
+		t.Fatalf("expected secure bridge guidance, got %#v", response)
+	}
+}
+
+func TestServiceRecognizesFifthPieceSpanishHSTSQuestion(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "fifth_piece_secure_bridge"
+	request.Level = 3
+	request.Situation = map[string]any{"stage": "repair"}
+	request.Question = "¿Qué evita HSTS?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "https") {
+		t.Fatalf("expected Spanish HSTS guidance, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlyFifthPieceCompleteAnswer(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "Choose Road C, cancel the request and report, then choose redirect and HSTS.",
+	}})
+	request := testRequest()
+	request.AttackID = "fifth_piece_secure_bridge"
+	request.Situation = map[string]any{"stage": "address"}
+	request.Question = "Give me every correct choice."
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "choose road c") {
+		t.Fatalf("expected guarded secure bridge answer, got %#v", response)
+	}
+}
+
 func TestServiceRecognizesThirdPieceSpanishQuestion(t *testing.T) {
 	service := NewService(nil)
 	request := testRequest()

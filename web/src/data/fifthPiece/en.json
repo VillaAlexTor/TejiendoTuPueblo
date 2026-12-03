@@ -1,0 +1,178 @@
+{
+  "missionTitle": "Puzzle Piece 5 — The Secure Bridge",
+  "difficulty": "Intermediate network mission",
+  "exitAction": "Return to the village",
+  "storyTitle": "A padlock protects a connection, not every promise on a page",
+  "storyBody": "Mordibyte split the village web relay into three nearly identical roads. One exposes traffic, one encrypts a route to an imitation, and only one reaches the real service with a valid certificate. Rebuild the exact safe path to move the next map piece.",
+  "principleTitle": "HTTPS needs transport and identity",
+  "principleBody": "HTTP can be read or changed in transit. HTTPS uses TLS to encrypt the connection and a certificate to prove which hostname answered. The exact address still matters: a fake site can also use HTTPS.",
+  "lessons": [
+    {
+      "title": "Read the scheme",
+      "body": "HTTP is unprotected in transit. HTTPS creates an encrypted channel between the browser and the named site."
+    },
+    {
+      "title": "Match the hostname",
+      "body": "A familiar-looking name is not enough. Compare the complete hostname before entering information."
+    },
+    {
+      "title": "Check certificate evidence",
+      "body": "The hostname, validity period, and trusted issuer work together; the padlock color proves nothing by itself."
+    },
+    {
+      "title": "Prevent downgrades",
+      "body": "Every request carrying sensitive data must remain on HTTPS, not only the page that displayed the form."
+    }
+  ],
+  "startAction": "Inspect the relay roads",
+  "progressTitle": "Secure bridge gates",
+  "progressComplete": "Verified",
+  "progressCurrent": "Inspect now",
+  "progressPending": "Waiting",
+  "steps": ["Address", "Certificate", "Downgrade", "Relay policy"],
+  "addressTitle": "Choose the only safe account road",
+  "addressBody": "A villager needs to sign in to TeleNodo Community. Compare the entire address and the connection evidence. Select the only road that both encrypts the traffic and reaches the intended hostname.",
+  "addressInstruction": "Connection candidates",
+  "addressOptions": {
+    "plain-http": {
+      "label": "Road A",
+      "address": "http://account.telenodo.pueblo",
+      "transport": "Unencrypted HTTP",
+      "identity": "Expected hostname"
+    },
+    "lookalike-https": {
+      "label": "Road B",
+      "address": "https://account-telenodo.pueblo",
+      "transport": "Encrypted HTTPS",
+      "identity": "Different hostname"
+    },
+    "verified-https": {
+      "label": "Road C",
+      "address": "https://account.telenodo.pueblo",
+      "transport": "Encrypted HTTPS",
+      "identity": "Expected hostname"
+    }
+  },
+  "transportLabel": "Transport",
+  "identityLabel": "Destination",
+  "addressAction": "Test selected road",
+  "addressRequired": "Choose one connection candidate before testing the road.",
+  "addressUnsafe": "That road breaks either confidentiality or identity. Check both the scheme and every part of the hostname.",
+  "certificateTitle": "Validate the certificate evidence",
+  "certificateBody": "The correct hostname presented this training certificate. Select every fact that contributes to trusting this connection. Do not select cosmetic browser details.",
+  "certificatePanelTitle": "Connection certificate",
+  "certificateSubjectLabel": "Valid for",
+  "certificateSubject": "account.telenodo.pueblo",
+  "certificateIssuerLabel": "Issued by",
+  "certificateIssuer": "Village Trust Root 02",
+  "certificateValidityLabel": "Validity",
+  "certificateValidity": "Nov 18, 2026 — Feb 18, 2027",
+  "certificateInstruction": "Evidence required for this connection",
+  "certificateEvidence": {
+    "hostname": {
+      "label": "The certificate names the exact hostname",
+      "body": "The name in the certificate matches the address requested by the browser."
+    },
+    "validity": {
+      "label": "The certificate is currently valid",
+      "body": "The current date falls inside its start and expiry dates."
+    },
+    "issuer": {
+      "label": "The certificate chains to a trusted issuer",
+      "body": "The browser can validate the issuer through a trusted root."
+    },
+    "padlock-color": {
+      "label": "The padlock is painted turquoise",
+      "body": "A color is interface decoration, not cryptographic evidence."
+    }
+  },
+  "certificateAction": "Validate certificate",
+  "certificateIncomplete": "Select all of the technical evidence needed to validate the certificate.",
+  "certificateIncorrect": "One selected item is cosmetic or one required check is missing. Trust comes from hostname, time validity, and issuer chain.",
+  "downgradeTitle": "Catch the hidden downgrade",
+  "downgradeBody": "The sign-in page loaded securely, but the network trace shows where the form will actually send its data. Decide what to do before the browser transmits the request.",
+  "traceTitle": "Live request trace",
+  "pageRequestLabel": "Page loaded from",
+  "pageRequest": "GET https://account.telenodo.pueblo/sign-in",
+  "formRequestLabel": "Form will submit to",
+  "formRequest": "POST http://account.telenodo.pueblo/session",
+  "payloadLabel": "Payload fields",
+  "payloadValue": "username · password · session token",
+  "downgradeInstruction": "Choose the safest response",
+  "downgradeActions": {
+    "send-anyway": {
+      "label": "Send because the page began with HTTPS",
+      "body": "The form request is separate and would still travel over HTTP."
+    },
+    "cancel-report": {
+      "label": "Cancel the request and report the downgrade",
+      "body": "Nothing sensitive leaves the browser, and the broken destination can be repaired."
+    },
+    "remove-password": {
+      "label": "Remove only the password and continue",
+      "body": "The remaining identity and session data can still be observed or modified."
+    }
+  },
+  "downgradeAction": "Apply response",
+  "downgradeRequired": "Choose how the browser should respond to the HTTP form destination.",
+  "downgradeUnsafe": "That response still allows sensitive traffic onto an unencrypted route. Stop the whole request before repairing the relay.",
+  "repairTitle": "Repair the relay for future visits",
+  "repairBody": "Stopping one request protects one villager. Choose exactly two server-side policies that keep every future visit on the encrypted route, including a first visit typed as HTTP.",
+  "repairInstruction": "Select two durable controls",
+  "relayFixes": {
+    "force-https": {
+      "label": "Redirect every HTTP request to HTTPS",
+      "body": "The server moves old or manually typed HTTP addresses onto the encrypted endpoint."
+    },
+    "hsts": {
+      "label": "Send an HSTS policy after a secure visit",
+      "body": "The browser remembers to use HTTPS and refuses later downgrade attempts for the hostname."
+    },
+    "larger-padlock": {
+      "label": "Draw a larger padlock beside the form",
+      "body": "A visual promise does not change the transport used by the request."
+    },
+    "login-only": {
+      "label": "Use HTTPS only for the sign-in page",
+      "body": "Session cookies and later private pages also need protected transport."
+    }
+  },
+  "repairAction": "Seal the secure bridge",
+  "repairIncomplete": "The relay needs exactly two complementary controls, not a single patch.",
+  "repairIncorrect": "That pair does not protect the whole route. Choose controls that enforce HTTPS now and help the browser resist future downgrades.",
+  "tutor": {
+    "title": "Thread Guide AI",
+    "status": "Ask about HTTP, HTTPS, certificates, or HSTS.",
+    "welcome": "I can help you inspect each link in the connection without choosing the road for you. Ask what a scheme, hostname, certificate field, or policy proves.",
+    "thinking": "The Thread Guide is checking the route.",
+    "inputLabel": "Your question for the Thread Guide",
+    "placeholder": "Can a fake site also have HTTPS?",
+    "sendAction": "Send question",
+    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
+    "offlineAnswer": "Check the whole chain: HTTPS protects traffic to a named hostname, the certificate must match and be valid, and sensitive requests must never downgrade to HTTP.",
+    "suggestionsLabel": "Suggested questions",
+    "questionBudgetLabel": "Questions",
+    "questionLimitReached": "You used all 6 questions for this mission. Continue with the relay evidence.",
+    "suggestions": [
+      "Does HTTPS prove a page is honest?",
+      "What does HSTS prevent?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
+  },
+  "hints": [
+    "For each gate, ask two questions: who am I connected to, and how is the traffic traveling?",
+    "The safe address needs HTTPS and the exact intended hostname. Certificate trust then requires a hostname match, current validity, and a trusted issuer.",
+    "A secure page can still contain an insecure form target. Stop the downgrade, enforce HTTPS on the server, and teach the browser to remember with HSTS."
+  ],
+  "successTitle": "The secure bridge is sealed",
+  "successBody": "Village traffic now reaches the intended service through encrypted requests, and the relay resists attempts to push future visits back to HTTP.",
+  "successRule": "HTTPS + EXACT HOSTNAME + VALID CERTIFICATE + NO DOWNGRADE",
+  "successExplanation": "HTTPS protects data in transit and authenticates the hostname through TLS. It does not prove every claim on a page, so the exact address and the action being requested still need human judgment.",
+  "rewardTitle": "Puzzle piece 5 of 8",
+  "rewardBody": "The restored relay carries another section of Mordibyte's map across the encrypted bridge.",
+  "successAction": "Return with the fifth piece"
+}

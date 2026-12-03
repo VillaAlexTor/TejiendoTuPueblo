@@ -1,0 +1,178 @@
+{
+  "missionTitle": "Pieza 5 — El puente seguro",
+  "difficulty": "Misión de red intermedia",
+  "exitAction": "Volver al pueblo",
+  "storyTitle": "Un candado protege una conexión, no todas las promesas de una página",
+  "storyBody": "Mordibyte dividió el repetidor web del pueblo en tres caminos casi iguales. Uno expone el tráfico, otro cifra una ruta hacia una imitación y solo uno llega al servicio real con un certificado válido. Reconstruye la ruta segura exacta para mover la siguiente pieza del mapa.",
+  "principleTitle": "HTTPS necesita transporte e identidad",
+  "principleBody": "HTTP puede leerse o modificarse durante el viaje. HTTPS usa TLS para cifrar la conexión y un certificado para demostrar qué nombre de sitio respondió. La dirección exacta sigue importando: un sitio falso también puede usar HTTPS.",
+  "lessons": [
+    {
+      "title": "Lee el esquema",
+      "body": "HTTP no protege el viaje. HTTPS crea un canal cifrado entre el navegador y el sitio nombrado."
+    },
+    {
+      "title": "Compara el dominio",
+      "body": "Un nombre que parece familiar no basta. Compara el dominio completo antes de ingresar información."
+    },
+    {
+      "title": "Revisa el certificado",
+      "body": "El dominio, la vigencia y el emisor confiable trabajan juntos; el color del candado no demuestra nada por sí solo."
+    },
+    {
+      "title": "Evita degradaciones",
+      "body": "Toda solicitud que lleve datos sensibles debe permanecer en HTTPS, no solo la página que mostró el formulario."
+    }
+  ],
+  "startAction": "Inspeccionar los caminos",
+  "progressTitle": "Puertas del puente seguro",
+  "progressComplete": "Verificado",
+  "progressCurrent": "Revisar ahora",
+  "progressPending": "En espera",
+  "steps": ["Dirección", "Certificado", "Degradación", "Política del repetidor"],
+  "addressTitle": "Elige el único camino seguro",
+  "addressBody": "Una persona del pueblo necesita iniciar sesión en la Comunidad TeleNodo. Compara la dirección completa y la evidencia de conexión. Selecciona el único camino que cifra el tráfico y llega al dominio esperado.",
+  "addressInstruction": "Conexiones candidatas",
+  "addressOptions": {
+    "plain-http": {
+      "label": "Camino A",
+      "address": "http://cuenta.telenodo.pueblo",
+      "transport": "HTTP sin cifrar",
+      "identity": "Dominio esperado"
+    },
+    "lookalike-https": {
+      "label": "Camino B",
+      "address": "https://cuenta-telenodo.pueblo",
+      "transport": "HTTPS cifrado",
+      "identity": "Dominio diferente"
+    },
+    "verified-https": {
+      "label": "Camino C",
+      "address": "https://cuenta.telenodo.pueblo",
+      "transport": "HTTPS cifrado",
+      "identity": "Dominio esperado"
+    }
+  },
+  "transportLabel": "Transporte",
+  "identityLabel": "Destino",
+  "addressAction": "Probar el camino elegido",
+  "addressRequired": "Elige una conexión candidata antes de probar el camino.",
+  "addressUnsafe": "Ese camino rompe la confidencialidad o la identidad. Revisa el esquema y cada parte del dominio.",
+  "certificateTitle": "Valida la evidencia del certificado",
+  "certificateBody": "El dominio correcto presentó este certificado de entrenamiento. Selecciona todos los hechos que ayudan a confiar en esta conexión. No selecciones detalles cosméticos del navegador.",
+  "certificatePanelTitle": "Certificado de conexión",
+  "certificateSubjectLabel": "Válido para",
+  "certificateSubject": "cuenta.telenodo.pueblo",
+  "certificateIssuerLabel": "Emitido por",
+  "certificateIssuer": "Raíz de Confianza del Pueblo 02",
+  "certificateValidityLabel": "Vigencia",
+  "certificateValidity": "18 nov 2026 — 18 feb 2027",
+  "certificateInstruction": "Evidencia necesaria para esta conexión",
+  "certificateEvidence": {
+    "hostname": {
+      "label": "El certificado nombra el dominio exacto",
+      "body": "El nombre del certificado coincide con la dirección solicitada por el navegador."
+    },
+    "validity": {
+      "label": "El certificado está vigente",
+      "body": "La fecha actual cae entre su inicio y su vencimiento."
+    },
+    "issuer": {
+      "label": "El certificado llega a un emisor confiable",
+      "body": "El navegador puede validar al emisor mediante una raíz de confianza."
+    },
+    "padlock-color": {
+      "label": "El candado está pintado de turquesa",
+      "body": "Un color es decoración de la interfaz, no evidencia criptográfica."
+    }
+  },
+  "certificateAction": "Validar el certificado",
+  "certificateIncomplete": "Selecciona toda la evidencia técnica necesaria para validar el certificado.",
+  "certificateIncorrect": "Un elemento elegido es cosmético o falta una revisión necesaria. La confianza nace del dominio, la vigencia y la cadena del emisor.",
+  "downgradeTitle": "Detecta la degradación escondida",
+  "downgradeBody": "La página de acceso cargó de forma segura, pero el registro de red muestra adónde enviará realmente sus datos el formulario. Decide qué hacer antes de que el navegador transmita la solicitud.",
+  "traceTitle": "Registro de solicitudes en vivo",
+  "pageRequestLabel": "Página cargada desde",
+  "pageRequest": "GET https://cuenta.telenodo.pueblo/ingreso",
+  "formRequestLabel": "El formulario enviará a",
+  "formRequest": "POST http://cuenta.telenodo.pueblo/sesion",
+  "payloadLabel": "Campos del envío",
+  "payloadValue": "usuario · contraseña · token de sesión",
+  "downgradeInstruction": "Elige la respuesta más segura",
+  "downgradeActions": {
+    "send-anyway": {
+      "label": "Enviar porque la página empezó con HTTPS",
+      "body": "La solicitud del formulario es independiente y todavía viajaría por HTTP."
+    },
+    "cancel-report": {
+      "label": "Cancelar la solicitud y reportar la degradación",
+      "body": "Nada sensible sale del navegador y el destino roto puede repararse."
+    },
+    "remove-password": {
+      "label": "Quitar solo la contraseña y continuar",
+      "body": "Los demás datos de identidad y sesión aún pueden observarse o modificarse."
+    }
+  },
+  "downgradeAction": "Aplicar respuesta",
+  "downgradeRequired": "Elige cómo debe responder el navegador al destino HTTP del formulario.",
+  "downgradeUnsafe": "Esa respuesta todavía permite tráfico sensible sobre una ruta sin cifrar. Detén toda la solicitud antes de reparar el repetidor.",
+  "repairTitle": "Repara el repetidor para futuras visitas",
+  "repairBody": "Detener una solicitud protege a una persona. Elige exactamente dos políticas del servidor que mantengan cada visita futura en la ruta cifrada, incluso si alguien escribe primero una dirección HTTP.",
+  "repairInstruction": "Selecciona dos controles duraderos",
+  "relayFixes": {
+    "force-https": {
+      "label": "Redirigir cada solicitud HTTP hacia HTTPS",
+      "body": "El servidor mueve direcciones antiguas o escritas como HTTP hacia el punto cifrado."
+    },
+    "hsts": {
+      "label": "Enviar una política HSTS después de una visita segura",
+      "body": "El navegador recuerda usar HTTPS y rechaza degradaciones posteriores para ese dominio."
+    },
+    "larger-padlock": {
+      "label": "Dibujar un candado más grande junto al formulario",
+      "body": "Una promesa visual no cambia el transporte usado por la solicitud."
+    },
+    "login-only": {
+      "label": "Usar HTTPS solo en la página de ingreso",
+      "body": "Las cookies de sesión y las páginas privadas posteriores también necesitan transporte protegido."
+    }
+  },
+  "repairAction": "Sellar el puente seguro",
+  "repairIncomplete": "El repetidor necesita exactamente dos controles complementarios, no un solo parche.",
+  "repairIncorrect": "Ese par no protege toda la ruta. Elige controles que impongan HTTPS ahora y ayuden al navegador a resistir degradaciones futuras.",
+  "tutor": {
+    "title": "Guía del Hilo IA",
+    "status": "Pregunta sobre HTTP, HTTPS, certificados o HSTS.",
+    "welcome": "Puedo ayudarte a inspeccionar cada eslabón sin elegir el camino por ti. Pregunta qué demuestra un esquema, dominio, campo del certificado o política.",
+    "thinking": "La Guía del Hilo está revisando la ruta.",
+    "inputLabel": "Tu pregunta para la Guía del Hilo",
+    "placeholder": "¿Un sitio falso también puede tener HTTPS?",
+    "sendAction": "Enviar pregunta",
+    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
+    "offlineAnswer": "Revisa toda la cadena: HTTPS protege el tráfico hacia un dominio nombrado, el certificado debe coincidir y estar vigente, y una solicitud sensible nunca debe bajar a HTTP.",
+    "suggestionsLabel": "Preguntas sugeridas",
+    "questionBudgetLabel": "Preguntas",
+    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Continúa con la evidencia del repetidor.",
+    "suggestions": [
+      "¿HTTPS demuestra que una página es honesta?",
+      "¿Qué evita HSTS?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta guardada de IA"
+    }
+  },
+  "hints": [
+    "En cada puerta haz dos preguntas: ¿con quién estoy conectado y cómo viaja el tráfico?",
+    "La dirección segura necesita HTTPS y el dominio esperado exacto. Después, el certificado exige coincidencia de dominio, vigencia actual y emisor confiable.",
+    "Una página segura puede tener un formulario inseguro. Detén la degradación, impone HTTPS en el servidor y haz que el navegador lo recuerde con HSTS."
+  ],
+  "successTitle": "El puente seguro está sellado",
+  "successBody": "El tráfico del pueblo llega al servicio esperado mediante solicitudes cifradas y el repetidor resiste intentos de empujar visitas futuras de vuelta a HTTP.",
+  "successRule": "HTTPS + DOMINIO EXACTO + CERTIFICADO VÁLIDO + SIN DEGRADACIÓN",
+  "successExplanation": "HTTPS protege los datos durante el viaje y autentica el dominio mediante TLS. No demuestra que cada afirmación de una página sea honesta, así que la dirección exacta y la acción solicitada todavía requieren criterio humano.",
+  "rewardTitle": "Pieza 5 de 8",
+  "rewardBody": "El repetidor restaurado transporta otra sección del mapa de Mordibyte a través del puente cifrado.",
+  "successAction": "Volver con la quinta pieza"
+}

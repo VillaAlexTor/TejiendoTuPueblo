@@ -288,6 +288,9 @@ func isMissionSpecificQuestion(request Request) bool {
 	if request.AttackID == "fourth_piece_password_vault" {
 		return containsAny(lower, "reuse", "reutilización", "reutilizacion", "fingerprint", "huella", "passphrase", "frase", "password manager", "administrador", "2fa", "second factor", "segundo factor", "recovery code", "código de recuperación", "codigo de recuperacion", "authenticator", "autenticador")
 	}
+	if request.AttackID == "fifth_piece_secure_bridge" {
+		return containsAny(lower, "http", "https", "tls", "certificate", "certificado", "hostname", "domain", "dominio", "issuer", "emisor", "expiry", "vencimiento", "downgrade", "degradación", "degradacion", "hsts", "redirect", "redirección", "redireccion", "padlock", "candado")
+	}
 	if request.AttackID != "fourth_thread_cia" {
 		return false
 	}
@@ -374,6 +377,34 @@ func missionNextStep(lang, attackID, fragment string) string {
 			return "reason about the current layer without assuming one strong password solves the whole chain."
 		}
 	}
+	if attackID == "fifth_piece_secure_bridge" {
+		if lang == "es" {
+			switch fragment {
+			case "address":
+				return "compara el esquema y cada parte del dominio; necesitas cifrado y el destino esperado al mismo tiempo."
+			case "certificate":
+				return "comprueba que el certificado nombre el dominio exacto, esté vigente y llegue a un emisor confiable."
+			case "downgrade":
+				return "revisa el destino real del formulario y detén toda solicitud sensible que baje de HTTPS a HTTP."
+			case "repair":
+				return "elige controles del servidor que impongan HTTPS ahora y ayuden al navegador a rechazar degradaciones futuras."
+			default:
+				return "revisa transporte, identidad y cada solicitud antes de confiar en el candado."
+			}
+		}
+		switch fragment {
+		case "address":
+			return "compare the scheme and every hostname part; you need encryption and the intended destination together."
+		case "certificate":
+			return "confirm the certificate names the exact hostname, is currently valid, and chains to a trusted issuer."
+		case "downgrade":
+			return "inspect the form's real destination and stop any sensitive request that drops from HTTPS to HTTP."
+		case "repair":
+			return "choose server controls that enforce HTTPS now and help the browser refuse future downgrades."
+		default:
+			return "check transport, identity, and every request before trusting the padlock."
+		}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			switch fragment {
@@ -443,7 +474,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
-	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" {
+	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
 	}
@@ -485,6 +516,12 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 			return []string{"Resuelve solo el bloqueo actual y explica qué evidencia respalda tu decisión.", "Una huella idéntica demuestra reutilización; una frase evita pistas públicas; la recuperación no debe depender de la misma cuenta.", "Sigue las huellas coincidentes, usa cuatro palabras sin relación, escribe el código mostrado y elige una copia protegida fuera de línea."}
 		}
 		return []string{"Solve only the current lock and explain which evidence supports your decision.", "An identical fingerprint proves reuse; a passphrase avoids public clues; recovery must not depend on the same account.", "Follow matching fingerprints, use four unrelated words, enter the displayed code, and choose a protected offline copy."}
+	}
+	if attackID == "fifth_piece_secure_bridge" {
+		if lang == "es" {
+			return []string{"Revisa dos cosas a la vez: cómo viaja la información y qué dominio está al otro lado.", "HTTPS cifra hacia un dominio nombrado; el certificado debe coincidir, estar vigente y llegar a un emisor confiable.", "Detén la solicitud HTTP, luego combina redirección obligatoria a HTTPS con HSTS para resistir nuevas degradaciones."}
+		}
+		return []string{"Check two things together: how information travels and which hostname is on the other end.", "HTTPS encrypts toward a named hostname; its certificate must match, be current, and chain to a trusted issuer.", "Stop the HTTP request, then combine enforced HTTPS redirects with HSTS to resist later downgrades."}
 	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
@@ -632,6 +669,12 @@ func offlineFollowUps(lang, attackID string) []string {
 		}
 		return []string{"What does a matching fingerprint prove?", "Why should recovery be separate?"}
 	}
+	if attackID == "fifth_piece_secure_bridge" {
+		if lang == "es" {
+			return []string{"¿HTTPS demuestra que un sitio es honesto?", "¿Qué evita HSTS?"}
+		}
+		return []string{"Does HTTPS prove a site is honest?", "What does HSTS prevent?"}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
@@ -711,6 +754,11 @@ func leaksSolution(answer string, request Request) bool {
 		"selecciona nube escolar y telenodo", "cometa linterna guijarro terciopelo", "elige la copia sellada sin conexión") {
 		return true
 	}
+	if request.AttackID == "fifth_piece_secure_bridge" && containsAny(lower,
+		"choose road c", "select hostname validity and issuer", "cancel the request and report", "choose redirect and hsts",
+		"elige el camino c", "selecciona dominio vigencia y emisor", "cancela la solicitud y reporta", "elige redirección y hsts", "elige redireccion y hsts") {
+		return true
+	}
 	return false
 }
 
@@ -754,7 +802,8 @@ func containsChallengeMarker(question string) bool {
 		"attachment", "adjunto", "link", "enlace", "transfer", "payment", "pago", "money", "dinero",
 		"trust", "confianza", "verify", "verificar", "saved contact", "contacto guardado") ||
 		containsAny(question, "update", "actualizar", "pin", "lock", "bloqueo", "permission", "permiso", "backup", "copia", "flashlight", "linterna") ||
-		containsAny(question, "reuse", "reutilización", "reutilizacion", "fingerprint", "huella", "passphrase", "frase", "2fa", "second factor", "segundo factor", "recovery", "recuperación", "recuperacion", "authenticator", "autenticador")
+		containsAny(question, "reuse", "reutilización", "reutilizacion", "fingerprint", "huella", "passphrase", "frase", "2fa", "second factor", "segundo factor", "recovery", "recuperación", "recuperacion", "authenticator", "autenticador") ||
+		containsAny(question, "http", "https", "tls", "certificate", "certificado", "hostname", "issuer", "emisor", "hsts", "downgrade", "degradación", "degradacion", "padlock", "candado")
 }
 
 func containsAny(value string, markers ...string) bool {
