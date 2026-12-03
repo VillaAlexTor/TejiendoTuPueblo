@@ -14,6 +14,12 @@ import {
 } from "../engine/navigation";
 import { canCollectPlazaCard } from "../engine/plazaCard";
 import { canOpenHammerPuzzle } from "../engine/hammerPuzzle";
+import {
+  BRIDGE_PLANK_COUNT,
+  BRIDGE_WORKSITE,
+  MORDIBYTE_POSITION,
+  canOpenVillageBridge,
+} from "../engine/villageBridge";
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
 
 const PATHS = [
@@ -29,6 +35,7 @@ const PATHS = [
   { x: 4824, y: 500, width: 116, height: 800 },
   { x: 4824, y: 1236, width: 116, height: 990 },
   { x: 2940, y: 2110, width: 2260, height: 116 },
+  { x: 494, y: 2800, width: 112, height: 520 },
 ] as const;
 
 const TREE_LAYOUT = [
@@ -104,10 +111,13 @@ type GameCanvasProps = {
   onMissionStart?: (missionId: string) => void;
   onPlazaCardCollect?: () => void;
   onHammerPuzzleOpen?: () => void;
+  onVillageBridgeOpen?: () => void;
   onPlayerDrowned?: () => void;
   paused?: boolean;
   plazaCardAvailable?: boolean;
   hammerPuzzleAvailable?: boolean;
+  villageBridgeAvailable?: boolean;
+  villageBridgeBuilt?: boolean;
 };
 
 export function GameCanvas({
@@ -115,10 +125,13 @@ export function GameCanvas({
   onMissionStart,
   onPlazaCardCollect,
   onHammerPuzzleOpen,
+  onVillageBridgeOpen,
   onPlayerDrowned,
   paused = false,
   plazaCardAvailable = false,
   hammerPuzzleAvailable = false,
+  villageBridgeAvailable = false,
+  villageBridgeBuilt = false,
 }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
@@ -126,8 +139,11 @@ export function GameCanvas({
   const onPlayerDrownedRef = useRef(onPlayerDrowned);
   const onPlazaCardCollectRef = useRef(onPlazaCardCollect);
   const onHammerPuzzleOpenRef = useRef(onHammerPuzzleOpen);
+  const onVillageBridgeOpenRef = useRef(onVillageBridgeOpen);
   const plazaCardAvailableRef = useRef(plazaCardAvailable);
   const hammerPuzzleAvailableRef = useRef(hammerPuzzleAvailable);
+  const villageBridgeAvailableRef = useRef(villageBridgeAvailable);
+  const villageBridgeBuiltRef = useRef(villageBridgeBuilt);
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -150,12 +166,24 @@ export function GameCanvas({
   }, [onHammerPuzzleOpen]);
 
   useEffect(() => {
+    onVillageBridgeOpenRef.current = onVillageBridgeOpen;
+  }, [onVillageBridgeOpen]);
+
+  useEffect(() => {
     plazaCardAvailableRef.current = plazaCardAvailable;
   }, [plazaCardAvailable]);
 
   useEffect(() => {
     hammerPuzzleAvailableRef.current = hammerPuzzleAvailable;
   }, [hammerPuzzleAvailable]);
+
+  useEffect(() => {
+    villageBridgeAvailableRef.current = villageBridgeAvailable;
+  }, [villageBridgeAvailable]);
+
+  useEffect(() => {
+    villageBridgeBuiltRef.current = villageBridgeBuilt;
+  }, [villageBridgeBuilt]);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -175,9 +203,13 @@ export function GameCanvas({
         private playerMarker?: Phaser.GameObjects.Rectangle;
         private plazaCard?: Phaser.GameObjects.Container;
         private hammerPuzzleBeacon?: Phaser.GameObjects.Container;
+        private bridgeWorksite?: Phaser.GameObjects.Container;
+        private villageBridge?: Phaser.GameObjects.Container;
+        private mordibyte?: Phaser.GameObjects.Container;
         private villagers: Phaser.GameObjects.Container[] = [];
         private missionDoorLatched = false;
         private hammerPuzzleLatched = false;
+        private villageBridgeLatched = false;
         private keyboardCapturePaused = false;
         private drowning = false;
         private readonly reducedMotion = window.matchMedia(
@@ -198,6 +230,9 @@ export function GameCanvas({
           this.drawScenery();
           this.createPlazaCard();
           this.createHammerPuzzleBeacon();
+          this.createVillageBridge();
+          this.createBridgeWorksite();
+          this.createMordibyte();
           this.createVillagers();
           this.createPlayer();
 
@@ -238,6 +273,11 @@ export function GameCanvas({
           if (pausedRef.current) return;
           this.plazaCard?.setVisible(plazaCardAvailableRef.current);
           this.hammerPuzzleBeacon?.setVisible(hammerPuzzleAvailableRef.current);
+          this.bridgeWorksite?.setVisible(villageBridgeAvailableRef.current);
+          this.villageBridge?.setVisible(villageBridgeBuiltRef.current);
+          this.mordibyte?.setVisible(
+            villageBridgeAvailableRef.current || villageBridgeBuiltRef.current,
+          );
           this.updatePlayer(time, delta);
           this.updateVillagers(time);
         }
@@ -284,7 +324,13 @@ export function GameCanvas({
               BUILDING_SOLIDS,
             );
             player.setPosition(nextPosition.x, nextPosition.y);
-            if (touchesWater(nextPosition, PLAYER_RADIUS)) {
+            if (
+              touchesWater(
+                nextPosition,
+                PLAYER_RADIUS,
+                villageBridgeBuiltRef.current,
+              )
+            ) {
               this.startDrowning();
               return;
             }
@@ -327,6 +373,22 @@ export function GameCanvas({
             }
           } else {
             this.hammerPuzzleLatched = false;
+          }
+
+          const touchingBridgeWorksite = canOpenVillageBridge(
+            { x: player.x, y: player.y },
+            PLAYER_RADIUS,
+            villageBridgeAvailableRef.current,
+          );
+          if (touchingBridgeWorksite) {
+            if (!this.villageBridgeLatched) {
+              this.villageBridgeLatched = true;
+              this.moveTarget = undefined;
+              onVillageBridgeOpenRef.current?.();
+              return;
+            }
+          } else {
+            this.villageBridgeLatched = false;
           }
 
           const touchingDoor = MISSION_DOORS.find(
@@ -555,6 +617,199 @@ export function GameCanvas({
           }
         }
 
+        private createBridgeWorksite() {
+          const shadow = this.add
+            .ellipse(0, 22, 104, 32, 0x101739, 0.42)
+            .setStrokeStyle(3, 0x1b1f4b, 0.7);
+          const base = this.add
+            .rectangle(0, -6, 62, 62, 0x1b1f4b, 1)
+            .setStrokeStyle(6, 0x1fb5a8, 1)
+            .setAngle(45);
+          const head = this.add
+            .rectangle(0, -20, 34, 13, 0xf4a81d, 1)
+            .setStrokeStyle(3, 0xf6f3ff, 1);
+          const handle = this.add
+            .rectangle(0, 3, 9, 34, 0xc98b4e, 1)
+            .setStrokeStyle(3, 0xf6f3ff, 1);
+          const postLeft = this.add
+            .rectangle(-32, 18, 9, 30, 0xf0bf78, 1)
+            .setStrokeStyle(3, 0x1b1f4b, 1);
+          const postRight = this.add
+            .rectangle(32, 18, 9, 30, 0xf0bf78, 1)
+            .setStrokeStyle(3, 0x1b1f4b, 1);
+          const rays = [
+            this.add.rectangle(0, -60, 6, 18, 0xfff3a6, 0.96),
+            this.add.rectangle(-58, -6, 18, 6, 0x1fb5a8, 0.96),
+            this.add.rectangle(58, -6, 18, 6, 0xf4a81d, 0.96),
+          ];
+          this.bridgeWorksite = this.add
+            .container(BRIDGE_WORKSITE.x, BRIDGE_WORKSITE.y, [
+              shadow,
+              ...rays,
+              base,
+              postLeft,
+              postRight,
+              head,
+              handle,
+            ])
+            .setDepth(17.5)
+            .setVisible(villageBridgeAvailableRef.current);
+          if (!this.reducedMotion) {
+            this.tweens.add({
+              targets: [base, head, handle, postLeft, postRight],
+              y: "-=8",
+              duration: 900,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            });
+            this.tweens.add({
+              targets: rays,
+              alpha: 0.28,
+              duration: 620,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            });
+          }
+        }
+
+        private createVillageBridge() {
+          const parts: Phaser.GameObjects.GameObject[] = [];
+          const shadow = this.add
+            .rectangle(0, 0, 214, 520, 0x101739, 0.36)
+            .setStrokeStyle(4, 0x1b1f4b, 0.52);
+          parts.push(shadow);
+          const railGraphics = this.add.graphics();
+          railGraphics.lineStyle(8, 0x1b1f4b, 1);
+          railGraphics.lineBetween(-82, -250, -82, 250);
+          railGraphics.lineBetween(82, -250, 82, 250);
+          [0x35bd63, 0xb8ffb1, 0xf4a81d, 0x66c9f2, 0xd6247a, 0xff786d, 0x1fb5a8, 0xa98cff].forEach(
+            (color, index) => {
+              const x = -70 + index * 20;
+              if (index === 0) {
+                railGraphics.lineStyle(5, color, 1);
+                railGraphics.lineBetween(x, -250, x, 250);
+              } else if (index === 1) {
+                railGraphics.lineStyle(2, color, 1);
+                railGraphics.lineBetween(x - 3, -250, x - 3, 250);
+                railGraphics.lineBetween(x + 3, -250, x + 3, 250);
+              } else if (index === 2 || index === 7) {
+                for (let y = -250; y < 250; y += index === 2 ? 26 : 34) {
+                  railGraphics.lineStyle(index === 2 ? 5 : 7, color, 1);
+                  railGraphics.lineBetween(x, y, x, y + (index === 2 ? 14 : 18));
+                }
+              } else if (index === 3) {
+                railGraphics.lineStyle(5, color, 1);
+                railGraphics.lineBetween(x, -250, x, 250);
+                railGraphics.lineStyle(2, 0xf6f3ff, 0.9);
+                railGraphics.lineBetween(x + 4, -250, x + 4, 250);
+              } else if (index === 4) {
+                railGraphics.lineStyle(7, color, 1);
+                railGraphics.lineBetween(x, -250, x, 250);
+                railGraphics.lineStyle(2, 0xf05a9d, 1);
+                railGraphics.lineBetween(x, -250, x, 250);
+              } else if (index === 5) {
+                for (let y = -246; y <= 246; y += 24) {
+                  railGraphics.fillStyle(color, 1);
+                  railGraphics.fillRect(x - 3, y - 3, 7, 7);
+                }
+              } else {
+                railGraphics.lineStyle(8, color, 1);
+                railGraphics.lineBetween(x, -250, x, 250);
+                for (let y = -230; y < 240; y += 42) {
+                  railGraphics.fillStyle(0xf6f3ff, 0.95);
+                  railGraphics.fillRect(x - 4, y, 8, 5);
+                }
+              }
+            },
+          );
+          parts.push(railGraphics);
+          for (let index = 0; index < BRIDGE_PLANK_COUNT; index += 1) {
+            const plank = this.add
+              .rectangle(0, -210 + index * 84, 168, 58, 0xc98b4e, 1)
+              .setStrokeStyle(5, 0x1b1f4b, 1);
+            const highlight = this.add.rectangle(
+              -28,
+              -228 + index * 84,
+              76,
+              6,
+              0xf0bf78,
+              0.9,
+            );
+            parts.push(plank, highlight);
+          }
+          [-88, 88].forEach((x) => {
+            [-246, 246].forEach((y) => {
+              parts.push(
+                this.add
+                  .rectangle(x, y, 16, 54, 0xf4a81d, 1)
+                  .setStrokeStyle(4, 0x1b1f4b, 1),
+              );
+            });
+          });
+          this.villageBridge = this.add
+            .container(550, 2550, parts)
+            .setDepth(7.8)
+            .setVisible(villageBridgeBuiltRef.current);
+        }
+
+        private createMordibyte() {
+          const shadow = this.add.ellipse(0, 54, 150, 48, 0x101739, 0.48);
+          const body = this.add
+            .rectangle(0, 8, 104, 104, 0x54205d, 1)
+            .setStrokeStyle(7, 0x1b1f4b, 1);
+          const lower = this.add.rectangle(0, 42, 82, 32, 0x30123c, 1);
+          const hornLeft = this.add
+            .rectangle(-43, -52, 24, 48, 0xc53343, 1)
+            .setStrokeStyle(6, 0x1b1f4b, 1)
+            .setAngle(-18);
+          const hornRight = this.add
+            .rectangle(43, -52, 24, 48, 0xc53343, 1)
+            .setStrokeStyle(6, 0x1b1f4b, 1)
+            .setAngle(18);
+          const eyeLeft = this.add.rectangle(-25, -6, 18, 12, 0xfff3a6, 1);
+          const eyeRight = this.add.rectangle(25, -6, 18, 12, 0xfff3a6, 1);
+          const pupilLeft = this.add.rectangle(-21, -5, 5, 8, 0x1b1f4b, 1);
+          const pupilRight = this.add.rectangle(21, -5, 5, 8, 0x1b1f4b, 1);
+          const mouth = this.add.rectangle(0, 29, 40, 8, 0xf6f3ff, 1);
+          const lock = this.add
+            .rectangle(0, 58, 34, 28, 0x1fb5a8, 1)
+            .setStrokeStyle(5, 0x1b1f4b, 1);
+          const shackle = this.add
+            .arc(0, 44, 15, 190, 350, false, 0x000000, 0)
+            .setStrokeStyle(5, 0xf6f3ff, 1);
+          this.mordibyte = this.add
+            .container(MORDIBYTE_POSITION.x, MORDIBYTE_POSITION.y, [
+              shadow,
+              hornLeft,
+              hornRight,
+              body,
+              lower,
+              eyeLeft,
+              eyeRight,
+              pupilLeft,
+              pupilRight,
+              mouth,
+              shackle,
+              lock,
+            ])
+            .setDepth(18 + MORDIBYTE_POSITION.y / 100)
+            .setVisible(
+              villageBridgeAvailableRef.current || villageBridgeBuiltRef.current,
+            );
+          if (!this.reducedMotion) {
+            this.tweens.add({
+              targets: [body, lower, eyeLeft, eyeRight, pupilLeft, pupilRight, mouth, lock, shackle],
+              y: "-=5",
+              duration: 1100,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            });
+          }
+        }
+
         private updateCamera = () => {
           const width = this.scale.width;
           const height = this.scale.height;
@@ -595,11 +850,16 @@ export function GameCanvas({
           this.add
             .tileSprite(550, 2296, 1100, 32, PIXEL_TEXTURES.tiles.shoreline)
             .setDepth(2);
+          this.add
+            .tileSprite(550, 2804, 1100, 32, PIXEL_TEXTURES.tiles.shoreline)
+            .setFlipY(true)
+            .setDepth(2);
 
           const coast = this.add.graphics().setDepth(2.1);
           coast.fillStyle(0x7a4b2d, 1);
           for (let x = 0; x < 1100; x += 64) {
             coast.fillRect(x, 2280 + ((x / 64) % 2) * 8, 64, 8);
+            coast.fillRect(x, 2812 - ((x / 64) % 2) * 8, 64, 8);
           }
         }
 

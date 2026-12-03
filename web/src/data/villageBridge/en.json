@@ -1,0 +1,40 @@
+{
+  "title": "Build the crossing",
+  "exitAction": "Return to the waterfront",
+  "workbenchLabel": "Bridge construction over the village water",
+  "progressLabel": "Construction",
+  "stepLabel": "Current stage",
+  "stages": {
+    "anchors": {
+      "title": "Drive the four anchors",
+      "body": "The Hammer of the Weave can hold the crossing against the current. Secure each marked post before stretching any thread.",
+      "action": "Strike anchor",
+      "targetLabel": "Anchor"
+    },
+    "threads": {
+      "title": "Weave the eight restored threads",
+      "body": "Each rescued connection becomes a load-bearing strand. Weave all eight from bank to bank so the bridge can share the weight.",
+      "action": "Weave thread",
+      "targetLabel": "Restored thread"
+    },
+    "deck": {
+      "title": "Secure the walking deck",
+      "body": "Lay the six boards across the woven support and fasten each one with the hammer. The crossing is safe only when every board is locked.",
+      "action": "Secure board",
+      "targetLabel": "Bridge board"
+    }
+  },
+  "stageNames": ["Hammered anchors", "Woven supports", "Secured deck"],
+  "anchorNames": ["Northwest anchor", "Northeast anchor", "Southwest anchor", "Southeast anchor"],
+  "threadNames": ["Green thread", "Mint thread", "Saffron thread", "Blue thread", "Magenta thread", "Coral thread", "Turquoise thread", "Violet thread"],
+  "plankNames": ["Board one", "Board two", "Board three", "Board four", "Board five", "Board six"],
+  "completedLabel": "Complete",
+  "hammerMaterialLabel": "Hammer",
+  "threadMaterialLabel": "Threads",
+  "plankMaterialLabel": "Boards",
+  "successTitle": "The woven bridge is ready",
+  "successBody": "The hammer holds the anchors, the eight threads share the load, and every board is secure. The water is no longer the village's final boundary.",
+  "successCallout": "Mordibyte is waiting on the far bank.",
+  "successAction": "Step onto the bridge",
+  "resetAction": "Restart construction"
+}

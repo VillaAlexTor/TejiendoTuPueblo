@@ -12,6 +12,7 @@ import {
   type DoorZone,
   type SolidRect,
 } from "./navigation";
+import { BRIDGE_SAFE_SURFACE } from "./villageBridge";
 
 const world = { width: 500, height: 400 } as const;
 const house: SolidRect = {
@@ -85,6 +86,15 @@ describe("village navigation", () => {
     expect(touchesWater({ x: 1118, y: 2350 }, 22)).toBe(true);
     expect(touchesWater({ x: 1130, y: 2200 }, 22)).toBe(false);
     expect(touchesWater({ x: 396, y: 2350 }, 22)).toBe(false);
+  });
+
+  it("makes only the completed bridge safe across the water", () => {
+    const crossing = { x: BRIDGE_SAFE_SURFACE.x, y: BRIDGE_SAFE_SURFACE.y };
+    expect(touchesWater(crossing, 22, false)).toBe(true);
+    expect(touchesWater(crossing, 22, true)).toBe(false);
+    expect(touchesWater({ x: crossing.x + 140, y: crossing.y }, 22, true)).toBe(
+      true,
+    );
   });
 
   it("places the second mission farther from the plaza than the first", () => {

@@ -78,6 +78,12 @@ import {
   serializeHammerPuzzleState,
 } from "./engine/hammerPuzzle";
 import {
+  createVillageBridgeState,
+  parseVillageBridgeState,
+  serializeVillageBridgeState,
+  villageBridgeReducer,
+} from "./engine/villageBridge";
+import {
   parsePlazaCardState,
   plazaCardReducer,
   serializePlazaCardState,
@@ -93,6 +99,7 @@ import {
   SEVENTH_PIECE_STORAGE_KEY,
   EIGHTH_THREAD_STORAGE_KEY,
   HAMMER_PUZZLE_STORAGE_KEY,
+  VILLAGE_BRIDGE_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   SIXTH_THREAD_STORAGE_KEY,
@@ -119,6 +126,7 @@ import { SeventhThreadMission } from "./ui/SeventhThreadMission";
 import { SeventhPieceMission } from "./ui/SeventhPieceMission";
 import { EighthThreadMission } from "./ui/EighthThreadMission";
 import { HammerPuzzle } from "./ui/HammerPuzzle";
+import { VillageBridge } from "./ui/VillageBridge";
 import "./App.css";
 
 type MissionId =
@@ -135,7 +143,8 @@ type MissionId =
   | "seventh-thread"
   | "seventh-piece"
   | "eighth-thread"
-  | "hammer-puzzle";
+  | "hammer-puzzle"
+  | "village-bridge";
 
 const MISSION_IDS: readonly MissionId[] = [
   "first-thread",
@@ -152,6 +161,7 @@ const MISSION_IDS: readonly MissionId[] = [
   "seventh-piece",
   "eighth-thread",
   "hammer-puzzle",
+  "village-bridge",
 ];
 
 function readDevelopmentMissionPreview(): MissionId | undefined {
@@ -548,6 +558,16 @@ function GamePreview({
             window.localStorage.getItem(HAMMER_PUZZLE_STORAGE_KEY),
           ),
   );
+  const [villageBridgeState, dispatchVillageBridge] = useReducer(
+    villageBridgeReducer,
+    undefined,
+    () =>
+      previewMissionId === "village-bridge"
+        ? createVillageBridgeState()
+        : parseVillageBridgeState(
+            window.localStorage.getItem(VILLAGE_BRIDGE_STORAGE_KEY),
+          ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
@@ -578,6 +598,8 @@ function GamePreview({
   const eighthPieceRecovered = eighthThreadRestored;
   const hammerForged =
     eighthPieceRecovered && hammerPuzzleState.phase === "complete";
+  const villageBridgeBuilt =
+    hammerForged && villageBridgeState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
   const overlayOpen = missionOpen || cardRevealOpen;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
@@ -638,6 +660,8 @@ function GamePreview({
     } else if (missionId === "eighth-thread") {
       setActiveMissionId(missionId);
     } else if (missionId === "hammer-puzzle") {
+      setActiveMissionId(missionId);
+    } else if (missionId === "village-bridge") {
       setActiveMissionId(missionId);
     }
   }, []);
@@ -755,6 +779,14 @@ function GamePreview({
   }, [hammerPuzzleState, previewMissionId]);
 
   useEffect(() => {
+    if (previewMissionId === "village-bridge") return;
+    window.localStorage.setItem(
+      VILLAGE_BRIDGE_STORAGE_KEY,
+      serializeVillageBridgeState(villageBridgeState),
+    );
+  }, [villageBridgeState, previewMissionId]);
+
+  useEffect(() => {
     if (!missionOpen) return undefined;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveMissionId(undefined);
@@ -796,11 +828,14 @@ function GamePreview({
         <GameCanvas
           availableMissionIds={availableMissionIds}
           hammerPuzzleAvailable={eighthPieceRecovered && !hammerForged}
+          villageBridgeAvailable={hammerForged && !villageBridgeBuilt}
+          villageBridgeBuilt={villageBridgeBuilt}
           paused={overlayOpen}
           plazaCardAvailable={plazaCardAvailable}
           onMissionStart={openMission}
           onPlazaCardCollect={collectPlazaCard}
           onHammerPuzzleOpen={() => setActiveMissionId("hammer-puzzle")}
+          onVillageBridgeOpen={() => setActiveMissionId("village-bridge")}
           onPlayerDrowned={() => setWaterHazardEvent((event) => event + 1)}
         />
         <p className="sr-only" aria-live="polite">
@@ -887,8 +922,10 @@ function GamePreview({
         </div>
         <aside
           className={`game-objective ${
-            hammerForged
-              ? "game-objective--hammer-complete"
+            villageBridgeBuilt
+              ? "game-objective--beast"
+              : hammerForged
+                ? "game-objective--bridge"
               : eighthPieceRecovered
                 ? "game-objective--hammer"
               : seventhPieceRecovered
@@ -905,17 +942,17 @@ function GamePreview({
                 ? "game-objective--piece-four"
               : sixthThreadRestored
                 ? "game-objective--piece"
-                : fifthThreadRestored
-                  ? "game-objective--sixth"
-                  : plazaCardState.collected
-                    ? "game-objective--fifth"
-                    : thirdThreadRestored
-                      ? "game-objective--fourth"
-                      : secondThreadRestored
-                        ? "game-objective--third"
-                        : firstThreadRestored
-                          ? "game-objective--second"
-                          : "game-objective--first"
+              : fifthThreadRestored
+                ? "game-objective--sixth"
+              : plazaCardState.collected
+                ? "game-objective--fifth"
+              : thirdThreadRestored
+                ? "game-objective--fourth"
+              : secondThreadRestored
+                ? "game-objective--third"
+              : firstThreadRestored
+                ? "game-objective--second"
+                : "game-objective--first"
           }`}
           aria-labelledby="game-objective-title"
         >
@@ -924,8 +961,10 @@ function GamePreview({
             <h2 id="game-objective-title">
               {t(
                 language,
-                hammerForged
-                  ? "game.objective.hammer.completed.title"
+                villageBridgeBuilt
+                  ? "game.objective.bridge.completed.title"
+                  : hammerForged
+                    ? "game.objective.bridge.title"
                   : eighthPieceRecovered
                     ? "game.objective.hammer.title"
                   : seventhPieceRecovered
@@ -960,8 +999,10 @@ function GamePreview({
             <p>
               {t(
                 language,
-                hammerForged
-                  ? "game.objective.hammer.completed.body"
+                villageBridgeBuilt
+                  ? "game.objective.bridge.completed.body"
+                  : hammerForged
+                    ? "game.objective.bridge.body"
                   : eighthPieceRecovered
                     ? "game.objective.hammer.body"
                   : seventhPieceRecovered
@@ -1115,6 +1156,14 @@ function GamePreview({
           dispatch={dispatchHammerPuzzle}
           language={language}
           state={hammerPuzzleState}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "village-bridge" ? (
+        <VillageBridge
+          controls={<HeaderControls />}
+          dispatch={dispatchVillageBridge}
+          language={language}
+          state={villageBridgeState}
           onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}

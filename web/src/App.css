@@ -1048,6 +1048,32 @@
   background: #d6247a;
 }
 
+.game-objective--bridge {
+  border-color: #1fb5a8;
+}
+
+.game-objective--bridge .game-objective__knot {
+  border-color: #f4a81d;
+  background: #c98b4e;
+}
+
+.game-objective--bridge .game-objective__knot::after {
+  background: #1fb5a8;
+}
+
+.game-objective--beast {
+  border-color: #c53343;
+}
+
+.game-objective--beast .game-objective__knot {
+  border-color: #fff3a6;
+  background: #54205d;
+}
+
+.game-objective--beast .game-objective__knot::after {
+  background: #c53343;
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

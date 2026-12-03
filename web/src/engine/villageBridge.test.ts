@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import {
+  BRIDGE_ANCHOR_COUNT,
+  BRIDGE_PLANK_COUNT,
+  BRIDGE_THREAD_COUNT,
+  BRIDGE_WORKSITE,
+  canOpenVillageBridge,
+  createVillageBridgeState,
+  parseVillageBridgeState,
+  serializeVillageBridgeState,
+  villageBridgeReducer,
+} from "./villageBridge";
+
+function completeBridge() {
+  let state = createVillageBridgeState();
+  for (let index = 0; index < BRIDGE_ANCHOR_COUNT; index += 1) {
+    state = villageBridgeReducer(state, { type: "install-anchor", index });
+  }
+  for (let index = 0; index < BRIDGE_THREAD_COUNT; index += 1) {
+    state = villageBridgeReducer(state, { type: "weave-thread", index });
+  }
+  for (let index = 0; index < BRIDGE_PLANK_COUNT; index += 1) {
+    state = villageBridgeReducer(state, { type: "secure-plank", index });
+  }
+  return state;
+}
+
+describe("village bridge construction", () => {
+  it("opens only at the waterfront worksite after the hammer is ready", () => {
+    expect(canOpenVillageBridge(BRIDGE_WORKSITE, 22, true)).toBe(true);
+    expect(canOpenVillageBridge(BRIDGE_WORKSITE, 22, false)).toBe(false);
+    expect(
+      canOpenVillageBridge(
+        { x: BRIDGE_WORKSITE.x + 200, y: BRIDGE_WORKSITE.y },
+        22,
+        true,
+      ),
+    ).toBe(false);
+  });
+
+  it("requires anchors, then threads, then the deck", () => {
+    let state = createVillageBridgeState();
+    state = villageBridgeReducer(state, { type: "weave-thread", index: 0 });
+    expect(state.phase).toBe("anchors");
+    expect(state.threads[0]).toBe(false);
+
+    for (let index = 0; index < BRIDGE_ANCHOR_COUNT; index += 1) {
+      state = villageBridgeReducer(state, { type: "install-anchor", index });
+    }
+    expect(state.phase).toBe("threads");
+  });
+
+  it("completes only when every construction target is secured", () => {
+    const state = completeBridge();
+    expect(state.phase).toBe("complete");
+    expect(state.anchors.every(Boolean)).toBe(true);
+    expect(state.threads.every(Boolean)).toBe(true);
+    expect(state.planks.every(Boolean)).toBe(true);
+  });
+
+  it("round-trips progress and derives phase instead of trusting storage", () => {
+    let state = createVillageBridgeState();
+    state = villageBridgeReducer(state, { type: "install-anchor", index: 0 });
+    expect(parseVillageBridgeState(serializeVillageBridgeState(state))).toEqual(
+      state,
+    );
+    expect(
+      parseVillageBridgeState(
+        JSON.stringify({
+          version: 1,
+          state: {
+            phase: "complete",
+            anchors: [true, false, false, false],
+            threads: Array(8).fill(true),
+            planks: Array(6).fill(true),
+          },
+        }),
+      ).phase,
+    ).toBe("anchors");
+  });
+});

@@ -1,0 +1,40 @@
+{
+  "title": "Construye el paso",
+  "exitAction": "Volver a la orilla",
+  "workbenchLabel": "Construcción del puente sobre el agua del pueblo",
+  "progressLabel": "Construcción",
+  "stepLabel": "Etapa actual",
+  "stages": {
+    "anchors": {
+      "title": "Clava los cuatro anclajes",
+      "body": "El Martillo del Tejido puede sostener el paso contra la corriente. Asegura cada poste marcado antes de extender los hilos.",
+      "action": "Golpear anclaje",
+      "targetLabel": "Anclaje"
+    },
+    "threads": {
+      "title": "Teje los ocho hilos restaurados",
+      "body": "Cada conexión rescatada se convierte en un soporte. Teje los ocho de orilla a orilla para que el puente reparta el peso.",
+      "action": "Tejer hilo",
+      "targetLabel": "Hilo restaurado"
+    },
+    "deck": {
+      "title": "Asegura el tablero para caminar",
+      "body": "Coloca las seis tablas sobre el tejido y fija cada una con el martillo. El paso será seguro solamente cuando todas queden firmes.",
+      "action": "Asegurar tabla",
+      "targetLabel": "Tabla del puente"
+    }
+  },
+  "stageNames": ["Anclajes clavados", "Soportes tejidos", "Tablero asegurado"],
+  "anchorNames": ["Anclaje noroeste", "Anclaje noreste", "Anclaje suroeste", "Anclaje sureste"],
+  "threadNames": ["Hilo verde", "Hilo menta", "Hilo azafrán", "Hilo azul", "Hilo magenta", "Hilo coral", "Hilo turquesa", "Hilo violeta"],
+  "plankNames": ["Tabla uno", "Tabla dos", "Tabla tres", "Tabla cuatro", "Tabla cinco", "Tabla seis"],
+  "completedLabel": "Completo",
+  "hammerMaterialLabel": "Martillo",
+  "threadMaterialLabel": "Hilos",
+  "plankMaterialLabel": "Tablas",
+  "successTitle": "El puente tejido está listo",
+  "successBody": "El martillo sostiene los anclajes, los ocho hilos reparten el peso y cada tabla está asegurada. El agua ya no es el último límite del pueblo.",
+  "successCallout": "Mordibyte espera en la otra orilla.",
+  "successAction": "Subir al puente",
+  "resetAction": "Reiniciar construcción"
+}

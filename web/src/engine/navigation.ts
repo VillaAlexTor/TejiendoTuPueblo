@@ -1,3 +1,5 @@
+import { BRIDGE_SAFE_SURFACE } from "./villageBridge";
+
 export type Point = Readonly<{ x: number; y: number }>;
 
 export type WorldBounds = Readonly<{
@@ -43,7 +45,7 @@ export type BuildingPlacement = Readonly<{
 
 export const VILLAGE_WORLD: WorldBounds = Object.freeze({
   width: 5200,
-  height: 2800,
+  height: 3400,
 });
 
 export const PLAYER_START: Point = Object.freeze({ x: 1600, y: 1360 });
@@ -352,8 +354,15 @@ export function touchesDoor(
   return dx * dx + dy * dy <= contactDistance * contactDistance;
 }
 
-export function touchesWater(position: Point, actorRadius: number): boolean {
-  const standingOnSafeSurface = WATER_SAFE_SURFACES.some((surface) =>
+export function touchesWater(
+  position: Point,
+  actorRadius: number,
+  bridgeBuilt = false,
+): boolean {
+  const safeSurfaces = bridgeBuilt
+    ? [...WATER_SAFE_SURFACES, BRIDGE_SAFE_SURFACE]
+    : WATER_SAFE_SURFACES;
+  const standingOnSafeSurface = safeSurfaces.some((surface) =>
     pointInsideRect(position, surface),
   );
   return (
