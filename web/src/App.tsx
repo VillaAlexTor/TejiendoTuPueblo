@@ -48,6 +48,12 @@ import {
   serializeFifthPieceState,
 } from "./engine/fifthPiece";
 import {
+  createSixthPieceState,
+  parseSixthPieceState,
+  serializeSixthPieceState,
+  sixthPieceReducer,
+} from "./engine/sixthPiece";
+import {
   parsePlazaCardState,
   plazaCardReducer,
   serializePlazaCardState,
@@ -58,6 +64,7 @@ import {
   FOURTH_THREAD_STORAGE_KEY,
   FOURTH_PIECE_STORAGE_KEY,
   FIFTH_PIECE_STORAGE_KEY,
+  SIXTH_PIECE_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   SIXTH_THREAD_STORAGE_KEY,
@@ -79,6 +86,7 @@ import { ThirdThreadMission } from "./ui/ThirdThreadMission";
 import { ThirdPieceMission } from "./ui/ThirdPieceMission";
 import { FourthPieceMission } from "./ui/FourthPieceMission";
 import { FifthPieceMission } from "./ui/FifthPieceMission";
+import { SixthPieceMission } from "./ui/SixthPieceMission";
 import "./App.css";
 
 type MissionId =
@@ -90,7 +98,8 @@ type MissionId =
   | "sixth-thread"
   | "third-piece"
   | "fourth-piece"
-  | "fifth-piece";
+  | "fifth-piece"
+  | "sixth-piece";
 
 const MISSION_IDS: readonly MissionId[] = [
   "first-thread",
@@ -102,6 +111,7 @@ const MISSION_IDS: readonly MissionId[] = [
   "third-piece",
   "fourth-piece",
   "fifth-piece",
+  "sixth-piece",
 ];
 
 function readDevelopmentMissionPreview(): MissionId | undefined {
@@ -448,6 +458,16 @@ function GamePreview({
             window.localStorage.getItem(FIFTH_PIECE_STORAGE_KEY),
           ),
   );
+  const [sixthPieceState, dispatchSixthPiece] = useReducer(
+    sixthPieceReducer,
+    undefined,
+    () =>
+      previewMissionId === "sixth-piece"
+        ? createSixthPieceState()
+        : parseSixthPieceState(
+            window.localStorage.getItem(SIXTH_PIECE_STORAGE_KEY),
+          ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
@@ -467,6 +487,8 @@ function GamePreview({
     thirdPieceRecovered && fourthPieceState.phase === "complete";
   const fifthPieceRecovered =
     fourthPieceRecovered && fifthPieceState.phase === "complete";
+  const sixthPieceRecovered =
+    fifthPieceRecovered && sixthPieceState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
   const overlayOpen = missionOpen || cardRevealOpen;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
@@ -488,6 +510,8 @@ function GamePreview({
                   ? ["fourth-piece"]
                   : fourthPieceRecovered && !fifthPieceRecovered
                     ? ["fifth-piece"]
+                    : fifthPieceRecovered && !sixthPieceRecovered
+                      ? ["sixth-piece"]
                     : [];
   const openMission = useCallback((missionId: string) => {
     if (missionId === "first-thread") {
@@ -509,6 +533,8 @@ function GamePreview({
     } else if (missionId === "fourth-piece") {
       setActiveMissionId(missionId);
     } else if (missionId === "fifth-piece") {
+      setActiveMissionId(missionId);
+    } else if (missionId === "sixth-piece") {
       setActiveMissionId(missionId);
     }
   }, []);
@@ -584,6 +610,14 @@ function GamePreview({
       serializeFifthPieceState(fifthPieceState),
     );
   }, [fifthPieceState, previewMissionId]);
+
+  useEffect(() => {
+    if (previewMissionId === "sixth-piece") return;
+    window.localStorage.setItem(
+      SIXTH_PIECE_STORAGE_KEY,
+      serializeSixthPieceState(sixthPieceState),
+    );
+  }, [sixthPieceState, previewMissionId]);
 
   useEffect(() => {
     if (!missionOpen) return undefined;
@@ -685,8 +719,10 @@ function GamePreview({
             <div className="game-stat game-stat--puzzles">
               <dt>{t(language, "game.puzzles")}</dt>
               <dd>
-                {fifthPieceRecovered
-                  ? "5/8"
+                {sixthPieceRecovered
+                  ? "6/8"
+                  : fifthPieceRecovered
+                    ? "5/8"
                   : fourthPieceRecovered
                     ? "4/8"
                   : thirdPieceRecovered
@@ -706,8 +742,10 @@ function GamePreview({
         </div>
         <aside
           className={`game-objective ${
-            fourthPieceRecovered
-              ? "game-objective--piece-five"
+            fifthPieceRecovered
+              ? "game-objective--piece-six"
+              : fourthPieceRecovered
+                ? "game-objective--piece-five"
               : thirdPieceRecovered
                 ? "game-objective--piece-four"
               : sixthThreadRestored
@@ -731,8 +769,10 @@ function GamePreview({
             <h2 id="game-objective-title">
               {t(
                 language,
-                fifthPieceRecovered
-                  ? "game.objective.fifthPiece.completed.title"
+                sixthPieceRecovered
+                  ? "game.objective.sixthPiece.completed.title"
+                  : fifthPieceRecovered
+                    ? "game.objective.sixthPiece.title"
                   : fourthPieceRecovered
                     ? "game.objective.fifthPiece.title"
                   : thirdPieceRecovered
@@ -757,8 +797,10 @@ function GamePreview({
             <p>
               {t(
                 language,
-                fifthPieceRecovered
-                  ? "game.objective.fifthPiece.completed.body"
+                sixthPieceRecovered
+                  ? "game.objective.sixthPiece.completed.body"
+                  : fifthPieceRecovered
+                    ? "game.objective.sixthPiece.body"
                   : fourthPieceRecovered
                     ? "game.objective.fifthPiece.body"
                   : thirdPieceRecovered
@@ -862,6 +904,14 @@ function GamePreview({
           dispatch={dispatchFifthPiece}
           language={language}
           state={fifthPieceState}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "sixth-piece" ? (
+        <SixthPieceMission
+          controls={<HeaderControls />}
+          dispatch={dispatchSixthPiece}
+          language={language}
+          state={sixthPieceState}
           onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}

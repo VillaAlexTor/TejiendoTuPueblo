@@ -291,6 +291,9 @@ func isMissionSpecificQuestion(request Request) bool {
 	if request.AttackID == "fifth_piece_secure_bridge" {
 		return containsAny(lower, "http", "https", "tls", "certificate", "certificado", "hostname", "domain", "dominio", "issuer", "emisor", "expiry", "vencimiento", "downgrade", "degradación", "degradacion", "hsts", "redirect", "redirección", "redireccion", "padlock", "candado")
 	}
+	if request.AttackID == "sixth_piece_photo_privacy" {
+		return containsAny(lower, "privacy", "privacidad", "photo", "foto", "location", "ubicación", "ubicacion", "audience", "público", "publico", "metadata", "metadatos", "profile", "perfil", "clone", "clon", "handle", "usuario", "background", "fondo", "trip", "viaje")
+	}
 	if request.AttackID != "fourth_thread_cia" {
 		return false
 	}
@@ -405,6 +408,30 @@ func missionNextStep(lang, attackID, fragment string) string {
 			return "check transport, identity, and every request before trusting the padlock."
 		}
 	}
+	if attackID == "sixth_piece_photo_privacy" {
+		if lang == "es" {
+			switch fragment {
+			case "photo":
+				return "busca detalles que revelen identidad, ubicación, rutina o ausencia sin marcar objetos inofensivos por costumbre."
+			case "post":
+				return "protege la imagen y también decide quién la verá y cuándo; una sola opción no cubre las demás."
+			case "clone":
+				return "compara usuario exacto, antigüedad e historial, y verifica mediante un contacto que existía antes de la solicitud."
+			default:
+				return "revisa el encuadre completo y pregunta qué puede combinarse para identificar a una persona, lugar o rutina."
+			}
+		}
+		switch fragment {
+		case "photo":
+			return "look for details that reveal identity, location, routine, or absence without marking harmless objects by default."
+		case "post":
+			return "protect the image and also decide who sees it and when; one choice does not cover the others."
+		case "clone":
+			return "compare the exact handle, account age, and history, then verify through a contact route that existed before the request."
+		default:
+			return "review the whole frame and ask what can combine to identify a person, place, or routine."
+		}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			switch fragment {
@@ -474,7 +501,7 @@ func missionNextStep(lang, attackID, fragment string) string {
 }
 
 func missionStep(request Request) string {
-	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" {
+	if request.AttackID == "fourth_thread_cia" || request.AttackID == "third_thread_hash" || request.AttackID == "fifth_thread_phishing" || request.AttackID == "sixth_thread_transfer" || request.AttackID == "third_piece_device_basics" || request.AttackID == "fourth_piece_password_vault" || request.AttackID == "fifth_piece_secure_bridge" || request.AttackID == "sixth_piece_photo_privacy" {
 		stage, _ := request.Situation["stage"].(string)
 		return stage
 	}
@@ -522,6 +549,12 @@ func offlineAnswers(lang, attackID, fragment string) []string {
 			return []string{"Revisa dos cosas a la vez: cómo viaja la información y qué dominio está al otro lado.", "HTTPS cifra hacia un dominio nombrado; el certificado debe coincidir, estar vigente y llegar a un emisor confiable.", "Detén la solicitud HTTP, luego combina redirección obligatoria a HTTPS con HSTS para resistir nuevas degradaciones."}
 		}
 		return []string{"Check two things together: how information travels and which hostname is on the other end.", "HTTPS encrypts toward a named hostname; its certificate must match, be current, and chain to a trusted issuer.", "Stop the HTTP request, then combine enforced HTTPS redirects with HSTS to resist later downgrades."}
+	}
+	if attackID == "sixth_piece_photo_privacy" {
+		if lang == "es" {
+			return []string{"Pregunta qué detalle cambia identidad, ubicación, rutina o ausencia; no todo lo que aparece en una foto es privado.", "Protege la imagen y la publicación: revisa fondo y ubicación, luego limita público y momento.", "Una foto de perfil se copia fácilmente. Compara usuario exacto, antigüedad e historial y verifica mediante un contacto guardado."}
+		}
+		return []string{"Ask which detail changes identity, location, routine, or absence; not everything in a photo is private.", "Protect both the image and the post: review background and location, then limit audience and timing.", "A profile photo is easy to copy. Compare the exact handle, account age, and history, then verify through a saved contact."}
 	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
@@ -675,6 +708,12 @@ func offlineFollowUps(lang, attackID string) []string {
 		}
 		return []string{"Does HTTPS prove a site is honest?", "What does HSTS prevent?"}
 	}
+	if attackID == "sixth_piece_photo_privacy" {
+		if lang == "es" {
+			return []string{"¿Qué puede revelar el fondo?", "¿Por qué una foto copiada no demuestra identidad?"}
+		}
+		return []string{"What can a background reveal?", "Why does a copied photo not prove identity?"}
+	}
 	if attackID == "fourth_thread_cia" {
 		if lang == "es" {
 			return []string{"¿Qué promesa CIA rompió esta evidencia?", "¿Por qué separamos la consulta y los valores?"}
@@ -759,6 +798,11 @@ func leaksSolution(answer string, request Request) bool {
 		"elige el camino c", "selecciona dominio vigencia y emisor", "cancela la solicitud y reporta", "elige redirección y hsts", "elige redireccion y hsts") {
 		return true
 	}
+	if request.AttackID == "sixth_piece_photo_privacy" && containsAny(lower,
+		"select house number school badge trip note and live location", "choose crop remove location trusted contacts and after return",
+		"selecciona número credencial nota de viaje y ubicación", "elige recortar eliminar ubicación contactos de confianza y después de volver") {
+		return true
+	}
 	return false
 }
 
@@ -803,7 +847,8 @@ func containsChallengeMarker(question string) bool {
 		"trust", "confianza", "verify", "verificar", "saved contact", "contacto guardado") ||
 		containsAny(question, "update", "actualizar", "pin", "lock", "bloqueo", "permission", "permiso", "backup", "copia", "flashlight", "linterna") ||
 		containsAny(question, "reuse", "reutilización", "reutilizacion", "fingerprint", "huella", "passphrase", "frase", "2fa", "second factor", "segundo factor", "recovery", "recuperación", "recuperacion", "authenticator", "autenticador") ||
-		containsAny(question, "http", "https", "tls", "certificate", "certificado", "hostname", "issuer", "emisor", "hsts", "downgrade", "degradación", "degradacion", "padlock", "candado")
+		containsAny(question, "http", "https", "tls", "certificate", "certificado", "hostname", "issuer", "emisor", "hsts", "downgrade", "degradación", "degradacion", "padlock", "candado") ||
+		containsAny(question, "privacy", "privacidad", "photo", "foto", "location", "ubicación", "ubicacion", "audience", "público", "publico", "metadata", "metadatos", "profile", "perfil", "clone", "clon")
 }
 
 func containsAny(value string, markers ...string) bool {

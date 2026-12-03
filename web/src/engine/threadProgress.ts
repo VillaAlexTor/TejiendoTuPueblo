@@ -8,6 +8,7 @@ export const SIXTH_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:sixth-thread:v1";
 export const THIRD_PIECE_STORAGE_KEY = "tejiendo-tu-pueblo:third-piece:v1";
 export const FOURTH_PIECE_STORAGE_KEY = "tejiendo-tu-pueblo:fourth-piece:v1";
 export const FIFTH_PIECE_STORAGE_KEY = "tejiendo-tu-pueblo:fifth-piece:v1";
+export const SIXTH_PIECE_STORAGE_KEY = "tejiendo-tu-pueblo:sixth-piece:v1";
 
 export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   FIRST_THREAD_STORAGE_KEY,
@@ -20,6 +21,7 @@ export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   THIRD_PIECE_STORAGE_KEY,
   FOURTH_PIECE_STORAGE_KEY,
   FIFTH_PIECE_STORAGE_KEY,
+  SIXTH_PIECE_STORAGE_KEY,
 ]);
 
 export type ThreadProgressStorage = Pick<Storage, "getItem" | "removeItem">;
@@ -27,84 +29,16 @@ export type ThreadProgressStorage = Pick<Storage, "getItem" | "removeItem">;
 export function reconcileThreadProgressStorage(
   storage: ThreadProgressStorage,
 ): void {
-  if (storage.getItem(FIRST_THREAD_STORAGE_KEY) === null) {
-    storage.removeItem(SECOND_THREAD_STORAGE_KEY);
-    storage.removeItem(THIRD_THREAD_STORAGE_KEY);
-    storage.removeItem(FOURTH_THREAD_STORAGE_KEY);
-    storage.removeItem(PLAZA_CARD_STORAGE_KEY);
-    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
-    storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
-    storage.removeItem(THIRD_PIECE_STORAGE_KEY);
-    storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
+  for (
+    let index = 0;
+    index < THREAD_PROGRESS_STORAGE_KEYS.length - 1;
+    index += 1
+  ) {
+    if (storage.getItem(THREAD_PROGRESS_STORAGE_KEYS[index]) !== null) continue;
+    THREAD_PROGRESS_STORAGE_KEYS.slice(index + 1).forEach((key) =>
+      storage.removeItem(key),
+    );
     return;
-  }
-
-  if (storage.getItem(SECOND_THREAD_STORAGE_KEY) === null) {
-    storage.removeItem(THIRD_THREAD_STORAGE_KEY);
-    storage.removeItem(FOURTH_THREAD_STORAGE_KEY);
-    storage.removeItem(PLAZA_CARD_STORAGE_KEY);
-    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
-    storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
-    storage.removeItem(THIRD_PIECE_STORAGE_KEY);
-    storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
-    return;
-  }
-
-  if (storage.getItem(THIRD_THREAD_STORAGE_KEY) === null) {
-    storage.removeItem(FOURTH_THREAD_STORAGE_KEY);
-    storage.removeItem(PLAZA_CARD_STORAGE_KEY);
-    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
-    storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
-    storage.removeItem(THIRD_PIECE_STORAGE_KEY);
-    storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
-    return;
-  }
-
-  if (storage.getItem(FOURTH_THREAD_STORAGE_KEY) === null) {
-    storage.removeItem(PLAZA_CARD_STORAGE_KEY);
-    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
-    storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
-    storage.removeItem(THIRD_PIECE_STORAGE_KEY);
-    storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
-    return;
-  }
-
-  if (storage.getItem(PLAZA_CARD_STORAGE_KEY) === null) {
-    storage.removeItem(FIFTH_THREAD_STORAGE_KEY);
-    storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
-    storage.removeItem(THIRD_PIECE_STORAGE_KEY);
-    storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
-    return;
-  }
-
-  if (storage.getItem(FIFTH_THREAD_STORAGE_KEY) === null) {
-    storage.removeItem(SIXTH_THREAD_STORAGE_KEY);
-    storage.removeItem(THIRD_PIECE_STORAGE_KEY);
-    storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
-    return;
-  }
-
-  if (storage.getItem(SIXTH_THREAD_STORAGE_KEY) === null) {
-    storage.removeItem(THIRD_PIECE_STORAGE_KEY);
-    storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
-    return;
-  }
-
-  if (storage.getItem(THIRD_PIECE_STORAGE_KEY) === null) {
-    storage.removeItem(FOURTH_PIECE_STORAGE_KEY);
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
-    return;
-  }
-
-  if (storage.getItem(FOURTH_PIECE_STORAGE_KEY) === null) {
-    storage.removeItem(FIFTH_PIECE_STORAGE_KEY);
   }
 }
 

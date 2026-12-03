@@ -165,6 +165,18 @@ func TestHintHandlerSupportsFifthPieceSecureBridgeTutor(t *testing.T) {
 	}
 }
 
+func TestHintHandlerSupportsSixthPiecePhotoPrivacyTutor(t *testing.T) {
+	payload := []byte(`{"lang":"en","attackId":"sixth_piece_photo_privacy","level":2,"situation":{"stage":"photo"},"question":"What can a background reveal?"}`)
+	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+	request.Header.Set("X-Game-Session", "sixth-piece-session")
+	recorder := httptest.NewRecorder()
+	testApp().hintHandler(recorder, request)
+
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("expected status %d, got %d: %s", http.StatusOK, recorder.Code, recorder.Body.String())
+	}
+}
+
 func TestHintHandlerRejectsUnknownFields(t *testing.T) {
 	payload := []byte(`{"lang":"en","attackId":"first_thread_browser","level":1,"situation":{},"question":"Help","secret":"no"}`)
 	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))

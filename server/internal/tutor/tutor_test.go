@@ -240,6 +240,51 @@ func TestServiceBlocksEarlyFifthPieceCompleteAnswer(t *testing.T) {
 	}
 }
 
+func TestServiceUsesSixthPiecePhotoPrivacyGuidance(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.AttackID = "sixth_piece_photo_privacy"
+	request.Level = 3
+	request.Situation = map[string]any{"stage": "clone"}
+	request.Question = "Why does the same profile photo prove so little?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "copy") {
+		t.Fatalf("expected photo privacy guidance, got %#v", response)
+	}
+}
+
+func TestServiceRecognizesSixthPieceSpanishLocationQuestion(t *testing.T) {
+	service := NewService(nil)
+	request := testRequest()
+	request.Lang = "es"
+	request.AttackID = "sixth_piece_photo_privacy"
+	request.Level = 2
+	request.Situation = map[string]any{"stage": "post"}
+	request.Question = "¿Por qué importa eliminar la ubicación?"
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || !strings.Contains(strings.ToLower(response.Answer), "publicación") {
+		t.Fatalf("expected Spanish privacy guidance, got %#v", response)
+	}
+}
+
+func TestServiceBlocksEarlySixthPieceCompleteAnswer(t *testing.T) {
+	service := NewService(fakeProvider{completion: Completion{
+		Relevant: boolPointer(true),
+		Answer:   "Choose crop, remove location, trusted contacts, and after return.",
+	}})
+	request := testRequest()
+	request.AttackID = "sixth_piece_photo_privacy"
+	request.Situation = map[string]any{"stage": "post"}
+	request.Question = "Give me every correct choice."
+
+	response := service.Answer(context.Background(), request)
+	if response.Source != "offline" || strings.Contains(strings.ToLower(response.Answer), "choose crop") {
+		t.Fatalf("expected guarded photo privacy answer, got %#v", response)
+	}
+}
+
 func TestServiceRecognizesThirdPieceSpanishQuestion(t *testing.T) {
 	service := NewService(nil)
 	request := testRequest()

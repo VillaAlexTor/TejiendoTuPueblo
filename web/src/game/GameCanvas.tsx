@@ -624,6 +624,13 @@ export function GameCanvas({
             new Phaser.Math.Vector2(3970, 850),
             new Phaser.Math.Vector2(4300, 805),
           ];
+          const sixthPieceTrail = [
+            new Phaser.Math.Vector2(4300, 805),
+            new Phaser.Math.Vector2(4440, 930),
+            new Phaser.Math.Vector2(4500, 1100),
+            new Phaser.Math.Vector2(4525, 1290),
+            new Phaser.Math.Vector2(4540, 1510),
+          ];
 
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
@@ -826,6 +833,28 @@ export function GameCanvas({
               .setDepth(4.8);
           });
 
+          const sixthPieceTrailSpline = new Phaser.Curves.Spline(
+            sixthPieceTrail,
+          );
+          shadow.lineStyle(22, 0x1b1f4b, 0.68);
+          sixthPieceTrailSpline.draw(shadow, 72);
+          lower.lineStyle(6, 0xff786d, 0.96);
+          sixthPieceTrailSpline.draw(lower, 72);
+          sixthPieceTrailSpline.getSpacedPoints(9).forEach((point, index) => {
+            if (index === 0 || index === 9) return;
+            this.add
+              .rectangle(
+                point.x,
+                point.y,
+                index % 3 === 0 ? 15 : 9,
+                index % 3 === 0 ? 15 : 9,
+                index % 2 === 0 ? 0x78d9ef : 0xffc44f,
+              )
+              .setStrokeStyle(3, 0x1b1f4b, 1)
+              .setAngle(45)
+              .setDepth(4.82);
+          });
+
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -924,6 +953,13 @@ export function GameCanvas({
             .setStrokeStyle(7, 0x1b1f4b, 1)
             .setAngle(45)
             .setDepth(5.48)
+            .setScale(1.55);
+          const sixthPieceGoal = sixthPieceTrail[sixthPieceTrail.length - 1];
+          this.add
+            .rectangle(sixthPieceGoal.x, sixthPieceGoal.y, 34, 34, 0xff786d)
+            .setStrokeStyle(7, 0x1b1f4b, 1)
+            .setAngle(45)
+            .setDepth(5.5)
             .setScale(1.55);
         }
 

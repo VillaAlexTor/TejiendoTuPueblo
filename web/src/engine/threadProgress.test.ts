@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   FIRST_THREAD_STORAGE_KEY,
   FIFTH_PIECE_STORAGE_KEY,
+  SIXTH_PIECE_STORAGE_KEY,
   FIFTH_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
   FOURTH_PIECE_STORAGE_KEY,
@@ -225,6 +226,36 @@ describe("thread progress storage", () => {
       [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
       [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
       [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
+    });
+  });
+
+  it("removes the photo-privacy piece when the secure bridge is missing", () => {
+    const entries = {
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
+      [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
+      [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [SIXTH_PIECE_STORAGE_KEY]: "privacy-complete",
+    };
+    const storage = createStorage(entries);
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
+      [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
+      [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
     });
   });
 });
