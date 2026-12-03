@@ -1025,6 +1025,29 @@
   background: #d6247a;
 }
 
+.game-objective--hammer {
+  border-color: #f4a81d;
+  background: #352845;
+}
+.game-objective--hammer .game-objective__knot {
+  border-color: #8ff5e9;
+  background: #1b1f4b;
+}
+.game-objective--hammer .game-objective__knot::after {
+  background: #f4a81d;
+}
+.game-objective--hammer-complete {
+  border-color: #1fb5a8;
+  background: #14363d;
+}
+.game-objective--hammer-complete .game-objective__knot {
+  border-color: #f4a81d;
+  background: #352845;
+}
+.game-objective--hammer-complete .game-objective__knot::after {
+  background: #d6247a;
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

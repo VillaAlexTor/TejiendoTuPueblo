@@ -1,0 +1,42 @@
+{
+  "title": "The eight-piece workbench",
+  "exitAction": "Return to the plaza",
+  "instructionTitle": "Build what the threads were protecting",
+  "instructionBody": "The eight recovered pieces fit into one tool. Select a fragment from the tray, then choose the matching space in the silhouette. A placed fragment can be removed and tried again.",
+  "workbenchLabel": "Hammer assembly workbench",
+  "trayTitle": "Recovered pieces",
+  "trayBody": "Every color carries one part of the village weave.",
+  "progressLabel": "Pieces assembled",
+  "selectedLabel": "Selected fragment",
+  "noSelection": "Choose a fragment from the tray.",
+  "slotNames": {
+    "head-left": "left side of the hammer head",
+    "head-center": "center of the hammer head",
+    "head-right": "right striking face",
+    "claw": "curved claw",
+    "collar": "collar below the head",
+    "handle-upper": "upper handle",
+    "handle-lower": "lower handle",
+    "pommel": "handle end"
+  },
+  "pieceNames": {
+    "head-left": "Magenta head fragment",
+    "head-center": "Turquoise head fragment",
+    "head-right": "Saffron striking fragment",
+    "claw": "Sky-blue claw fragment",
+    "collar": "Leaf-green collar fragment",
+    "handle-upper": "Violet upper-handle fragment",
+    "handle-lower": "Crimson lower-handle fragment",
+    "pommel": "Wool-white pommel fragment"
+  },
+  "placeAction": "Place selected fragment in",
+  "removeAction": "Return placed fragment to the tray",
+  "resetAction": "Return every piece to the tray",
+  "selectError": "Select a fragment before choosing a space in the hammer.",
+  "wrongSlotError": "That fragment does not follow the edges of this space. Compare its outline with another part of the hammer.",
+  "successTitle": "The Hammer of the Weave is complete",
+  "successBody": "All eight pieces lock together. The restored threads run through the handle and gather at the head as one tool strong enough to face what waits beyond Mordibyte's lock.",
+  "hammerName": "Hammer of the Weave",
+  "hammerPurpose": "Forged from 8 recovered pieces",
+  "successAction": "Carry the hammer back to the village"
+}

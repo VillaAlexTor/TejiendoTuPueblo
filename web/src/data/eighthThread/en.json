@@ -93,8 +93,8 @@
   "successBody": "The Memory Archive opens from its clean copy. Photographs, records, and stories return as the dark-red thread reconnects every corner of the village.",
   "successRule": "CONTAIN FIRST · PRESERVE EVIDENCE · RESTORE FROM A SEPARATE VERIFIED COPY",
   "successExplanation": "Ransomware creates urgency, but recovery depends on preparation and order. Separate backups and a calm response protect information better than trusting the attacker.",
-  "rewardTitle": "The complete village weave",
-  "rewardBody": "Eight of eight threads now hold the village together. You recognized threats, verified identities, protected payments, and recovered what Mordibyte tried to lock away.",
+  "rewardTitle": "The final thread and the eighth puzzle piece",
+  "rewardBody": "Eight of eight threads now hold the village together. A final fragment emerges from the recovered archive and joins the seven pieces already in your pack. Return to the plaza center to assemble them.",
   "celebrationLabel": "8 of 8 threads restored",
   "successAction": "Return with the complete weave"
 }

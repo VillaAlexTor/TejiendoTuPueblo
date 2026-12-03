@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   FIRST_THREAD_STORAGE_KEY,
   EIGHTH_THREAD_STORAGE_KEY,
+  HAMMER_PUZZLE_STORAGE_KEY,
   FIFTH_PIECE_STORAGE_KEY,
   SIXTH_PIECE_STORAGE_KEY,
   SEVENTH_PIECE_STORAGE_KEY,
@@ -361,6 +362,44 @@ describe("thread progress storage", () => {
       [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
       [SIXTH_PIECE_STORAGE_KEY]: "privacy-complete",
       [SEVENTH_THREAD_STORAGE_KEY]: "qr-complete",
+    });
+  });
+
+  it("removes the hammer puzzle when the eighth thread is missing", () => {
+    const entries = {
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
+      [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
+      [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
+      [SIXTH_PIECE_STORAGE_KEY]: "privacy-complete",
+      [SEVENTH_THREAD_STORAGE_KEY]: "qr-complete",
+      [SEVENTH_PIECE_STORAGE_KEY]: "account-complete",
+      [HAMMER_PUZZLE_STORAGE_KEY]: "hammer-complete",
+    };
+    const storage = createStorage(entries);
+
+    reconcileThreadProgressStorage(storage);
+
+    expect(storage.snapshot()).toEqual({
+      [FIRST_THREAD_STORAGE_KEY]: "green-complete",
+      [SECOND_THREAD_STORAGE_KEY]: "mint-complete",
+      [THIRD_THREAD_STORAGE_KEY]: "elder-complete",
+      [FOURTH_THREAD_STORAGE_KEY]: "archive-complete",
+      [PLAZA_CARD_STORAGE_KEY]: "card-collected",
+      [FIFTH_THREAD_STORAGE_KEY]: "inbox-complete",
+      [SIXTH_THREAD_STORAGE_KEY]: "transfer-complete",
+      [THIRD_PIECE_STORAGE_KEY]: "tablet-complete",
+      [FOURTH_PIECE_STORAGE_KEY]: "vault-complete",
+      [FIFTH_PIECE_STORAGE_KEY]: "bridge-complete",
+      [SIXTH_PIECE_STORAGE_KEY]: "privacy-complete",
+      [SEVENTH_THREAD_STORAGE_KEY]: "qr-complete",
+      [SEVENTH_PIECE_STORAGE_KEY]: "account-complete",
     });
   });
 });

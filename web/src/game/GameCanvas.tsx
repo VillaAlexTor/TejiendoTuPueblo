@@ -13,6 +13,7 @@ import {
   type BuildingKind,
 } from "../engine/navigation";
 import { canCollectPlazaCard } from "../engine/plazaCard";
+import { canOpenHammerPuzzle } from "../engine/hammerPuzzle";
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
 
 const PATHS = [
@@ -102,25 +103,31 @@ type GameCanvasProps = {
   availableMissionIds?: readonly string[];
   onMissionStart?: (missionId: string) => void;
   onPlazaCardCollect?: () => void;
+  onHammerPuzzleOpen?: () => void;
   onPlayerDrowned?: () => void;
   paused?: boolean;
   plazaCardAvailable?: boolean;
+  hammerPuzzleAvailable?: boolean;
 };
 
 export function GameCanvas({
   availableMissionIds = ["first-thread"],
   onMissionStart,
   onPlazaCardCollect,
+  onHammerPuzzleOpen,
   onPlayerDrowned,
   paused = false,
   plazaCardAvailable = false,
+  hammerPuzzleAvailable = false,
 }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
   const availableMissionIdsRef = useRef(availableMissionIds);
   const onPlayerDrownedRef = useRef(onPlayerDrowned);
   const onPlazaCardCollectRef = useRef(onPlazaCardCollect);
+  const onHammerPuzzleOpenRef = useRef(onHammerPuzzleOpen);
   const plazaCardAvailableRef = useRef(plazaCardAvailable);
+  const hammerPuzzleAvailableRef = useRef(hammerPuzzleAvailable);
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -139,8 +146,16 @@ export function GameCanvas({
   }, [onPlazaCardCollect]);
 
   useEffect(() => {
+    onHammerPuzzleOpenRef.current = onHammerPuzzleOpen;
+  }, [onHammerPuzzleOpen]);
+
+  useEffect(() => {
     plazaCardAvailableRef.current = plazaCardAvailable;
   }, [plazaCardAvailable]);
+
+  useEffect(() => {
+    hammerPuzzleAvailableRef.current = hammerPuzzleAvailable;
+  }, [hammerPuzzleAvailable]);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -159,8 +174,10 @@ export function GameCanvas({
         private playerSprite?: Phaser.GameObjects.Image;
         private playerMarker?: Phaser.GameObjects.Rectangle;
         private plazaCard?: Phaser.GameObjects.Container;
+        private hammerPuzzleBeacon?: Phaser.GameObjects.Container;
         private villagers: Phaser.GameObjects.Container[] = [];
         private missionDoorLatched = false;
+        private hammerPuzzleLatched = false;
         private keyboardCapturePaused = false;
         private drowning = false;
         private readonly reducedMotion = window.matchMedia(
@@ -180,6 +197,7 @@ export function GameCanvas({
           this.drawVillage();
           this.drawScenery();
           this.createPlazaCard();
+          this.createHammerPuzzleBeacon();
           this.createVillagers();
           this.createPlayer();
 
@@ -219,6 +237,7 @@ export function GameCanvas({
           }
           if (pausedRef.current) return;
           this.plazaCard?.setVisible(plazaCardAvailableRef.current);
+          this.hammerPuzzleBeacon?.setVisible(hammerPuzzleAvailableRef.current);
           this.updatePlayer(time, delta);
           this.updateVillagers(time);
         }
@@ -292,6 +311,22 @@ export function GameCanvas({
             this.moveTarget = undefined;
             onPlazaCardCollectRef.current?.();
             return;
+          }
+
+          const touchingHammerPuzzle = canOpenHammerPuzzle(
+            { x: player.x, y: player.y },
+            PLAYER_RADIUS,
+            hammerPuzzleAvailableRef.current,
+          );
+          if (touchingHammerPuzzle) {
+            if (!this.hammerPuzzleLatched) {
+              this.hammerPuzzleLatched = true;
+              this.moveTarget = undefined;
+              onHammerPuzzleOpenRef.current?.();
+              return;
+            }
+          } else {
+            this.hammerPuzzleLatched = false;
           }
 
           const touchingDoor = MISSION_DOORS.find(
@@ -456,6 +491,63 @@ export function GameCanvas({
               targets: [northRay, southRay, westRay, eastRay],
               alpha: 0.34,
               duration: 620,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            });
+          }
+        }
+
+        private createHammerPuzzleBeacon() {
+          const shadow = this.add
+            .ellipse(0, 20, 94, 30, 0x101739, 0.4)
+            .setStrokeStyle(3, 0x1b1f4b, 0.7);
+          const outer = this.add
+            .rectangle(0, -8, 58, 58, 0x1b1f4b, 1)
+            .setStrokeStyle(6, 0xf4a81d, 1)
+            .setAngle(45);
+          const inner = this.add
+            .rectangle(0, -8, 34, 34, 0x2b356b, 1)
+            .setStrokeStyle(4, 0x1fb5a8, 1)
+            .setAngle(45);
+          const head = this.add
+            .rectangle(0, -17, 28, 12, 0xd6247a, 1)
+            .setStrokeStyle(2, 0xf6f3ff, 1);
+          const handle = this.add
+            .rectangle(0, 2, 8, 26, 0xf4a81d, 1)
+            .setStrokeStyle(2, 0xf6f3ff, 1);
+          const rays = [
+            this.add.rectangle(0, -57, 6, 18, 0xf6f3ff, 0.95),
+            this.add.rectangle(0, 42, 6, 18, 0x8ad3f5, 0.95),
+            this.add.rectangle(-54, -8, 18, 6, 0x1fb5a8, 0.95),
+            this.add.rectangle(54, -8, 18, 6, 0xf4a81d, 0.95),
+          ];
+
+          this.hammerPuzzleBeacon = this.add
+            .container(PLAZA_CENTER.x, PLAZA_CENTER.y, [
+              shadow,
+              ...rays,
+              outer,
+              inner,
+              head,
+              handle,
+            ])
+            .setDepth(17.4)
+            .setVisible(hammerPuzzleAvailableRef.current);
+
+          if (!this.reducedMotion) {
+            this.tweens.add({
+              targets: [outer, inner, head, handle],
+              y: "-=9",
+              duration: 900,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            });
+            this.tweens.add({
+              targets: rays,
+              alpha: 0.25,
+              duration: 560,
               yoyo: true,
               repeat: -1,
               ease: "Sine.easeInOut",

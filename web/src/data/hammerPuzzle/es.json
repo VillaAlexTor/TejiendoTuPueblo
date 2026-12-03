@@ -1,0 +1,42 @@
+{
+  "title": "El taller de las ocho piezas",
+  "exitAction": "Volver a la plaza",
+  "instructionTitle": "Construye lo que protegían los hilos",
+  "instructionBody": "Las ocho piezas recuperadas forman una sola herramienta. Selecciona un fragmento de la bandeja y después elige el espacio correspondiente en la silueta. Puedes retirar una pieza colocada para intentarlo de nuevo.",
+  "workbenchLabel": "Mesa de ensamblaje del martillo",
+  "trayTitle": "Piezas recuperadas",
+  "trayBody": "Cada color lleva una parte del tejido del pueblo.",
+  "progressLabel": "Piezas ensambladas",
+  "selectedLabel": "Fragmento seleccionado",
+  "noSelection": "Elige un fragmento de la bandeja.",
+  "slotNames": {
+    "head-left": "lado izquierdo de la cabeza del martillo",
+    "head-center": "centro de la cabeza del martillo",
+    "head-right": "cara derecha de golpe",
+    "claw": "garra curva",
+    "collar": "collar debajo de la cabeza",
+    "handle-upper": "mango superior",
+    "handle-lower": "mango inferior",
+    "pommel": "extremo del mango"
+  },
+  "pieceNames": {
+    "head-left": "Fragmento magenta de la cabeza",
+    "head-center": "Fragmento turquesa de la cabeza",
+    "head-right": "Fragmento azafrán de golpe",
+    "claw": "Fragmento celeste de la garra",
+    "collar": "Fragmento verde del collar",
+    "handle-upper": "Fragmento violeta del mango superior",
+    "handle-lower": "Fragmento carmesí del mango inferior",
+    "pommel": "Fragmento blanco del extremo"
+  },
+  "placeAction": "Colocar el fragmento seleccionado en",
+  "removeAction": "Devolver el fragmento colocado a la bandeja",
+  "resetAction": "Devolver todas las piezas a la bandeja",
+  "selectError": "Selecciona un fragmento antes de elegir un espacio del martillo.",
+  "wrongSlotError": "Ese fragmento no sigue los bordes de este espacio. Compara su contorno con otra parte del martillo.",
+  "successTitle": "El Martillo del Tejido está completo",
+  "successBody": "Las ocho piezas encajan. Los hilos restaurados recorren el mango y se reúnen en la cabeza como una sola herramienta, suficientemente fuerte para enfrentar lo que espera detrás del candado de Mordibyte.",
+  "hammerName": "Martillo del Tejido",
+  "hammerPurpose": "Forjado con 8 piezas recuperadas",
+  "successAction": "Llevar el martillo de vuelta al pueblo"
+}

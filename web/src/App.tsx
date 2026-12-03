@@ -72,6 +72,12 @@ import {
   serializeEighthThreadState,
 } from "./engine/eighthThread";
 import {
+  createHammerPuzzleState,
+  hammerPuzzleReducer,
+  parseHammerPuzzleState,
+  serializeHammerPuzzleState,
+} from "./engine/hammerPuzzle";
+import {
   parsePlazaCardState,
   plazaCardReducer,
   serializePlazaCardState,
@@ -86,6 +92,7 @@ import {
   SEVENTH_THREAD_STORAGE_KEY,
   SEVENTH_PIECE_STORAGE_KEY,
   EIGHTH_THREAD_STORAGE_KEY,
+  HAMMER_PUZZLE_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   SIXTH_THREAD_STORAGE_KEY,
@@ -111,6 +118,7 @@ import { SixthPieceMission } from "./ui/SixthPieceMission";
 import { SeventhThreadMission } from "./ui/SeventhThreadMission";
 import { SeventhPieceMission } from "./ui/SeventhPieceMission";
 import { EighthThreadMission } from "./ui/EighthThreadMission";
+import { HammerPuzzle } from "./ui/HammerPuzzle";
 import "./App.css";
 
 type MissionId =
@@ -126,7 +134,8 @@ type MissionId =
   | "sixth-piece"
   | "seventh-thread"
   | "seventh-piece"
-  | "eighth-thread";
+  | "eighth-thread"
+  | "hammer-puzzle";
 
 const MISSION_IDS: readonly MissionId[] = [
   "first-thread",
@@ -142,6 +151,7 @@ const MISSION_IDS: readonly MissionId[] = [
   "seventh-thread",
   "seventh-piece",
   "eighth-thread",
+  "hammer-puzzle",
 ];
 
 function readDevelopmentMissionPreview(): MissionId | undefined {
@@ -528,6 +538,16 @@ function GamePreview({
             window.localStorage.getItem(EIGHTH_THREAD_STORAGE_KEY),
           ),
   );
+  const [hammerPuzzleState, dispatchHammerPuzzle] = useReducer(
+    hammerPuzzleReducer,
+    undefined,
+    () =>
+      previewMissionId === "hammer-puzzle"
+        ? createHammerPuzzleState()
+        : parseHammerPuzzleState(
+            window.localStorage.getItem(HAMMER_PUZZLE_STORAGE_KEY),
+          ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
@@ -555,6 +575,9 @@ function GamePreview({
     seventhThreadRestored && seventhPieceState.phase === "complete";
   const eighthThreadRestored =
     seventhPieceRecovered && eighthThreadState.phase === "complete";
+  const eighthPieceRecovered = eighthThreadRestored;
+  const hammerForged =
+    eighthPieceRecovered && hammerPuzzleState.phase === "complete";
   const missionOpen = activeMissionId !== undefined;
   const overlayOpen = missionOpen || cardRevealOpen;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
@@ -613,6 +636,8 @@ function GamePreview({
     } else if (missionId === "seventh-piece") {
       setActiveMissionId(missionId);
     } else if (missionId === "eighth-thread") {
+      setActiveMissionId(missionId);
+    } else if (missionId === "hammer-puzzle") {
       setActiveMissionId(missionId);
     }
   }, []);
@@ -722,6 +747,14 @@ function GamePreview({
   }, [eighthThreadState, previewMissionId]);
 
   useEffect(() => {
+    if (previewMissionId === "hammer-puzzle") return;
+    window.localStorage.setItem(
+      HAMMER_PUZZLE_STORAGE_KEY,
+      serializeHammerPuzzleState(hammerPuzzleState),
+    );
+  }, [hammerPuzzleState, previewMissionId]);
+
+  useEffect(() => {
     if (!missionOpen) return undefined;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveMissionId(undefined);
@@ -762,10 +795,12 @@ function GamePreview({
       >
         <GameCanvas
           availableMissionIds={availableMissionIds}
+          hammerPuzzleAvailable={eighthPieceRecovered && !hammerForged}
           paused={overlayOpen}
           plazaCardAvailable={plazaCardAvailable}
           onMissionStart={openMission}
           onPlazaCardCollect={collectPlazaCard}
+          onHammerPuzzleOpen={() => setActiveMissionId("hammer-puzzle")}
           onPlayerDrowned={() => setWaterHazardEvent((event) => event + 1)}
         />
         <p className="sr-only" aria-live="polite">
@@ -825,8 +860,10 @@ function GamePreview({
             <div className="game-stat game-stat--puzzles">
               <dt>{t(language, "game.puzzles")}</dt>
               <dd>
-                {seventhPieceRecovered
-                  ? "7/8"
+                {eighthPieceRecovered
+                  ? "8/8"
+                  : seventhPieceRecovered
+                    ? "7/8"
                   : sixthPieceRecovered
                     ? "6/8"
                   : fifthPieceRecovered
@@ -850,8 +887,10 @@ function GamePreview({
         </div>
         <aside
           className={`game-objective ${
-            eighthThreadRestored
-              ? "game-objective--weave-complete"
+            hammerForged
+              ? "game-objective--hammer-complete"
+              : eighthPieceRecovered
+                ? "game-objective--hammer"
               : seventhPieceRecovered
                 ? "game-objective--eighth"
               : seventhThreadRestored
@@ -885,8 +924,10 @@ function GamePreview({
             <h2 id="game-objective-title">
               {t(
                 language,
-                eighthThreadRestored
-                  ? "game.objective.eighth.completed.title"
+                hammerForged
+                  ? "game.objective.hammer.completed.title"
+                  : eighthPieceRecovered
+                    ? "game.objective.hammer.title"
                   : seventhPieceRecovered
                     ? "game.objective.eighth.title"
                   : seventhThreadRestored
@@ -919,8 +960,10 @@ function GamePreview({
             <p>
               {t(
                 language,
-                eighthThreadRestored
-                  ? "game.objective.eighth.completed.body"
+                hammerForged
+                  ? "game.objective.hammer.completed.body"
+                  : eighthPieceRecovered
+                    ? "game.objective.hammer.body"
                   : seventhPieceRecovered
                     ? "game.objective.eighth.body"
                   : seventhThreadRestored
@@ -1064,6 +1107,14 @@ function GamePreview({
           dispatch={dispatchEighthThread}
           language={language}
           state={eighthThreadState}
+          onExit={() => setActiveMissionId(undefined)}
+        />
+      ) : activeMissionId === "hammer-puzzle" ? (
+        <HammerPuzzle
+          controls={<HeaderControls />}
+          dispatch={dispatchHammerPuzzle}
+          language={language}
+          state={hammerPuzzleState}
           onExit={() => setActiveMissionId(undefined)}
         />
       ) : null}
