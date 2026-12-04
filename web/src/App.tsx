@@ -89,6 +89,7 @@ import {
   parseBeastEncounterState,
   serializeBeastEncounterState,
 } from "./engine/beastEncounter";
+import { isCommunityTrustCritical } from "./engine/communityTrust";
 import {
   parsePlazaCardState,
   plazaCardReducer,
@@ -636,6 +637,7 @@ function GamePreview({
   const beastEncounterComplete =
     (villageBridgeBuilt || previewBeastCollapse) &&
     beastEncounterState.phase === "blackout";
+  const trustIsCritical = isCommunityTrustCritical(communityTrust.value);
   const missionOpen = activeMissionId !== undefined;
   const overlayOpen = missionOpen || cardRevealOpen || beastEncounterComplete;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
@@ -940,7 +942,9 @@ function GamePreview({
           </div>
           <dl className="game-stats">
             <div
-              className="game-stat game-stat--trust"
+              className={`game-stat game-stat--trust${
+                trustIsCritical ? " is-critical" : ""
+              }`}
               key={`trust-${trustPenaltyEvent}`}
             >
               <dt>{t(language, "game.trust")}</dt>
@@ -1010,6 +1014,32 @@ function GamePreview({
           >
             {t(language, "game.trust.decreased")}
           </p>
+        ) : null}
+        {trustIsCritical ? (
+          <aside
+            className={`game-trust-warning${
+              communityTrust.value === 0 ? " is-depleted" : ""
+            }`}
+            role="alert"
+            aria-live="assertive"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3 2.8 20h18.4L12 3Z" />
+              <path d="M12 8v6" />
+              <path d="M12 17.4v.1" />
+            </svg>
+            <div>
+              <strong>{t(language, "game.trust.warning.title")}</strong>
+              <p>
+                {t(
+                  language,
+                  communityTrust.value === 0
+                    ? "game.trust.warning.depleted"
+                    : "game.trust.warning.body",
+                )}
+              </p>
+            </div>
+          </aside>
         ) : null}
         <aside
           className={`game-objective ${

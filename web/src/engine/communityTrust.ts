@@ -1,6 +1,7 @@
 export const COMMUNITY_TRUST_STORAGE_KEY =
   "tejiendo-tu-pueblo:community-trust:v1";
 export const TRUST_MISTAKE_PENALTY = 5;
+export const CRITICAL_TRUST_THRESHOLD = 30;
 
 const STORAGE_VERSION = 1;
 const MIN_TRUST = 0;
@@ -22,6 +23,10 @@ export function applyCommunityTrustMistake(
     value: Math.max(MIN_TRUST, state.value - TRUST_MISTAKE_PENALTY),
     mistakes: state.mistakes + 1,
   });
+}
+
+export function isCommunityTrustCritical(value: number): boolean {
+  return value <= CRITICAL_TRUST_THRESHOLD;
 }
 
 export function serializeCommunityTrustState(

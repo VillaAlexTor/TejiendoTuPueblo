@@ -259,12 +259,18 @@ function pointInsideExpandedRect(
   );
 }
 
-function pointInsideRect(point: Point, rect: SolidRect): boolean {
+function pointOnSafeSurface(
+  point: Point,
+  rect: SolidRect,
+  approachMargin: number,
+): boolean {
+  const halfWidth = rect.width / 2;
+  const halfHeight = rect.height / 2 + approachMargin;
   return (
-    point.x >= rect.x - rect.width / 2 &&
-    point.x <= rect.x + rect.width / 2 &&
-    point.y >= rect.y - rect.height / 2 &&
-    point.y <= rect.y + rect.height / 2
+    point.x >= rect.x - halfWidth &&
+    point.x <= rect.x + halfWidth &&
+    point.y >= rect.y - halfHeight &&
+    point.y <= rect.y + halfHeight
   );
 }
 
@@ -363,7 +369,7 @@ export function touchesWater(
     ? [...WATER_SAFE_SURFACES, BRIDGE_SAFE_SURFACE]
     : WATER_SAFE_SURFACES;
   const standingOnSafeSurface = safeSurfaces.some((surface) =>
-    pointInsideRect(position, surface),
+    pointOnSafeSurface(position, surface, actorRadius),
   );
   return (
     !standingOnSafeSurface &&

@@ -1,13 +1,21 @@
 import { describe, expect, it } from "vitest";
 import {
   applyCommunityTrustMistake,
+  CRITICAL_TRUST_THRESHOLD,
   createCommunityTrustState,
+  isCommunityTrustCritical,
   parseCommunityTrustState,
   serializeCommunityTrustState,
   TRUST_MISTAKE_PENALTY,
 } from "./communityTrust";
 
 describe("community trust", () => {
+  it("marks trust as critical at thirty or below", () => {
+    expect(isCommunityTrustCritical(CRITICAL_TRUST_THRESHOLD + 1)).toBe(false);
+    expect(isCommunityTrustCritical(CRITICAL_TRUST_THRESHOLD)).toBe(true);
+    expect(isCommunityTrustCritical(0)).toBe(true);
+  });
+
   it("subtracts a fixed penalty for each mistake", () => {
     const initial = createCommunityTrustState();
     const next = applyCommunityTrustMistake(initial);
@@ -32,9 +40,9 @@ describe("community trust", () => {
   it("round-trips valid saved trust", () => {
     const state = { value: 75, mistakes: 5 };
 
-    expect(parseCommunityTrustState(serializeCommunityTrustState(state))).toEqual(
-      state,
-    );
+    expect(
+      parseCommunityTrustState(serializeCommunityTrustState(state)),
+    ).toEqual(state);
   });
 
   it("recovers from corrupt or unsupported saves", () => {

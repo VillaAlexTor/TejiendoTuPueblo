@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   BRIDGE_ANCHOR_COUNT,
+  BRIDGE_CENTER_X,
   BRIDGE_PLANK_COUNT,
+  BRIDGE_SAFE_SURFACE,
   BRIDGE_THREAD_COUNT,
   BRIDGE_WORKSITE,
+  MORDIBYTE_POSITION,
   canOpenVillageBridge,
   createVillageBridgeState,
   parseVillageBridgeState,
@@ -26,6 +29,15 @@ function completeBridge() {
 }
 
 describe("village bridge construction", () => {
+  it("aligns the worksite, crossing, and encounter away from the old dock", () => {
+    expect(BRIDGE_WORKSITE.x).toBe(BRIDGE_CENTER_X);
+    expect(BRIDGE_SAFE_SURFACE.x).toBe(BRIDGE_CENTER_X);
+    expect(MORDIBYTE_POSITION.x).toBe(BRIDGE_CENTER_X);
+    expect(
+      BRIDGE_SAFE_SURFACE.x - BRIDGE_SAFE_SURFACE.width / 2,
+    ).toBeGreaterThan(500);
+  });
+
   it("opens only at the waterfront worksite after the hammer is ready", () => {
     expect(canOpenVillageBridge(BRIDGE_WORKSITE, 22, true)).toBe(true);
     expect(canOpenVillageBridge(BRIDGE_WORKSITE, 22, false)).toBe(false);

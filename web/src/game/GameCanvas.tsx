@@ -17,6 +17,7 @@ import { canOpenHammerPuzzle } from "../engine/hammerPuzzle";
 import { canTriggerBeastEncounter } from "../engine/beastEncounter";
 import {
   BRIDGE_PLANK_COUNT,
+  BRIDGE_SAFE_SURFACE,
   BRIDGE_WORKSITE,
   MORDIBYTE_POSITION,
   canOpenVillageBridge,
@@ -36,7 +37,7 @@ const PATHS = [
   { x: 4824, y: 500, width: 116, height: 800 },
   { x: 4824, y: 1236, width: 116, height: 990 },
   { x: 2940, y: 2110, width: 2260, height: 116 },
-  { x: 494, y: 2800, width: 112, height: 520 },
+  { x: 644, y: 2800, width: 112, height: 520 },
 ] as const;
 
 const TREE_LAYOUT = [
@@ -842,7 +843,7 @@ export function GameCanvas({
             });
           });
           this.villageBridge = this.add
-            .container(550, 2550, parts)
+            .container(BRIDGE_SAFE_SURFACE.x, BRIDGE_SAFE_SURFACE.y, parts)
             .setDepth(7.8)
             .setVisible(villageBridgeBuiltRef.current);
         }

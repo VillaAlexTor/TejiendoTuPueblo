@@ -90,11 +90,26 @@ describe("village navigation", () => {
 
   it("makes only the completed bridge safe across the water", () => {
     const crossing = { x: BRIDGE_SAFE_SURFACE.x, y: BRIDGE_SAFE_SURFACE.y };
+    const northEntry = {
+      x: BRIDGE_SAFE_SURFACE.x,
+      y: BRIDGE_SAFE_SURFACE.y - BRIDGE_SAFE_SURFACE.height / 2 - 20,
+    };
     expect(touchesWater(crossing, 22, false)).toBe(true);
     expect(touchesWater(crossing, 22, true)).toBe(false);
+    expect(touchesWater(northEntry, 22, true)).toBe(false);
     expect(touchesWater({ x: crossing.x + 140, y: crossing.y }, 22, true)).toBe(
       true,
     );
+    expect(
+      touchesWater(
+        {
+          x: crossing.x + BRIDGE_SAFE_SURFACE.width / 2 + 1,
+          y: crossing.y,
+        },
+        22,
+        true,
+      ),
+    ).toBe(true);
   });
 
   it("places the second mission farther from the plaza than the first", () => {

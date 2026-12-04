@@ -4,13 +4,20 @@ export const BRIDGE_ANCHOR_COUNT = 4;
 export const BRIDGE_THREAD_COUNT = 8;
 export const BRIDGE_PLANK_COUNT = 6;
 
-export const BRIDGE_WORKSITE: Point = Object.freeze({ x: 550, y: 2260 });
-export const MORDIBYTE_POSITION: Point = Object.freeze({ x: 550, y: 3160 });
+export const BRIDGE_CENTER_X = 700;
+export const BRIDGE_WORKSITE: Point = Object.freeze({
+  x: BRIDGE_CENTER_X,
+  y: 2260,
+});
+export const MORDIBYTE_POSITION: Point = Object.freeze({
+  x: BRIDGE_CENTER_X,
+  y: 3160,
+});
 export const BRIDGE_SAFE_SURFACE: SolidRect = Object.freeze({
   id: "woven-water-bridge",
-  x: 550,
+  x: BRIDGE_CENTER_X,
   y: 2550,
-  width: 184,
+  width: 168,
   height: 520,
 });
 
@@ -111,7 +118,8 @@ export function canOpenVillageBridge(
 }
 
 function readBooleanTargets(value: unknown, count: number): readonly boolean[] {
-  if (!Array.isArray(value) || value.length !== count) return emptyTargets(count);
+  if (!Array.isArray(value) || value.length !== count)
+    return emptyTargets(count);
   return Object.freeze(value.map((item) => item === true));
 }
 
@@ -130,7 +138,9 @@ export function serializeVillageBridgeState(state: VillageBridgeState): string {
   return JSON.stringify({ version: STORAGE_VERSION, state });
 }
 
-export function parseVillageBridgeState(raw: string | null): VillageBridgeState {
+export function parseVillageBridgeState(
+  raw: string | null,
+): VillageBridgeState {
   if (!raw) return createVillageBridgeState();
   try {
     const parsed = JSON.parse(raw) as {
@@ -140,8 +150,14 @@ export function parseVillageBridgeState(raw: string | null): VillageBridgeState 
     if (parsed.version !== STORAGE_VERSION || !parsed.state) {
       return createVillageBridgeState();
     }
-    const anchors = readBooleanTargets(parsed.state.anchors, BRIDGE_ANCHOR_COUNT);
-    const threads = readBooleanTargets(parsed.state.threads, BRIDGE_THREAD_COUNT);
+    const anchors = readBooleanTargets(
+      parsed.state.anchors,
+      BRIDGE_ANCHOR_COUNT,
+    );
+    const threads = readBooleanTargets(
+      parsed.state.threads,
+      BRIDGE_THREAD_COUNT,
+    );
     const planks = readBooleanTargets(parsed.state.planks, BRIDGE_PLANK_COUNT);
     return Object.freeze({
       phase: phaseForProgress(anchors, threads, planks),
