@@ -1,11 +1,11 @@
 {
-  "missionTitle": "Thread 5 — The Borrowed Inbox",
+  "missionTitle": "Thread 5 - The Borrowed Inbox",
   "difficulty": "Intermediate mission",
   "exitAction": "Return to the village",
   "storyTitle": "Mordibyte learned to sound familiar",
   "storyBody": "TeleNodo's mail relay caught five messages headed for the village. Some are ordinary notices; others imitate trusted services to steal attention, credentials, or money. The sender name alone cannot tell them apart.",
   "principleTitle": "Phishing attacks trust before technology",
-  "principleBody": "A phishing message tries to make you act before you verify. Read the complete sender address, inspect the domain, question urgency, and treat unexpected links or attachments as evidence—not instructions.",
+  "principleBody": "A phishing message tries to make you act before you verify. Read the complete sender address, inspect the domain, question urgency, and treat unexpected links or attachments as evidence - not instructions.",
   "recommendationsTitle": "A safer review habit",
   "recommendations": [
     "Read the complete sender address, not only the display name.",
@@ -140,11 +140,8 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Which part of this sender should I verify?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Read the entire sender address, compare its domain with the expected fictional service, and then look for pressure, secrecy, unexpected links, attachments, or requests for credentials.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Keep comparing the sender, context, and requested action.",
     "suggestions": [
       "What should I inspect in the sender address?",
       "Why is urgency useful to a phisher?"

@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Thread 4 — The Three Promises",
+  "missionTitle": "Thread 4 - The Three Promises",
   "difficulty": "Intermediate mission",
   "exitAction": "Return to the village",
   "archivistName": "Archivist Nora",
@@ -122,11 +122,8 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Why does separating values protect the query?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Start with the evidence: exposed information points to confidentiality, changed records to integrity, and an unreachable service to availability. In the repair, keep SQL fixed and bind values separately.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Keep reasoning with the evidence and verification cases.",
     "suggestions": [
       "Which CIA promise does this evidence break?",
       "Why is manual escaping not the best repair?"

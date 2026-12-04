@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Hilo 5 — La bandeja prestada",
+  "missionTitle": "Hilo 5 - La bandeja prestada",
   "difficulty": "Misión intermedia",
   "exitAction": "Volver al pueblo",
   "storyTitle": "Mordibyte aprendió a sonar familiar",
@@ -140,11 +140,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Qué parte del remitente debería verificar?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Lee la dirección completa, compara el dominio con el servicio ficticio esperado y busca presión, secreto, enlaces o adjuntos inesperados y solicitudes de credenciales.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Sigue comparando el remitente, el contexto y la acción solicitada.",
     "suggestions": [
       "¿Qué debo revisar en la dirección del remitente?",
       "¿Por qué la urgencia ayuda al atacante?"

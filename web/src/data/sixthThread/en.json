@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Thread 6 — A Familiar Request",
+  "missionTitle": "Thread 6 - A Familiar Request",
   "difficulty": "Advanced mission",
   "exitAction": "Return to the village",
   "storyTitle": "Trust is part of the attack surface",
@@ -43,16 +43,13 @@
   "tutor": {
     "title": "Thread Guide AI",
     "status": "Ask about trust, payment requests, or independent verification.",
-    "welcome": "This request is intentionally believable. I can help you reason about what the message proves—and what it cannot prove.",
+    "welcome": "This request is intentionally believable. I can help you reason about what the message proves - and what it cannot prove.",
     "thinking": "The Thread Guide is thinking.",
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "What should I verify if the message looks normal?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "A familiar tone can come from a compromised account. For any money request, verify through a saved number or another channel that existed before the message.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Focus on what independently proves the sender's identity.",
     "suggestions": [
       "Does a familiar writing style prove identity?",
       "Why verify through a saved contact?"

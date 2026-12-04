@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Hilo 6 — Una solicitud familiar",
+  "missionTitle": "Hilo 6 - Una solicitud familiar",
   "difficulty": "Misión avanzada",
   "exitAction": "Volver al pueblo",
   "storyTitle": "La confianza también puede ser atacada",
@@ -48,11 +48,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Qué verifico si el mensaje parece normal?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Un tono familiar puede venir de una cuenta robada. Para cualquier solicitud de dinero, verifica mediante un número guardado u otro canal existente antes del mensaje.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Concéntrate en qué demuestra la identidad del remitente de forma independiente.",
     "suggestions": [
       "¿La forma de escribir demuestra identidad?",
       "¿Por qué usar un contacto guardado?"

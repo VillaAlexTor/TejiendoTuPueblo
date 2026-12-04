@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Thread 8 — The captive archive",
+  "missionTitle": "Thread 8 - The captive archive",
   "difficulty": "Final thread mission",
   "exitAction": "Return to the village",
   "storyTitle": "The archive is locked, but the village still has a way back",
@@ -22,14 +22,33 @@
   "evidenceTitle": "Confirm what happened",
   "evidenceBody": "Select exactly three observations that together identify ransomware. Ordinary computer changes can be annoying without proving an attack.",
   "evidenceInstruction": "Archive workstation observations",
-  "incidentFiles": ["IMG_1042.mordilock", "records.mordilock", "stories.mordilock"],
+  "incidentFiles": [
+    "IMG_1042.mordilock",
+    "records.mordilock",
+    "stories.mordilock"
+  ],
   "evidenceSelectedLabel": "Evidence selected",
   "evidence": {
-    "renamed-files": { "label": "Hundreds of files gained the same .mordilock ending", "body": "Photos, documents, and records changed names during the same minute." },
-    "ransom-note": { "label": "A payment note appeared in every affected folder", "body": "The note claims payment is required to recover the village records." },
-    "files-unreadable": { "label": "Previously working files no longer open", "body": "Different applications report unreadable or damaged content." },
-    "slow-startup": { "label": "The workstation started slowly this morning", "body": "A slow startup has many possible causes and does not identify ransomware by itself." },
-    "new-wallpaper": { "label": "The caretaker changed the desktop background yesterday", "body": "A chosen visual change is unrelated to whether the archive files were encrypted." }
+    "renamed-files": {
+      "label": "Hundreds of files gained the same .mordilock ending",
+      "body": "Photos, documents, and records changed names during the same minute."
+    },
+    "ransom-note": {
+      "label": "A payment note appeared in every affected folder",
+      "body": "The note claims payment is required to recover the village records."
+    },
+    "files-unreadable": {
+      "label": "Previously working files no longer open",
+      "body": "Different applications report unreadable or damaged content."
+    },
+    "slow-startup": {
+      "label": "The workstation started slowly this morning",
+      "body": "A slow startup has many possible causes and does not identify ransomware by itself."
+    },
+    "new-wallpaper": {
+      "label": "The caretaker changed the desktop background yesterday",
+      "body": "A chosen visual change is unrelated to whether the archive files were encrypted."
+    }
   },
   "evidenceAction": "Confirm the incident evidence",
   "evidenceIncomplete": "Three observations form the ransomware pattern. Compare what happened to many files at the same time.",
@@ -42,12 +61,30 @@
   "responseRemoveAction": "Remove from response order",
   "responseClearAction": "Clear order",
   "responseActions": {
-    "disconnect-network": { "label": "Disconnect the affected device from the network", "body": "This limits contact with shared folders, other devices, and online storage." },
-    "report-incident": { "label": "Report the incident to the responsible person or support", "body": "A coordinated response can protect other accounts and devices." },
-    "preserve-evidence": { "label": "Record the note, time, and affected systems", "body": "Preserving evidence helps investigation without opening more suspicious files." },
-    "check-other-devices": { "label": "Check connected devices and shared storage", "body": "The team can identify whether the incident reached anything else." },
-    "pay-demand": { "label": "Pay quickly before the timer ends", "body": "Payment funds the attacker and does not guarantee safe recovery." },
-    "restart-repeatedly": { "label": "Restart repeatedly until the files return", "body": "Repeated restarts can change evidence and do not decrypt the archive." }
+    "disconnect-network": {
+      "label": "Disconnect the affected device from the network",
+      "body": "This limits contact with shared folders, other devices, and online storage."
+    },
+    "report-incident": {
+      "label": "Report the incident to the responsible person or support",
+      "body": "A coordinated response can protect other accounts and devices."
+    },
+    "preserve-evidence": {
+      "label": "Record the note, time, and affected systems",
+      "body": "Preserving evidence helps investigation without opening more suspicious files."
+    },
+    "check-other-devices": {
+      "label": "Check connected devices and shared storage",
+      "body": "The team can identify whether the incident reached anything else."
+    },
+    "pay-demand": {
+      "label": "Pay quickly before the timer ends",
+      "body": "Payment funds the attacker and does not guarantee safe recovery."
+    },
+    "restart-repeatedly": {
+      "label": "Restart repeatedly until the files return",
+      "body": "Repeated restarts can change evidence and do not decrypt the archive."
+    }
   },
   "responseAction": "Run the response sequence",
   "responseIncomplete": "Build a four-action response before continuing.",
@@ -60,10 +97,34 @@
   "backupConnectionLabel": "During incident",
   "backupVerificationLabel": "Last check",
   "backups": {
-    "live-cloud-sync": { "name": "Archive Cloud Mirror", "date": "Today · 09:18", "location": "Online sync", "connection": "Connected and synchronized", "verification": "Contains .mordilock files" },
-    "connected-drive": { "name": "Desk Backup Drive", "date": "Yesterday · 19:00", "location": "Beside the workstation", "connection": "Connected all night", "verification": "Not checked after incident" },
-    "offsite-verified": { "name": "Weekly Archive Copy", "date": "Six days ago · 18:30", "location": "Separate civic vault", "connection": "Disconnected before incident", "verification": "Read-only check passed" },
-    "recent-laptop-copy": { "name": "Caretaker Laptop Copy", "date": "Today · 09:24", "location": "Caretaker laptop", "connection": "Connected after the note appeared", "verification": "Several files will not open" }
+    "live-cloud-sync": {
+      "name": "Archive Cloud Mirror",
+      "date": "Today · 09:18",
+      "location": "Online sync",
+      "connection": "Connected and synchronized",
+      "verification": "Contains .mordilock files"
+    },
+    "connected-drive": {
+      "name": "Desk Backup Drive",
+      "date": "Yesterday · 19:00",
+      "location": "Beside the workstation",
+      "connection": "Connected all night",
+      "verification": "Not checked after incident"
+    },
+    "offsite-verified": {
+      "name": "Weekly Archive Copy",
+      "date": "Six days ago · 18:30",
+      "location": "Separate civic vault",
+      "connection": "Disconnected before incident",
+      "verification": "Read-only check passed"
+    },
+    "recent-laptop-copy": {
+      "name": "Caretaker Laptop Copy",
+      "date": "Today · 09:24",
+      "location": "Caretaker laptop",
+      "connection": "Connected after the note appeared",
+      "verification": "Several files will not open"
+    }
   },
   "restoreAction": "Restore the Memory Archive",
   "backupRequired": "Select one recovery source before restoring.",
@@ -76,20 +137,24 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Why should the network be disconnected first?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information, passwords, or real incident details.",
     "offlineAnswer": "Build a timeline: confirm coordinated file changes, limit spread before investigating, and restore only from a copy that stayed separate and was verified.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used the 6 questions for this mission. Continue with the visible archive evidence.",
-    "suggestions": ["Why is a connected backup risky?", "Does paying guarantee recovery?"],
-    "sources": { "ai": "Groq AI", "offline": "Built-in guide", "cache": "Saved AI response" }
+    "suggestions": [
+      "Why is a connected backup risky?",
+      "Does paying guarantee recovery?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI response"
+    }
   },
   "hints": [
     "Look for a pattern affecting many files at once, not a single ordinary computer symptom.",
     "The first response should reduce the chance of spread. Coordinate and preserve evidence before checking the wider environment.",
     "The safest copy is older than the incident, was not connected while it happened, and passed a read-only verification."
   ],
-  "successTitle": "Congratulations — all eight threads are restored!",
+  "successTitle": "Congratulations - all eight threads are restored!",
   "successBody": "The Memory Archive opens from its clean copy. Photographs, records, and stories return as the dark-red thread reconnects every corner of the village.",
   "successRule": "CONTAIN FIRST · PRESERVE EVIDENCE · RESTORE FROM A SEPARATE VERIFIED COPY",
   "successExplanation": "Ransomware creates urgency, but recovery depends on preparation and order. Separate backups and a calm response protect information better than trusting the attacker.",

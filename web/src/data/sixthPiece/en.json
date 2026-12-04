@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Puzzle Piece 6 — The Photo That Knows Too Much",
+  "missionTitle": "Puzzle Piece 6 - The Photo That Knows Too Much",
   "difficulty": "Everyday privacy mission",
   "exitAction": "Return to the village",
   "storyTitle": "The background can speak louder than the caption",
@@ -8,10 +8,22 @@
   "principleTitle": "Privacy is about combinations",
   "principleBody": "A single detail may seem small, but location, routine, identity, and timing can combine into a clear picture. Review the background, remove hidden location data, limit the audience, and verify unexpected profiles outside the app.",
   "lessons": [
-    { "title": "Scan the whole frame", "body": "Documents, signs, badges, reflections, and screens can reveal more than the person posing." },
-    { "title": "Remove location", "body": "A location sticker or photo metadata can publish where the picture was taken." },
-    { "title": "Choose timing and audience", "body": "Posting a trip live to everyone can announce that a home is empty." },
-    { "title": "Verify copied profiles", "body": "A profile photo can be copied. History, exact handles, and an independent contact route carry more weight." }
+    {
+      "title": "Scan the whole frame",
+      "body": "Documents, signs, badges, reflections, and screens can reveal more than the person posing."
+    },
+    {
+      "title": "Remove location",
+      "body": "A location sticker or photo metadata can publish where the picture was taken."
+    },
+    {
+      "title": "Choose timing and audience",
+      "body": "Posting a trip live to everyone can announce that a home is empty."
+    },
+    {
+      "title": "Verify copied profiles",
+      "body": "A profile photo can be copied. History, exact handles, and an independent contact route carry more weight."
+    }
   ],
   "startAction": "Review Nova's photograph",
   "progressTitle": "Privacy review",
@@ -24,12 +36,30 @@
   "photoInstruction": "Details visible in the frame",
   "photoSelectedLabel": "Selected details",
   "clueCopy": {
-    "house-number": { "label": "House number 18", "body": "The number and recognizable doorway can help identify a home." },
-    "school-badge": { "label": "School badge", "body": "The badge names the place Nova regularly attends." },
-    "trip-note": { "label": "Trip note: away Dec 8–15", "body": "The dates reveal when the home may be empty." },
-    "live-location": { "label": "Live location sticker", "body": "The post would publish the overlook while Nova is still there." },
-    "pet": { "label": "Sleeping orange cat", "body": "A pet is not private evidence by itself in this photograph." },
-    "plant": { "label": "Blue window plant", "body": "The plant adds color but does not identify a person or routine here." }
+    "house-number": {
+      "label": "House number 18",
+      "body": "The number and recognizable doorway can help identify a home."
+    },
+    "school-badge": {
+      "label": "School badge",
+      "body": "The badge names the place Nova regularly attends."
+    },
+    "trip-note": {
+      "label": "Trip note: away Dec 8–15",
+      "body": "The dates reveal when the home may be empty."
+    },
+    "live-location": {
+      "label": "Live location sticker",
+      "body": "The post would publish the overlook while Nova is still there."
+    },
+    "pet": {
+      "label": "Sleeping orange cat",
+      "body": "A pet is not private evidence by itself in this photograph."
+    },
+    "plant": {
+      "label": "Blue window plant",
+      "body": "The plant adds color but does not identify a person or routine here."
+    }
   },
   "photoAction": "Confirm revealing details",
   "photoIncomplete": "There are four revealing details in the photograph. Keep inspecting the background and overlays.",
@@ -40,10 +70,22 @@
   "postCaption": "The best view before our week away!",
   "protectionInstruction": "Edit the image before publishing",
   "protectionCopy": {
-    "crop-background": { "label": "Crop the identifying background", "body": "Remove the house number, badge, and trip note from the shared frame." },
-    "remove-location": { "label": "Remove location data and sticker", "body": "The post no longer announces the exact place or hidden coordinates." },
-    "keep-original": { "label": "Keep the full original for better quality", "body": "Better quality also preserves every revealing detail." },
-    "tag-home": { "label": "Tag the home so friends recognize it", "body": "A precise home tag makes the location easier to connect to Nova." }
+    "crop-background": {
+      "label": "Crop the identifying background",
+      "body": "Remove the house number, badge, and trip note from the shared frame."
+    },
+    "remove-location": {
+      "label": "Remove location data and sticker",
+      "body": "The post no longer announces the exact place or hidden coordinates."
+    },
+    "keep-original": {
+      "label": "Keep the full original for better quality",
+      "body": "Better quality also preserves every revealing detail."
+    },
+    "tag-home": {
+      "label": "Tag the home so friends recognize it",
+      "body": "A precise home tag makes the location easier to connect to Nova."
+    }
   },
   "audienceTitle": "Who can see it?",
   "audienceOptions": {
@@ -67,20 +109,49 @@
   "handleLabel": "Handle",
   "createdLabel": "Account age",
   "historyLabel": "Shared history",
-  "knownAccount": { "handle": "@nova.hilo", "created": "3 years", "history": "84 past conversations" },
-  "suspiciousAccount": { "handle": "@nova.hilo_", "created": "Today", "history": "No previous conversation" },
+  "knownAccount": {
+    "handle": "@nova.hilo",
+    "created": "3 years",
+    "history": "84 past conversations"
+  },
+  "suspiciousAccount": {
+    "handle": "@nova.hilo_",
+    "created": "Today",
+    "history": "No previous conversation"
+  },
   "cloneEvidenceInstruction": "Select the evidence that separates the accounts",
   "cloneEvidenceCopy": {
-    "similar-handle": { "label": "The handle adds one final character", "body": "A tiny handle change creates a separate account." },
-    "new-account": { "label": "The account was created today", "body": "That conflicts with the long-established account already saved." },
-    "no-history": { "label": "There is no shared conversation history", "body": "The known relationship exists only on the saved account." },
-    "same-photo": { "label": "Both accounts use the same photograph", "body": "Images are easy to copy, so this does not prove identity." }
+    "similar-handle": {
+      "label": "The handle adds one final character",
+      "body": "A tiny handle change creates a separate account."
+    },
+    "new-account": {
+      "label": "The account was created today",
+      "body": "That conflicts with the long-established account already saved."
+    },
+    "no-history": {
+      "label": "There is no shared conversation history",
+      "body": "The known relationship exists only on the saved account."
+    },
+    "same-photo": {
+      "label": "Both accounts use the same photograph",
+      "body": "Images are easy to copy, so this does not prove identity."
+    }
   },
   "cloneActionInstruction": "Choose the safest response",
   "cloneActionCopy": {
-    "accept-ask": { "label": "Accept and ask whether it is really Nova", "body": "The person controlling the new account can simply say yes." },
-    "report-verify": { "label": "Report the clone and verify through Nova's saved contact", "body": "The suspicious account is contained and identity is checked through an established route." },
-    "send-code": { "label": "Send a code and ask the account to repeat it", "body": "Repeating a code only proves the same account received the message." }
+    "accept-ask": {
+      "label": "Accept and ask whether it is really Nova",
+      "body": "The person controlling the new account can simply say yes."
+    },
+    "report-verify": {
+      "label": "Report the clone and verify through Nova's saved contact",
+      "body": "The suspicious account is contained and identity is checked through an established route."
+    },
+    "send-code": {
+      "label": "Send a code and ask the account to repeat it",
+      "body": "Repeating a code only proves the same account received the message."
+    }
   },
   "cloneSubmitAction": "Resolve the follow request",
   "cloneIncomplete": "Select three distinguishing warning signs and choose a response.",
@@ -93,13 +164,17 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Why is posting after returning safer?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Look for combinations that reveal identity, location, routine, or absence. Limit the post itself, then verify unexpected profiles through a trusted route outside the request.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Continue with the visible privacy evidence.",
-    "suggestions": ["Can a photo contain location without a sticker?", "Why is the same profile photo weak proof?"],
-    "sources": { "ai": "Groq AI", "offline": "Built-in guide", "cache": "Saved AI answer" }
+    "suggestions": [
+      "Can a photo contain location without a sticker?",
+      "Why is the same profile photo weak proof?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
   },
   "hints": [
     "Do not mark every object. Ask which details identify a person, place, routine, or empty-home period.",

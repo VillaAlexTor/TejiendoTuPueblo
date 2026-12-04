@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Hilo 4 — Las tres promesas",
+  "missionTitle": "Hilo 4 - Las tres promesas",
   "difficulty": "Misión intermedia",
   "exitAction": "Volver al pueblo",
   "archivistName": "Archivista Nora",
@@ -122,11 +122,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Por qué separar los valores protege la consulta?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Empieza por la evidencia: información expuesta indica confidencialidad, registros cambiados indican integridad y un servicio inaccesible indica disponibilidad. En la reparación, conserva fijo el SQL y enlaza los valores por separado.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Continúa razonando con la evidencia y las pruebas de verificación.",
     "suggestions": [
       "¿Qué promesa CIA rompe esta evidencia?",
       "¿Por qué el escape manual no es la mejor reparación?"

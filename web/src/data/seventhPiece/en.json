@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Piece Seven — A Door Was Left Open",
+  "missionTitle": "Piece Seven - A Door Was Left Open",
   "difficulty": "Intermediate account mission",
   "exitAction": "Return to the village",
   "storyTitle": "An alert is a clue, not a verdict",
@@ -8,9 +8,18 @@
   "principleTitle": "Follow actions that only an account user could perform",
   "principleBody": "Location and time provide context, but they can be noisy. An unknown device combined with an unrequested recovery change is stronger evidence. Recovery is complete only when the unwanted access is removed and trusted recovery details are restored.",
   "lessons": [
-    { "title": "Identify", "body": "Compare the device and activity before deciding whether a session belongs to you." },
-    { "title": "Contain", "body": "Remove the unwanted session, replace the password, and repair changed recovery settings." },
-    { "title": "Verify", "body": "Check the session list and recovery details again instead of assuming the warning is gone." }
+    {
+      "title": "Identify",
+      "body": "Compare the device and activity before deciding whether a session belongs to you."
+    },
+    {
+      "title": "Contain",
+      "body": "Remove the unwanted session, replace the password, and repair changed recovery settings."
+    },
+    {
+      "title": "Verify",
+      "body": "Check the session list and recovery details again instead of assuming the warning is gone."
+    }
   ],
   "startAction": "Review the account alert",
   "progressTitle": "Account recovery chain",
@@ -40,10 +49,22 @@
   },
   "sessionInstruction": "Which details are strong evidence of account takeover?",
   "sessionEvidence": {
-    "unknown-device": { "label": "The device has never been recognized", "body": "The owner does not use a LoomBook 14 and it is absent from trusted-device history." },
-    "recovery-change": { "label": "The recovery address changed without permission", "body": "This action can redirect future password resets away from the owner." },
-    "different-location": { "label": "The network location says North relay", "body": "Providers can estimate location incorrectly or route traffic through another area." },
-    "recent-time": { "label": "The session appeared six minutes later", "body": "A recent time is context, but it does not identify who opened the session." }
+    "unknown-device": {
+      "label": "The device has never been recognized",
+      "body": "The owner does not use a LoomBook 14 and it is absent from trusted-device history."
+    },
+    "recovery-change": {
+      "label": "The recovery address changed without permission",
+      "body": "This action can redirect future password resets away from the owner."
+    },
+    "different-location": {
+      "label": "The network location says North relay",
+      "body": "Providers can estimate location incorrectly or route traffic through another area."
+    },
+    "recent-time": {
+      "label": "The session appeared six minutes later",
+      "body": "A recent time is context, but it does not identify who opened the session."
+    }
   },
   "sessionSelectedLabel": "Selected evidence",
   "sessionAction": "Confirm account evidence",
@@ -57,11 +78,26 @@
   "alertBody": "Recovery address no longer matches the owner's verified record.",
   "containmentInstruction": "Build the immediate containment plan",
   "containmentActions": {
-    "sign-out-unknown": { "label": "Sign out the unknown session", "body": "Remove the LoomBook session and invalidate its current access." },
-    "unique-password": { "label": "Set a new unique password", "body": "Replace the exposed secret with one that is not used by any other account." },
-    "restore-recovery": { "label": "Restore and verify the recovery address", "body": "Return password-reset control to the owner and confirm the destination." },
-    "wait-and-watch": { "label": "Wait for another alert", "body": "The unwanted session remains active while the account stays exposed." },
-    "trust-location": { "label": "Keep the session because the relay is nearby", "body": "A plausible location cannot override the unknown device and account change." }
+    "sign-out-unknown": {
+      "label": "Sign out the unknown session",
+      "body": "Remove the LoomBook session and invalidate its current access."
+    },
+    "unique-password": {
+      "label": "Set a new unique password",
+      "body": "Replace the exposed secret with one that is not used by any other account."
+    },
+    "restore-recovery": {
+      "label": "Restore and verify the recovery address",
+      "body": "Return password-reset control to the owner and confirm the destination."
+    },
+    "wait-and-watch": {
+      "label": "Wait for another alert",
+      "body": "The unwanted session remains active while the account stays exposed."
+    },
+    "trust-location": {
+      "label": "Keep the session because the relay is nearby",
+      "body": "A plausible location cannot override the unknown device and account change."
+    }
   },
   "containmentSelectedLabel": "Selected actions",
   "containmentAction": "Apply the containment plan",
@@ -83,10 +119,22 @@
   ],
   "verificationInstruction": "Which results prove recovery?",
   "recoveryProof": {
-    "unknown-session-gone": { "label": "The unknown session no longer appears", "body": "Only the owner's recognized tablet remains active." },
-    "recovery-restored": { "label": "The recovery address matches the verified owner record", "body": "Future reset messages return to a destination the owner controls." },
-    "quiet-minute": { "label": "No alert appeared for one minute", "body": "A short quiet period does not prove that access or recovery settings were repaired." },
-    "location-changed": { "label": "The displayed network location changed", "body": "Location can move without changing who controls the account." }
+    "unknown-session-gone": {
+      "label": "The unknown session no longer appears",
+      "body": "Only the owner's recognized tablet remains active."
+    },
+    "recovery-restored": {
+      "label": "The recovery address matches the verified owner record",
+      "body": "Future reset messages return to a destination the owner controls."
+    },
+    "quiet-minute": {
+      "label": "No alert appeared for one minute",
+      "body": "A short quiet period does not prove that access or recovery settings were repaired."
+    },
+    "location-changed": {
+      "label": "The displayed network location changed",
+      "body": "Location can move without changing who controls the account."
+    }
   },
   "verificationAction": "Seal the recovered account",
   "verifyIncomplete": "Choose the two account states that directly prove unwanted access ended and recovery control returned.",
@@ -99,13 +147,17 @@
     "inputLabel": "Your question for the Piece Guide",
     "placeholder": "Why is location not enough?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information, passwords, or recovery codes.",
     "offlineAnswer": "Compare the device and account activity first. Then remove the unwanted session, replace the password, restore recovery details, and verify both states again.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Continue with the visible account evidence.",
-    "suggestions": ["Can a login location be wrong?", "How do I know recovery worked?"],
-    "sources": { "ai": "Groq AI", "offline": "Built-in guide", "cache": "Saved AI answer" }
+    "suggestions": [
+      "Can a login location be wrong?",
+      "How do I know recovery worked?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
   },
   "hints": [
     "Location can be approximate. Compare whether the device is recognized and whether it performed an action the owner requested.",

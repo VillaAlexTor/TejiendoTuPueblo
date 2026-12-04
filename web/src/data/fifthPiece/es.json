@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Pieza 5 — El puente seguro",
+  "missionTitle": "Pieza 5 - El puente seguro",
   "difficulty": "Misión de red intermedia",
   "exitAction": "Volver al pueblo",
   "storyTitle": "Un candado protege una conexión, no todas las promesas de una página",
@@ -29,7 +29,12 @@
   "progressComplete": "Verificado",
   "progressCurrent": "Revisar ahora",
   "progressPending": "En espera",
-  "steps": ["Dirección", "Certificado", "Degradación", "Política del repetidor"],
+  "steps": [
+    "Dirección",
+    "Certificado",
+    "Degradación",
+    "Política del repetidor"
+  ],
   "addressTitle": "Elige el único camino seguro",
   "addressBody": "Una persona del pueblo necesita iniciar sesión en la Comunidad TeleNodo. Compara la dirección completa y la evidencia de conexión. Selecciona el único camino que cifra el tráfico y llega al dominio esperado.",
   "addressInstruction": "Conexiones candidatas",
@@ -66,7 +71,7 @@
   "certificateIssuerLabel": "Emitido por",
   "certificateIssuer": "Raíz de Confianza del Pueblo 02",
   "certificateValidityLabel": "Vigencia",
-  "certificateValidity": "18 nov 2026 — 18 feb 2027",
+  "certificateValidity": "18 nov 2026 - 18 feb 2027",
   "certificateInstruction": "Evidencia necesaria para esta conexión",
   "certificateEvidence": {
     "hostname": {
@@ -148,11 +153,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Un sitio falso también puede tener HTTPS?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Revisa toda la cadena: HTTPS protege el tráfico hacia un dominio nombrado, el certificado debe coincidir y estar vigente, y una solicitud sensible nunca debe bajar a HTTP.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Continúa con la evidencia del repetidor.",
     "suggestions": [
       "¿HTTPS demuestra que una página es honesta?",
       "¿Qué evita HSTS?"

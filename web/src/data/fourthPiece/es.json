@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Pieza 4 — La bóveda de las llaves",
+  "missionTitle": "Pieza 4 - La bóveda de las llaves",
   "difficulty": "Misión de seguridad intermedia",
   "exitAction": "Volver al pueblo",
   "storyTitle": "Una contraseña robada no debería abrir todas las puertas",
@@ -98,11 +98,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Por qué sigue siendo riesgoso reutilizar una contraseña fuerte?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Trata cada capa por separado: sigue la evidencia coincidente, evita pistas personales, mantén privado el segundo factor y separa la recuperación de la cuenta protegida.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Continúa con la evidencia de la bóveda.",
     "suggestions": [
       "¿Qué demuestra una huella coincidente?",
       "¿Por qué la recuperación debe estar separada?"

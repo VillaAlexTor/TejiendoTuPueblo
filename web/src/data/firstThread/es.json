@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Hilo 1 — Lo que sabe el navegador",
+  "missionTitle": "Hilo 1 - Lo que sabe el navegador",
   "difficulty": "Misión introductoria",
   "story": "La casa verde mantiene el tablón digital del pueblo. Mordibyte escondió tres partes de su hilo dentro de archivos que recibe el navegador de cualquier visitante.",
   "principleTitle": "Una regla antes de comenzar",
@@ -38,11 +38,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Qué debería revisar ahora?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Comienza por los archivos que recibió el navegador y compáralos con lo que muestra la página visible.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Sigue investigando con la evidencia de la pantalla.",
     "suggestions": [
       "¿Qué debería inspeccionar primero?",
       "¿Por qué se pueden leer estos archivos?"
@@ -63,7 +60,7 @@
       "Lleva recipientes reutilizables a la tienda comunitaria.",
       "El camino junto al agua vuelve a estar abierto."
     ],
-    "footer": "Solo información pública — mantenido desde la casa verde."
+    "footer": "Solo información pública - mantenido desde la casa verde."
   },
   "files": {
     "index.html": {

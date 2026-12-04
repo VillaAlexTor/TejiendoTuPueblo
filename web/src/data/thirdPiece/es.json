@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Pieza 3 — La tableta olvidada",
+  "missionTitle": "Pieza 3 - La tableta olvidada",
   "difficulty": "Lección de seguridad básica",
   "exitAction": "Volver al pueblo",
   "storyTitle": "Un dispositivo es una puerta a tu información",
@@ -74,11 +74,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Por qué una linterna no necesita mis contactos?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Usa el menor acceso necesario: actualiza debilidades conocidas, elige un bloqueo largo y único, niega permisos ajenos y conserva una copia cifrada separada.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Revisa el propósito de cada área de protección.",
     "suggestions": [
       "¿Por qué son importantes las actualizaciones?",
       "¿Qué permisos necesita una linterna?"

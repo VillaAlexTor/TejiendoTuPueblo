@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Hilo 3 — La huella de la bestia",
+  "missionTitle": "Hilo 3 - La huella de la bestia",
   "difficulty": "Misión intermedia",
   "exitAction": "Volver al pueblo",
   "elderName": "Anciano Elio",
@@ -70,11 +70,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Por qué importa la sal?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Separa la evidencia en sal, pistas del candidato y formato de entrada. Un defensor calcula cada candidato exactamente con ese formato y compara el resultado; el hash no se descifra.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Sigue comprobando el formato, las mayúsculas y las defensas.",
     "suggestions": [
       "¿Qué cambia una sal?",
       "¿Por qué el hash de contraseñas debe ser lento?"

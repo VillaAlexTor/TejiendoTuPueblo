@@ -26,26 +26,6 @@ type MissionTutorPanelProps = Readonly<{
   tutor: MissionTutorCopy;
 }>;
 
-const TUTOR_QUESTION_LIMIT = 6;
-function readQuestionCount(storageKey: string) {
-  try {
-    const stored = Number(window.sessionStorage.getItem(storageKey));
-    return Number.isInteger(stored)
-      ? Math.min(Math.max(stored, 0), TUTOR_QUESTION_LIMIT)
-      : 0;
-  } catch {
-    return 0;
-  }
-}
-
-function storeQuestionCount(storageKey: string, count: number) {
-  try {
-    window.sessionStorage.setItem(storageKey, String(count));
-  } catch {
-    // The tutor remains usable when browser storage is unavailable.
-  }
-}
-
 function stopMovementKey(event: KeyboardEvent<HTMLElement>) {
   if (
     [
@@ -71,7 +51,6 @@ export function MissionTutorPanel({
   situation,
   tutor,
 }: MissionTutorPanelProps) {
-  const storageKey = `weave-your-village:${attackId}-tutor-count`;
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
   const [messages, setMessages] = useState<readonly TutorMessage[]>([
@@ -80,9 +59,7 @@ export function MissionTutorPanel({
   const [followUps, setFollowUps] = useState<readonly string[]>(
     tutor.suggestions,
   );
-  const [questionCount, setQuestionCount] = useState(() =>
-    readQuestionCount(storageKey),
-  );
+  const [questionCount, setQuestionCount] = useState(0);
   const abortRef = useRef<AbortController | undefined>(undefined);
   const logRef = useRef<HTMLDivElement>(null);
 
@@ -93,8 +70,6 @@ export function MissionTutorPanel({
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  const reachedQuestionLimit = questionCount >= TUTOR_QUESTION_LIMIT;
-
   const offlineAnswer = () => {
     return (
       offlineAnswers[Math.min(questionCount, offlineAnswers.length - 1)] ??
@@ -104,11 +79,10 @@ export function MissionTutorPanel({
 
   const submitQuestion = async (question: string) => {
     const normalized = question.trim();
-    if (normalized.length < 2 || pending || reachedQuestionLimit) return;
+    if (normalized.length < 2 || pending) return;
 
-    const nextQuestionCount = Math.min(questionCount + 1, TUTOR_QUESTION_LIMIT);
+    const nextQuestionCount = questionCount + 1;
     setQuestionCount(nextQuestionCount);
-    storeQuestionCount(storageKey, nextQuestionCount);
 
     const userMessage: TutorMessage = {
       id: `user-${Date.now()}`,
@@ -181,12 +155,6 @@ export function MissionTutorPanel({
           <h2 id={`${attackId}-mission-tutor-title`}>{tutor.title}</h2>
           <p>{tutor.status}</p>
         </div>
-        <span
-          className="mission-tutor__budget"
-          aria-label={`${tutor.questionBudgetLabel}: ${questionCount}/${TUTOR_QUESTION_LIMIT}`}
-        >
-          {tutor.questionBudgetLabel} {questionCount}/{TUTOR_QUESTION_LIMIT}
-        </span>
       </header>
 
       <div
@@ -222,7 +190,7 @@ export function MissionTutorPanel({
       </div>
 
       <div className="mission-tutor__actions">
-        {followUps.length > 0 && !reachedQuestionLimit ? (
+        {followUps.length > 0 ? (
           <div
             className="mission-tutor__suggestions"
             aria-label={tutor.suggestionsLabel}
@@ -245,7 +213,6 @@ export function MissionTutorPanel({
           <div className="mission-tutor__composer">
             <textarea
               id={`${attackId}-tutor-question`}
-              disabled={reachedQuestionLimit}
               maxLength={360}
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={(event) => {
@@ -256,18 +223,12 @@ export function MissionTutorPanel({
                 }
               }}
               onKeyUp={stopMovementKey}
-              placeholder={
-                reachedQuestionLimit
-                  ? tutor.questionLimitReached
-                  : tutor.placeholder
-              }
+              placeholder={tutor.placeholder}
               rows={2}
               value={draft}
             />
             <button
-              disabled={
-                pending || reachedQuestionLimit || draft.trim().length < 2
-              }
+              disabled={pending || draft.trim().length < 2}
               type="submit"
               aria-label={tutor.sendAction}
             >
@@ -277,12 +238,6 @@ export function MissionTutorPanel({
               </svg>
             </button>
           </div>
-          {reachedQuestionLimit ? (
-            <p className="mission-tutor__limit" role="status">
-              {tutor.questionLimitReached}
-            </p>
-          ) : null}
-          <p className="mission-tutor__disclosure">{tutor.disclosure}</p>
         </form>
       </div>
     </aside>

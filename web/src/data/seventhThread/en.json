@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Thread 7 — The QR That Changed Owners",
+  "missionTitle": "Thread 7 - The QR That Changed Owners",
   "difficulty": "Intermediate payment mission",
   "exitAction": "Return to the village",
   "storyTitle": "A QR code is an instruction, not an identity card",
@@ -24,11 +24,26 @@
   "stallInstruction": "Visible details around the QR stand",
   "stallSelectedLabel": "Selected signs",
   "stallClues": {
-    "raised-corner": { "label": "One corner is raised", "body": "The top layer lifts away from the rigid sign underneath." },
-    "second-adhesive": { "label": "Fresh adhesive extends past the edge", "body": "A second glue line appears outside the older label." },
-    "covered-original": { "label": "Another QR border is visible below", "body": "The lower black modules belong to a different printed code." },
-    "clean-counter": { "label": "The counter was recently cleaned", "body": "A clean surface does not show that the payment label was replaced." },
-    "price-board": { "label": "The price board uses orange chalk", "body": "The board color is ordinary stall decoration, not tampering evidence." }
+    "raised-corner": {
+      "label": "One corner is raised",
+      "body": "The top layer lifts away from the rigid sign underneath."
+    },
+    "second-adhesive": {
+      "label": "Fresh adhesive extends past the edge",
+      "body": "A second glue line appears outside the older label."
+    },
+    "covered-original": {
+      "label": "Another QR border is visible below",
+      "body": "The lower black modules belong to a different printed code."
+    },
+    "clean-counter": {
+      "label": "The counter was recently cleaned",
+      "body": "A clean surface does not show that the payment label was replaced."
+    },
+    "price-board": {
+      "label": "The price board uses orange chalk",
+      "body": "The board color is ordinary stall decoration, not tampering evidence."
+    }
   },
   "stallAction": "Confirm physical evidence",
   "stallIncomplete": "There are three physical signs of a second label. Inspect the edges and the layer underneath.",
@@ -58,10 +73,22 @@
   },
   "paymentInstruction": "Which details identify the wrong destination?",
   "paymentEvidence": {
-    "recipient-mismatch": { "label": "The recipient name is different", "body": "The preview sends money to Camino Cobros 7, not Lina Sol." },
-    "merchant-code-mismatch": { "label": "The merchant code does not match", "body": "Lina supplied LINA-204, while the scan shows CAM-771." },
-    "amount-match": { "label": "The amount matches the purchase", "body": "A copied QR can preserve a believable amount while changing the recipient." },
-    "logo-present": { "label": "The PagoQR Nudo logo is visible", "body": "A familiar logo shows the app style, not who receives the money." }
+    "recipient-mismatch": {
+      "label": "The recipient name is different",
+      "body": "The preview sends money to Camino Cobros 7, not Lina Sol."
+    },
+    "merchant-code-mismatch": {
+      "label": "The merchant code does not match",
+      "body": "Lina supplied LINA-204, while the scan shows CAM-771."
+    },
+    "amount-match": {
+      "label": "The amount matches the purchase",
+      "body": "A copied QR can preserve a believable amount while changing the recipient."
+    },
+    "logo-present": {
+      "label": "The PagoQR Nudo logo is visible",
+      "body": "A familiar logo shows the app style, not who receives the money."
+    }
   },
   "paymentAction": "Confirm destination evidence",
   "paymentIncomplete": "Select the two details that identify where the money would actually go.",
@@ -70,9 +97,18 @@
   "decisionBody": "The code was altered and the preview points to another recipient. Choose the response that protects Lina and the next customer.",
   "decisionInstruction": "Choose one response",
   "decisions": {
-    "pay": { "label": "Pay because the amount is correct", "body": "The matching amount does not change the recipient account." },
-    "test-payment": { "label": "Send a tiny test payment first", "body": "Even a small payment still reaches the unverified destination." },
-    "stop-verify": { "label": "Stop, tell Lina, and use a verified replacement", "body": "Lina confirms her recipient details and removes the altered sticker before anyone pays." }
+    "pay": {
+      "label": "Pay because the amount is correct",
+      "body": "The matching amount does not change the recipient account."
+    },
+    "test-payment": {
+      "label": "Send a tiny test payment first",
+      "body": "Even a small payment still reaches the unverified destination."
+    },
+    "stop-verify": {
+      "label": "Stop, tell Lina, and use a verified replacement",
+      "body": "Lina confirms her recipient details and removes the altered sticker before anyone pays."
+    }
   },
   "decisionAction": "Resolve the QR incident",
   "decisionRequired": "Choose how to respond before continuing.",
@@ -85,13 +121,17 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Why is a matching amount not enough?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal or payment information.",
     "offlineAnswer": "Inspect the physical layer, then compare recipient identity on the confirmation screen. Stop whenever the merchant's information and the preview disagree.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Continue with the visible payment evidence.",
-    "suggestions": ["Can a QR code copy a familiar logo?", "What should I verify before paying?"],
-    "sources": { "ai": "Groq AI", "offline": "Built-in guide", "cache": "Saved AI answer" }
+    "suggestions": [
+      "Can a QR code copy a familiar logo?",
+      "What should I verify before paying?"
+    ],
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI answer"
+    }
   },
   "hints": [
     "Inspect layers, edges, and adhesive. Decorations elsewhere on the stall do not prove the QR changed.",

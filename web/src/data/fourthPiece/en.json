@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Puzzle Piece 4 — The Key Vault",
+  "missionTitle": "Puzzle Piece 4 - The Key Vault",
   "difficulty": "Intermediate security mission",
   "exitAction": "Return to the village",
   "storyTitle": "One stolen password should not open every door",
@@ -21,7 +21,7 @@
     },
     {
       "title": "Plan recovery",
-      "body": "Recovery codes belong somewhere separate and protected—not in a screenshot, chat, or the same unlocked device."
+      "body": "Recovery codes belong somewhere separate and protected - not in a screenshot, chat, or the same unlocked device."
     }
   ],
   "startAction": "Begin the vault audit",
@@ -98,11 +98,8 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Why is reusing one strong password still risky?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Treat each layer independently: find matching evidence, avoid personal clues, keep the second factor private, and separate recovery from the protected account.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Continue with the evidence in the vault.",
     "suggestions": [
       "What does a matching fingerprint prove?",
       "Why should recovery be separate?"

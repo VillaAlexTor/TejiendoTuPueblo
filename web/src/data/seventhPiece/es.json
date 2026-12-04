@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Pieza siete — Una puerta quedó abierta",
+  "missionTitle": "Pieza siete - Una puerta quedó abierta",
   "difficulty": "Misión intermedia de cuentas",
   "exitAction": "Volver al pueblo",
   "storyTitle": "Una alerta es una pista, no un veredicto",
@@ -8,16 +8,29 @@
   "principleTitle": "Sigue las acciones que solo una persona con acceso podría realizar",
   "principleBody": "La ubicación y la hora dan contexto, pero pueden ser imprecisas. Un dispositivo desconocido junto con un cambio de recuperación no solicitado es evidencia más fuerte. La recuperación termina cuando se elimina el acceso no deseado y se restauran los datos confiables.",
   "lessons": [
-    { "title": "Identifica", "body": "Compara el dispositivo y la actividad antes de decidir si una sesión te pertenece." },
-    { "title": "Contén", "body": "Elimina la sesión, cambia la contraseña y repara los datos de recuperación alterados." },
-    { "title": "Verifica", "body": "Revisa otra vez las sesiones y la recuperación en lugar de asumir que el problema terminó." }
+    {
+      "title": "Identifica",
+      "body": "Compara el dispositivo y la actividad antes de decidir si una sesión te pertenece."
+    },
+    {
+      "title": "Contén",
+      "body": "Elimina la sesión, cambia la contraseña y repara los datos de recuperación alterados."
+    },
+    {
+      "title": "Verifica",
+      "body": "Revisa otra vez las sesiones y la recuperación en lugar de asumir que el problema terminó."
+    }
   ],
   "startAction": "Revisar la alerta de cuenta",
   "progressTitle": "Cadena de recuperación",
   "progressComplete": "Confirmado",
   "progressCurrent": "Revisar ahora",
   "progressPending": "En espera",
-  "steps": ["Identificar la sesión", "Contener el acceso", "Verificar la recuperación"],
+  "steps": [
+    "Identificar la sesión",
+    "Contener el acceso",
+    "Verificar la recuperación"
+  ],
   "sessionTitle": "Decide qué evidencia es confiable",
   "sessionBody": "Selecciona exactamente dos detalles que juntos demuestran que la segunda sesión no pertenece a la persona. No uses la ubicación o la hora como prueba por sí solas.",
   "knownSessionTitle": "Sesión confiable actual",
@@ -40,10 +53,22 @@
   },
   "sessionInstruction": "¿Qué detalles son evidencia fuerte de acceso indebido?",
   "sessionEvidence": {
-    "unknown-device": { "label": "El dispositivo nunca fue reconocido", "body": "La persona no usa un LoomBook 14 y no aparece en el historial de dispositivos confiables." },
-    "recovery-change": { "label": "La dirección de recuperación cambió sin permiso", "body": "Este cambio puede desviar futuros restablecimientos de contraseña." },
-    "different-location": { "label": "La ubicación indica el repetidor norte", "body": "Los proveedores pueden estimar mal la ubicación o dirigir el tráfico por otra zona." },
-    "recent-time": { "label": "La sesión apareció seis minutos después", "body": "Una hora reciente da contexto, pero no identifica quién abrió la sesión." }
+    "unknown-device": {
+      "label": "El dispositivo nunca fue reconocido",
+      "body": "La persona no usa un LoomBook 14 y no aparece en el historial de dispositivos confiables."
+    },
+    "recovery-change": {
+      "label": "La dirección de recuperación cambió sin permiso",
+      "body": "Este cambio puede desviar futuros restablecimientos de contraseña."
+    },
+    "different-location": {
+      "label": "La ubicación indica el repetidor norte",
+      "body": "Los proveedores pueden estimar mal la ubicación o dirigir el tráfico por otra zona."
+    },
+    "recent-time": {
+      "label": "La sesión apareció seis minutos después",
+      "body": "Una hora reciente da contexto, pero no identifica quién abrió la sesión."
+    }
   },
   "sessionSelectedLabel": "Evidencia seleccionada",
   "sessionAction": "Confirmar evidencia de la cuenta",
@@ -57,11 +82,26 @@
   "alertBody": "La dirección de recuperación ya no coincide con el registro verificado de la persona.",
   "containmentInstruction": "Construye el plan inmediato de contención",
   "containmentActions": {
-    "sign-out-unknown": { "label": "Cerrar la sesión desconocida", "body": "Elimina la sesión de LoomBook e invalida su acceso actual." },
-    "unique-password": { "label": "Crear una contraseña nueva y única", "body": "Sustituye el secreto expuesto por uno que no se use en ninguna otra cuenta." },
-    "restore-recovery": { "label": "Restaurar y verificar la dirección de recuperación", "body": "Devuelve el control de los restablecimientos a la persona y confirma el destino." },
-    "wait-and-watch": { "label": "Esperar otra alerta", "body": "La sesión no deseada continúa activa mientras la cuenta sigue expuesta." },
-    "trust-location": { "label": "Conservar la sesión porque el repetidor está cerca", "body": "Una ubicación posible no supera la evidencia del dispositivo y el cambio de cuenta." }
+    "sign-out-unknown": {
+      "label": "Cerrar la sesión desconocida",
+      "body": "Elimina la sesión de LoomBook e invalida su acceso actual."
+    },
+    "unique-password": {
+      "label": "Crear una contraseña nueva y única",
+      "body": "Sustituye el secreto expuesto por uno que no se use en ninguna otra cuenta."
+    },
+    "restore-recovery": {
+      "label": "Restaurar y verificar la dirección de recuperación",
+      "body": "Devuelve el control de los restablecimientos a la persona y confirma el destino."
+    },
+    "wait-and-watch": {
+      "label": "Esperar otra alerta",
+      "body": "La sesión no deseada continúa activa mientras la cuenta sigue expuesta."
+    },
+    "trust-location": {
+      "label": "Conservar la sesión porque el repetidor está cerca",
+      "body": "Una ubicación posible no supera la evidencia del dispositivo y el cambio de cuenta."
+    }
   },
   "containmentSelectedLabel": "Acciones seleccionadas",
   "containmentAction": "Aplicar el plan de contención",
@@ -73,20 +113,38 @@
   "afterTitle": "Después de contener",
   "beforeRows": [
     { "label": "Sesiones activas", "value": "2 · una desconocida" },
-    { "label": "Dirección de recuperación", "value": "Cambiada · sin verificar" },
+    {
+      "label": "Dirección de recuperación",
+      "value": "Cambiada · sin verificar"
+    },
     { "label": "Contraseña", "value": "Credencial anterior" }
   ],
   "afterRows": [
     { "label": "Sesiones activas", "value": "1 · tableta Nova" },
-    { "label": "Dirección de recuperación", "value": "Registro de la persona · verificado" },
+    {
+      "label": "Dirección de recuperación",
+      "value": "Registro de la persona · verificado"
+    },
     { "label": "Contraseña", "value": "Nueva credencial única" }
   ],
   "verificationInstruction": "¿Qué resultados demuestran la recuperación?",
   "recoveryProof": {
-    "unknown-session-gone": { "label": "La sesión desconocida ya no aparece", "body": "Solo permanece activa la tableta reconocida de la persona." },
-    "recovery-restored": { "label": "La dirección coincide con el registro verificado", "body": "Los futuros restablecimientos vuelven a un destino controlado por la persona." },
-    "quiet-minute": { "label": "No apareció una alerta durante un minuto", "body": "Un periodo corto sin alertas no demuestra que el acceso o la recuperación se repararon." },
-    "location-changed": { "label": "La ubicación de red mostrada cambió", "body": "La ubicación puede moverse sin cambiar quién controla la cuenta." }
+    "unknown-session-gone": {
+      "label": "La sesión desconocida ya no aparece",
+      "body": "Solo permanece activa la tableta reconocida de la persona."
+    },
+    "recovery-restored": {
+      "label": "La dirección coincide con el registro verificado",
+      "body": "Los futuros restablecimientos vuelven a un destino controlado por la persona."
+    },
+    "quiet-minute": {
+      "label": "No apareció una alerta durante un minuto",
+      "body": "Un periodo corto sin alertas no demuestra que el acceso o la recuperación se repararon."
+    },
+    "location-changed": {
+      "label": "La ubicación de red mostrada cambió",
+      "body": "La ubicación puede moverse sin cambiar quién controla la cuenta."
+    }
   },
   "verificationAction": "Sellar la cuenta recuperada",
   "verifyIncomplete": "Elige los dos estados que demuestran directamente que el acceso terminó y regresó el control de recuperación.",
@@ -99,13 +157,17 @@
     "inputLabel": "Tu pregunta para la Guía de la Pieza",
     "placeholder": "¿Por qué la ubicación no es suficiente?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal, contraseñas ni códigos de recuperación.",
     "offlineAnswer": "Compara primero el dispositivo y la actividad. Luego elimina la sesión, cambia la contraseña, restaura la recuperación y verifica ambos estados otra vez.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Continúa con la evidencia visible de la cuenta.",
-    "suggestions": ["¿Puede equivocarse la ubicación de acceso?", "¿Cómo sé que la recuperación funcionó?"],
-    "sources": { "ai": "IA de Groq", "offline": "Guía integrada", "cache": "Respuesta guardada de la IA" }
+    "suggestions": [
+      "¿Puede equivocarse la ubicación de acceso?",
+      "¿Cómo sé que la recuperación funcionó?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta guardada de la IA"
+    }
   },
   "hints": [
     "La ubicación puede ser aproximada. Compara si el dispositivo es reconocido y si realizó una acción solicitada por la persona.",

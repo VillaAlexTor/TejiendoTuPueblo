@@ -8,11 +8,8 @@ export type MissionTutorCopy = Readonly<{
   inputLabel: string;
   placeholder: string;
   sendAction: string;
-  disclosure: string;
   offlineAnswer: string;
   suggestionsLabel: string;
-  questionBudgetLabel: string;
-  questionLimitReached: string;
   suggestions: readonly string[];
   sources: Readonly<Record<HintTutorSource, string>>;
 }>;

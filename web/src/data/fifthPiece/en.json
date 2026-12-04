@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Puzzle Piece 5 — The Secure Bridge",
+  "missionTitle": "Puzzle Piece 5 - The Secure Bridge",
   "difficulty": "Intermediate network mission",
   "exitAction": "Return to the village",
   "storyTitle": "A padlock protects a connection, not every promise on a page",
@@ -66,7 +66,7 @@
   "certificateIssuerLabel": "Issued by",
   "certificateIssuer": "Village Trust Root 02",
   "certificateValidityLabel": "Validity",
-  "certificateValidity": "Nov 18, 2026 — Feb 18, 2027",
+  "certificateValidity": "Nov 18, 2026 - Feb 18, 2027",
   "certificateInstruction": "Evidence required for this connection",
   "certificateEvidence": {
     "hostname": {
@@ -148,11 +148,8 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Can a fake site also have HTTPS?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Check the whole chain: HTTPS protects traffic to a named hostname, the certificate must match and be valid, and sensitive requests must never downgrade to HTTP.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Continue with the relay evidence.",
     "suggestions": [
       "Does HTTPS prove a page is honest?",
       "What does HSTS prevent?"

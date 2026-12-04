@@ -396,7 +396,7 @@ function PassphraseStep({
             ? state.selectedWords
                 .map((wordId) => content.wordLabels[wordId])
                 .join(" · ")
-            : "—"}
+            : "-"}
         </strong>
       </div>
       <button

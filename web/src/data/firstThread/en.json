@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Thread 1 — What the Browser Knows",
+  "missionTitle": "Thread 1 - What the Browser Knows",
   "difficulty": "Introductory mission",
   "story": "The green house hosts the village noticeboard. Mordibyte hid three pieces of its thread inside files that every visitor's browser receives.",
   "principleTitle": "One rule before you begin",
@@ -38,11 +38,8 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "What should I inspect next?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Start from the files the browser received and compare them with what the visible page shows.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Keep investigating with the evidence on screen.",
     "suggestions": [
       "What should I inspect first?",
       "Why can browser files be read?"
@@ -63,7 +60,7 @@
       "Bring reusable containers to the community shop.",
       "The waterfront path is open again."
     ],
-    "footer": "Public information only — maintained at the green house."
+    "footer": "Public information only - maintained at the green house."
   },
   "files": {
     "index.html": {

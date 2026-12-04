@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Thread 3 — The Beast's Footprint",
+  "missionTitle": "Thread 3 - The Beast's Footprint",
   "difficulty": "Intermediate mission",
   "exitAction": "Return to the village",
   "elderName": "Elder Elio",
@@ -70,11 +70,8 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Why does the salt matter?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Separate the evidence into salt, candidate clues, and input format. A defender hashes each plausible candidate in exactly that format and compares the result; the hash is not decrypted.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Keep checking the format, capitalization, and defense choices.",
     "suggestions": [
       "What does a salt change?",
       "Why should password hashing be slow?"

@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Hilo 7 — El QR que cambió de dueño",
+  "missionTitle": "Hilo 7 - El QR que cambió de dueño",
   "difficulty": "Misión intermedia de pagos",
   "exitAction": "Volver al pueblo",
   "storyTitle": "Un QR es una instrucción, no un documento de identidad",
@@ -24,11 +24,26 @@
   "stallInstruction": "Detalles visibles alrededor del soporte QR",
   "stallSelectedLabel": "Señales seleccionadas",
   "stallClues": {
-    "raised-corner": { "label": "Una esquina está levantada", "body": "La capa superior se separa del letrero rígido que está debajo." },
-    "second-adhesive": { "label": "El adhesivo nuevo sobresale del borde", "body": "Aparece una segunda línea de pegamento fuera de la etiqueta anterior." },
-    "covered-original": { "label": "Se ve otro borde QR debajo", "body": "Los cuadros negros inferiores pertenecen a otro código impreso." },
-    "clean-counter": { "label": "El mostrador fue limpiado recientemente", "body": "Una superficie limpia no demuestra que reemplazaron la etiqueta de pago." },
-    "price-board": { "label": "La pizarra usa tiza naranja", "body": "El color de la pizarra es decoración normal, no evidencia de manipulación." }
+    "raised-corner": {
+      "label": "Una esquina está levantada",
+      "body": "La capa superior se separa del letrero rígido que está debajo."
+    },
+    "second-adhesive": {
+      "label": "El adhesivo nuevo sobresale del borde",
+      "body": "Aparece una segunda línea de pegamento fuera de la etiqueta anterior."
+    },
+    "covered-original": {
+      "label": "Se ve otro borde QR debajo",
+      "body": "Los cuadros negros inferiores pertenecen a otro código impreso."
+    },
+    "clean-counter": {
+      "label": "El mostrador fue limpiado recientemente",
+      "body": "Una superficie limpia no demuestra que reemplazaron la etiqueta de pago."
+    },
+    "price-board": {
+      "label": "La pizarra usa tiza naranja",
+      "body": "El color de la pizarra es decoración normal, no evidencia de manipulación."
+    }
   },
   "stallAction": "Confirmar evidencia física",
   "stallIncomplete": "Hay tres señales físicas de una segunda etiqueta. Revisa los bordes y la capa inferior.",
@@ -58,10 +73,22 @@
   },
   "paymentInstruction": "¿Qué detalles identifican el destino incorrecto?",
   "paymentEvidence": {
-    "recipient-mismatch": { "label": "El destinatario es diferente", "body": "La vista previa envía dinero a Camino Cobros 7, no a Lina Sol." },
-    "merchant-code-mismatch": { "label": "El código del comercio no coincide", "body": "Lina indicó LINA-204, pero el escaneo muestra CAM-771." },
-    "amount-match": { "label": "El monto coincide con la compra", "body": "Un QR copiado puede conservar un monto creíble y cambiar al destinatario." },
-    "logo-present": { "label": "Aparece el logo de PagoQR Nudo", "body": "Un logo conocido muestra el estilo de la aplicación, no quién recibe el dinero." }
+    "recipient-mismatch": {
+      "label": "El destinatario es diferente",
+      "body": "La vista previa envía dinero a Camino Cobros 7, no a Lina Sol."
+    },
+    "merchant-code-mismatch": {
+      "label": "El código del comercio no coincide",
+      "body": "Lina indicó LINA-204, pero el escaneo muestra CAM-771."
+    },
+    "amount-match": {
+      "label": "El monto coincide con la compra",
+      "body": "Un QR copiado puede conservar un monto creíble y cambiar al destinatario."
+    },
+    "logo-present": {
+      "label": "Aparece el logo de PagoQR Nudo",
+      "body": "Un logo conocido muestra el estilo de la aplicación, no quién recibe el dinero."
+    }
   },
   "paymentAction": "Confirmar evidencia del destino",
   "paymentIncomplete": "Selecciona los dos detalles que identifican adónde iría realmente el dinero.",
@@ -70,9 +97,18 @@
   "decisionBody": "El código fue alterado y la vista previa apunta a otro destinatario. Elige la respuesta que protege a Lina y al siguiente cliente.",
   "decisionInstruction": "Elige una respuesta",
   "decisions": {
-    "pay": { "label": "Pagar porque el monto es correcto", "body": "El monto coincidente no cambia la cuenta destinataria." },
-    "test-payment": { "label": "Enviar primero un pago pequeño de prueba", "body": "Incluso un pago pequeño llega al destino no verificado." },
-    "stop-verify": { "label": "Detenerse, avisar a Lina y usar un reemplazo verificado", "body": "Lina confirma sus datos y retira el adhesivo alterado antes de que alguien pague." }
+    "pay": {
+      "label": "Pagar porque el monto es correcto",
+      "body": "El monto coincidente no cambia la cuenta destinataria."
+    },
+    "test-payment": {
+      "label": "Enviar primero un pago pequeño de prueba",
+      "body": "Incluso un pago pequeño llega al destino no verificado."
+    },
+    "stop-verify": {
+      "label": "Detenerse, avisar a Lina y usar un reemplazo verificado",
+      "body": "Lina confirma sus datos y retira el adhesivo alterado antes de que alguien pague."
+    }
   },
   "decisionAction": "Resolver el incidente QR",
   "decisionRequired": "Elige cómo responder antes de continuar.",
@@ -85,13 +121,17 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Por qué no basta con que coincida el monto?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal ni de pagos.",
     "offlineAnswer": "Inspecciona la capa física y después compara la identidad del destinatario en la confirmación. Detente cuando la información del comercio y la vista previa no coincidan.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Continúa con la evidencia visible del pago.",
-    "suggestions": ["¿Un QR puede copiar un logo conocido?", "¿Qué debo verificar antes de pagar?"],
-    "sources": { "ai": "IA de Groq", "offline": "Guía integrada", "cache": "Respuesta guardada de IA" }
+    "suggestions": [
+      "¿Un QR puede copiar un logo conocido?",
+      "¿Qué debo verificar antes de pagar?"
+    ],
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta guardada de IA"
+    }
   },
   "hints": [
     "Revisa capas, bordes y adhesivo. La decoración del puesto no demuestra que el QR cambió.",

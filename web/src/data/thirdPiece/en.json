@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Puzzle Piece 3 — The Forgotten Tablet",
+  "missionTitle": "Puzzle Piece 3 - The Forgotten Tablet",
   "difficulty": "Basic security lesson",
   "exitAction": "Return to the village",
   "storyTitle": "A device is a door to your information",
@@ -74,11 +74,8 @@
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "Why does a flashlight not need my contacts?",
     "sendAction": "Send question",
-    "disclosure": "Questions may be sent to Groq AI. Do not include personal information.",
     "offlineAnswer": "Use the least access necessary: update known weaknesses, choose a long unique lock, deny unrelated permissions, and keep a separate encrypted backup.",
     "suggestionsLabel": "Suggested questions",
-    "questionBudgetLabel": "Questions",
-    "questionLimitReached": "You used all 6 questions for this mission. Review the purpose of each protection area.",
     "suggestions": [
       "Why are security updates important?",
       "Which permissions does a flashlight need?"

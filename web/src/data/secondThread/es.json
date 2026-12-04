@@ -1,5 +1,5 @@
 {
-  "missionTitle": "Hilo 2 — La etiqueta prestada",
+  "missionTitle": "Hilo 2 - La etiqueta prestada",
   "difficulty": "Misión fácil",
   "story": "La lejana casa menta protege la despensa del pueblo con una puerta para administradores. Mordibyte logró que confiara en una etiqueta guardada en el navegador de cada visitante.",
   "principleTitle": "El navegador lleva la etiqueta",
@@ -43,11 +43,8 @@
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Qué hago con el valor de esta cookie?",
     "sendAction": "Enviar pregunta",
-    "disclosure": "Las preguntas pueden enviarse a la IA de Groq. No incluyas información personal.",
     "offlineAnswer": "Inspecciona la cookie ficticia, lleva su valor codificado al Laboratorio Base64 y pega el nuevo valor de vuelta en DevTools.",
     "suggestionsLabel": "Preguntas sugeridas",
-    "questionBudgetLabel": "Preguntas",
-    "questionLimitReached": "Usaste las 6 preguntas de esta misión. Sigue investigando con la evidencia de la pantalla.",
     "suggestions": [
       "¿Por qué Base64 no es cifrado?",
       "¿Qué debo copiar al laboratorio?"
@@ -102,7 +99,7 @@
   "decoderAddress": "https://base64.herramientas.pueblo/",
   "decoderPageTitle": "Laboratorio Base64 del pueblo",
   "decoderHeading": "Decodifica fuera de DevTools",
-  "decoderBody": "Pega el valor que copiaste de la cookie. Esta herramienta ficticia y sin conexión convierte Base64 a texto y viceversa; no desencripta nada.",
+  "decoderBody": "Pega el valor que copiaste de la cookie. Esta herramienta convierte Base64 a texto y viceversa; no desencripta nada.",
   "decoderInputLabel": "Entrada codificada en Base64",
   "decoderInputPlaceholder": "Pega aquí el valor de la cookie",
   "decodeAction": "Decodificar Base64",
