@@ -116,7 +116,7 @@ import {
 } from "./engine/threadProgress";
 import { GameCanvas } from "./game/GameCanvas";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
-import { t } from "./i18n/translate";
+import { t, type TranslationKey } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
 import { FirstThreadMission } from "./ui/FirstThreadMission";
 import { FifthThreadMission } from "./ui/FifthThreadMission";
@@ -666,6 +666,28 @@ function GamePreview({
                           : seventhPieceRecovered && !eighthThreadRestored
                             ? ["eighth-thread"]
                             : [];
+  const objectiveRoute:
+    | Readonly<{
+        className: string;
+        labelKey: TranslationKey;
+      }>
+    | undefined = !firstThreadRestored
+    ? { className: "green", labelKey: "game.route.thread1" }
+    : !secondThreadRestored
+      ? { className: "mint", labelKey: "game.route.thread2" }
+      : !thirdThreadRestored
+        ? { className: "saffron", labelKey: "game.route.thread3" }
+        : !fourthThreadRestored
+          ? { className: "sky", labelKey: "game.route.thread4" }
+          : plazaCardState.collected && !fifthThreadRestored
+            ? { className: "fuchsia", labelKey: "game.route.thread5" }
+            : fifthThreadRestored && !sixthThreadRestored
+              ? { className: "coral", labelKey: "game.route.thread6" }
+              : sixthPieceRecovered && !seventhThreadRestored
+                ? { className: "orange", labelKey: "game.route.thread7" }
+                : seventhPieceRecovered && !eighthThreadRestored
+                  ? { className: "dark-red", labelKey: "game.route.thread8" }
+                  : undefined;
   const openMission = useCallback((missionId: string) => {
     if (missionId === "first-thread") {
       dispatchFirstThread({ type: "close-inspector" });
@@ -936,19 +958,19 @@ function GamePreview({
                   ? "8/8"
                   : seventhThreadRestored
                     ? "7/8"
-                  : sixthThreadRestored
-                    ? "6/8"
-                  : fifthThreadRestored
-                    ? "5/8"
-                    : fourthThreadRestored
-                      ? "4/8"
-                      : thirdThreadRestored
-                        ? "3/8"
-                        : secondThreadRestored
-                          ? "2/8"
-                          : firstThreadRestored
-                            ? "1/8"
-                            : "0/8"}
+                    : sixthThreadRestored
+                      ? "6/8"
+                      : fifthThreadRestored
+                        ? "5/8"
+                        : fourthThreadRestored
+                          ? "4/8"
+                          : thirdThreadRestored
+                            ? "3/8"
+                            : secondThreadRestored
+                              ? "2/8"
+                              : firstThreadRestored
+                                ? "1/8"
+                                : "0/8"}
               </dd>
             </div>
             <div className="game-stat game-stat--puzzles">
@@ -958,19 +980,19 @@ function GamePreview({
                   ? "8/8"
                   : seventhPieceRecovered
                     ? "7/8"
-                  : sixthPieceRecovered
-                    ? "6/8"
-                  : fifthPieceRecovered
-                    ? "5/8"
-                  : fourthPieceRecovered
-                    ? "4/8"
-                  : thirdPieceRecovered
-                    ? "3/8"
-                    : fourthThreadRestored
-                      ? "2/8"
-                      : thirdThreadRestored
-                        ? "1/8"
-                        : "0/8"}
+                    : sixthPieceRecovered
+                      ? "6/8"
+                      : fifthPieceRecovered
+                        ? "5/8"
+                        : fourthPieceRecovered
+                          ? "4/8"
+                          : thirdPieceRecovered
+                            ? "3/8"
+                            : fourthThreadRestored
+                              ? "2/8"
+                              : thirdThreadRestored
+                                ? "1/8"
+                                : "0/8"}
               </dd>
             </div>
             <div className="game-stat game-stat--cards">
@@ -995,38 +1017,46 @@ function GamePreview({
               ? "game-objective--beast"
               : hammerForged
                 ? "game-objective--bridge"
-              : eighthPieceRecovered
-                ? "game-objective--hammer"
-              : seventhPieceRecovered
-                ? "game-objective--eighth"
-              : seventhThreadRestored
-                ? "game-objective--piece-seven"
-              : sixthPieceRecovered
-                ? "game-objective--seventh"
-              : fifthPieceRecovered
-                ? "game-objective--piece-six"
-              : fourthPieceRecovered
-                ? "game-objective--piece-five"
-              : thirdPieceRecovered
-                ? "game-objective--piece-four"
-              : sixthThreadRestored
-                ? "game-objective--piece"
-              : fifthThreadRestored
-                ? "game-objective--sixth"
-              : plazaCardState.collected
-                ? "game-objective--fifth"
-              : thirdThreadRestored
-                ? "game-objective--fourth"
-              : secondThreadRestored
-                ? "game-objective--third"
-              : firstThreadRestored
-                ? "game-objective--second"
-                : "game-objective--first"
+                : eighthPieceRecovered
+                  ? "game-objective--hammer"
+                  : seventhPieceRecovered
+                    ? "game-objective--eighth"
+                    : seventhThreadRestored
+                      ? "game-objective--piece-seven"
+                      : sixthPieceRecovered
+                        ? "game-objective--seventh"
+                        : fifthPieceRecovered
+                          ? "game-objective--piece-six"
+                          : fourthPieceRecovered
+                            ? "game-objective--piece-five"
+                            : thirdPieceRecovered
+                              ? "game-objective--piece-four"
+                              : sixthThreadRestored
+                                ? "game-objective--piece"
+                                : fifthThreadRestored
+                                  ? "game-objective--sixth"
+                                  : plazaCardState.collected
+                                    ? "game-objective--fifth"
+                                    : thirdThreadRestored
+                                      ? "game-objective--fourth"
+                                      : secondThreadRestored
+                                        ? "game-objective--third"
+                                        : firstThreadRestored
+                                          ? "game-objective--second"
+                                          : "game-objective--first"
           }`}
           aria-labelledby="game-objective-title"
         >
           <span className="game-objective__knot" aria-hidden="true" />
           <div>
+            {objectiveRoute ? (
+              <span
+                className={`game-objective__route game-objective__route--${objectiveRoute.className}`}
+              >
+                <i aria-hidden="true" />
+                {t(language, objectiveRoute.labelKey)}
+              </span>
+            ) : null}
             <h2 id="game-objective-title">
               {t(
                 language,
@@ -1034,35 +1064,35 @@ function GamePreview({
                   ? "game.objective.bridge.completed.title"
                   : hammerForged
                     ? "game.objective.bridge.title"
-                  : eighthPieceRecovered
-                    ? "game.objective.hammer.title"
-                  : seventhPieceRecovered
-                    ? "game.objective.eighth.title"
-                  : seventhThreadRestored
-                    ? "game.objective.seventhPiece.title"
-                  : sixthPieceRecovered
-                    ? "game.objective.seventh.title"
-                  : fifthPieceRecovered
-                    ? "game.objective.sixthPiece.title"
-                  : fourthPieceRecovered
-                    ? "game.objective.fifthPiece.title"
-                  : thirdPieceRecovered
-                    ? "game.objective.fourthPiece.title"
-                    : sixthThreadRestored
-                      ? "game.objective.thirdPiece.title"
-                      : fifthThreadRestored
-                        ? "game.objective.sixth.title"
-                        : plazaCardState.collected
-                          ? "game.objective.fifth.title"
-                          : fourthThreadRestored
-                            ? "game.objective.card.title"
-                            : thirdThreadRestored
-                              ? "game.objective.fourth.title"
-                              : secondThreadRestored
-                                ? "game.objective.third.title"
-                                : firstThreadRestored
-                                  ? "game.objective.second.title"
-                                  : "game.objective.title",
+                    : eighthPieceRecovered
+                      ? "game.objective.hammer.title"
+                      : seventhPieceRecovered
+                        ? "game.objective.eighth.title"
+                        : seventhThreadRestored
+                          ? "game.objective.seventhPiece.title"
+                          : sixthPieceRecovered
+                            ? "game.objective.seventh.title"
+                            : fifthPieceRecovered
+                              ? "game.objective.sixthPiece.title"
+                              : fourthPieceRecovered
+                                ? "game.objective.fifthPiece.title"
+                                : thirdPieceRecovered
+                                  ? "game.objective.fourthPiece.title"
+                                  : sixthThreadRestored
+                                    ? "game.objective.thirdPiece.title"
+                                    : fifthThreadRestored
+                                      ? "game.objective.sixth.title"
+                                      : plazaCardState.collected
+                                        ? "game.objective.fifth.title"
+                                        : fourthThreadRestored
+                                          ? "game.objective.card.title"
+                                          : thirdThreadRestored
+                                            ? "game.objective.fourth.title"
+                                            : secondThreadRestored
+                                              ? "game.objective.third.title"
+                                              : firstThreadRestored
+                                                ? "game.objective.second.title"
+                                                : "game.objective.title",
               )}
             </h2>
             <p>
@@ -1072,35 +1102,35 @@ function GamePreview({
                   ? "game.objective.bridge.completed.body"
                   : hammerForged
                     ? "game.objective.bridge.body"
-                  : eighthPieceRecovered
-                    ? "game.objective.hammer.body"
-                  : seventhPieceRecovered
-                    ? "game.objective.eighth.body"
-                  : seventhThreadRestored
-                    ? "game.objective.seventhPiece.body"
-                  : sixthPieceRecovered
-                    ? "game.objective.seventh.body"
-                  : fifthPieceRecovered
-                    ? "game.objective.sixthPiece.body"
-                  : fourthPieceRecovered
-                    ? "game.objective.fifthPiece.body"
-                  : thirdPieceRecovered
-                    ? "game.objective.fourthPiece.body"
-                    : sixthThreadRestored
-                      ? "game.objective.thirdPiece.body"
-                      : fifthThreadRestored
-                        ? "game.objective.sixth.body"
-                        : plazaCardState.collected
-                          ? "game.objective.fifth.body"
-                          : fourthThreadRestored
-                            ? "game.objective.card.body"
-                            : thirdThreadRestored
-                              ? "game.objective.fourth.body"
-                              : secondThreadRestored
-                                ? "game.objective.third.body"
-                                : firstThreadRestored
-                                  ? "game.objective.second.body"
-                                  : "game.objective.body",
+                    : eighthPieceRecovered
+                      ? "game.objective.hammer.body"
+                      : seventhPieceRecovered
+                        ? "game.objective.eighth.body"
+                        : seventhThreadRestored
+                          ? "game.objective.seventhPiece.body"
+                          : sixthPieceRecovered
+                            ? "game.objective.seventh.body"
+                            : fifthPieceRecovered
+                              ? "game.objective.sixthPiece.body"
+                              : fourthPieceRecovered
+                                ? "game.objective.fifthPiece.body"
+                                : thirdPieceRecovered
+                                  ? "game.objective.fourthPiece.body"
+                                  : sixthThreadRestored
+                                    ? "game.objective.thirdPiece.body"
+                                    : fifthThreadRestored
+                                      ? "game.objective.sixth.body"
+                                      : plazaCardState.collected
+                                        ? "game.objective.fifth.body"
+                                        : fourthThreadRestored
+                                          ? "game.objective.card.body"
+                                          : thirdThreadRestored
+                                            ? "game.objective.fourth.body"
+                                            : secondThreadRestored
+                                              ? "game.objective.third.body"
+                                              : firstThreadRestored
+                                                ? "game.objective.second.body"
+                                                : "game.objective.body",
               )}
             </p>
           </div>

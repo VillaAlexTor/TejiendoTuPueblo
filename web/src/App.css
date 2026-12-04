@@ -855,6 +855,72 @@
   border-top-color: var(--hilo-inicial);
 }
 
+.game-objective__route {
+  --route-accent: var(--hilo-inicial);
+  --route-soft: var(--hilo-inicial-claro);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.38rem;
+  padding: 0.22rem 0.5rem;
+  border: 2px solid var(--route-accent);
+  color: var(--lana);
+  background: #11163a;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.game-objective__route i {
+  display: block;
+  width: 0.82rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--indigo-noche);
+  background: var(--route-accent);
+  box-shadow: inset 0 0 0 2px var(--route-soft);
+  transform: rotate(45deg);
+}
+
+.game-objective__route--green {
+  --route-accent: #087f3b;
+  --route-soft: #9affb5;
+}
+
+.game-objective__route--mint {
+  --route-accent: #70e88c;
+  --route-soft: #d5ffdf;
+}
+
+.game-objective__route--saffron {
+  --route-accent: #f4a81d;
+  --route-soft: #fff0a3;
+}
+
+.game-objective__route--sky {
+  --route-accent: #3aa7f2;
+  --route-soft: #d9f7ff;
+}
+
+.game-objective__route--fuchsia {
+  --route-accent: #f02f92;
+  --route-soft: #ffc4e3;
+}
+
+.game-objective__route--coral {
+  --route-accent: #ff694f;
+  --route-soft: #ffd0c7;
+}
+
+.game-objective__route--orange {
+  --route-accent: #f58220;
+  --route-soft: #ffe0a3;
+}
+
+.game-objective__route--dark-red {
+  --route-accent: #a91538;
+  --route-soft: #ff9bb0;
+}
+
 .game-objective__knot {
   position: relative;
   display: block;
@@ -875,6 +941,18 @@
   background: var(--hilo-inicial-claro);
   content: "";
   transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.game-objective--first {
+  border-top-color: #087f3b;
+}
+
+.game-objective--first .game-objective__knot {
+  border-color: #087f3b;
+}
+
+.game-objective--first .game-objective__knot::after {
+  background: #9affb5;
 }
 
 .game-objective--second {

@@ -107,6 +107,17 @@ const BUILDING_TEXTURES: Readonly<Record<BuildingKind, string>> = {
   archive: PIXEL_TEXTURES.buildings.archive,
 };
 
+const THREAD_COLORS = [
+  { base: 0x087f3b, light: 0x9affb5 },
+  { base: 0x70e88c, light: 0xd5ffdf },
+  { base: 0xf4a81d, light: 0xfff0a3 },
+  { base: 0x3aa7f2, light: 0xd9f7ff },
+  { base: 0xf02f92, light: 0xffc4e3 },
+  { base: 0xff694f, light: 0xffd0c7 },
+  { base: 0xf58220, light: 0xffe0a3 },
+  { base: 0xa91538, light: 0xff9bb0 },
+] as const;
+
 type GameCanvasProps = {
   availableMissionIds?: readonly string[];
   onMissionStart?: (missionId: string) => void;
@@ -765,46 +776,47 @@ export function GameCanvas({
           railGraphics.lineStyle(8, 0x1b1f4b, 1);
           railGraphics.lineBetween(-82, -250, -82, 250);
           railGraphics.lineBetween(82, -250, 82, 250);
-          [0x35bd63, 0xb8ffb1, 0xf4a81d, 0x66c9f2, 0xd6247a, 0xff786d, 0x1fb5a8, 0xa98cff].forEach(
-            (color, index) => {
-              const x = -70 + index * 20;
-              if (index === 0) {
-                railGraphics.lineStyle(5, color, 1);
-                railGraphics.lineBetween(x, -250, x, 250);
-              } else if (index === 1) {
-                railGraphics.lineStyle(2, color, 1);
-                railGraphics.lineBetween(x - 3, -250, x - 3, 250);
-                railGraphics.lineBetween(x + 3, -250, x + 3, 250);
-              } else if (index === 2 || index === 7) {
-                for (let y = -250; y < 250; y += index === 2 ? 26 : 34) {
-                  railGraphics.lineStyle(index === 2 ? 5 : 7, color, 1);
-                  railGraphics.lineBetween(x, y, x, y + (index === 2 ? 14 : 18));
-                }
-              } else if (index === 3) {
-                railGraphics.lineStyle(5, color, 1);
-                railGraphics.lineBetween(x, -250, x, 250);
-                railGraphics.lineStyle(2, 0xf6f3ff, 0.9);
-                railGraphics.lineBetween(x + 4, -250, x + 4, 250);
-              } else if (index === 4) {
-                railGraphics.lineStyle(7, color, 1);
-                railGraphics.lineBetween(x, -250, x, 250);
-                railGraphics.lineStyle(2, 0xf05a9d, 1);
-                railGraphics.lineBetween(x, -250, x, 250);
-              } else if (index === 5) {
-                for (let y = -246; y <= 246; y += 24) {
-                  railGraphics.fillStyle(color, 1);
-                  railGraphics.fillRect(x - 3, y - 3, 7, 7);
-                }
-              } else {
-                railGraphics.lineStyle(8, color, 1);
-                railGraphics.lineBetween(x, -250, x, 250);
-                for (let y = -230; y < 240; y += 42) {
-                  railGraphics.fillStyle(0xf6f3ff, 0.95);
-                  railGraphics.fillRect(x - 4, y, 8, 5);
-                }
+          [
+            0x35bd63, 0xb8ffb1, 0xf4a81d, 0x66c9f2, 0xd6247a, 0xff786d,
+            0x1fb5a8, 0xa98cff,
+          ].forEach((color, index) => {
+            const x = -70 + index * 20;
+            if (index === 0) {
+              railGraphics.lineStyle(5, color, 1);
+              railGraphics.lineBetween(x, -250, x, 250);
+            } else if (index === 1) {
+              railGraphics.lineStyle(2, color, 1);
+              railGraphics.lineBetween(x - 3, -250, x - 3, 250);
+              railGraphics.lineBetween(x + 3, -250, x + 3, 250);
+            } else if (index === 2 || index === 7) {
+              for (let y = -250; y < 250; y += index === 2 ? 26 : 34) {
+                railGraphics.lineStyle(index === 2 ? 5 : 7, color, 1);
+                railGraphics.lineBetween(x, y, x, y + (index === 2 ? 14 : 18));
               }
-            },
-          );
+            } else if (index === 3) {
+              railGraphics.lineStyle(5, color, 1);
+              railGraphics.lineBetween(x, -250, x, 250);
+              railGraphics.lineStyle(2, 0xf6f3ff, 0.9);
+              railGraphics.lineBetween(x + 4, -250, x + 4, 250);
+            } else if (index === 4) {
+              railGraphics.lineStyle(7, color, 1);
+              railGraphics.lineBetween(x, -250, x, 250);
+              railGraphics.lineStyle(2, 0xf05a9d, 1);
+              railGraphics.lineBetween(x, -250, x, 250);
+            } else if (index === 5) {
+              for (let y = -246; y <= 246; y += 24) {
+                railGraphics.fillStyle(color, 1);
+                railGraphics.fillRect(x - 3, y - 3, 7, 7);
+              }
+            } else {
+              railGraphics.lineStyle(8, color, 1);
+              railGraphics.lineBetween(x, -250, x, 250);
+              for (let y = -230; y < 240; y += 42) {
+                railGraphics.fillStyle(0xf6f3ff, 0.95);
+                railGraphics.fillRect(x - 4, y, 8, 5);
+              }
+            }
+          });
           parts.push(railGraphics);
           for (let index = 0; index < BRIDGE_PLANK_COUNT; index += 1) {
             const plank = this.add
@@ -877,11 +889,22 @@ export function GameCanvas({
             ])
             .setDepth(18 + MORDIBYTE_POSITION.y / 100)
             .setVisible(
-              villageBridgeAvailableRef.current || villageBridgeBuiltRef.current,
+              villageBridgeAvailableRef.current ||
+                villageBridgeBuiltRef.current,
             );
           if (!this.reducedMotion) {
             this.tweens.add({
-              targets: [body, lower, eyeLeft, eyeRight, pupilLeft, pupilRight, mouth, lock, shackle],
+              targets: [
+                body,
+                lower,
+                eyeLeft,
+                eyeRight,
+                pupilLeft,
+                pupilRight,
+                mouth,
+                lock,
+                shackle,
+              ],
               y: "-=5",
               duration: 1100,
               yoyo: true,
@@ -1087,6 +1110,30 @@ export function GameCanvas({
             new Phaser.Math.Vector2(3600, 495),
           ];
 
+          const addThreadBadge = (
+            point: Phaser.Math.Vector2,
+            threadNumber: number,
+            depth: number,
+          ) => {
+            const colors = THREAD_COLORS[threadNumber - 1];
+            if (!colors) return;
+            const plate = this.add
+              .rectangle(0, 0, 46, 34, 0x1b1f4b, 0.96)
+              .setStrokeStyle(4, colors.base, 1);
+            const stitch = this.add.rectangle(-15, 0, 6, 20, colors.light);
+            const number = this.add
+              .text(7, 0, String(threadNumber), {
+                color: "#f6f3ff",
+                fontFamily: "Arial, sans-serif",
+                fontSize: "20px",
+                fontStyle: "bold",
+              })
+              .setOrigin(0.5);
+            this.add
+              .container(point.x, point.y - 52, [plate, stitch, number])
+              .setDepth(depth);
+          };
+
           const drawBraid = (
             graphics: Phaser.GameObjects.Graphics,
             points: Phaser.Math.Vector2[],
@@ -1116,20 +1163,23 @@ export function GameCanvas({
           const firstThreadSpline = new Phaser.Curves.Spline(firstThread);
           shadow.lineStyle(24, 0x1b1f4b, 0.62);
           firstThreadSpline.draw(shadow, 96);
-          upper.lineStyle(12, 0x35bd63, 1);
+          upper.lineStyle(12, THREAD_COLORS[0].base, 1);
           firstThreadSpline.draw(upper, 96);
-          upper.lineStyle(3, 0xa9efa3, 0.92);
+          upper.lineStyle(3, THREAD_COLORS[0].light, 0.92);
           firstThreadSpline.draw(upper, 96);
           firstThreadSpline.getSpacedPoints(13).forEach((point, index) => {
             if (index === 0 || index === 13) return;
-            upper.fillStyle(index % 2 === 0 ? 0xf6f3ff : 0xa9efa3, 0.9);
+            upper.fillStyle(
+              index % 2 === 0 ? 0xf6f3ff : THREAD_COLORS[0].light,
+              0.9,
+            );
             upper.fillRect(point.x - 2, point.y - 2, 5, 5);
           });
 
           const secondThreadSpline = new Phaser.Curves.Spline(secondThread);
           shadow.lineStyle(25, 0x1b1f4b, 0.66);
           secondThreadSpline.draw(shadow, 96);
-          lower.lineStyle(13, 0xb8ffb1, 1);
+          lower.lineStyle(13, THREAD_COLORS[1].base, 1);
           secondThreadSpline.draw(lower, 96);
           lower.lineStyle(3, 0xf6f3ff, 0.96);
           secondThreadSpline.draw(lower, 96);
@@ -1141,7 +1191,7 @@ export function GameCanvas({
                 point.y,
                 index % 2 === 0 ? 8 : 6,
                 index % 2 === 0 ? 8 : 6,
-                index % 2 === 0 ? 0x1b1f4b : 0x70e88c,
+                index % 2 === 0 ? 0x1b1f4b : THREAD_COLORS[1].light,
               )
               .setAngle(45)
               .setDepth(4.6);
@@ -1151,7 +1201,7 @@ export function GameCanvas({
           const thirdThreadSpline = new Phaser.Curves.Spline(thirdThread);
           shadow.lineStyle(26, 0x1b1f4b, 0.68);
           thirdThreadSpline.draw(shadow, 128);
-          upper.lineStyle(13, 0xf4a81d, 1);
+          upper.lineStyle(13, THREAD_COLORS[2].base, 1);
           thirdThreadSpline.draw(upper, 128);
           upper.lineStyle(3, 0xffd15c, 1);
           thirdThreadSpline.draw(upper, 128);
@@ -1173,7 +1223,7 @@ export function GameCanvas({
           const fourthThreadSpline = new Phaser.Curves.Spline(fourthThread);
           shadow.lineStyle(26, 0x1b1f4b, 0.7);
           fourthThreadSpline.draw(shadow, 128);
-          lower.lineStyle(13, 0x66c9f2, 1);
+          lower.lineStyle(13, THREAD_COLORS[3].base, 1);
           fourthThreadSpline.draw(lower, 128);
           lower.lineStyle(3, 0xd9f7ff, 1);
           fourthThreadSpline.draw(lower, 128);
@@ -1195,7 +1245,7 @@ export function GameCanvas({
           const fifthThreadSpline = new Phaser.Curves.Spline(fifthThread);
           shadow.lineStyle(26, 0x1b1f4b, 0.7);
           fifthThreadSpline.draw(shadow, 128);
-          upper.lineStyle(13, 0xe4499d, 1);
+          upper.lineStyle(13, THREAD_COLORS[4].base, 1);
           fifthThreadSpline.draw(upper, 128);
           upper.lineStyle(3, 0xffb8df, 1);
           fifthThreadSpline.draw(upper, 128);
@@ -1211,7 +1261,7 @@ export function GameCanvas({
           const sixthThreadSpline = new Phaser.Curves.Spline(sixthThread);
           shadow.lineStyle(26, 0x1b1f4b, 0.7);
           sixthThreadSpline.draw(shadow, 112);
-          lower.lineStyle(13, 0xff7b63, 1);
+          lower.lineStyle(13, THREAD_COLORS[5].base, 1);
           sixthThreadSpline.draw(lower, 112);
           lower.lineStyle(3, 0xffc2b5, 1);
           sixthThreadSpline.draw(lower, 112);
@@ -1315,7 +1365,7 @@ export function GameCanvas({
           );
           shadow.lineStyle(24, 0x1b1f4b, 0.7);
           seventhThreadTrailSpline.draw(shadow, 78);
-          upper.lineStyle(7, 0xff9f32, 0.98);
+          upper.lineStyle(7, THREAD_COLORS[6].base, 0.98);
           seventhThreadTrailSpline.draw(upper, 78);
           upper.lineStyle(2, 0xffe0a3, 0.72);
           seventhThreadTrailSpline.draw(upper, 78);
@@ -1365,24 +1415,26 @@ export function GameCanvas({
           );
           shadow.lineStyle(26, 0x1b1f4b, 0.74);
           eighthThreadTrailSpline.draw(shadow, 88);
-          upper.lineStyle(9, 0xc53343, 1);
+          upper.lineStyle(9, THREAD_COLORS[7].base, 1);
           eighthThreadTrailSpline.draw(upper, 88);
           upper.lineStyle(3, 0xffa0aa, 0.82);
           eighthThreadTrailSpline.draw(upper, 88);
-          eighthThreadTrailSpline.getSpacedPoints(12).forEach((point, index) => {
-            if (index === 0 || index === 12) return;
-            this.add
-              .rectangle(
-                point.x,
-                point.y,
-                index % 4 === 0 ? 18 : 10,
-                index % 4 === 0 ? 18 : 10,
-                index % 2 === 0 ? 0xf4a81d : 0xff8794,
-              )
-              .setStrokeStyle(3, 0x1b1f4b, 1)
-              .setAngle(45)
-              .setDepth(4.88);
-          });
+          eighthThreadTrailSpline
+            .getSpacedPoints(12)
+            .forEach((point, index) => {
+              if (index === 0 || index === 12) return;
+              this.add
+                .rectangle(
+                  point.x,
+                  point.y,
+                  index % 4 === 0 ? 18 : 10,
+                  index % 4 === 0 ? 18 : 10,
+                  index % 2 === 0 ? 0xf4a81d : 0xff8794,
+                )
+                .setStrokeStyle(3, 0x1b1f4b, 1)
+                .setAngle(45)
+                .setDepth(4.88);
+            });
 
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
@@ -1415,7 +1467,7 @@ export function GameCanvas({
           [secondThread[0], secondThread[secondThread.length - 1]].forEach(
             (point, index) => {
               this.add
-                .rectangle(point.x, point.y, 30, 30, 0xb8ffb1)
+                .rectangle(point.x, point.y, 30, 30, THREAD_COLORS[1].light)
                 .setStrokeStyle(7, 0x1b1f4b, 1)
                 .setAngle(45)
                 .setDepth(5.2)
@@ -1425,7 +1477,7 @@ export function GameCanvas({
           [thirdThread[0], thirdThread[thirdThread.length - 1]].forEach(
             (point, index) => {
               this.add
-                .rectangle(point.x, point.y, 32, 32, 0xf4a81d)
+                .rectangle(point.x, point.y, 32, 32, THREAD_COLORS[2].base)
                 .setStrokeStyle(7, 0x1b1f4b, 1)
                 .setAngle(45)
                 .setDepth(5.3)
@@ -1435,7 +1487,7 @@ export function GameCanvas({
           [fourthThread[0], fourthThread[fourthThread.length - 1]].forEach(
             (point, index) => {
               this.add
-                .rectangle(point.x, point.y, 32, 32, 0x66c9f2)
+                .rectangle(point.x, point.y, 32, 32, THREAD_COLORS[3].base)
                 .setStrokeStyle(7, 0x1b1f4b, 1)
                 .setAngle(45)
                 .setDepth(5.35)
@@ -1445,7 +1497,7 @@ export function GameCanvas({
           [fifthThread[0], fifthThread[fifthThread.length - 1]].forEach(
             (point, index) => {
               this.add
-                .rectangle(point.x, point.y, 32, 32, 0xe4499d)
+                .rectangle(point.x, point.y, 32, 32, THREAD_COLORS[4].base)
                 .setStrokeStyle(7, 0x1b1f4b, 1)
                 .setAngle(45)
                 .setDepth(5.4)
@@ -1455,7 +1507,7 @@ export function GameCanvas({
           [sixthThread[0], sixthThread[sixthThread.length - 1]].forEach(
             (point, index) => {
               this.add
-                .rectangle(point.x, point.y, 32, 32, 0xff7b63)
+                .rectangle(point.x, point.y, 32, 32, THREAD_COLORS[5].base)
                 .setStrokeStyle(7, 0x1b1f4b, 1)
                 .setAngle(45)
                 .setDepth(5.42)
@@ -1498,7 +1550,7 @@ export function GameCanvas({
               seventhThreadGoal.y,
               36,
               36,
-              0xff9f32,
+              THREAD_COLORS[6].base,
             )
             .setStrokeStyle(8, 0x1b1f4b, 1)
             .setAngle(45)
@@ -1507,13 +1559,7 @@ export function GameCanvas({
           const seventhPieceGoal =
             seventhPieceTrail[seventhPieceTrail.length - 1];
           this.add
-            .rectangle(
-              seventhPieceGoal.x,
-              seventhPieceGoal.y,
-              36,
-              36,
-              0xb58cff,
-            )
+            .rectangle(seventhPieceGoal.x, seventhPieceGoal.y, 36, 36, 0xb58cff)
             .setStrokeStyle(8, 0x1b1f4b, 1)
             .setAngle(45)
             .setDepth(5.54)
@@ -1526,12 +1572,20 @@ export function GameCanvas({
               eighthThreadGoal.y,
               38,
               38,
-              0xc53343,
+              THREAD_COLORS[7].base,
             )
             .setStrokeStyle(8, 0x1b1f4b, 1)
             .setAngle(45)
             .setDepth(5.56)
             .setScale(1.65);
+          addThreadBadge(firstThread[firstThread.length - 1], 1, 5.7);
+          addThreadBadge(secondThread[secondThread.length - 1], 2, 5.72);
+          addThreadBadge(thirdThread[thirdThread.length - 1], 3, 5.74);
+          addThreadBadge(fourthThread[fourthThread.length - 1], 4, 5.76);
+          addThreadBadge(fifthThread[fifthThread.length - 1], 5, 5.78);
+          addThreadBadge(sixthThread[sixthThread.length - 1], 6, 5.8);
+          addThreadBadge(seventhThreadGoal, 7, 5.82);
+          addThreadBadge(eighthThreadGoal, 8, 5.84);
         }
 
         private drawVillage() {
@@ -1546,9 +1600,9 @@ export function GameCanvas({
             );
             const foundationColor =
               kind === "greenHome"
-                ? 0x35bd63
+                ? THREAD_COLORS[0].base
                 : kind === "mintHome"
-                  ? 0xb8ffb1
+                  ? THREAD_COLORS[1].light
                   : kind === "cave"
                     ? 0xf4a81d
                     : kind === "archive"
