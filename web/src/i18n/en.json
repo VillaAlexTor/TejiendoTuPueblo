@@ -91,6 +91,8 @@
   "game.objective.bridge.completed.body": "The bridge now carries your weight across the water. Follow it to the far bank, where Mordibyte is waiting.",
   "game.controls": "Move with W, A, S, D, the arrow keys, or click or tap the map.",
   "game.water.respawn": "You fell into the water and returned to the village plaza.",
+  "game.beast.preview": "Trigger Mordibyte encounter",
+  "game.beast.collapse": "The ground shakes. Your character loses consciousness as the village fades to black.",
   "game.card.collected": "You collected the fictional Banco Marea card. Cards: one of one.",
   "game.card.reveal.title": "You found an Archive card",
   "game.card.reveal.body": "It was hidden at the center of the plaza. It now belongs to the village's recovered objects.",

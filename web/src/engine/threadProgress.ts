@@ -14,6 +14,7 @@ export const SEVENTH_PIECE_STORAGE_KEY = "tejiendo-tu-pueblo:seventh-piece:v1";
 export const EIGHTH_THREAD_STORAGE_KEY = "tejiendo-tu-pueblo:eighth-thread:v1";
 export const HAMMER_PUZZLE_STORAGE_KEY = "tejiendo-tu-pueblo:hammer-puzzle:v1";
 export const VILLAGE_BRIDGE_STORAGE_KEY = "tejiendo-tu-pueblo:village-bridge:v1";
+export const BEAST_ENCOUNTER_STORAGE_KEY = "tejiendo-tu-pueblo:beast-encounter:v1";
 
 export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   FIRST_THREAD_STORAGE_KEY,
@@ -32,6 +33,7 @@ export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   EIGHTH_THREAD_STORAGE_KEY,
   HAMMER_PUZZLE_STORAGE_KEY,
   VILLAGE_BRIDGE_STORAGE_KEY,
+  BEAST_ENCOUNTER_STORAGE_KEY,
 ]);
 
 export type ThreadProgressStorage = Pick<Storage, "getItem" | "removeItem">;

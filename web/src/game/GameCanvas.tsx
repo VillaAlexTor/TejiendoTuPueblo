@@ -14,6 +14,7 @@ import {
 } from "../engine/navigation";
 import { canCollectPlazaCard } from "../engine/plazaCard";
 import { canOpenHammerPuzzle } from "../engine/hammerPuzzle";
+import { canTriggerBeastEncounter } from "../engine/beastEncounter";
 import {
   BRIDGE_PLANK_COUNT,
   BRIDGE_WORKSITE,
@@ -112,12 +113,15 @@ type GameCanvasProps = {
   onPlazaCardCollect?: () => void;
   onHammerPuzzleOpen?: () => void;
   onVillageBridgeOpen?: () => void;
+  onBeastEncounter?: () => void;
   onPlayerDrowned?: () => void;
   paused?: boolean;
   plazaCardAvailable?: boolean;
   hammerPuzzleAvailable?: boolean;
   villageBridgeAvailable?: boolean;
   villageBridgeBuilt?: boolean;
+  beastEncounterComplete?: boolean;
+  beastEncounterPreview?: boolean;
 };
 
 export function GameCanvas({
@@ -126,12 +130,15 @@ export function GameCanvas({
   onPlazaCardCollect,
   onHammerPuzzleOpen,
   onVillageBridgeOpen,
+  onBeastEncounter,
   onPlayerDrowned,
   paused = false,
   plazaCardAvailable = false,
   hammerPuzzleAvailable = false,
   villageBridgeAvailable = false,
   villageBridgeBuilt = false,
+  beastEncounterComplete = false,
+  beastEncounterPreview = false,
 }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
@@ -140,10 +147,13 @@ export function GameCanvas({
   const onPlazaCardCollectRef = useRef(onPlazaCardCollect);
   const onHammerPuzzleOpenRef = useRef(onHammerPuzzleOpen);
   const onVillageBridgeOpenRef = useRef(onVillageBridgeOpen);
+  const onBeastEncounterRef = useRef(onBeastEncounter);
   const plazaCardAvailableRef = useRef(plazaCardAvailable);
   const hammerPuzzleAvailableRef = useRef(hammerPuzzleAvailable);
   const villageBridgeAvailableRef = useRef(villageBridgeAvailable);
   const villageBridgeBuiltRef = useRef(villageBridgeBuilt);
+  const beastEncounterCompleteRef = useRef(beastEncounterComplete);
+  const beastEncounterPreviewRef = useRef(beastEncounterPreview);
 
   useEffect(() => {
     pausedRef.current = paused;
@@ -170,6 +180,10 @@ export function GameCanvas({
   }, [onVillageBridgeOpen]);
 
   useEffect(() => {
+    onBeastEncounterRef.current = onBeastEncounter;
+  }, [onBeastEncounter]);
+
+  useEffect(() => {
     plazaCardAvailableRef.current = plazaCardAvailable;
   }, [plazaCardAvailable]);
 
@@ -184,6 +198,14 @@ export function GameCanvas({
   useEffect(() => {
     villageBridgeBuiltRef.current = villageBridgeBuilt;
   }, [villageBridgeBuilt]);
+
+  useEffect(() => {
+    beastEncounterCompleteRef.current = beastEncounterComplete;
+  }, [beastEncounterComplete]);
+
+  useEffect(() => {
+    beastEncounterPreviewRef.current = beastEncounterPreview;
+  }, [beastEncounterPreview]);
 
   useEffect(() => {
     if (!hostRef.current) return;
@@ -210,6 +232,7 @@ export function GameCanvas({
         private missionDoorLatched = false;
         private hammerPuzzleLatched = false;
         private villageBridgeLatched = false;
+        private beastEncounterStarted = false;
         private keyboardCapturePaused = false;
         private drowning = false;
         private readonly reducedMotion = window.matchMedia(
@@ -269,6 +292,13 @@ export function GameCanvas({
             if (pausedRef.current) keyboard.disableGlobalCapture();
             else keyboard.enableGlobalCapture();
             this.keyboardCapturePaused = pausedRef.current;
+          }
+          if (
+            beastEncounterPreviewRef.current &&
+            beastEncounterCompleteRef.current &&
+            !this.beastEncounterStarted
+          ) {
+            this.startBeastEncounter(false);
           }
           if (pausedRef.current) return;
           this.plazaCard?.setVisible(plazaCardAvailableRef.current);
@@ -391,6 +421,18 @@ export function GameCanvas({
             this.villageBridgeLatched = false;
           }
 
+          if (
+            canTriggerBeastEncounter(
+              { x: player.x, y: player.y },
+              PLAYER_RADIUS,
+              villageBridgeBuiltRef.current,
+              beastEncounterCompleteRef.current || this.beastEncounterStarted,
+            )
+          ) {
+            this.startBeastEncounter(true);
+            return;
+          }
+
           const touchingDoor = MISSION_DOORS.find(
             (door) =>
               availableMissionIdsRef.current.includes(door.missionId) &&
@@ -448,6 +490,45 @@ export function GameCanvas({
               ease: "Quad.easeOut",
             });
           }
+        }
+
+        private startBeastEncounter(notify: boolean) {
+          const player = this.player;
+          const sprite = this.playerSprite;
+          if (!player || !sprite || this.beastEncounterStarted) return;
+
+          this.beastEncounterStarted = true;
+          this.moveTarget = undefined;
+          this.missionDoorLatched = true;
+          this.villageBridgeLatched = true;
+          this.playerMarker?.setVisible(false);
+          sprite.setTexture(PIXEL_TEXTURES.characters.player.idle);
+
+          if (this.reducedMotion) {
+            sprite.setAngle(86).setPosition(12, 22).setAlpha(0.92);
+            this.cameras.main.fadeOut(420, 2, 3, 12);
+          } else {
+            this.cameras.main.shake(2350, 0.012, true);
+            this.tweens.add({
+              targets: sprite,
+              angle: 88,
+              x: 16,
+              y: 24,
+              alpha: 0.82,
+              duration: 780,
+              delay: 520,
+              ease: "Cubic.easeIn",
+            });
+            this.tweens.add({
+              targets: player,
+              y: player.y + 12,
+              duration: 780,
+              delay: 520,
+              ease: "Cubic.easeIn",
+            });
+          }
+
+          if (notify) onBeastEncounterRef.current?.();
         }
 
         private finishDrowning(ripple: Phaser.GameObjects.Ellipse) {

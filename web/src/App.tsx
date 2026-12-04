@@ -84,6 +84,12 @@ import {
   villageBridgeReducer,
 } from "./engine/villageBridge";
 import {
+  beastEncounterReducer,
+  createBeastEncounterState,
+  parseBeastEncounterState,
+  serializeBeastEncounterState,
+} from "./engine/beastEncounter";
+import {
   parsePlazaCardState,
   plazaCardReducer,
   serializePlazaCardState,
@@ -100,6 +106,7 @@ import {
   EIGHTH_THREAD_STORAGE_KEY,
   HAMMER_PUZZLE_STORAGE_KEY,
   VILLAGE_BRIDGE_STORAGE_KEY,
+  BEAST_ENCOUNTER_STORAGE_KEY,
   PLAZA_CARD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
   SIXTH_THREAD_STORAGE_KEY,
@@ -127,6 +134,7 @@ import { SeventhPieceMission } from "./ui/SeventhPieceMission";
 import { EighthThreadMission } from "./ui/EighthThreadMission";
 import { HammerPuzzle } from "./ui/HammerPuzzle";
 import { VillageBridge } from "./ui/VillageBridge";
+import { BeastCollapse } from "./ui/BeastCollapse";
 import "./App.css";
 
 type MissionId =
@@ -170,6 +178,14 @@ function readDevelopmentMissionPreview(): MissionId | undefined {
   return MISSION_IDS.includes(candidate as MissionId)
     ? (candidate as MissionId)
     : undefined;
+}
+
+function readBeastCollapsePreview(): boolean {
+  return (
+    import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).get("preview") ===
+      "beast-collapse"
+  );
 }
 
 function SoundIcon({ muted }: { muted: boolean }) {
@@ -413,7 +429,11 @@ function TitleScreen({
 
 function GamePreview({
   previewMissionId,
-}: Readonly<{ previewMissionId?: MissionId }> = {}) {
+  previewBeastCollapse = false,
+}: Readonly<{
+  previewMissionId?: MissionId;
+  previewBeastCollapse?: boolean;
+}> = {}) {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
   const [activeMissionId, setActiveMissionId] = useState<MissionId | undefined>(
@@ -568,6 +588,16 @@ function GamePreview({
             window.localStorage.getItem(VILLAGE_BRIDGE_STORAGE_KEY),
           ),
   );
+  const [beastEncounterState, dispatchBeastEncounter] = useReducer(
+    beastEncounterReducer,
+    undefined,
+    () =>
+      previewBeastCollapse
+        ? createBeastEncounterState()
+        : parseBeastEncounterState(
+            window.localStorage.getItem(BEAST_ENCOUNTER_STORAGE_KEY),
+          ),
+  );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
     firstThreadRestored && secondThreadState.phase === "complete";
@@ -600,8 +630,11 @@ function GamePreview({
     eighthPieceRecovered && hammerPuzzleState.phase === "complete";
   const villageBridgeBuilt =
     hammerForged && villageBridgeState.phase === "complete";
+  const beastEncounterComplete =
+    (villageBridgeBuilt || previewBeastCollapse) &&
+    beastEncounterState.phase === "blackout";
   const missionOpen = activeMissionId !== undefined;
-  const overlayOpen = missionOpen || cardRevealOpen;
+  const overlayOpen = missionOpen || cardRevealOpen || beastEncounterComplete;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
   const availableMissionIds: readonly MissionId[] = !firstThreadRestored
     ? ["first-thread"]
@@ -787,6 +820,14 @@ function GamePreview({
   }, [villageBridgeState, previewMissionId]);
 
   useEffect(() => {
+    if (previewBeastCollapse) return;
+    window.localStorage.setItem(
+      BEAST_ENCOUNTER_STORAGE_KEY,
+      serializeBeastEncounterState(beastEncounterState),
+    );
+  }, [beastEncounterState, previewBeastCollapse]);
+
+  useEffect(() => {
     if (!missionOpen) return undefined;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveMissionId(undefined);
@@ -815,7 +856,10 @@ function GamePreview({
   }, []);
 
   return (
-    <section className="game-preview" aria-labelledby="game-title">
+    <section
+      className={`game-preview${beastEncounterComplete ? " game-preview--collapse" : ""}`}
+      aria-labelledby="game-title"
+    >
       <h1 className="sr-only" id="game-title">
         {t(language, "game.title")}
       </h1>
@@ -829,18 +873,30 @@ function GamePreview({
           availableMissionIds={availableMissionIds}
           hammerPuzzleAvailable={eighthPieceRecovered && !hammerForged}
           villageBridgeAvailable={hammerForged && !villageBridgeBuilt}
-          villageBridgeBuilt={villageBridgeBuilt}
+          villageBridgeBuilt={villageBridgeBuilt || previewBeastCollapse}
+          beastEncounterComplete={beastEncounterComplete}
+          beastEncounterPreview={previewBeastCollapse}
           paused={overlayOpen}
           plazaCardAvailable={plazaCardAvailable}
           onMissionStart={openMission}
           onPlazaCardCollect={collectPlazaCard}
           onHammerPuzzleOpen={() => setActiveMissionId("hammer-puzzle")}
           onVillageBridgeOpen={() => setActiveMissionId("village-bridge")}
+          onBeastEncounter={() => dispatchBeastEncounter({ type: "trigger" })}
           onPlayerDrowned={() => setWaterHazardEvent((event) => event + 1)}
         />
         <p className="sr-only" aria-live="polite">
           {waterHazardEvent > 0 ? t(language, "game.water.respawn") : ""}
         </p>
+        {previewBeastCollapse && !beastEncounterComplete ? (
+          <button
+            className="beast-collapse-preview-trigger"
+            type="button"
+            onClick={() => dispatchBeastEncounter({ type: "trigger" })}
+          >
+            {t(language, "game.beast.preview")}
+          </button>
+        ) : null}
         <p className="sr-only" aria-live="polite">
           {cardPickupEvent > 0 ? t(language, "game.card.collected") : ""}
         </p>
@@ -1173,6 +1229,9 @@ function GamePreview({
           onClose={() => setCardRevealOpen(false)}
         />
       ) : null}
+      {beastEncounterComplete ? (
+        <BeastCollapse announcement={t(language, "game.beast.collapse")} />
+      ) : null}
     </section>
   );
 }
@@ -1428,6 +1487,7 @@ function App() {
   const [presentationComplete, setPresentationComplete] = useState(false);
   const { playEntrySounds } = useAudioDirector({ started });
   const previewMissionId = readDevelopmentMissionPreview();
+  const previewBeastCollapse = readBeastCollapsePreview();
 
   const startPresentation = () => {
     setPresentationComplete(false);
@@ -1436,8 +1496,11 @@ function App() {
 
   return (
     <main className="app-shell">
-      {previewMissionId ? (
-        <GamePreview previewMissionId={previewMissionId} />
+      {previewMissionId || previewBeastCollapse ? (
+        <GamePreview
+          previewMissionId={previewMissionId}
+          previewBeastCollapse={previewBeastCollapse}
+        />
       ) : started && presentationComplete ? (
         <GamePreview />
       ) : started ? (

@@ -1,0 +1,135 @@
+.beast-collapse {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.beast-collapse__veil {
+  position: absolute;
+  inset: -8%;
+  background: #02030c;
+  opacity: 0;
+  animation: beast-blackout 3.2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+.beast-collapse-preview-trigger {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 1.5rem;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 3px solid #0c1238;
+  box-shadow: 4px 4px 0 #0c1238;
+  background: #ffbd2e;
+  color: #0c1238;
+  font: 800 0.92rem/1.1 var(--font-body);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.beast-collapse-preview-trigger:hover {
+  background: #ffd269;
+}
+
+.beast-collapse-preview-trigger:focus-visible {
+  outline: 4px solid #f7f4ff;
+  outline-offset: 4px;
+}
+
+.game-preview--collapse .game-preview__world {
+  transform-origin: 50% 72%;
+  will-change: transform, filter;
+  animation: village-quake 2.35s linear forwards;
+}
+
+@keyframes village-quake {
+  0%,
+  1% {
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    filter: brightness(1) blur(0);
+  }
+  8% {
+    transform: translate3d(0, 0, 0) rotate(0) scale(1.04);
+    filter: brightness(1) blur(0);
+  }
+  11% {
+    transform: translate3d(-4px, 2px, 0) rotate(-0.12deg) scale(1.04);
+  }
+  15% {
+    transform: translate3d(5px, -3px, 0) rotate(0.16deg) scale(1.04);
+  }
+  20% {
+    transform: translate3d(-7px, 4px, 0) rotate(-0.2deg) scale(1.04);
+  }
+  26% {
+    transform: translate3d(8px, -4px, 0) rotate(0.22deg) scale(1.04);
+  }
+  33% {
+    transform: translate3d(-10px, 5px, 0) rotate(-0.28deg) scale(1.04);
+  }
+  41% {
+    transform: translate3d(9px, -6px, 0) rotate(0.26deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-8px, 5px, 0) rotate(-0.22deg) scale(1.04);
+    filter: brightness(0.82) blur(0);
+  }
+  60% {
+    transform: translate3d(7px, -4px, 0) rotate(0.18deg) scale(1.04);
+  }
+  72% {
+    transform: translate3d(-5px, 3px, 0) rotate(-0.12deg) scale(1.035);
+  }
+  84% {
+    transform: translate3d(3px, -2px, 0) rotate(0.08deg) scale(1.025);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0) scale(1.01);
+    filter: brightness(0.18) blur(2px);
+  }
+}
+
+@keyframes beast-blackout {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.08;
+  }
+  56% {
+    opacity: 0.42;
+  }
+  76% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-preview--collapse .game-preview__world {
+    transform: none;
+    animation: collapse-dim 360ms ease-out forwards;
+  }
+
+  .beast-collapse__veil {
+    animation: reduced-blackout 420ms ease-out forwards;
+  }
+}
+
+@keyframes collapse-dim {
+  to {
+    filter: brightness(0.18);
+  }
+}
+
+@keyframes reduced-blackout {
+  to {
+    opacity: 1;
+  }
+}
