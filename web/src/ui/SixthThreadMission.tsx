@@ -7,8 +7,10 @@ import type {
   SixthThreadAction,
   SixthThreadState,
 } from "../engine/sixthThread";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./SixthThreadMission.css";
 
 type SixthThreadMissionProps = Readonly<{
@@ -46,6 +48,10 @@ export function SixthThreadMission({
 }: SixthThreadMissionProps) {
   const content = getSixthThreadContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("sixth-thread", state.feedback),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {

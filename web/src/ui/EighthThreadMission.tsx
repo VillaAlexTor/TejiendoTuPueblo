@@ -10,8 +10,10 @@ import {
   type EighthThreadAction,
   type EighthThreadState,
 } from "../engine/eighthThread";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./EighthThreadMission.css";
 
 type Props = Readonly<{
@@ -74,6 +76,10 @@ export function EighthThreadMission({
 }: Props) {
   const content = getEighthThreadContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("eighth-thread", state.status),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {

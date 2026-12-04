@@ -14,9 +14,11 @@ import type {
   SecondThreadAction,
   SecondThreadState,
 } from "../engine/secondThread";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { DeveloperToolsShell } from "./DeveloperToolsShell";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./SecondThreadMission.css";
 
 type SecondThreadMissionProps = {
@@ -53,6 +55,10 @@ export function SecondThreadMission({
   const content = getSecondThreadContent(language);
   const devTools = getDevToolsContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("second-thread", state.status),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {

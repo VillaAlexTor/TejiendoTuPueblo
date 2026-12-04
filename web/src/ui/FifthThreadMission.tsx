@@ -10,8 +10,10 @@ import {
   type FifthThreadAction,
   type FifthThreadState,
 } from "../engine/fifthThread";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./FifthThreadMission.css";
 
 type FifthThreadMissionProps = Readonly<{
@@ -31,6 +33,13 @@ export function FifthThreadMission({
 }: FifthThreadMissionProps) {
   const content = getFifthThreadContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust(
+      "fifth-thread",
+      state.feedback?.correct === false ? "classification-incorrect" : undefined,
+    ),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {

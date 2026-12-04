@@ -17,10 +17,12 @@ import {
   type FirstThreadFragmentId,
   type FirstThreadState,
 } from "../engine/firstThread";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { DeveloperToolsShell } from "./DeveloperToolsShell";
 import "./FirstThreadMission.css";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 
 type FirstThreadMissionProps = {
   language: Language;
@@ -52,6 +54,13 @@ export function FirstThreadMission({
     Readonly<{ x: number; y: number }> | undefined
   >();
   const nextFragment = getNextFirstThreadFragment(state);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("first-thread", state.pathStatus) ||
+      Object.values(state.fragmentEntryStatus).some((status) =>
+        shouldPenalizeTrust("first-thread", status),
+      ),
+  );
 
   useEffect(() => {
     missionRef.current?.scrollTo({ top: 0, left: 0 });

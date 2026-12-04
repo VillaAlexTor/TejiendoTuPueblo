@@ -12,8 +12,10 @@ import {
   type ThirdThreadAction,
   type ThirdThreadState,
 } from "../engine/thirdThread";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./ThirdThreadMission.css";
 
 type ThirdThreadMissionProps = {
@@ -33,6 +35,10 @@ export function ThirdThreadMission({
 }: ThirdThreadMissionProps) {
   const content = getThirdThreadContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("third-thread", state.status),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {

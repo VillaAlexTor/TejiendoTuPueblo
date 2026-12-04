@@ -10,8 +10,10 @@ import {
   type FourthPieceAction,
   type FourthPieceState,
 } from "../engine/fourthPiece";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./FourthPieceMission.css";
 
 type Props = Readonly<{
@@ -70,6 +72,10 @@ export function FourthPieceMission({
 }: Props) {
   const content = getFourthPieceContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("fourth-piece", state.status),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {

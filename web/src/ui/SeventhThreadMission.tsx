@@ -10,8 +10,10 @@ import {
   type SeventhThreadAction,
   type SeventhThreadState,
 } from "../engine/seventhThread";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./SeventhThreadMission.css";
 
 type Props = Readonly<{
@@ -69,6 +71,10 @@ export function SeventhThreadMission({
 }: Props) {
   const content = getSeventhThreadContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("seventh-thread", state.status),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {

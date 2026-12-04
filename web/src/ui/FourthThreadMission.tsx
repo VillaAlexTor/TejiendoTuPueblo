@@ -12,8 +12,10 @@ import {
   type FourthThreadState,
   type FourthThreadVerification,
 } from "../engine/fourthThread";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./FourthThreadMission.css";
 
 type FourthThreadMissionProps = {
@@ -33,6 +35,10 @@ export function FourthThreadMission({
 }: FourthThreadMissionProps) {
   const content = getFourthThreadContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("fourth-thread", state.status),
+  );
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });

@@ -436,6 +436,9 @@ function GamePreview({
 }> = {}) {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
+  const communityTrust = useAppStore((state) => state.communityTrust);
+  const trustPenaltyEvent = useAppStore((state) => state.trustPenaltyEvent);
+  const lastTrustLoss = useAppStore((state) => state.lastTrustLoss);
   const [activeMissionId, setActiveMissionId] = useState<MissionId | undefined>(
     previewMissionId,
   );
@@ -914,17 +917,17 @@ function GamePreview({
             <time dateTime="06:00">06:00</time>
           </div>
           <dl className="game-stats">
-            <div className="game-stat game-stat--attention">
-              <dt>{t(language, "game.attention")}</dt>
-              <dd>5</dd>
-            </div>
-            <div className="game-stat game-stat--trust">
+            <div
+              className="game-stat game-stat--trust"
+              key={`trust-${trustPenaltyEvent}`}
+            >
               <dt>{t(language, "game.trust")}</dt>
-              <dd>100</dd>
-            </div>
-            <div className="game-stat game-stat--fabric">
-              <dt>{t(language, "game.fabric")}</dt>
-              <dd>100%</dd>
+              <dd>{communityTrust.value}</dd>
+              {lastTrustLoss > 0 && trustPenaltyEvent > 0 ? (
+                <span className="game-trust-loss" aria-hidden="true">
+                  −{lastTrustLoss}
+                </span>
+              ) : null}
             </div>
             <div className="game-stat game-stat--threads">
               <dt>{t(language, "game.threads")}</dt>
@@ -976,6 +979,16 @@ function GamePreview({
             </div>
           </dl>
         </div>
+        {lastTrustLoss > 0 && trustPenaltyEvent > 0 ? (
+          <p
+            className="sr-only"
+            key={`trust-loss-${trustPenaltyEvent}`}
+            role="status"
+            aria-live="polite"
+          >
+            {t(language, "game.trust.decreased")}
+          </p>
+        ) : null}
         <aside
           className={`game-objective ${
             villageBridgeBuilt

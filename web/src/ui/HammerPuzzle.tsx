@@ -10,7 +10,9 @@ import {
   type HammerPuzzleAction,
   type HammerPuzzleState,
 } from "../engine/hammerPuzzle";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./HammerPuzzle.css";
 
 type Props = Readonly<{
@@ -43,6 +45,10 @@ export function HammerPuzzle({
 }: Props) {
   const content = getHammerPuzzleContent(language);
   const puzzleRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("hammer-puzzle", state.status),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {

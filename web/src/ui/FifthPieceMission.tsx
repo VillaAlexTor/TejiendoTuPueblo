@@ -11,8 +11,10 @@ import {
   type FifthPieceAction,
   type FifthPieceState,
 } from "../engine/fifthPiece";
+import { shouldPenalizeTrust } from "../engine/missionTrust";
 import type { Language } from "../i18n/translate";
 import { MissionTutorPanel } from "./MissionTutorPanel";
+import { useMissionTrustPenalty } from "./useMissionTrustPenalty";
 import "./FifthPieceMission.css";
 
 type Props = Readonly<{
@@ -84,6 +86,10 @@ export function FifthPieceMission({
 }: Props) {
   const content = getFifthPieceContent(language);
   const missionRef = useRef<HTMLElement>(null);
+  useMissionTrustPenalty(
+    state,
+    shouldPenalizeTrust("fifth-piece", state.status),
+  );
 
   useEffect(() => {
     window.requestAnimationFrame(() => {
