@@ -5,6 +5,7 @@ import { useAppStore } from "../store/useAppStore";
 const MUSIC_VOLUME = 0.14;
 const ENTRY_MUSIC_VOLUME = 0.035;
 const AUDIO_RESET_EVENT = "tejiendo:audio-reset";
+const activeAudio = new Set<HTMLAudioElement>();
 
 interface AudioDirectorOptions {
   started: boolean;
@@ -41,6 +42,9 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
     const music = new Audio(AUDIO_ASSETS.titleMusic);
     const door = new Audio(AUDIO_ASSETS.doorOpen);
     const zoom = new Audio(AUDIO_ASSETS.doorZoom);
+    const audioLayers = [music, door, zoom] as const;
+    let disposed = false;
+    let waitingForPlaybackUnlock = false;
 
     music.loop = true;
     music.preload = "auto";
@@ -53,6 +57,7 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
     musicRef.current = music;
     doorRef.current = door;
     zoomRef.current = zoom;
+    audioLayers.forEach((audio) => activeAudio.add(audio));
 
     const pauseInstance = () => {
       window.cancelAnimationFrame(musicFadeFrame.current ?? 0);
@@ -63,17 +68,45 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
       zoom.currentTime = 0;
     };
 
-    const startMusic = () => {
-      if (!useAppStore.getState().muted) {
-        music.muted = false;
-        void music.play().catch(() => undefined);
+    const removePlaybackUnlock = () => {
+      if (!waitingForPlaybackUnlock) return;
+      waitingForPlaybackUnlock = false;
+      window.removeEventListener("click", unlockPlayback);
+      window.removeEventListener("keydown", unlockPlayback);
+    };
+
+    const unlockPlayback = () => {
+      removePlaybackUnlock();
+      startMusic();
+    };
+
+    const waitForPlaybackUnlock = () => {
+      if (
+        disposed ||
+        waitingForPlaybackUnlock ||
+        useAppStore.getState().muted
+      ) {
+        return;
       }
+      waitingForPlaybackUnlock = true;
+      window.addEventListener("click", unlockPlayback, { once: true });
+      window.addEventListener("keydown", unlockPlayback, { once: true });
+    };
+
+    const startMusic = () => {
+      if (disposed || useAppStore.getState().muted) return;
+      music.muted = false;
+      void music.play().catch(waitForPlaybackUnlock);
     };
 
     const applyMutedState = (isMuted: boolean) => {
-      for (const audio of [music, door, zoom]) audio.muted = isMuted;
+      activeAudio.forEach((audio) => {
+        audio.muted = isMuted;
+        if (isMuted) audio.pause();
+      });
 
       if (isMuted) {
+        removePlaybackUnlock();
         pauseInstance();
         return;
       }
@@ -92,17 +125,13 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
 
     applyMutedState(useAppStore.getState().muted);
 
-    void music.play().catch(() => {
-      window.addEventListener("click", startMusic, { once: true });
-      window.addEventListener("keydown", startMusic, { once: true });
-    });
-
     return () => {
+      disposed = true;
       unsubscribe();
       window.removeEventListener(AUDIO_RESET_EVENT, pauseInstance);
-      window.removeEventListener("click", startMusic);
-      window.removeEventListener("keydown", startMusic);
+      removePlaybackUnlock();
       pauseInstance();
+      audioLayers.forEach((audio) => activeAudio.delete(audio));
       musicRef.current = null;
       doorRef.current = null;
       zoomRef.current = null;
