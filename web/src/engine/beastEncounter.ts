@@ -1,5 +1,5 @@
 import type { Point } from "./navigation";
-import { MORDIBYTE_POSITION } from "./villageBridge";
+import { BEAST_ENCOUNTER_TRIGGER } from "./villageBridge";
 
 export type BeastEncounterState = Readonly<{
   phase: "waiting" | "blackout";
@@ -8,7 +8,7 @@ export type BeastEncounterState = Readonly<{
 export type BeastEncounterAction = Readonly<{ type: "trigger" }>;
 
 const STORAGE_VERSION = 1;
-const ENCOUNTER_RADIUS = 92;
+const ENCOUNTER_RADIUS = 44;
 
 export function createBeastEncounterState(): BeastEncounterState {
   return Object.freeze({ phase: "waiting" });
@@ -29,17 +29,21 @@ export function canTriggerBeastEncounter(
   alreadyTriggered: boolean,
 ): boolean {
   if (!bridgeBuilt || alreadyTriggered) return false;
-  const dx = position.x - MORDIBYTE_POSITION.x;
-  const dy = position.y - MORDIBYTE_POSITION.y;
+  const dx = position.x - BEAST_ENCOUNTER_TRIGGER.x;
+  const dy = position.y - BEAST_ENCOUNTER_TRIGGER.y;
   const contactDistance = actorRadius + ENCOUNTER_RADIUS;
   return dx * dx + dy * dy <= contactDistance * contactDistance;
 }
 
-export function serializeBeastEncounterState(state: BeastEncounterState): string {
+export function serializeBeastEncounterState(
+  state: BeastEncounterState,
+): string {
   return JSON.stringify({ version: STORAGE_VERSION, state });
 }
 
-export function parseBeastEncounterState(raw: string | null): BeastEncounterState {
+export function parseBeastEncounterState(
+  raw: string | null,
+): BeastEncounterState {
   if (!raw) return createBeastEncounterState();
   try {
     const parsed = JSON.parse(raw) as {

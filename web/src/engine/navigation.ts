@@ -45,7 +45,7 @@ export type BuildingPlacement = Readonly<{
 
 export const VILLAGE_WORLD: WorldBounds = Object.freeze({
   width: 5200,
-  height: 3400,
+  height: 4700,
 });
 
 export const PLAYER_START: Point = Object.freeze({ x: 1600, y: 1360 });
@@ -54,10 +54,10 @@ export const PLAYER_RADIUS = 22;
 
 export const WATER_HAZARD: SolidRect = Object.freeze({
   id: "southwest-water",
-  x: 550,
-  y: 2550,
-  width: 1100,
-  height: 500,
+  x: 800,
+  y: 3300,
+  width: 1600,
+  height: 2000,
 });
 
 const WATER_SAFE_SURFACES: readonly SolidRect[] = Object.freeze([

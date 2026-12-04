@@ -5,20 +5,26 @@ export const BRIDGE_THREAD_COUNT = 8;
 export const BRIDGE_PLANK_COUNT = 6;
 
 export const BRIDGE_CENTER_X = 700;
+export const BRIDGE_LENGTH = 2000;
+export const BRIDGE_CENTER_Y = 3300;
 export const BRIDGE_WORKSITE: Point = Object.freeze({
   x: BRIDGE_CENTER_X,
   y: 2260,
 });
+export const BEAST_ENCOUNTER_TRIGGER: Point = Object.freeze({
+  x: BRIDGE_CENTER_X,
+  y: BRIDGE_CENTER_Y,
+});
 export const MORDIBYTE_POSITION: Point = Object.freeze({
   x: BRIDGE_CENTER_X,
-  y: 3160,
+  y: 4490,
 });
 export const BRIDGE_SAFE_SURFACE: SolidRect = Object.freeze({
   id: "woven-water-bridge",
   x: BRIDGE_CENTER_X,
-  y: 2550,
+  y: BRIDGE_CENTER_Y,
   width: 168,
-  height: 520,
+  height: BRIDGE_LENGTH,
 });
 
 export type VillageBridgePhase = "anchors" | "threads" | "deck" | "complete";

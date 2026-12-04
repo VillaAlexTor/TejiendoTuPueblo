@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MORDIBYTE_POSITION } from "./villageBridge";
+import { BEAST_ENCOUNTER_TRIGGER, BRIDGE_SAFE_SURFACE } from "./villageBridge";
 import {
   beastEncounterReducer,
   canTriggerBeastEncounter,
@@ -9,19 +9,22 @@ import {
 } from "./beastEncounter";
 
 describe("Mordibyte encounter", () => {
-  it("starts only after the bridge is built and the player reaches Mordibyte", () => {
-    expect(canTriggerBeastEncounter(MORDIBYTE_POSITION, 22, true, false)).toBe(
-      true,
-    );
-    expect(canTriggerBeastEncounter(MORDIBYTE_POSITION, 22, false, false)).toBe(
-      false,
-    );
-    expect(canTriggerBeastEncounter(MORDIBYTE_POSITION, 22, true, true)).toBe(
-      false,
-    );
+  it("starts halfway across the completed bridge", () => {
+    expect(
+      canTriggerBeastEncounter(BEAST_ENCOUNTER_TRIGGER, 22, true, false),
+    ).toBe(true);
+    expect(
+      canTriggerBeastEncounter(BEAST_ENCOUNTER_TRIGGER, 22, false, false),
+    ).toBe(false);
+    expect(
+      canTriggerBeastEncounter(BEAST_ENCOUNTER_TRIGGER, 22, true, true),
+    ).toBe(false);
     expect(
       canTriggerBeastEncounter(
-        { x: MORDIBYTE_POSITION.x + 300, y: MORDIBYTE_POSITION.y },
+        {
+          x: BRIDGE_SAFE_SURFACE.x,
+          y: BRIDGE_SAFE_SURFACE.y - BRIDGE_SAFE_SURFACE.height / 2 + 300,
+        },
         22,
         true,
         false,
@@ -34,9 +37,9 @@ describe("Mordibyte encounter", () => {
       type: "trigger",
     });
     expect(state.phase).toBe("blackout");
-    expect(parseBeastEncounterState(serializeBeastEncounterState(state))).toEqual(
-      state,
-    );
+    expect(
+      parseBeastEncounterState(serializeBeastEncounterState(state)),
+    ).toEqual(state);
   });
 
   it("recovers safely from corrupt or unsupported saves", () => {

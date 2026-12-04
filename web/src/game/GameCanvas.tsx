@@ -7,6 +7,7 @@ import {
   PLAZA_CENTER,
   VILLAGE_BUILDINGS,
   VILLAGE_WORLD,
+  WATER_HAZARD,
   moveWithCollisions,
   touchesDoor,
   touchesWater,
@@ -16,7 +17,6 @@ import { canCollectPlazaCard } from "../engine/plazaCard";
 import { canOpenHammerPuzzle } from "../engine/hammerPuzzle";
 import { canTriggerBeastEncounter } from "../engine/beastEncounter";
 import {
-  BRIDGE_PLANK_COUNT,
   BRIDGE_SAFE_SURFACE,
   BRIDGE_WORKSITE,
   MORDIBYTE_POSITION,
@@ -37,7 +37,7 @@ const PATHS = [
   { x: 4824, y: 500, width: 116, height: 800 },
   { x: 4824, y: 1236, width: 116, height: 990 },
   { x: 2940, y: 2110, width: 2260, height: 116 },
-  { x: 644, y: 2800, width: 112, height: 520 },
+  { x: 644, y: 4300, width: 112, height: 400 },
 ] as const;
 
 const TREE_LAYOUT = [
@@ -64,9 +64,6 @@ const TREE_LAYOUT = [
   [2050, 1510, "flowering"],
   [2420, 1500, "conifer"],
   [3060, 1950, "broadleaf"],
-  [1160, 2350, "conifer"],
-  [1260, 2460, "flowering"],
-  [1330, 2530, "broadleaf"],
   [1880, 2490, "conifer"],
   [2400, 2510, "flowering"],
   [3050, 2570, "broadleaf"],
@@ -769,14 +766,17 @@ export function GameCanvas({
 
         private createVillageBridge() {
           const parts: Phaser.GameObjects.GameObject[] = [];
+          const halfLength = BRIDGE_SAFE_SURFACE.height / 2;
+          const railTop = -halfLength + 10;
+          const railBottom = halfLength - 10;
           const shadow = this.add
-            .rectangle(0, 0, 214, 520, 0x101739, 0.36)
+            .rectangle(0, 0, 214, BRIDGE_SAFE_SURFACE.height, 0x101739, 0.36)
             .setStrokeStyle(4, 0x1b1f4b, 0.52);
           parts.push(shadow);
           const railGraphics = this.add.graphics();
           railGraphics.lineStyle(8, 0x1b1f4b, 1);
-          railGraphics.lineBetween(-82, -250, -82, 250);
-          railGraphics.lineBetween(82, -250, 82, 250);
+          railGraphics.lineBetween(-82, railTop, -82, railBottom);
+          railGraphics.lineBetween(82, railTop, 82, railBottom);
           [
             0x35bd63, 0xb8ffb1, 0xf4a81d, 0x66c9f2, 0xd6247a, 0xff786d,
             0x1fb5a8, 0xa98cff,
@@ -784,48 +784,56 @@ export function GameCanvas({
             const x = -70 + index * 20;
             if (index === 0) {
               railGraphics.lineStyle(5, color, 1);
-              railGraphics.lineBetween(x, -250, x, 250);
+              railGraphics.lineBetween(x, railTop, x, railBottom);
             } else if (index === 1) {
               railGraphics.lineStyle(2, color, 1);
-              railGraphics.lineBetween(x - 3, -250, x - 3, 250);
-              railGraphics.lineBetween(x + 3, -250, x + 3, 250);
+              railGraphics.lineBetween(x - 3, railTop, x - 3, railBottom);
+              railGraphics.lineBetween(x + 3, railTop, x + 3, railBottom);
             } else if (index === 2 || index === 7) {
-              for (let y = -250; y < 250; y += index === 2 ? 26 : 34) {
+              for (
+                let y = railTop;
+                y < railBottom;
+                y += index === 2 ? 26 : 34
+              ) {
                 railGraphics.lineStyle(index === 2 ? 5 : 7, color, 1);
                 railGraphics.lineBetween(x, y, x, y + (index === 2 ? 14 : 18));
               }
             } else if (index === 3) {
               railGraphics.lineStyle(5, color, 1);
-              railGraphics.lineBetween(x, -250, x, 250);
+              railGraphics.lineBetween(x, railTop, x, railBottom);
               railGraphics.lineStyle(2, 0xf6f3ff, 0.9);
-              railGraphics.lineBetween(x + 4, -250, x + 4, 250);
+              railGraphics.lineBetween(x + 4, railTop, x + 4, railBottom);
             } else if (index === 4) {
               railGraphics.lineStyle(7, color, 1);
-              railGraphics.lineBetween(x, -250, x, 250);
+              railGraphics.lineBetween(x, railTop, x, railBottom);
               railGraphics.lineStyle(2, 0xf05a9d, 1);
-              railGraphics.lineBetween(x, -250, x, 250);
+              railGraphics.lineBetween(x, railTop, x, railBottom);
             } else if (index === 5) {
-              for (let y = -246; y <= 246; y += 24) {
+              for (let y = railTop + 4; y <= railBottom - 4; y += 24) {
                 railGraphics.fillStyle(color, 1);
                 railGraphics.fillRect(x - 3, y - 3, 7, 7);
               }
             } else {
               railGraphics.lineStyle(8, color, 1);
-              railGraphics.lineBetween(x, -250, x, 250);
-              for (let y = -230; y < 240; y += 42) {
+              railGraphics.lineBetween(x, railTop, x, railBottom);
+              for (let y = railTop + 20; y < railBottom - 10; y += 42) {
                 railGraphics.fillStyle(0xf6f3ff, 0.95);
                 railGraphics.fillRect(x - 4, y, 8, 5);
               }
             }
           });
           parts.push(railGraphics);
-          for (let index = 0; index < BRIDGE_PLANK_COUNT; index += 1) {
+          const renderedPlankCount = Math.floor(
+            (BRIDGE_SAFE_SURFACE.height - 84) / 84,
+          );
+          for (let index = 0; index <= renderedPlankCount; index += 1) {
+            const plankY = -halfLength + 42 + index * 84;
             const plank = this.add
-              .rectangle(0, -210 + index * 84, 168, 58, 0xc98b4e, 1)
+              .rectangle(0, plankY, 168, 58, 0xc98b4e, 1)
               .setStrokeStyle(5, 0x1b1f4b, 1);
             const highlight = this.add.rectangle(
               -28,
-              -228 + index * 84,
+              plankY - 18,
               76,
               6,
               0xf0bf78,
@@ -834,7 +842,7 @@ export function GameCanvas({
             parts.push(plank, highlight);
           }
           [-88, 88].forEach((x) => {
-            [-246, 246].forEach((y) => {
+            [railTop + 4, railBottom - 4].forEach((y) => {
               parts.push(
                 this.add
                   .rectangle(x, y, 16, 54, 0xf4a81d, 1)
@@ -949,22 +957,45 @@ export function GameCanvas({
             }
           }
 
+          const waterTop = WATER_HAZARD.y - WATER_HAZARD.height / 2;
+          const waterBottom = WATER_HAZARD.y + WATER_HAZARD.height / 2;
+          const waterLeft = WATER_HAZARD.x - WATER_HAZARD.width / 2;
+          const waterRight = WATER_HAZARD.x + WATER_HAZARD.width / 2;
           this.add
-            .tileSprite(550, 2550, 1100, 500, PIXEL_TEXTURES.tiles.water)
+            .tileSprite(
+              WATER_HAZARD.x,
+              WATER_HAZARD.y,
+              WATER_HAZARD.width,
+              WATER_HAZARD.height,
+              PIXEL_TEXTURES.tiles.water,
+            )
             .setDepth(1);
           this.add
-            .tileSprite(550, 2296, 1100, 32, PIXEL_TEXTURES.tiles.shoreline)
+            .tileSprite(
+              WATER_HAZARD.x,
+              waterTop - 4,
+              WATER_HAZARD.width,
+              32,
+              PIXEL_TEXTURES.tiles.shoreline,
+            )
             .setDepth(2);
           this.add
-            .tileSprite(550, 2804, 1100, 32, PIXEL_TEXTURES.tiles.shoreline)
+            .tileSprite(
+              WATER_HAZARD.x,
+              waterBottom + 4,
+              WATER_HAZARD.width,
+              32,
+              PIXEL_TEXTURES.tiles.shoreline,
+            )
             .setFlipY(true)
             .setDepth(2);
 
           const coast = this.add.graphics().setDepth(2.1);
           coast.fillStyle(0x7a4b2d, 1);
-          for (let x = 0; x < 1100; x += 64) {
-            coast.fillRect(x, 2280 + ((x / 64) % 2) * 8, 64, 8);
-            coast.fillRect(x, 2812 - ((x / 64) % 2) * 8, 64, 8);
+          for (let x = waterLeft; x < waterRight; x += 64) {
+            const offset = ((x - waterLeft) / 64) % 2;
+            coast.fillRect(x, waterTop - 20 + offset * 8, 64, 8);
+            coast.fillRect(x, waterBottom + 12 - offset * 8, 64, 8);
           }
         }
 

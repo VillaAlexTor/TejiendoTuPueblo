@@ -112,6 +112,30 @@ describe("village navigation", () => {
     ).toBe(true);
   });
 
+  it("keeps the long crossing surrounded by hazardous water", () => {
+    expect(WATER_HAZARD.height).toBeGreaterThanOrEqual(1800);
+    expect(
+      touchesWater(
+        {
+          x: BRIDGE_SAFE_SURFACE.x + 300,
+          y: BRIDGE_SAFE_SURFACE.y + 700,
+        },
+        22,
+        true,
+      ),
+    ).toBe(true);
+    expect(
+      touchesWater(
+        {
+          x: BRIDGE_SAFE_SURFACE.x,
+          y: BRIDGE_SAFE_SURFACE.y + 700,
+        },
+        22,
+        true,
+      ),
+    ).toBe(false);
+  });
+
   it("places the second mission farther from the plaza than the first", () => {
     expect(FIRST_MISSION_DOOR).toBeDefined();
     expect(SECOND_MISSION_DOOR).toBeDefined();

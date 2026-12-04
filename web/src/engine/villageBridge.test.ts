@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   BRIDGE_ANCHOR_COUNT,
+  BEAST_ENCOUNTER_TRIGGER,
   BRIDGE_CENTER_X,
+  BRIDGE_LENGTH,
   BRIDGE_PLANK_COUNT,
   BRIDGE_SAFE_SURFACE,
   BRIDGE_THREAD_COUNT,
@@ -32,10 +34,20 @@ describe("village bridge construction", () => {
   it("aligns the worksite, crossing, and encounter away from the old dock", () => {
     expect(BRIDGE_WORKSITE.x).toBe(BRIDGE_CENTER_X);
     expect(BRIDGE_SAFE_SURFACE.x).toBe(BRIDGE_CENTER_X);
+    expect(BEAST_ENCOUNTER_TRIGGER.x).toBe(BRIDGE_CENTER_X);
     expect(MORDIBYTE_POSITION.x).toBe(BRIDGE_CENTER_X);
     expect(
       BRIDGE_SAFE_SURFACE.x - BRIDGE_SAFE_SURFACE.width / 2,
     ).toBeGreaterThan(500);
+  });
+
+  it("creates a long crossing with the collapse trigger at its midpoint", () => {
+    expect(BRIDGE_LENGTH).toBeGreaterThanOrEqual(1800);
+    expect(BRIDGE_SAFE_SURFACE.height).toBe(BRIDGE_LENGTH);
+    expect(BEAST_ENCOUNTER_TRIGGER.y).toBe(BRIDGE_SAFE_SURFACE.y);
+    expect(MORDIBYTE_POSITION.y).toBeGreaterThan(
+      BRIDGE_SAFE_SURFACE.y + BRIDGE_SAFE_SURFACE.height / 2,
+    );
   });
 
   it("opens only at the waterfront worksite after the hammer is ready", () => {
