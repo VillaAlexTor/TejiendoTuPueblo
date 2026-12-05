@@ -32,14 +32,62 @@ describe("Mordibyte encounter", () => {
     ).toBe(false);
   });
 
-  it("moves from waiting to a persistent blackout", () => {
-    const state = beastEncounterReducer(createBeastEncounterState(), {
+  it("advances through blackout, cinematic, and confrontation", () => {
+    const blackout = beastEncounterReducer(createBeastEncounterState(), {
       type: "trigger",
     });
-    expect(state.phase).toBe("blackout");
+    const cinematic = beastEncounterReducer(blackout, {
+      type: "blackout-complete",
+    });
+    const ready = beastEncounterReducer(cinematic, {
+      type: "cinematic-complete",
+    });
+
+    expect(blackout.phase).toBe("blackout");
+    expect(cinematic.phase).toBe("cinematic");
+    expect(ready.phase).toBe("ready");
     expect(
-      parseBeastEncounterState(serializeBeastEncounterState(state)),
-    ).toEqual(state);
+      parseBeastEncounterState(serializeBeastEncounterState(ready)),
+    ).toEqual(ready);
+  });
+
+  it("replays only from the ready confrontation", () => {
+    const ready = Object.freeze({ phase: "ready" as const });
+    expect(
+      beastEncounterReducer(ready, { type: "replay-cinematic" }).phase,
+    ).toBe("cinematic");
+    expect(
+      beastEncounterReducer(createBeastEncounterState(), {
+        type: "replay-cinematic",
+      }),
+    ).toEqual(createBeastEncounterState());
+  });
+
+  it("enters the arena by choice, resumes there, and can return to the entrance", () => {
+    const waiting = createBeastEncounterState();
+    expect(beastEncounterReducer(waiting, { type: "enter-arena" })).toBe(
+      waiting,
+    );
+    const arena = beastEncounterReducer(
+      { phase: "ready" },
+      { type: "enter-arena" },
+    );
+    expect(arena.phase).toBe("arena");
+    const resumed = parseBeastEncounterState(
+      serializeBeastEncounterState(arena),
+    );
+    expect(resumed).toEqual(arena);
+    expect(beastEncounterReducer(resumed, { type: "leave-arena" }).phase).toBe(
+      "ready",
+    );
+  });
+
+  it("migrates the old permanent blackout into the cinematic", () => {
+    expect(
+      parseBeastEncounterState(
+        JSON.stringify({ version: 1, state: { phase: "blackout" } }),
+      ),
+    ).toEqual({ phase: "cinematic" });
   });
 
   it("recovers safely from corrupt or unsupported saves", () => {

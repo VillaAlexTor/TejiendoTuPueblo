@@ -85,11 +85,12 @@ import {
 } from "./engine/villageBridge";
 import {
   beastEncounterReducer,
-  createBeastEncounterState,
   parseBeastEncounterState,
   serializeBeastEncounterState,
+  type BeastEncounterState,
 } from "./engine/beastEncounter";
 import { isCommunityTrustCritical } from "./engine/communityTrust";
+import { startShieldExchange } from "./engine/firstExchange";
 import {
   parsePlazaCardState,
   plazaCardReducer,
@@ -181,12 +182,15 @@ function readDevelopmentMissionPreview(): MissionId | undefined {
     : undefined;
 }
 
-function readBeastCollapsePreview(): boolean {
-  return (
-    import.meta.env.DEV &&
-    new URLSearchParams(window.location.search).get("preview") ===
-      "beast-collapse"
-  );
+function readBeastCollapsePreview(): BeastEncounterState | undefined {
+  if (!import.meta.env.DEV) return undefined;
+  const preview = new URLSearchParams(window.location.search).get("preview");
+  if (preview === "beast-collapse") return { phase: "waiting" };
+  if (preview === "beast-cinematic") return { phase: "cinematic" };
+  if (preview === "beast-ready") return { phase: "ready" };
+  if (preview === "beast-shield")
+    return { phase: "arena", exchange: startShieldExchange(3) };
+  return undefined;
 }
 
 function SoundIcon({ muted }: { muted: boolean }) {
@@ -430,13 +434,14 @@ function TitleScreen({
 
 function GamePreview({
   previewMissionId,
-  previewBeastCollapse = false,
+  previewBeastCollapse,
 }: Readonly<{
   previewMissionId?: MissionId;
-  previewBeastCollapse?: boolean;
+  previewBeastCollapse?: BeastEncounterState;
 }> = {}) {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
+  const muted = useAppStore((state) => state.muted);
   const communityTrust = useAppStore((state) => state.communityTrust);
   const trustPenaltyEvent = useAppStore((state) => state.trustPenaltyEvent);
   const lastTrustLoss = useAppStore((state) => state.lastTrustLoss);
@@ -595,12 +600,11 @@ function GamePreview({
   const [beastEncounterState, dispatchBeastEncounter] = useReducer(
     beastEncounterReducer,
     undefined,
-    () =>
-      previewBeastCollapse
-        ? createBeastEncounterState()
-        : parseBeastEncounterState(
-            window.localStorage.getItem(BEAST_ENCOUNTER_STORAGE_KEY),
-          ),
+    (): BeastEncounterState =>
+      previewBeastCollapse ??
+      parseBeastEncounterState(
+        window.localStorage.getItem(BEAST_ENCOUNTER_STORAGE_KEY),
+      ),
   );
   const firstThreadRestored = firstThreadState.phase === "complete";
   const secondThreadRestored =
@@ -634,12 +638,14 @@ function GamePreview({
     eighthPieceRecovered && hammerPuzzleState.phase === "complete";
   const villageBridgeBuilt =
     hammerForged && villageBridgeState.phase === "complete";
-  const beastEncounterComplete =
-    (villageBridgeBuilt || previewBeastCollapse) &&
-    beastEncounterState.phase === "blackout";
+  const beastEncounterStarted =
+    Boolean(villageBridgeBuilt || previewBeastCollapse) &&
+    beastEncounterState.phase !== "waiting";
+  const beastEncounterBlackout =
+    beastEncounterStarted && beastEncounterState.phase === "blackout";
   const trustIsCritical = isCommunityTrustCritical(communityTrust.value);
   const missionOpen = activeMissionId !== undefined;
-  const overlayOpen = missionOpen || cardRevealOpen || beastEncounterComplete;
+  const overlayOpen = missionOpen || cardRevealOpen || beastEncounterStarted;
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
   const availableMissionIds: readonly MissionId[] = !firstThreadRestored
     ? ["first-thread"]
@@ -884,7 +890,7 @@ function GamePreview({
 
   return (
     <section
-      className={`game-preview${beastEncounterComplete ? " game-preview--collapse" : ""}`}
+      className={`game-preview${beastEncounterBlackout ? " game-preview--collapse" : ""}`}
       aria-labelledby="game-title"
     >
       <h1 className="sr-only" id="game-title">
@@ -900,9 +906,11 @@ function GamePreview({
           availableMissionIds={availableMissionIds}
           hammerPuzzleAvailable={eighthPieceRecovered && !hammerForged}
           villageBridgeAvailable={hammerForged && !villageBridgeBuilt}
-          villageBridgeBuilt={villageBridgeBuilt || previewBeastCollapse}
-          beastEncounterComplete={beastEncounterComplete}
-          beastEncounterPreview={previewBeastCollapse}
+          villageBridgeBuilt={Boolean(
+            villageBridgeBuilt || previewBeastCollapse,
+          )}
+          beastEncounterComplete={beastEncounterStarted}
+          beastEncounterPreview={Boolean(previewBeastCollapse)}
           paused={overlayOpen}
           plazaCardAvailable={plazaCardAvailable}
           onMissionStart={openMission}
@@ -915,7 +923,7 @@ function GamePreview({
         <p className="sr-only" aria-live="polite">
           {waterHazardEvent > 0 ? t(language, "game.water.respawn") : ""}
         </p>
-        {previewBeastCollapse && !beastEncounterComplete ? (
+        {previewBeastCollapse && !beastEncounterStarted ? (
           <button
             className="beast-collapse-preview-trigger"
             type="button"
@@ -933,7 +941,7 @@ function GamePreview({
           </svg>
           <span>{t(language, "game.back")}</span>
         </button>
-        <HeaderControls />
+        {!beastEncounterStarted && <HeaderControls />}
         <div className="game-hud" aria-label={t(language, "game.status")}>
           <div className="game-clock">
             <span>{t(language, "game.day")}</span>
@@ -1302,8 +1310,43 @@ function GamePreview({
           onClose={() => setCardRevealOpen(false)}
         />
       ) : null}
-      {beastEncounterComplete ? (
-        <BeastCollapse announcement={t(language, "game.beast.collapse")} />
+      {beastEncounterStarted ? (
+        <BeastCollapse
+          controls={<HeaderControls />}
+          phase={beastEncounterState.phase}
+          announcement={t(
+            language,
+            beastEncounterState.phase === "blackout"
+              ? "game.beast.collapse"
+              : beastEncounterState.phase === "cinematic"
+                ? "game.beast.cinematic.announcement"
+                : beastEncounterState.phase === "arena"
+                  ? "game.beast.arena"
+                  : "game.beast.ready.announcement",
+          )}
+          cinematicLabel={t(language, "game.beast.cinematic.label")}
+          playLabel={t(language, "game.beast.cinematic.play")}
+          skipLabel={t(language, "game.beast.cinematic.skip")}
+          readyTitle={t(language, "game.beast.ready.title")}
+          readyBody={t(language, "game.beast.ready.body")}
+          replayLabel={t(language, "game.beast.ready.replay")}
+          fightLabel={t(language, "game.beast.ready.fight")}
+          exchange={beastEncounterState.exchange}
+          practice={Boolean(previewBeastCollapse)}
+          onExchange={(action) =>
+            dispatchBeastEncounter({ type: "exchange", action })
+          }
+          onFight={() => dispatchBeastEncounter({ type: "enter-arena" })}
+          onBack={() => dispatchBeastEncounter({ type: "leave-arena" })}
+          muted={muted}
+          onBlackoutComplete={() =>
+            dispatchBeastEncounter({ type: "blackout-complete" })
+          }
+          onCinematicComplete={() =>
+            dispatchBeastEncounter({ type: "cinematic-complete" })
+          }
+          onReplay={() => dispatchBeastEncounter({ type: "replay-cinematic" })}
+        />
       ) : null}
     </section>
   );

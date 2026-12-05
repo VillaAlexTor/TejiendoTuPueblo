@@ -37,11 +37,11 @@ function portraitBackdrop(t, drift, horizon) {
 
 // Expose one solid drawing at a time. Project its mesh forward to keep a
 // single opaque contour on the visor and fingers throughout the camera move.
-function exposePortrait(art, poses, pins, u) {
+function exposePortrait(art, poses, pins, u, exposures = [0, 1]) {
   const cel = u < 0.5 ? 0 : 1;
   const field = poseMap(poses[cel], pins, pins, art);
   const { meshSide, meshStep, celSize } = art;
-  const tex = art.textures[cel];
+  const tex = art.textures[exposures[cel]];
   art.pixels.fill(0);
   for (let row = 0; row < meshSide - 1; row++) {
     for (let col = 0; col < meshSide - 1; col++) {

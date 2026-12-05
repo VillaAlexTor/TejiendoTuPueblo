@@ -5,7 +5,18 @@ import { useAppStore } from "../store/useAppStore";
 const MUSIC_VOLUME = 0.14;
 const ENTRY_MUSIC_VOLUME = 0.035;
 const AUDIO_RESET_EVENT = "tejiendo:audio-reset";
+const AUDIO_RESUME_EVENT = "tejiendo:audio-resume";
 const activeAudio = new Set<HTMLAudioElement>();
+let villageAudioSuspended = false;
+
+export function suspendVillageAudio() {
+  villageAudioSuspended = true;
+  window.dispatchEvent(new Event(AUDIO_RESET_EVENT));
+  return () => {
+    villageAudioSuspended = false;
+    window.dispatchEvent(new Event(AUDIO_RESUME_EVENT));
+  };
+}
 
 interface AudioDirectorOptions {
   started: boolean;
@@ -83,6 +94,7 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
     const waitForPlaybackUnlock = () => {
       if (
         disposed ||
+        villageAudioSuspended ||
         waitingForPlaybackUnlock ||
         useAppStore.getState().muted
       ) {
@@ -94,7 +106,8 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
     };
 
     const startMusic = () => {
-      if (disposed || useAppStore.getState().muted) return;
+      if (disposed || villageAudioSuspended || useAppStore.getState().muted)
+        return;
       music.muted = false;
       void music.play().catch(waitForPlaybackUnlock);
     };
@@ -116,6 +129,7 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
 
     window.dispatchEvent(new Event(AUDIO_RESET_EVENT));
     window.addEventListener(AUDIO_RESET_EVENT, pauseInstance);
+    window.addEventListener(AUDIO_RESUME_EVENT, startMusic);
 
     const unsubscribe = useAppStore.subscribe((state, previousState) => {
       if (state.muted !== previousState.muted) {
@@ -129,6 +143,7 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
       disposed = true;
       unsubscribe();
       window.removeEventListener(AUDIO_RESET_EVENT, pauseInstance);
+      window.removeEventListener(AUDIO_RESUME_EVENT, startMusic);
       removePlaybackUnlock();
       pauseInstance();
       audioLayers.forEach((audio) => activeAudio.delete(audio));

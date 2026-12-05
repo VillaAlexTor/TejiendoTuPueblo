@@ -4,6 +4,7 @@ import { spawn, execFileSync } from "node:child_process";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
+import { archiveAudio } from "./archive-shield/sound.mjs";
 const base = new URL(".", import.meta.url);
 const browser = await chromium.launch({
   channel: process.env.BATTLE_BROWSER || "msedge",
@@ -73,8 +74,12 @@ try {
         tone(392, 1.66, 2.5),
       ],
     ],
+    ["shield", 7.4, null],
+    ["shatter", 5.2, null],
+    ["backlash", 4.2, null],
   ]) {
-    if (process.argv[2] && process.argv[2] !== kind) continue;
+    const requested = process.argv.slice(2);
+    if (requested.length && !requested.includes(kind)) continue;
     const output = fileURLToPath(
       new URL("../../../web/public/assets/video/duel-" + kind + ".mp4", base),
     );
@@ -90,10 +95,9 @@ try {
         "30",
         "-i",
         "pipe:0",
-        "-f",
-        "lavfi",
-        "-i",
-        `aevalsrc=exprs='0.52*(${sound.join("+")})':s=48000:d=${length}`,
+        ...(sound
+          ? ["-f", "lavfi", "-i", `aevalsrc=exprs='0.52*(${sound.join("+")})':s=48000:d=${length}`]
+          : ["-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "pipe:3"]),
         "-c:v",
         "libx264",
         "-preset",
@@ -111,9 +115,10 @@ try {
         "-shortest",
         output,
       ],
-      { stdio: ["pipe", "ignore", "inherit"] },
+      { stdio: ["pipe", "ignore", "inherit", sound ? "ignore" : "pipe"] },
     );
     const closed = once(ff, "close");
+    if (!sound) ff.stdio[3].end(archiveAudio(kind, length));
     for (let i = 0; i < Math.round(length * 30); i++) {
       const frame = await page.evaluate(
         ([k, t]) => {

@@ -6,15 +6,16 @@ const lerp = (a, b, u) => a + (b - a) * u;
 function readCels(id) {
   const image = document.getElementById(id);
   const portrait = id.endsWith("-close");
-  const celSize = portrait ? 936 : 480;
-  const celPad = portrait ? 24 : 18;
+  const quadrant = id.startsWith("shield-");
+  const celSize = portrait ? 936 : quadrant ? 432 : 480;
+  const celPad = portrait ? 24 : quadrant ? 16 : 18;
   const meshStep = portrait ? 24 : 12;
   const surface = document.createElement("canvas");
   surface.width = surface.height = celSize;
   const c = surface.getContext("2d", { willReadFrequently: true });
   const output = c.createImageData(celSize, celSize);
   const origins = [0, 444, 887, 1331];
-  const textures = Array.from({ length: portrait ? 2 : 8 }, (_, pose) => {
+  const textures = Array.from({ length: portrait ? 2 : quadrant ? 4 : 8 }, (_, pose) => {
     const col = pose % 4;
     const y = pose < 4 ? 0 : 444;
     // The extended claw on cel seven reaches across the nominal cell edge.
@@ -25,7 +26,10 @@ function readCels(id) {
     const sourceY = pose < 4 ? 0 : split;
     const h = pose < 4 ? split : image.height - sourceY;
     c.clearRect(0, 0, celSize, celSize);
-    if (portrait) {
+    if (quadrant) {
+      const w = image.width / 2, h = image.height / 2;
+      c.drawImage(image, pose % 2 * w, Math.floor(pose / 2) * h, w, h, celPad, celPad, 400, 400);
+    } else if (portrait) {
       const half = image.width / 2;
       c.drawImage(image, pose * half, 0, half, image.height, celPad, celPad, half, image.height);
     } else {

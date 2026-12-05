@@ -1,13 +1,29 @@
 import type { Point } from "./navigation";
+import {
+  advanceExchange,
+  readExchange,
+  startExchange,
+  type Exchange,
+  type ExchangeAction,
+} from "./firstExchange";
 import { BEAST_ENCOUNTER_TRIGGER } from "./villageBridge";
 
 export type BeastEncounterState = Readonly<{
-  phase: "waiting" | "blackout";
+  phase: "waiting" | "blackout" | "cinematic" | "ready" | "arena";
+  exchange?: Exchange;
 }>;
 
-export type BeastEncounterAction = Readonly<{ type: "trigger" }>;
+export type BeastEncounterAction = Readonly<
+  | { type: "trigger" }
+  | { type: "blackout-complete" }
+  | { type: "cinematic-complete" }
+  | { type: "replay-cinematic" }
+  | { type: "enter-arena" }
+  | { type: "leave-arena" }
+  | { type: "exchange"; action: ExchangeAction }
+>;
 
-const STORAGE_VERSION = 1;
+const STORAGE_VERSION = 2;
 const ENCOUNTER_RADIUS = 44;
 
 export function createBeastEncounterState(): BeastEncounterState {
@@ -18,8 +34,30 @@ export function beastEncounterReducer(
   state: BeastEncounterState,
   action: BeastEncounterAction,
 ): BeastEncounterState {
-  if (action.type !== "trigger" || state.phase === "blackout") return state;
-  return Object.freeze({ phase: "blackout" });
+  if (action.type === "trigger" && state.phase === "waiting") {
+    return Object.freeze({ phase: "blackout" });
+  }
+  if (action.type === "blackout-complete" && state.phase === "blackout") {
+    return Object.freeze({ phase: "cinematic" });
+  }
+  if (action.type === "cinematic-complete" && state.phase === "cinematic") {
+    return Object.freeze({ phase: "ready" });
+  }
+  if (action.type === "replay-cinematic" && state.phase === "ready") {
+    return Object.freeze({ phase: "cinematic" });
+  }
+  if (action.type === "enter-arena" && state.phase === "ready") {
+    return Object.freeze({ phase: "arena", exchange: startExchange() });
+  }
+  if (action.type === "exchange" && state.phase === "arena") {
+    const previous = state.exchange ?? startExchange();
+    const exchange = advanceExchange(previous, action.action);
+    return exchange === previous ? state : { phase: "arena", exchange };
+  }
+  if (action.type === "leave-arena" && state.phase === "arena") {
+    return Object.freeze({ phase: "ready" });
+  }
+  return state;
 }
 
 export function canTriggerBeastEncounter(
@@ -48,14 +86,30 @@ export function parseBeastEncounterState(
   try {
     const parsed = JSON.parse(raw) as {
       version?: unknown;
-      state?: { phase?: unknown };
+      state?: { phase?: unknown; exchange?: unknown };
     };
-    if (parsed.version !== STORAGE_VERSION || !parsed.state) {
+    if (!parsed.state) {
       return createBeastEncounterState();
     }
-    return parsed.state.phase === "blackout"
-      ? Object.freeze({ phase: "blackout" })
-      : createBeastEncounterState();
+    if (parsed.version === 1) {
+      return parsed.state.phase === "blackout"
+        ? Object.freeze({ phase: "cinematic" })
+        : createBeastEncounterState();
+    }
+    if (parsed.version !== STORAGE_VERSION) {
+      return createBeastEncounterState();
+    }
+    if (parsed.state.phase === "arena")
+      return { phase: "arena", exchange: readExchange(parsed.state.exchange) };
+    if (
+      parsed.state.phase === "waiting" ||
+      parsed.state.phase === "blackout" ||
+      parsed.state.phase === "cinematic" ||
+      parsed.state.phase === "ready"
+    ) {
+      return Object.freeze({ phase: parsed.state.phase });
+    }
+    return createBeastEncounterState();
   } catch {
     return createBeastEncounterState();
   }

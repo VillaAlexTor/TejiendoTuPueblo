@@ -150,5 +150,7 @@ function debris(x, y, t, color) {
 function shot(t, kind) {
   ctx.setTransform(canvas.width / 960, 0, 0, canvas.height / 540, 0, 0);
   if (kind === "attack") attackCoverage(t);
+  else if (kind === "shield") archiveRising(t);
+  else if (kind === "shatter" || kind === "backlash") shieldOutcome(t, kind === "shatter");
   else resolveAttack(t, kind);
 }

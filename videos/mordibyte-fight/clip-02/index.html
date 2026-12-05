@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Mordibyte - first exchange</title>
+    <title>Mordibyte - Archive duel</title>
     <style>
       * {
         margin: 0;
@@ -23,7 +23,7 @@
       id="duel"
       data-composition-id="duel"
       data-start="0"
-      data-duration="13"
+      data-duration="29.8"
       data-width="1920"
       data-height="1080"
     >
@@ -33,7 +33,7 @@
         height="1080"
         class="clip"
         data-start="0"
-        data-duration="13"
+        data-duration="29.8"
         data-track-index="0"
         data-layout-allow-overflow
       ></canvas>
@@ -48,6 +48,9 @@
         <img id="hero-reactions" src="assets/hero-reactions.webp" alt="" />
         <img id="boss-close" src="assets/boss-close.webp" alt="" />
         <img id="hero-close" src="assets/hero-close.webp" alt="" />
+        <img id="shield-boss" src="assets/shield-boss.webp" alt="" />
+        <img id="shield-hero" src="assets/shield-hero.webp" alt="" />
+        <img id="ward-close" src="assets/ward-close.webp" alt="" />
         <img id="faceoff" src="assets/faceoff-continuity.png" alt="" />
       </div>
     </main>
@@ -58,16 +61,24 @@
     <script src="portraits.js"></script>
     <script src="camera.js"></script>
     <script src="reactions.js"></script>
+    <script src="archive-shield/acting.js"></script>
+    <script src="archive-shield/arena.js"></script>
+    <script src="archive-shield/field.js"></script>
+    <script src="archive-shield/closeup.js"></script>
+    <script src="archive-shield/sequence.js"></script>
     <script>
       function paint(time) {
         if (time < 5.2) shot(time, "attack");
         else if (time < 9.2) shot(time - 5.2, "hit");
-        else shot(time - 9.2, "counter");
+        else if (time < 13) shot(time - 9.2, "counter");
+        else if (time < 20.4) shot(time - 13, "shield");
+        else if (time < 25.6) shot(time - 20.4, "shatter");
+        else shot(time - 25.6, "backlash");
       }
       let cursor = 0;
       window.__timelines = {
         duel: {
-          duration: () => 13,
+          duration: () => 29.8,
           time: () => cursor,
           seek(time) {
             cursor = time;
