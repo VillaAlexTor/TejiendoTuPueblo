@@ -149,6 +149,6 @@ function debris(x, y, t, color) {
 }
 function shot(t, kind) {
   ctx.setTransform(canvas.width / 960, 0, 0, canvas.height / 540, 0, 0);
-  if (kind === "attack") wideAttack(t);
+  if (kind === "attack") attackCoverage(t);
   else resolveAttack(t, kind);
 }

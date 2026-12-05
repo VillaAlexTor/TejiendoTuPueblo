@@ -6,6 +6,7 @@
 - `web/public/assets/brand/floating-home-lock-open.png` — generated with OpenAI's built-in image generation tool on 2026-11-30 as a door-open animation frame derived from `floating-home-lock.png`; resized to the matching 1400 × 1200 canvas. Exact prompt is stored at `.impeccable/assets/floating-home-lock-open.prompt.txt`.
 - `web/public/assets/brand/sky-hero.webp` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is stored in the Impeccable provenance sidecar and at `.impeccable/assets/sky-hero.prompt.txt`.
 - OpenAI ImageGen drew the eight Mordibyte poses, eight hero attack poses and eight hero reaction poses in `videos/mordibyte-fight/clip-02/assets/{mordibyte-keys,hero-keys,hero-reactions}.webp`. The references were the approved character artwork and the final frame of the entrance generated with HeyGen Video 1. That frame is also the opening exposure of the attack.
+- OpenAI ImageGen drew the two close-up poses of each fighter in `videos/mordibyte-fight/clip-02/assets/boss-close.webp` and `hero-close.webp`, using those combat poses as references. The moving camera, projected arena floor, lighting and shot transitions were rendered locally.
 
 No third-party brand marks or external stock assets are included in these files.
 

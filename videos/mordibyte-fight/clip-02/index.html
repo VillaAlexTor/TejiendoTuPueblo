@@ -35,6 +35,7 @@
         data-start="0"
         data-duration="13"
         data-track-index="0"
+        data-layout-allow-overflow
       ></canvas>
       <div hidden>
         <img
@@ -45,6 +46,8 @@
         <img id="boss-keys" src="assets/mordibyte-keys.webp" alt="" />
         <img id="hero-keys" src="assets/hero-keys.webp" alt="" />
         <img id="hero-reactions" src="assets/hero-reactions.webp" alt="" />
+        <img id="boss-close" src="assets/boss-close.webp" alt="" />
+        <img id="hero-close" src="assets/hero-close.webp" alt="" />
         <img id="faceoff" src="assets/faceoff-continuity.png" alt="" />
       </div>
     </main>
@@ -52,6 +55,8 @@
     <script src="attack-poses.js"></script>
     <script src="inbetween.js"></script>
     <script src="attack.js"></script>
+    <script src="portraits.js"></script>
+    <script src="camera.js"></script>
     <script src="reactions.js"></script>
     <script>
       function paint(time) {

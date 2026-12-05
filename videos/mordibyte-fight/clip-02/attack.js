@@ -272,7 +272,7 @@ function drawMessageSeal(x, y) {
     [x-10,y-6],[x,y+1],[x+10,y-6]], "#80182e", 2);
 }
 
-function wideAttack(t) {
+function attackAction(t) {
   const jump = ease(t, 0.23, 0.91);
   const airborne = Math.sin(Math.PI * jump);
   const lift = 130 * airborne;
@@ -283,17 +283,31 @@ function wideAttack(t) {
   // The burst crosses most of the gap in its first half-second. Time stretches
   // at the guard, where the player takes over before either fighter is hit.
   const flight = 0.8 * ease(t, 2.54, 3.11) + 0.2 * ease(t, 3.11, 4.72);
-  const land = pulse(t, 0.88, 0.94, 1.15);
-  const launchKick = pulse(t, 2.47, 2.58, 2.93);
-  const opening = 1 - ease(t, 0.08, 1.02);
-  const close = ease(t, 1.06, 1.67) * (1 - ease(t, 2.24, 2.55));
-  const zoom = (1 + 0.21 * opening + 0.14 * close + 0.024 * launchKick) * (1 - 0.26 * airborne);
   const bossX = 633 + jump * 147 - lunge * 35 + recoil * 19;
   const bossScale = 0.83 + (1 - jump) * 0.34;
   const backstep = ease(t, 2.69, 3.23);
   const heroX = 209 + 12 * ease(t, 0.85, 1.24) - 57 * backstep;
   const heroLift = 22 * pulse(t, 2.71, 2.94, 3.21);
   const chargePulse = pulse(t, 1.24, 2.03, 2.44);
+  const radius = charge * (14 + 10 * chargePulse + 17 * release);
+  return { airborne, lift, lunge, bossX, bossScale, heroX, heroLift, charge, release, flight, radius };
+}
+
+function projectilePosition({ flight, radius, lunge }, hand, guard) {
+  return {
+    x: lerp(hand.x - 8 * lunge, guard.x + radius + 22, flight),
+    y: lerp(hand.y, guard.y + 4, flight) - 5 * Math.sin(Math.PI * flight),
+  };
+}
+
+function wideAttack(t) {
+  const action = attackAction(t);
+  const { airborne, lift, bossX, bossScale, heroX, heroLift, charge, release, flight, radius } = action;
+  const land = pulse(t, 0.88, 0.94, 1.15);
+  const launchKick = pulse(t, 2.47, 2.58, 2.93);
+  const opening = 1 - ease(t, 0.08, 1.02);
+  const close = ease(t, 1.06, 1.67) * (1 - ease(t, 2.24, 2.55));
+  const zoom = (1 + 0.21 * opening + 0.14 * close + 0.024 * launchKick) * (1 - 0.26 * airborne);
 
   ctx.save();
   ctx.translate(480, 270);
@@ -313,11 +327,7 @@ function wideAttack(t) {
   debris(766, 421, t - 0.91, "#8c778c");
   const guard = drawFighter(false, t, heroX, 421 - heroLift, 0.424, 0.75 * flight);
   const hand = drawFighter(true, t, bossX, 420 - lift, bossScale, 0.72 * charge);
-  const radius = charge * (14 + 10 * chargePulse + 17 * release);
-  const goalX = guard.x + radius + 22;
-  const goalY = guard.y + 4;
-  const x = lerp(hand.x - 8 * lunge, goalX, flight);
-  const y = lerp(hand.y, goalY, flight) - 5 * Math.sin(Math.PI * flight);
+  const { x, y } = projectilePosition(action, hand, guard);
 
   gatheringVortex(x, y, t, 0.75 * pulse(t, 1.03, 1.98, 2.53));
   if (flight > 0) blastTrail(x, y, hand, radius, t);

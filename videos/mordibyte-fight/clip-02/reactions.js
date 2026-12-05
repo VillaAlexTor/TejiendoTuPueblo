@@ -27,11 +27,13 @@ const reactions = {
 };
 
 function resolveAttack(t, kind) {
-  if (t === 0) {
-    wideAttack(decisionTime);
+  const hit = kind === "hit";
+  // Continue the reverse angle through the first contact. Cut on the recoil
+  // or the parry rather than jumping to a wide camera on the first frame.
+  if (t < (hit ? 0.53 : 0.56)) {
+    guardClose(decisionTime + t, kind);
     return;
   }
-  const hit = kind === "hit";
   const action = reactions[kind];
   const worldTime = decisionTime + t;
   const travel = ease(t, 0.02, hit ? 0.5 : 0.32);
@@ -46,11 +48,8 @@ function resolveAttack(t, kind) {
   const bossX = 745 + (hit ? 0 : 30 * ease(t, 1.52, 2.17));
   const heroLift = hit ? 38 * pulse(t, 0.48, 0.80, 1.13) : 0;
   const bossLift = 39 * stagger;
-  const zoom = 1 + 0.075 * pulse(t, 0.06, 0.92, 1.65) - 0.045 * stagger;
   ctx.save();
-  ctx.translate(480, 270);
-  ctx.scale(zoom, zoom);
-  ctx.translate(-480 + kick * 4 * Math.sin(t * 47), -270 + kick * 3);
+  frameOutcome(t, hit, fall, stagger, kick);
   stage(worldTime);
   aura(bossX - 20, 306, 230, "208,35,72", 0.24 * ember);
   arenaWake(worldTime, 1, ember, ember);
