@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mordibyte - first exchange</title>
+    <style>
+      * {
+        margin: 0;
+      }
+      html,
+      body {
+        background: black;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main
+      id="duel"
+      data-composition-id="duel"
+      data-start="0"
+      data-duration="13"
+      data-width="1920"
+      data-height="1080"
+    >
+      <canvas
+        id="arena-frame"
+        width="1920"
+        height="1080"
+        class="clip"
+        data-start="0"
+        data-duration="13"
+        data-track-index="0"
+      ></canvas>
+      <div hidden>
+        <img
+          id="ground"
+          src="assets/clip01-first-frame-v3.png"
+          alt=""
+        />
+        <img id="boss-keys" src="assets/mordibyte-keys.webp" alt="" />
+        <img id="hero-keys" src="assets/hero-keys.webp" alt="" />
+        <img id="hero-reactions" src="assets/hero-reactions.webp" alt="" />
+        <img id="faceoff" src="assets/faceoff-continuity.png" alt="" />
+      </div>
+    </main>
+    <script src="duel.js"></script>
+    <script src="attack-poses.js"></script>
+    <script src="inbetween.js"></script>
+    <script src="attack.js"></script>
+    <script src="reactions.js"></script>
+    <script>
+      function paint(time) {
+        if (time < 5.2) shot(time, "attack");
+        else if (time < 9.2) shot(time - 5.2, "hit");
+        else shot(time - 9.2, "counter");
+      }
+      let cursor = 0;
+      window.__timelines = {
+        duel: {
+          duration: () => 13,
+          time: () => cursor,
+          seek(time) {
+            cursor = time;
+            paint(time);
+            return this;
+          },
+          pause() {
+            return this;
+          },
+        },
+      };
+      window.framesReady = Promise.all(
+        [...document.images].map((img) => img.decode()),
+      ).then(() => paint(0));
+    </script>
+  </body>
+</html>

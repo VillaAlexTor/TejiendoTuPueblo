@@ -5,6 +5,7 @@
 - `web/public/assets/brand/floating-home-lock.png` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is embedded in the PNG and stored at `.impeccable/assets/floating-home-lock.prompt.txt`.
 - `web/public/assets/brand/floating-home-lock-open.png` — generated with OpenAI's built-in image generation tool on 2026-11-30 as a door-open animation frame derived from `floating-home-lock.png`; resized to the matching 1400 × 1200 canvas. Exact prompt is stored at `.impeccable/assets/floating-home-lock-open.prompt.txt`.
 - `web/public/assets/brand/sky-hero.webp` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is stored in the Impeccable provenance sidecar and at `.impeccable/assets/sky-hero.prompt.txt`.
+- OpenAI ImageGen drew the eight Mordibyte poses, eight hero attack poses and eight hero reaction poses in `videos/mordibyte-fight/clip-02/assets/{mordibyte-keys,hero-keys,hero-reactions}.webp`. The references were the approved character artwork and the final frame of the entrance generated with HeyGen Video 1. That frame is also the opening exposure of the attack.
 
 No third-party brand marks or external stock assets are included in these files.
 
@@ -19,6 +20,8 @@ No third-party brand marks or external stock assets are included in these files.
 - `web/public/assets/character/villa-walk-alt.png` — alternate walk-cycle frame generated with OpenAI's built-in image generation tool on 2026-11-30 from `villa-walk.png`. It preserves the approved character and changes the arm and leg positions so the web animation shows an actual stride instead of moving a static cutout. Exact prompt: `.impeccable/assets/villa-walk-alt.prompt.txt`.
 
 ## Audio
+
+The attack, fall and counterattack were animated locally by matching joints across the painted poses and rendering intermediate frames. Both outcomes start on the decision frame. The energy effects and dust wakes were drawn on the original arena artwork in the HyperFrames composition. FFmpeg synthesized the synchronized sound cues and encoded the three films.
 
 - `web/public/audio/runner-corp.mp3` — **Runner Corp** by DSTechnician, downloaded from [Pixabay](https://pixabay.com/music/ambient-runner-corp-110851/) under the Pixabay Content License. Re-encoded from 256 kbps to 96 kbps MP3 for web delivery; the composition is otherwise unchanged.
 - `web/public/audio/door-opening.mp3` — **Door Opening 2** by SoundReality, downloaded from [Pixabay](https://pixabay.com/sound-effects/door-opening-2-455061/) under the Pixabay Content License. Trimmed to 1.25 seconds with a short ending fade and re-encoded to 112 kbps MP3.
