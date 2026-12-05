@@ -300,7 +300,7 @@ function wideAttack(t) {
   ctx.rotate(0.024 * close - 0.009 * launchKick);
   ctx.scale(zoom, zoom);
   ctx.translate(
-    -480 + 25 * opening - 35 * close + launchKick * 3 * Math.sin(39 * t),
+    -480 + 25 * opening - 59 * close + launchKick * 3 * Math.sin(39 * t),
     -270 + 35 * opening + 112 * airborne - 10 * close + 3 * land + 1.5 * launchKick,
   );
   stage(t);
