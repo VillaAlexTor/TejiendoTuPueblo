@@ -41,12 +41,12 @@ function ArchiveReading({
   );
 }
 
-function DuelClip({
+export function DuelClip({
   kind,
   language,
   onDone,
 }: {
-  kind: DuelFilm;
+  kind: DuelFilm | "unlock";
   language: Language;
   onDone: () => void;
 }) {
@@ -73,6 +73,9 @@ function DuelClip({
       <video
         ref={video}
         src={`/assets/video/duel-${kind}.mp4`}
+        poster={
+          kind === "unlock" ? "/assets/video/duel-restore.webp" : undefined
+        }
         playsInline
         preload="auto"
         muted={muted}

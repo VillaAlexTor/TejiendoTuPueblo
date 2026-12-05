@@ -1,0 +1,129 @@
+.village-ending {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  color: var(--lana);
+}
+.village-ending--unlocking {
+  background: #0b0b18;
+}
+.game-preview .village-ending > .header-controls {
+  top: max(0.5rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  z-index: 3;
+}
+.village-ending__film,
+.village-ending__film video {
+  width: 100%;
+  height: 100%;
+}
+.village-ending__film video {
+  display: block;
+  object-fit: contain;
+}
+.village-ending__film .duel__media-controls {
+  max-width: calc(100% - 2rem);
+  bottom: max(0.8rem, env(safe-area-inset-bottom));
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.village-ending__film [role="status"] {
+  max-width: 34rem;
+  padding: 0.65rem 0.9rem;
+  background: #15172a;
+}
+.village-ending button:not(.header-controls button),
+.game-objective__replay {
+  min-height: 44px;
+  border: 2px solid #8cdcc4;
+  border-radius: 6px;
+  padding: 0.5rem 0.95rem;
+  background: #17263c;
+  color: #f5fff8;
+  font: 700 0.92rem/1.3 var(--font-body);
+  cursor: pointer;
+}
+.village-ending button:focus-visible,
+.game-objective__replay:focus-visible {
+  outline: 3px solid #ffdf88;
+  outline-offset: 3px;
+}
+.game-objective__replay {
+  margin-top: 0.45rem;
+  pointer-events: auto;
+}
+.game-preview--ending
+  .game-preview__world
+  > :is(
+    .game-back,
+    .header-controls,
+    .game-hud,
+    .game-controls-hint,
+    .game-objective,
+    .game-trust-warning
+  ) {
+  visibility: hidden;
+}
+.village-ending--celebrating {
+  background: linear-gradient(0deg, #11112d6b, transparent 30%);
+}
+.village-ending--waiting {
+  background: #101020 url("/assets/video/duel-unlock.webp") center / contain
+    no-repeat;
+}
+.village-ending__announcement {
+  position: absolute;
+  bottom: max(1.2rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(29rem, calc(100% - 2rem));
+}
+.village-ending__message {
+  text-align: center;
+  padding: 0.8rem 1.1rem 1rem;
+  border: 2px solid #8cdcc4;
+  border-top: 4px solid #ffce75;
+  border-radius: 8px;
+  background: #171b39f7;
+  box-shadow: 0 5px 0 #14142ad9;
+}
+.village-ending__message h3 {
+  margin: 0;
+  color: #ffde98;
+  font: 400 clamp(1.55rem, 4vw, 2.2rem)/1.05 var(--font-display);
+}
+.village-ending__message p {
+  margin: 0.4rem auto 0.65rem;
+  max-width: 38ch;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .village-ending__message {
+    animation: plaza-message-in 420ms ease-out both;
+  }
+  @keyframes plaza-message-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .village-ending__announcement {
+    left: 0.7rem;
+    bottom: 0.65rem;
+    width: min(29%, 17rem);
+    transform: none;
+  }
+  .village-ending__message {
+    padding: 0.55rem;
+  }
+  .village-ending__message p {
+    font-size: 0.82rem;
+  }
+}

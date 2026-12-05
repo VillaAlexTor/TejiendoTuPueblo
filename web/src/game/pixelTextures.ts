@@ -716,8 +716,8 @@ function drawCave(graphics: Graphics) {
   });
 }
 
-function drawElder(graphics: Graphics) {
-  pixelRect(graphics, PALETTE.night, 5, 65, 38, 5, 0.35);
+function drawElder(graphics: Graphics, cheering = false) {
+  if (!cheering) pixelRect(graphics, PALETTE.night, 5, 65, 38, 5, 0.35);
   outlinedRect(graphics, 11, 43, 10, 22, PALETTE.nightLight, PALETTE.night, 2);
   outlinedRect(graphics, 26, 43, 10, 22, PALETTE.nightLight, PALETTE.night, 2);
   pixelRect(graphics, PALETTE.night, 8, 62, 15, 5);
@@ -741,6 +741,10 @@ function drawElder(graphics: Graphics) {
   pixelRect(graphics, PALETTE.night, 41, 8, 4, 59);
   pixelRect(graphics, PALETTE.woodLight, 42, 9, 2, 57);
   pixelRect(graphics, PALETTE.saffronLight, 38, 7, 10, 5);
+  if (cheering) {
+    outlinedRect(graphics, 2, 23, 9, 11, PALETTE.saffron, PALETTE.night, 2);
+    outlinedRect(graphics, 1, 17, 7, 10, 0xc98b6e, PALETTE.night, 2);
+  }
 }
 
 function drawNetworkHub(graphics: Graphics) {
@@ -802,13 +806,13 @@ function drawArchive(graphics: Graphics) {
 function drawCharacter(
   graphics: Graphics,
   palette: CharacterPalette,
-  frame: "idle" | "walkA" | "walkB",
+  frame: "idle" | "walkA" | "walkB" | "cheer",
   player: boolean,
 ) {
   const bob = frame === "idle" ? 0 : 1;
   const leftLegX = frame === "walkA" ? 9 : frame === "walkB" ? 14 : 11;
   const rightLegX = frame === "walkA" ? 24 : frame === "walkB" ? 19 : 22;
-  pixelRect(graphics, PALETTE.night, 7, 51, 27, 3, 0.28);
+  if (frame !== "cheer") pixelRect(graphics, PALETTE.night, 7, 51, 27, 3, 0.28);
   outlinedRect(
     graphics,
     leftLegX,
@@ -834,31 +838,51 @@ function drawCharacter(
   pixelRect(graphics, PALETTE.wool, leftLegX + 1, 49 + bob, 5, 1, 0.55);
   pixelRect(graphics, PALETTE.wool, rightLegX + 2, 49 + bob, 5, 1, 0.55);
 
-  const armShift = frame === "walkA" ? 2 : frame === "walkB" ? -2 : 0;
-  outlinedRect(
-    graphics,
-    4,
-    27 + bob + armShift,
-    7,
-    14,
-    palette.shirt,
-    PALETTE.night,
-    2,
-  );
-  pixelRect(graphics, palette.skin, 6, 35 + bob + armShift, 4, 6);
-  pixelRect(graphics, palette.skinShade, 6, 39 + bob + armShift, 4, 2);
-  outlinedRect(
-    graphics,
-    29,
-    27 + bob - armShift,
-    7,
-    14,
-    palette.shirt,
-    PALETTE.night,
-    2,
-  );
-  pixelRect(graphics, palette.skin, 30, 35 + bob - armShift, 4, 6);
-  pixelRect(graphics, palette.skinShade, 30, 39 + bob - armShift, 4, 2);
+  if (frame === "cheer") {
+    for (const [sleeve, wrist] of [
+      [3, 1],
+      [28, 33],
+    ]) {
+      outlinedRect(
+        graphics,
+        sleeve,
+        23,
+        10,
+        10,
+        palette.shirt,
+        PALETTE.night,
+        2,
+      );
+      outlinedRect(graphics, wrist, 15, 6, 13, palette.skin, PALETTE.night, 1);
+      pixelRect(graphics, palette.skinShade, wrist + 1, 17, 2, 4);
+    }
+  } else {
+    const armShift = frame === "walkA" ? 2 : frame === "walkB" ? -2 : 0;
+    outlinedRect(
+      graphics,
+      4,
+      27 + bob + armShift,
+      7,
+      14,
+      palette.shirt,
+      PALETTE.night,
+      2,
+    );
+    pixelRect(graphics, palette.skin, 6, 35 + bob + armShift, 4, 6);
+    pixelRect(graphics, palette.skinShade, 6, 39 + bob + armShift, 4, 2);
+    outlinedRect(
+      graphics,
+      29,
+      27 + bob - armShift,
+      7,
+      14,
+      palette.shirt,
+      PALETTE.night,
+      2,
+    );
+    pixelRect(graphics, palette.skin, 30, 35 + bob - armShift, 4, 6);
+    pixelRect(graphics, palette.skinShade, 30, 39 + bob - armShift, 4, 2);
+  }
   outlinedRect(graphics, 9, 24 + bob, 22, 18, palette.shirt, PALETTE.night, 2);
   pixelRect(graphics, palette.shirtLight, 12, 27 + bob, 5, 11);
   pixelRect(graphics, palette.skinShade, 17, 21 + bob, 6, 5);
@@ -917,6 +941,11 @@ function drawCharacter(
   pixelRect(graphics, PALETTE.wool, 24, 12 + bob, 1, 1);
   pixelRect(graphics, palette.skinShade, 19, 15 + bob, 3, 2);
   pixelRect(graphics, PALETTE.night, 18, 19 + bob, 5, 2);
+  if (frame === "cheer") {
+    pixelRect(graphics, PALETTE.wool, 18, 19 + bob, 5, 1);
+    pixelRect(graphics, PALETTE.night, 17, 18 + bob, 1, 2);
+    pixelRect(graphics, PALETTE.night, 23, 18 + bob, 1, 2);
+  }
   pixelRect(graphics, palette.skinShade, 12, 16 + bob, 2, 2, 0.65);
   pixelRect(graphics, palette.skinShade, 26, 16 + bob, 2, 2, 0.65);
 
@@ -1075,6 +1104,10 @@ function drawCompromisedStatus(graphics: Graphics) {
   pixelRect(graphics, PALETTE.vermilion, 4, 17, 4, 4);
 }
 
+export function cheerTexture(idle: string): string {
+  return idle + "-cheer";
+}
+
 export function createPixelTextures(scene: Phaser.Scene): void {
   makeTexture(scene, PIXEL_TEXTURES.tiles.grassA, 32, 32, (graphics) =>
     drawGrassTile(graphics, 0),
@@ -1137,6 +1170,13 @@ export function createPixelTextures(scene: Phaser.Scene): void {
   makeTexture(scene, PIXEL_TEXTURES.buildings.cave, 224, 168, drawCave);
   makeTexture(scene, PIXEL_TEXTURES.buildings.archive, 176, 152, drawArchive);
   makeTexture(scene, PIXEL_TEXTURES.characters.elder, 48, 72, drawElder);
+  makeTexture(
+    scene,
+    cheerTexture(PIXEL_TEXTURES.characters.elder),
+    48,
+    72,
+    (g) => drawElder(g, true),
+  );
 
   const archivistPalette: CharacterPalette = {
     shirt: PALETTE.water,
@@ -1151,6 +1191,13 @@ export function createPixelTextures(scene: Phaser.Scene): void {
   makeTexture(scene, PIXEL_TEXTURES.characters.archivist, 40, 56, (graphics) =>
     drawCharacter(graphics, archivistPalette, "idle", false),
   );
+  makeTexture(
+    scene,
+    cheerTexture(PIXEL_TEXTURES.characters.archivist),
+    40,
+    56,
+    (g) => drawCharacter(g, archivistPalette, "cheer", false),
+  );
 
   const playerPalette: CharacterPalette = {
     shirt: PALETTE.nightLight,
@@ -1163,6 +1210,13 @@ export function createPixelTextures(scene: Phaser.Scene): void {
     accessory: "none",
   };
   const frames = ["idle", "walkA", "walkB"] as const;
+  makeTexture(
+    scene,
+    cheerTexture(PIXEL_TEXTURES.characters.player.idle),
+    40,
+    56,
+    (g) => drawCharacter(g, playerPalette, "cheer", true),
+  );
   frames.forEach((frame) => {
     makeTexture(
       scene,
@@ -1173,6 +1227,9 @@ export function createPixelTextures(scene: Phaser.Scene): void {
     );
   });
   PIXEL_TEXTURES.characters.villagers.forEach((keys, index) => {
+    makeTexture(scene, cheerTexture(keys.idle), 40, 56, (g) =>
+      drawCharacter(g, CHARACTER_PALETTES[index], "cheer", false),
+    );
     frames.forEach((frame) => {
       makeTexture(scene, keys[frame], 40, 56, (graphics) =>
         drawCharacter(graphics, CHARACTER_PALETTES[index], frame, false),

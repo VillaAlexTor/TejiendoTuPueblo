@@ -23,6 +23,7 @@ import {
   canOpenVillageBridge,
 } from "../engine/villageBridge";
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
+import { VillageCelebration } from "./villageCelebration";
 
 const PATHS = [
   { x: 0, y: 1236, width: 5200, height: 132 },
@@ -131,6 +132,9 @@ type GameCanvasProps = {
   villageBridgeBuilt?: boolean;
   beastEncounterComplete?: boolean;
   beastEncounterPreview?: boolean;
+  plazaGathered?: boolean;
+  onPlazaReady?: () => void;
+  celebrating?: boolean;
 };
 
 export function GameCanvas({
@@ -148,9 +152,16 @@ export function GameCanvas({
   villageBridgeBuilt = false,
   beastEncounterComplete = false,
   beastEncounterPreview = false,
+  plazaGathered = false,
+  onPlazaReady,
+  celebrating = false,
 }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
+  const celebratingRef = useRef(celebrating);
+  useEffect(() => {
+    celebratingRef.current = celebrating;
+  }, [celebrating]);
   const availableMissionIdsRef = useRef(availableMissionIds);
   const onPlayerDrownedRef = useRef(onPlayerDrowned);
   const onPlazaCardCollectRef = useRef(onPlazaCardCollect);
@@ -232,6 +243,8 @@ export function GameCanvas({
         private player?: Phaser.GameObjects.Container;
         private playerSprite?: Phaser.GameObjects.Image;
         private playerMarker?: Phaser.GameObjects.Rectangle;
+        private reunion?: VillageCelebration;
+        private partyBegan?: number;
         private plazaCard?: Phaser.GameObjects.Container;
         private hammerPuzzleBeacon?: Phaser.GameObjects.Container;
         private bridgeWorksite?: Phaser.GameObjects.Container;
@@ -265,8 +278,15 @@ export function GameCanvas({
           this.createVillageBridge();
           this.createBridgeWorksite();
           this.createMordibyte();
-          this.createVillagers();
+          if (!plazaGathered) this.createVillagers();
           this.createPlayer();
+          if (plazaGathered && this.player && this.playerSprite) {
+            this.reunion = new VillageCelebration(this, this.playerSprite);
+            this.player.setDepth(18 + this.player.y / 100);
+            this.game.events.once(Phaser.Core.Events.POST_RENDER, () => {
+              if (!disposed) onPlazaReady?.();
+            });
+          }
 
           this.cameras.main.setBounds(
             0,
@@ -287,6 +307,7 @@ export function GameCanvas({
           }
 
           this.input.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
+            if (pausedRef.current) return;
             this.moveTarget = new Phaser.Math.Vector2(
               pointer.worldX,
               pointer.worldY,
@@ -309,6 +330,30 @@ export function GameCanvas({
           ) {
             this.startBeastEncounter(false);
           }
+          if (this.reunion && celebratingRef.current) {
+            if (this.partyBegan === undefined) {
+              this.player
+                ?.setPosition(PLAYER_START.x, PLAYER_START.y)
+                .setDepth(18 + PLAYER_START.y / 100);
+              this.cameras.main
+                .setFollowOffset(0, -36)
+                .centerOn(PLAYER_START.x, PLAYER_START.y + 36);
+              this.moveTarget = undefined;
+            }
+            this.partyBegan ??= time;
+            this.reunion.celebrate(
+              (time - this.partyBegan) / 1000,
+              this.reducedMotion,
+            );
+            this.playerMarker?.setVisible(false);
+            return;
+          }
+          if (this.partyBegan !== undefined) {
+            this.reunion?.rest();
+            this.cameras.main.setFollowOffset(0, 0);
+            this.partyBegan = undefined;
+            this.playerMarker?.setVisible(true);
+          }
           if (pausedRef.current) return;
           this.plazaCard?.setVisible(plazaCardAvailableRef.current);
           this.hammerPuzzleBeacon?.setVisible(hammerPuzzleAvailableRef.current);
@@ -316,7 +361,8 @@ export function GameCanvas({
           this.villageBridge?.setVisible(villageBridgeBuiltRef.current);
           this.mordibyte?.setVisible(
             !beastEncounterCompleteRef.current &&
-              (villageBridgeAvailableRef.current || villageBridgeBuiltRef.current),
+              (villageBridgeAvailableRef.current ||
+                villageBridgeBuiltRef.current),
           );
           this.updatePlayer(time, delta);
           this.updateVillagers(time);
@@ -900,7 +946,8 @@ export function GameCanvas({
             .setDepth(18 + MORDIBYTE_POSITION.y / 100)
             .setVisible(
               !beastEncounterCompleteRef.current &&
-                (villageBridgeAvailableRef.current || villageBridgeBuiltRef.current),
+                (villageBridgeAvailableRef.current ||
+                  villageBridgeBuiltRef.current),
             );
           if (!this.reducedMotion) {
             this.tweens.add({
@@ -1469,6 +1516,8 @@ export function GameCanvas({
                 .setDepth(4.88);
             });
 
+          // After liberation the connected threads remain and the mission markers retire.
+          if (plazaGathered) return;
           const crossingMask = this.add.graphics().setDepth(4.3);
           crossingMask.fillStyle(0x1b1f4b, 1);
           crossingMask.fillRect(1576, 1276, 48, 48);
@@ -1665,7 +1714,7 @@ export function GameCanvas({
           const elderCave = VILLAGE_BUILDINGS.find(
             (building) => building.kind === "cave",
           );
-          if (elderCave?.door) {
+          if (elderCave?.door && !plazaGathered) {
             this.add
               .image(
                 elderCave.door.x + 18,
@@ -1679,7 +1728,7 @@ export function GameCanvas({
           const digitalArchive = VILLAGE_BUILDINGS.find(
             (building) => building.kind === "archive",
           );
-          if (digitalArchive?.door) {
+          if (digitalArchive?.door && !plazaGathered) {
             this.add
               .image(
                 digitalArchive.door.x + 26,
@@ -1840,7 +1889,7 @@ export function GameCanvas({
       disposed = true;
       destroyGame?.();
     };
-  }, [onMissionStart]);
+  }, [onMissionStart, onPlazaReady, plazaGathered]);
 
   return <div ref={hostRef} className="game-canvas" aria-hidden="true" />;
 }

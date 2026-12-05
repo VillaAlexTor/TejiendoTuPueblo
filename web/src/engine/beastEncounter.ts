@@ -10,7 +10,15 @@ import {
 import { BEAST_ENCOUNTER_TRIGGER } from "./villageBridge";
 
 export type BeastEncounterState = Readonly<{
-  phase: "waiting" | "blackout" | "cinematic" | "ready" | "arena" | "freed";
+  phase:
+    | "waiting"
+    | "blackout"
+    | "cinematic"
+    | "ready"
+    | "arena"
+    | "unlocking"
+    | "celebrating"
+    | "freed";
   exchange?: Exchange;
 }>;
 
@@ -21,6 +29,8 @@ export type BeastEncounterAction = Readonly<
   | { type: "replay-cinematic" }
   | { type: "enter-arena" }
   | { type: "leave-arena" }
+  | { type: "lock-opened" }
+  | { type: "return-to-village" }
   | { type: "exchange"; action: ExchangeAction }
 >;
 
@@ -56,12 +66,18 @@ export function beastEncounterReducer(
       action.action.type === "unlock-village" &&
       resultAction(previous) === "unlock-village"
     )
-      return Object.freeze({ phase: "freed" });
+      return Object.freeze({ phase: "unlocking" });
     const exchange = advanceExchange(previous, action.action);
     return exchange === previous ? state : { phase: "arena", exchange };
   }
   if (action.type === "leave-arena" && state.phase === "arena") {
     return Object.freeze({ phase: "ready" });
+  }
+  if (action.type === "lock-opened" && state.phase === "unlocking") {
+    return Object.freeze({ phase: "celebrating" });
+  }
+  if (action.type === "return-to-village" && state.phase === "celebrating") {
+    return Object.freeze({ phase: "freed" });
   }
   return state;
 }
@@ -112,6 +128,8 @@ export function parseBeastEncounterState(
       parsed.state.phase === "blackout" ||
       parsed.state.phase === "cinematic" ||
       parsed.state.phase === "ready" ||
+      parsed.state.phase === "unlocking" ||
+      parsed.state.phase === "celebrating" ||
       parsed.state.phase === "freed"
     ) {
       return Object.freeze({ phase: parsed.state.phase });

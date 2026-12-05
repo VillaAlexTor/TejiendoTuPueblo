@@ -80,6 +80,7 @@ try {
     ["eclipse", 7.6, null],
     ["restore", 5.8, null],
     ["overwrite", 4.2, null],
+    ["unlock", 8.8, null],
   ]) {
     const requested = process.argv.slice(2);
     if (requested.length && !requested.includes(kind)) continue;
@@ -136,6 +137,12 @@ try {
     ff.stdin.end();
     if ((await closed)[0] !== 0) throw Error("Failed to encode " + kind);
     console.log(kind, output);
+    if (kind === "unlock") {
+      const score = new URL("../../../web/public/audio/plaza-reunion.m4a", base);
+      execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "s16le", "-ar", "48000",
+        "-ac", "2", "-i", "pipe:0", "-c:a", "aac", "-b:a", "128k", fileURLToPath(score)],
+        {input: archiveAudio("reunion", 5.6)});
+    }
     execFileSync("ffmpeg", [
       "-loglevel",
       "error",

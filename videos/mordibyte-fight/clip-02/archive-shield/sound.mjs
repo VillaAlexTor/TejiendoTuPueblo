@@ -1,7 +1,9 @@
 // Original stereo Foley, written at the picture edit points. The traveling
 // thread moves between the speakers; the weight of the shield stays centered.
 import { recoveryScores } from "../archive-recovery/score.mjs";
+import { finaleScores } from "../village-finale/score.mjs";
 const scores = {
+  ...finaleScores,
   ...recoveryScores,
   shield: [
     ["field", 0.02, 7.31, 0.32, 0.08],
@@ -85,8 +87,13 @@ export function archiveAudio(kind, duration) {
         case "note1":
         case "note2":
         case "note3":
+        case "bassD":
+        case "bassG":
+        case "upperB":
+        case "upperA":
         case "key": {
-          const pitch = { note1: 293.66, note2: 369.99, note3: 440, key: 587.33 }[type];
+          const pitch = { note1: 293.66, note2: 369.99, note3: 440, key: 587.33,
+            bassD: 146.83, bassG: 196, upperB: 493.88, upperA: 880 }[type];
           v = (0.64 * body(pitch) + 0.21 * body(pitch * 2.005) + 0.13 * body(pitch * 3.02)) *
             Math.exp(-3.1 * u) * envelope(t, d, 0.018, 0.14);
           break;

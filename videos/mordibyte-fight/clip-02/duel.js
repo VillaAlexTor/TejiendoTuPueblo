@@ -154,5 +154,6 @@ function shot(t, kind) {
   else if (kind === "shatter" || kind === "backlash") shieldOutcome(t, kind === "shatter");
   else if (kind === "eclipse") openEclipse(t);
   else if (kind === "restore" || kind === "overwrite") resolveEclipse(t, kind === "restore");
+  else if (kind === "unlock") openVillageLock(t);
   else resolveAttack(t, kind);
 }

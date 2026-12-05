@@ -104,7 +104,16 @@ describe("Mordibyte encounter", () => {
       type: "exchange",
       action: { type: "clip-ended", clip: "restore" },
     });
-    const freed = beastEncounterReducer(earned, action);
+    const opening = beastEncounterReducer(earned, action);
+    expect(opening).toEqual({ phase: "unlocking" });
+    expect(beastEncounterReducer(opening, action)).toBe(opening);
+    expect(beastEncounterReducer(opening, { type: "return-to-village" })).toBe(
+      opening,
+    );
+    const crowd = beastEncounterReducer(opening, { type: "lock-opened" });
+    expect(crowd).toEqual({ phase: "celebrating" });
+    expect(beastEncounterReducer(crowd, { type: "lock-opened" })).toBe(crowd);
+    const freed = beastEncounterReducer(crowd, { type: "return-to-village" });
     expect(freed).toEqual({ phase: "freed" });
     expect(
       parseBeastEncounterState(serializeBeastEncounterState(freed)),
@@ -112,6 +121,24 @@ describe("Mordibyte encounter", () => {
     expect(beastEncounterReducer(freed, action)).toBe(freed);
     expect(beastEncounterReducer(freed, { type: "trigger" })).toBe(freed);
     expect(beastEncounterReducer(freed, { type: "enter-arena" })).toBe(freed);
+  });
+
+  it("resumes each ending checkpoint and preserves wins saved before the fifth clip", () => {
+    for (const phase of ["unlocking", "celebrating", "freed"] as const) {
+      expect(
+        parseBeastEncounterState(serializeBeastEncounterState({ phase })),
+      ).toEqual({ phase });
+    }
+    expect(
+      parseBeastEncounterState('{"version":2,"state":{"phase":"freed"}}'),
+    ).toEqual({ phase: "freed" });
+    const waiting = createBeastEncounterState();
+    expect(beastEncounterReducer(waiting, { type: "return-to-village" })).toBe(
+      waiting,
+    );
+    expect(beastEncounterReducer(waiting, { type: "lock-opened" })).toBe(
+      waiting,
+    );
   });
 
   it("recovers safely from corrupt or unsupported saves", () => {

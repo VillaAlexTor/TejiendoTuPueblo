@@ -91,6 +91,7 @@ import {
 } from "./engine/beastEncounter";
 import { isCommunityTrustCritical } from "./engine/communityTrust";
 import { startShieldExchange } from "./engine/firstExchange";
+import { VillageEnding } from "./ui/VillageEnding";
 import {
   parsePlazaCardState,
   plazaCardReducer,
@@ -190,6 +191,11 @@ function readBeastCollapsePreview(): BeastEncounterState | undefined {
   if (preview === "beast-ready") return { phase: "ready" };
   if (preview === "beast-shield")
     return { phase: "arena", exchange: startShieldExchange(3) };
+  if (preview === "beast-ending")
+    return {
+      phase: "arena",
+      exchange: { beat: "backup-result", heroLives: 1, bossLives: 0 },
+    };
   if (preview === "beast-final")
     return {
       phase: "arena",
@@ -458,6 +464,11 @@ function GamePreview({
   const [waterHazardEvent, setWaterHazardEvent] = useState(0);
   const [cardRevealOpen, setCardRevealOpen] = useState(false);
   const [cardPickupEvent, setCardPickupEvent] = useState(0);
+  const [endingReplay, setEndingReplay] = useState<
+    "unlocking" | "celebrating"
+  >();
+  const [plazaReady, setPlazaReady] = useState(false);
+  const markPlazaReady = useCallback(() => setPlazaReady(true), []);
   const progressStorage = previewBeastCollapse ? undefined : window.localStorage;
   const [firstThreadState, dispatchFirstThread] = useReducer(
     firstThreadReducer,
@@ -645,14 +656,29 @@ function GamePreview({
   const villageBridgeBuilt =
     hammerForged && villageBridgeState.phase === "complete";
   const encounterAvailable = Boolean(villageBridgeBuilt || previewBeastCollapse);
-  const villageFreed = encounterAvailable && beastEncounterState.phase === "freed";
-  const beastEncounterStarted =
-    encounterAvailable && beastEncounterState.phase !== "waiting" && !villageFreed;
+  const encounterPhase = encounterAvailable
+    ? beastEncounterState.phase
+    : "waiting";
+  const endingPhase =
+    encounterPhase === "freed"
+      ? endingReplay
+      : encounterPhase === "unlocking" || encounterPhase === "celebrating"
+        ? encounterPhase
+        : undefined;
+  const villageFreed =
+    encounterPhase === "freed" || encounterPhase === "celebrating";
+  const plazaGathered = villageFreed || Boolean(endingPhase);
+  const battlePhase =
+    encounterPhase === "blackout" || encounterPhase === "cinematic" ||
+    encounterPhase === "ready" || encounterPhase === "arena"
+      ? encounterPhase : undefined;
+  const beastEncounterStarted = Boolean(battlePhase);
   const beastEncounterBlackout =
     beastEncounterStarted && beastEncounterState.phase === "blackout";
   const trustIsCritical = isCommunityTrustCritical(communityTrust.value);
   const missionOpen = activeMissionId !== undefined;
-  const overlayOpen = missionOpen || cardRevealOpen || beastEncounterStarted;
+  const overlayOpen =
+    missionOpen || cardRevealOpen || beastEncounterStarted || Boolean(endingPhase);
   const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
   const availableMissionIds: readonly MissionId[] = !firstThreadRestored
     ? ["first-thread"]
@@ -896,7 +922,7 @@ function GamePreview({
 
   return (
     <section
-      className={`game-preview${beastEncounterBlackout ? " game-preview--collapse" : ""}`}
+      className={`game-preview${beastEncounterBlackout ? " game-preview--collapse" : ""}${endingPhase ? " game-preview--ending" : ""}`}
       aria-labelledby="game-title"
     >
       <h1 className="sr-only" id="game-title">
@@ -909,15 +935,18 @@ function GamePreview({
         tabIndex={-1}
       >
         <GameCanvas
-          key={villageFreed ? "freed" : "journey"}
-          availableMissionIds={villageFreed ? [] : availableMissionIds}
+          key={plazaGathered ? "freed" : "journey"}
+          plazaGathered={plazaGathered}
+          onPlazaReady={markPlazaReady}
+          celebrating={endingPhase === "celebrating"}
+          availableMissionIds={plazaGathered ? [] : availableMissionIds}
           hammerPuzzleAvailable={!villageFreed && eighthPieceRecovered && !hammerForged}
           villageBridgeAvailable={!villageFreed && hammerForged && !villageBridgeBuilt}
           villageBridgeBuilt={Boolean(
             villageBridgeBuilt || previewBeastCollapse,
           )}
-          beastEncounterComplete={beastEncounterStarted || villageFreed}
-          beastEncounterPreview={Boolean(previewBeastCollapse) && !villageFreed}
+          beastEncounterComplete={beastEncounterStarted || plazaGathered}
+          beastEncounterPreview={Boolean(previewBeastCollapse) && !plazaGathered}
           paused={overlayOpen}
           plazaCardAvailable={!villageFreed && plazaCardAvailable}
           onMissionStart={openMission}
@@ -956,7 +985,7 @@ function GamePreview({
           </svg>
           <span>{t(language, "game.back")}</span>
         </button>
-        {!beastEncounterStarted && <HeaderControls />}
+        {!beastEncounterStarted && !endingPhase && <HeaderControls />}
         <div className="game-hud" aria-label={t(language, "game.status")}>
           <div className="game-clock">
             <span>{t(language, "game.day")}</span>
@@ -1201,6 +1230,15 @@ function GamePreview({
                                                 : "game.objective.body",
               )}
             </p>
+            {encounterPhase === "freed" && (
+              <button
+                type="button"
+                className="game-objective__replay"
+                onClick={() => setEndingReplay("unlocking")}
+              >
+                {t(language, "ending.replay")}
+              </button>
+            )}
           </div>
         </aside>
         <p className="game-controls-hint" id="game-controls">
@@ -1340,10 +1378,28 @@ function GamePreview({
           onClose={() => setCardRevealOpen(false)}
         />
       ) : null}
-      {beastEncounterStarted ? (
+      {endingPhase && (
+        <VillageEnding
+          phase={endingPhase}
+          plazaReady={plazaReady}
+          language={language}
+          controls={<HeaderControls />}
+          onOpened={() =>
+            endingReplay
+              ? setEndingReplay("celebrating")
+              : dispatchBeastEncounter({ type: "lock-opened" })
+          }
+          onLeave={() =>
+            endingReplay
+              ? setEndingReplay(undefined)
+              : dispatchBeastEncounter({ type: "return-to-village" })
+          }
+        />
+      )}
+      {battlePhase ? (
         <BeastCollapse
           controls={<HeaderControls />}
-          phase={beastEncounterState.phase}
+          phase={battlePhase}
           announcement={t(
             language,
             beastEncounterState.phase === "blackout"
