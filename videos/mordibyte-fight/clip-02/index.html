@@ -23,7 +23,7 @@
       id="duel"
       data-composition-id="duel"
       data-start="0"
-      data-duration="29.8"
+      data-duration="47.4"
       data-width="1920"
       data-height="1080"
     >
@@ -33,7 +33,7 @@
         height="1080"
         class="clip"
         data-start="0"
-        data-duration="29.8"
+        data-duration="47.4"
         data-track-index="0"
         data-layout-allow-overflow
       ></canvas>
@@ -51,6 +51,10 @@
         <img id="shield-boss" src="assets/shield-boss.webp" alt="" />
         <img id="shield-hero" src="assets/shield-hero.webp" alt="" />
         <img id="ward-close" src="assets/ward-close.webp" alt="" />
+        <img id="eclipse-close" src="assets/eclipse-close.webp" alt="" />
+        <img id="keeper-close" src="assets/keeper-close.webp" alt="" />
+        <img id="village-key" src="assets/village-key.webp" alt="" />
+        <img id="archive-model" src="assets/archive-model.webp" alt="" />
         <img id="faceoff" src="assets/faceoff-continuity.png" alt="" />
       </div>
     </main>
@@ -66,6 +70,9 @@
     <script src="archive-shield/field.js"></script>
     <script src="archive-shield/closeup.js"></script>
     <script src="archive-shield/sequence.js"></script>
+    <script src="archive-recovery/artifacts.js"></script>
+    <script src="archive-recovery/portraits.js"></script>
+    <script src="archive-recovery/sequence.js"></script>
     <script>
       function paint(time) {
         if (time < 5.2) shot(time, "attack");
@@ -73,12 +80,15 @@
         else if (time < 13) shot(time - 9.2, "counter");
         else if (time < 20.4) shot(time - 13, "shield");
         else if (time < 25.6) shot(time - 20.4, "shatter");
-        else shot(time - 25.6, "backlash");
+        else if (time < 29.8) shot(time - 25.6, "backlash");
+        else if (time < 37.4) shot(time - 29.8, "eclipse");
+        else if (time < 43.2) shot(time - 37.4, "restore");
+        else shot(time - 43.2, "overwrite");
       }
       let cursor = 0;
       window.__timelines = {
         duel: {
-          duration: () => 29.8,
+          duration: () => 47.4,
           time: () => cursor,
           seek(time) {
             cursor = time;

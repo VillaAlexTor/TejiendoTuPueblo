@@ -6,6 +6,9 @@ const clipEnd = {
   shield: "strike-choice",
   backlash: "strike-result",
   shatter: "strike-result",
+  eclipse: "backup-choice",
+  overwrite: "backup-result",
+  restore: "backup-result",
 } as const;
 export type DuelFilm = keyof typeof clipEnd;
 export type Exchange = Readonly<{
@@ -13,11 +16,12 @@ export type Exchange = Readonly<{
   heroLives: number;
   bossLives: number;
   failedPower?: "A" | "B";
+  failedCopy?: "B" | "C";
 }>;
 export type ExchangeAction =
   | { type: "clip-ended"; clip?: DuelFilm }
   | { type: "answer"; answer: Defense }
-  | { type: "retry" | "take-initiative" };
+  | { type: "retry" | "take-initiative" | "face-eclipse" | "unlock-village" };
 
 export function startExchange(): Exchange {
   return { beat: "attack", heroLives: 3, bossLives: 3 };
@@ -31,18 +35,22 @@ export function isDuelFilm(beat: Exchange["beat"]): beat is DuelFilm {
   return Object.hasOwn(clipEnd, beat);
 }
 
-export function exchangeRound(beat: Exchange["beat"]): 1 | 2 {
+export function exchangeRound(beat: Exchange["beat"]): 1 | 2 | 3 {
   const decision = isDuelFilm(beat) ? clipEnd[beat] : beat;
+  if (decision === "backup-choice" || decision === "backup-result") return 3;
   return decision === "strike-choice" || decision === "strike-result" ? 2 : 1;
 }
 
 export function resultAction(
   state: Exchange,
-): "retry" | "take-initiative" | "exit" {
+): "retry" | "take-initiative" | "face-eclipse" | "unlock-village" | "exit" {
   if (state.heroLives === 0) return "exit";
   if (state.beat === "result")
     return state.bossLives === 2 ? "take-initiative" : "retry";
-  if (state.beat === "strike-result" && state.bossLives === 2) return "retry";
+  if (state.beat === "strike-result")
+    return state.bossLives === 2 ? "retry" : "face-eclipse";
+  if (state.beat === "backup-result")
+    return state.bossLives === 0 ? "unlock-village" : "retry";
   return "exit";
 }
 
@@ -69,8 +77,25 @@ export function advanceExchange(
           heroLives: state.heroLives - 1,
         };
   }
-  if (state.beat === "result" || state.beat === "strike-result") {
-    if (action.type !== resultAction(state)) return state;
+  if (state.beat === "backup-choice" && action.type === "answer") {
+    return action.answer === "A"
+      ? { beat: "restore", heroLives: state.heroLives, bossLives: 0 }
+      : {
+          beat: "overwrite",
+          heroLives: state.heroLives - 1,
+          bossLives: 1,
+          failedCopy: action.answer,
+        };
+  }
+  if (
+    state.beat === "result" ||
+    state.beat === "strike-result" ||
+    state.beat === "backup-result"
+  ) {
+    if (action.type !== resultAction(state) || action.type === "unlock-village")
+      return state;
+    if (action.type === "face-eclipse" || state.beat === "backup-result")
+      return { beat: "eclipse", heroLives: state.heroLives, bossLives: 1 };
     if (action.type === "take-initiative" || state.beat === "strike-result")
       return startShieldExchange(state.heroLives);
     return { ...state, beat: "attack" };
@@ -80,7 +105,7 @@ export function advanceExchange(
 
 export function readExchange(value: unknown): Exchange {
   if (!value || typeof value !== "object") return startExchange();
-  const { beat, heroLives, bossLives, failedPower } =
+  const { beat, heroLives, bossLives, failedPower, failedCopy } =
     value as Partial<Exchange>;
   if (
     typeof heroLives !== "number" ||
@@ -117,7 +142,23 @@ export function readExchange(value: unknown): Exchange {
   if (
     bossLives === 1 &&
     heroLives > 0 &&
-    (beat === "shatter" || beat === "strike-result")
+    (beat === "shatter" ||
+      beat === "strike-result" ||
+      beat === "eclipse" ||
+      beat === "backup-choice")
+  )
+    return { beat, heroLives, bossLives };
+  if (
+    bossLives === 1 &&
+    heroLives < 3 &&
+    (beat === "overwrite" || beat === "backup-result") &&
+    (failedCopy === "B" || failedCopy === "C")
+  )
+    return { beat, heroLives, bossLives, failedCopy };
+  if (
+    bossLives === 0 &&
+    heroLives > 0 &&
+    (beat === "restore" || beat === "backup-result")
   )
     return { beat, heroLives, bossLives };
   return startExchange();

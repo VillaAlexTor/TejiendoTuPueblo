@@ -77,6 +77,9 @@ try {
     ["shield", 7.4, null],
     ["shatter", 5.2, null],
     ["backlash", 4.2, null],
+    ["eclipse", 7.6, null],
+    ["restore", 5.8, null],
+    ["overwrite", 4.2, null],
   ]) {
     const requested = process.argv.slice(2);
     if (requested.length && !requested.includes(kind)) continue;

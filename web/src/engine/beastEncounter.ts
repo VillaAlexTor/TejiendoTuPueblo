@@ -2,6 +2,7 @@ import type { Point } from "./navigation";
 import {
   advanceExchange,
   readExchange,
+  resultAction,
   startExchange,
   type Exchange,
   type ExchangeAction,
@@ -9,7 +10,7 @@ import {
 import { BEAST_ENCOUNTER_TRIGGER } from "./villageBridge";
 
 export type BeastEncounterState = Readonly<{
-  phase: "waiting" | "blackout" | "cinematic" | "ready" | "arena";
+  phase: "waiting" | "blackout" | "cinematic" | "ready" | "arena" | "freed";
   exchange?: Exchange;
 }>;
 
@@ -51,6 +52,11 @@ export function beastEncounterReducer(
   }
   if (action.type === "exchange" && state.phase === "arena") {
     const previous = state.exchange ?? startExchange();
+    if (
+      action.action.type === "unlock-village" &&
+      resultAction(previous) === "unlock-village"
+    )
+      return Object.freeze({ phase: "freed" });
     const exchange = advanceExchange(previous, action.action);
     return exchange === previous ? state : { phase: "arena", exchange };
   }
@@ -105,7 +111,8 @@ export function parseBeastEncounterState(
       parsed.state.phase === "waiting" ||
       parsed.state.phase === "blackout" ||
       parsed.state.phase === "cinematic" ||
-      parsed.state.phase === "ready"
+      parsed.state.phase === "ready" ||
+      parsed.state.phase === "freed"
     ) {
       return Object.freeze({ phase: parsed.state.phase });
     }

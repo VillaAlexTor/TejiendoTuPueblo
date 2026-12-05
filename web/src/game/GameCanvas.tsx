@@ -315,7 +315,8 @@ export function GameCanvas({
           this.bridgeWorksite?.setVisible(villageBridgeAvailableRef.current);
           this.villageBridge?.setVisible(villageBridgeBuiltRef.current);
           this.mordibyte?.setVisible(
-            villageBridgeAvailableRef.current || villageBridgeBuiltRef.current,
+            !beastEncounterCompleteRef.current &&
+              (villageBridgeAvailableRef.current || villageBridgeBuiltRef.current),
           );
           this.updatePlayer(time, delta);
           this.updateVillagers(time);
@@ -898,8 +899,8 @@ export function GameCanvas({
             ])
             .setDepth(18 + MORDIBYTE_POSITION.y / 100)
             .setVisible(
-              villageBridgeAvailableRef.current ||
-                villageBridgeBuiltRef.current,
+              !beastEncounterCompleteRef.current &&
+                (villageBridgeAvailableRef.current || villageBridgeBuiltRef.current),
             );
           if (!this.reducedMotion) {
             this.tweens.add({

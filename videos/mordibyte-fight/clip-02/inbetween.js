@@ -32,6 +32,10 @@ function readCels(id) {
     } else if (portrait) {
       const half = image.width / 2;
       c.drawImage(image, pose * half, 0, half, image.height, celPad, celPad, half, image.height);
+      if (id === "eclipse-close" && pose === 0) {
+        // The open-hand exposure reaches across the gutter of the painted atlas.
+        c.clearRect(celPad + 811, celPad + 342, 76, 306);
+      }
     } else {
       c.drawImage(image, cuts[col], sourceY, w, h, celPad + cuts[col] - origins[col], celPad + sourceY - y, w, h);
     }

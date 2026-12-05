@@ -1219,6 +1219,43 @@
   background: #c53343;
 }
 
+.game-objective--freed {
+  border-top-color: #82edce;
+}
+
+.game-objective__open-lock {
+  width: 2.4rem;
+  max-width: 100%;
+  fill: #4fb6ad;
+  stroke: #b6f9df;
+  stroke-width: 2;
+}
+
+.game-objective__shackle {
+  fill: none;
+  stroke: #ffd688;
+  stroke-linecap: round;
+  stroke-width: 3.5;
+  transform-origin: 12px 22px;
+  transform: rotate(-32deg);
+}
+
+.game-objective__keyhole {
+  fill: #18223a;
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-objective__shackle {
+    animation: village-lock-opens 720ms ease-out;
+  }
+}
+
+@keyframes village-lock-opens {
+  0%, 20% { transform: rotate(0); }
+  100% { transform: rotate(-32deg); }
+}
+
 .game-objective h2 {
   margin: 0 0 0.18rem;
   color: var(--lana);

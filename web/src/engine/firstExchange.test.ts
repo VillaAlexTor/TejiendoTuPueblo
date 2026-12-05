@@ -53,7 +53,13 @@ describe("the Archive shield", () => {
   it("changes round when the player takes the initiative and keeps it through both outcomes", () => {
     expect(exchangeRound("counter")).toBe(1);
     expect(exchangeRound("result")).toBe(1);
-    for (const beat of ["shield", "strike-choice", "backlash", "shatter", "strike-result"] as const) {
+    for (const beat of [
+      "shield",
+      "strike-choice",
+      "backlash",
+      "shatter",
+      "strike-result",
+    ] as const) {
       expect(exchangeRound(beat)).toBe(2);
     }
   });
@@ -114,7 +120,7 @@ describe("the Archive shield", () => {
     expect(resume(won)).toEqual(won);
     const result = finish(won);
     expect(resume(result)).toEqual(result);
-    expect(resultAction(result)).toBe("exit");
+    expect(resultAction(result)).toBe("face-eclipse");
     expect(advanceExchange(result, { type: "retry" })).toBe(result);
   });
   it("ends the attempt at zero and rejects impossible checkpoints", () => {
@@ -133,6 +139,103 @@ describe("the Archive shield", () => {
     );
     expect(
       readExchange({ beat: "shield", heroLives: 0, bossLives: 2 }),
+    ).toEqual(startExchange());
+  });
+});
+
+describe("the final Archive recovery", () => {
+  const broken: Exchange = {
+    beat: "strike-result",
+    heroLives: 2,
+    bossLives: 1,
+  };
+  const eclipse = advanceExchange(broken, { type: "face-eclipse" });
+  const choice = advanceExchange(eclipse, {
+    type: "clip-ended",
+    clip: "eclipse",
+  });
+  const resume = (s: Exchange) =>
+    parseBeastEncounterState(
+      serializeBeastEncounterState({ phase: "arena", exchange: s }),
+    ).exchange;
+
+  it("continues the existing shield save with the exact remaining hearts", () => {
+    const previous = parseBeastEncounterState(
+      JSON.stringify({
+        version: 2,
+        state: { phase: "arena", exchange: broken },
+      }),
+    );
+    expect(resultAction(previous.exchange!)).toBe("face-eclipse");
+    expect(eclipse).toEqual({ beat: "eclipse", heroLives: 2, bossLives: 1 });
+    expect(resume(eclipse)).toEqual(eclipse);
+    expect(resume(choice)).toEqual(choice);
+    expect(exchangeRound(choice.beat)).toBe(3);
+    expect(
+      advanceExchange(eclipse, { type: "clip-ended", clip: "shatter" }),
+    ).toBe(eclipse);
+  });
+
+  it.each(["B", "C"] as const)(
+    "keeps the reason for choosing copy %s and charges exactly one heart",
+    (answer) => {
+      const hurt = advanceExchange(choice, { type: "answer", answer });
+      expect(hurt).toEqual({
+        beat: "overwrite",
+        heroLives: 1,
+        bossLives: 1,
+        failedCopy: answer,
+      });
+      expect(advanceExchange(hurt, { type: "answer", answer })).toBe(hurt);
+      expect(resume(hurt)).toEqual(hurt);
+      const result = advanceExchange(hurt, {
+        type: "clip-ended",
+        clip: "overwrite",
+      });
+      expect(resume(result)).toEqual(result);
+      const retry = advanceExchange(result, { type: "retry" });
+      expect(retry).toEqual({ beat: "eclipse", heroLives: 1, bossLives: 1 });
+      const lost = advanceExchange(
+        advanceExchange(advanceExchange(retry, { type: "clip-ended" }), {
+          type: "answer",
+          answer,
+        }),
+        { type: "clip-ended" },
+      );
+      expect(resume(lost)).toEqual(lost);
+      expect(lost.heroLives).toBe(0);
+      expect(resultAction(lost)).toBe("exit");
+      expect(advanceExchange(lost, { type: "retry" })).toBe(lost);
+    },
+  );
+
+  it("recovers from one heart and saves the key before it is used", () => {
+    const restored = advanceExchange(
+      { ...choice, heroLives: 1 },
+      { type: "answer", answer: "A" },
+    );
+    expect(restored).toEqual({ beat: "restore", heroLives: 1, bossLives: 0 });
+    expect(resume(restored)).toEqual(restored);
+    const result = advanceExchange(restored, {
+      type: "clip-ended",
+      clip: "restore",
+    });
+    expect(resume(result)).toEqual(result);
+    expect(resultAction(result)).toBe("unlock-village");
+    expect(advanceExchange(result, { type: "retry" })).toBe(result);
+    expect(readExchange({ ...restored, heroLives: 0 })).toEqual(
+      startExchange(),
+    );
+    expect(readExchange({ ...restored, bossLives: 1 })).toEqual(
+      startExchange(),
+    );
+    expect(
+      readExchange({
+        beat: "overwrite",
+        bossLives: 1,
+        heroLives: 1,
+        failedCopy: "A",
+      }),
     ).toEqual(startExchange());
   });
 });

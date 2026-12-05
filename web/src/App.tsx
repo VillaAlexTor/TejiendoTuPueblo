@@ -190,6 +190,11 @@ function readBeastCollapsePreview(): BeastEncounterState | undefined {
   if (preview === "beast-ready") return { phase: "ready" };
   if (preview === "beast-shield")
     return { phase: "arena", exchange: startShieldExchange(3) };
+  if (preview === "beast-final")
+    return {
+      phase: "arena",
+      exchange: { beat: "strike-result", heroLives: 3, bossLives: 1 },
+    };
   return undefined;
 }
 
@@ -453,11 +458,12 @@ function GamePreview({
   const [waterHazardEvent, setWaterHazardEvent] = useState(0);
   const [cardRevealOpen, setCardRevealOpen] = useState(false);
   const [cardPickupEvent, setCardPickupEvent] = useState(0);
+  const progressStorage = previewBeastCollapse ? undefined : window.localStorage;
   const [firstThreadState, dispatchFirstThread] = useReducer(
     firstThreadReducer,
     undefined,
     () => {
-      reconcileThreadProgressStorage(window.localStorage);
+      if (progressStorage) reconcileThreadProgressStorage(progressStorage);
       return parseFirstThreadState(
         window.localStorage.getItem(FIRST_THREAD_STORAGE_KEY),
       );
@@ -638,9 +644,10 @@ function GamePreview({
     eighthPieceRecovered && hammerPuzzleState.phase === "complete";
   const villageBridgeBuilt =
     hammerForged && villageBridgeState.phase === "complete";
+  const encounterAvailable = Boolean(villageBridgeBuilt || previewBeastCollapse);
+  const villageFreed = encounterAvailable && beastEncounterState.phase === "freed";
   const beastEncounterStarted =
-    Boolean(villageBridgeBuilt || previewBeastCollapse) &&
-    beastEncounterState.phase !== "waiting";
+    encounterAvailable && beastEncounterState.phase !== "waiting" && !villageFreed;
   const beastEncounterBlackout =
     beastEncounterStarted && beastEncounterState.phase === "blackout";
   const trustIsCritical = isCommunityTrustCritical(communityTrust.value);
@@ -733,132 +740,131 @@ function GamePreview({
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       FIRST_THREAD_STORAGE_KEY,
       serializeFirstThreadState(firstThreadState),
     );
-  }, [firstThreadState]);
+  }, [firstThreadState, progressStorage]);
 
   useEffect(() => {
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       SECOND_THREAD_STORAGE_KEY,
       serializeSecondThreadState(secondThreadState),
     );
-  }, [secondThreadState]);
+  }, [secondThreadState, progressStorage]);
 
   useEffect(() => {
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       THIRD_THREAD_STORAGE_KEY,
       serializeThirdThreadState(thirdThreadState),
     );
-  }, [thirdThreadState]);
+  }, [thirdThreadState, progressStorage]);
 
   useEffect(() => {
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       FOURTH_THREAD_STORAGE_KEY,
       serializeFourthThreadState(fourthThreadState),
     );
-  }, [fourthThreadState]);
+  }, [fourthThreadState, progressStorage]);
 
   useEffect(() => {
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       PLAZA_CARD_STORAGE_KEY,
       serializePlazaCardState(plazaCardState),
     );
-  }, [plazaCardState]);
+  }, [plazaCardState, progressStorage]);
 
   useEffect(() => {
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       FIFTH_THREAD_STORAGE_KEY,
       serializeFifthThreadState(fifthThreadState),
     );
-  }, [fifthThreadState]);
+  }, [fifthThreadState, progressStorage]);
 
   useEffect(() => {
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       SIXTH_THREAD_STORAGE_KEY,
       serializeSixthThreadState(sixthThreadState),
     );
-  }, [sixthThreadState]);
+  }, [sixthThreadState, progressStorage]);
 
   useEffect(() => {
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       THIRD_PIECE_STORAGE_KEY,
       serializeThirdPieceState(thirdPieceState),
     );
-  }, [thirdPieceState]);
+  }, [thirdPieceState, progressStorage]);
 
   useEffect(() => {
     if (previewMissionId === "fourth-piece") return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       FOURTH_PIECE_STORAGE_KEY,
       serializeFourthPieceState(fourthPieceState),
     );
-  }, [fourthPieceState, previewMissionId]);
+  }, [fourthPieceState, previewMissionId, progressStorage]);
 
   useEffect(() => {
     if (previewMissionId === "fifth-piece") return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       FIFTH_PIECE_STORAGE_KEY,
       serializeFifthPieceState(fifthPieceState),
     );
-  }, [fifthPieceState, previewMissionId]);
+  }, [fifthPieceState, previewMissionId, progressStorage]);
 
   useEffect(() => {
     if (previewMissionId === "sixth-piece") return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       SIXTH_PIECE_STORAGE_KEY,
       serializeSixthPieceState(sixthPieceState),
     );
-  }, [sixthPieceState, previewMissionId]);
+  }, [sixthPieceState, previewMissionId, progressStorage]);
 
   useEffect(() => {
     if (previewMissionId === "seventh-thread") return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       SEVENTH_THREAD_STORAGE_KEY,
       serializeSeventhThreadState(seventhThreadState),
     );
-  }, [seventhThreadState, previewMissionId]);
+  }, [seventhThreadState, previewMissionId, progressStorage]);
 
   useEffect(() => {
     if (previewMissionId === "seventh-piece") return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       SEVENTH_PIECE_STORAGE_KEY,
       serializeSeventhPieceState(seventhPieceState),
     );
-  }, [seventhPieceState, previewMissionId]);
+  }, [seventhPieceState, previewMissionId, progressStorage]);
 
   useEffect(() => {
     if (previewMissionId === "eighth-thread") return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       EIGHTH_THREAD_STORAGE_KEY,
       serializeEighthThreadState(eighthThreadState),
     );
-  }, [eighthThreadState, previewMissionId]);
+  }, [eighthThreadState, previewMissionId, progressStorage]);
 
   useEffect(() => {
     if (previewMissionId === "hammer-puzzle") return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       HAMMER_PUZZLE_STORAGE_KEY,
       serializeHammerPuzzleState(hammerPuzzleState),
     );
-  }, [hammerPuzzleState, previewMissionId]);
+  }, [hammerPuzzleState, previewMissionId, progressStorage]);
 
   useEffect(() => {
     if (previewMissionId === "village-bridge") return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       VILLAGE_BRIDGE_STORAGE_KEY,
       serializeVillageBridgeState(villageBridgeState),
     );
-  }, [villageBridgeState, previewMissionId]);
+  }, [villageBridgeState, previewMissionId, progressStorage]);
 
   useEffect(() => {
-    if (previewBeastCollapse) return;
-    window.localStorage.setItem(
+    progressStorage?.setItem(
       BEAST_ENCOUNTER_STORAGE_KEY,
       serializeBeastEncounterState(beastEncounterState),
     );
-  }, [beastEncounterState, previewBeastCollapse]);
+  }, [beastEncounterState, progressStorage]);
 
   useEffect(() => {
     if (!missionOpen) return undefined;
@@ -903,16 +909,17 @@ function GamePreview({
         tabIndex={-1}
       >
         <GameCanvas
-          availableMissionIds={availableMissionIds}
-          hammerPuzzleAvailable={eighthPieceRecovered && !hammerForged}
-          villageBridgeAvailable={hammerForged && !villageBridgeBuilt}
+          key={villageFreed ? "freed" : "journey"}
+          availableMissionIds={villageFreed ? [] : availableMissionIds}
+          hammerPuzzleAvailable={!villageFreed && eighthPieceRecovered && !hammerForged}
+          villageBridgeAvailable={!villageFreed && hammerForged && !villageBridgeBuilt}
           villageBridgeBuilt={Boolean(
             villageBridgeBuilt || previewBeastCollapse,
           )}
-          beastEncounterComplete={beastEncounterStarted}
-          beastEncounterPreview={Boolean(previewBeastCollapse)}
+          beastEncounterComplete={beastEncounterStarted || villageFreed}
+          beastEncounterPreview={Boolean(previewBeastCollapse) && !villageFreed}
           paused={overlayOpen}
-          plazaCardAvailable={plazaCardAvailable}
+          plazaCardAvailable={!villageFreed && plazaCardAvailable}
           onMissionStart={openMission}
           onPlazaCardCollect={collectPlazaCard}
           onHammerPuzzleOpen={() => setActiveMissionId("hammer-puzzle")}
@@ -923,7 +930,7 @@ function GamePreview({
         <p className="sr-only" aria-live="polite">
           {waterHazardEvent > 0 ? t(language, "game.water.respawn") : ""}
         </p>
-        {previewBeastCollapse && !beastEncounterStarted ? (
+        {previewBeastCollapse && beastEncounterState.phase === "waiting" ? (
           <button
             className="beast-collapse-preview-trigger"
             type="button"
@@ -935,7 +942,15 @@ function GamePreview({
         <p className="sr-only" aria-live="polite">
           {cardPickupEvent > 0 ? t(language, "game.card.collected") : ""}
         </p>
-        <button className="game-back" type="button" onClick={returnHome}>
+        <button
+          className="game-back"
+          type="button"
+          onClick={
+            previewBeastCollapse
+              ? () => window.location.assign(window.location.pathname)
+              : returnHome
+          }
+        >
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="m15 6-6 6 6 6" />
           </svg>
@@ -966,7 +981,7 @@ function GamePreview({
             <div className="game-stat game-stat--threads">
               <dt>{t(language, "game.threads")}</dt>
               <dd>
-                {eighthThreadRestored
+                {villageFreed || eighthThreadRestored
                   ? "8/8"
                   : seventhThreadRestored
                     ? "7/8"
@@ -988,7 +1003,7 @@ function GamePreview({
             <div className="game-stat game-stat--puzzles">
               <dt>{t(language, "game.puzzles")}</dt>
               <dd>
-                {eighthPieceRecovered
+                {villageFreed || eighthPieceRecovered
                   ? "8/8"
                   : seventhPieceRecovered
                     ? "7/8"
@@ -1009,8 +1024,14 @@ function GamePreview({
             </div>
             <div className="game-stat game-stat--cards">
               <dt>{t(language, "game.cards")}</dt>
-              <dd>{plazaCardState.collected ? "1/1" : "0/1"}</dd>
+              <dd>{villageFreed || plazaCardState.collected ? "1/1" : "0/1"}</dd>
             </div>
+            {villageFreed && (
+              <div className="game-stat game-stat--threads">
+                <dt>{t(language, "game.freed.key")}</dt>
+                <dd>1/1</dd>
+              </div>
+            )}
           </dl>
         </div>
         {lastTrustLoss > 0 && trustPenaltyEvent > 0 ? (
@@ -1051,7 +1072,7 @@ function GamePreview({
         ) : null}
         <aside
           className={`game-objective ${
-            villageBridgeBuilt
+            villageFreed ? "game-objective--freed" : villageBridgeBuilt
               ? "game-objective--beast"
               : hammerForged
                 ? "game-objective--bridge"
@@ -1084,10 +1105,19 @@ function GamePreview({
                                           : "game-objective--first"
           }`}
           aria-labelledby="game-objective-title"
+          aria-live={villageFreed ? "polite" : undefined}
         >
-          <span className="game-objective__knot" aria-hidden="true" />
+          {villageFreed ? (
+            <svg className="game-objective__open-lock" aria-hidden="true" viewBox="0 0 40 42">
+              <path className="game-objective__shackle" d="M12 23V14a8 8 0 0 1 16 0v7" />
+              <rect x="8" y="20" width="24" height="18" rx="4" />
+              <path className="game-objective__keyhole" d="m20 24 3 3-2 3v3h-2v-3l-2-3z" />
+            </svg>
+          ) : (
+            <span className="game-objective__knot" aria-hidden="true" />
+          )}
           <div>
-            {objectiveRoute ? (
+            {objectiveRoute && !villageFreed ? (
               <span
                 className={`game-objective__route game-objective__route--${objectiveRoute.className}`}
               >
@@ -1098,7 +1128,7 @@ function GamePreview({
             <h2 id="game-objective-title">
               {t(
                 language,
-                villageBridgeBuilt
+                villageFreed ? "game.freed.title" : villageBridgeBuilt
                   ? "game.objective.bridge.completed.title"
                   : hammerForged
                     ? "game.objective.bridge.title"
@@ -1136,7 +1166,7 @@ function GamePreview({
             <p>
               {t(
                 language,
-                villageBridgeBuilt
+                villageFreed ? "game.freed.body" : villageBridgeBuilt
                   ? "game.objective.bridge.completed.body"
                   : hammerForged
                     ? "game.objective.bridge.body"

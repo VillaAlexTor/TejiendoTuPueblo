@@ -152,5 +152,7 @@ function shot(t, kind) {
   if (kind === "attack") attackCoverage(t);
   else if (kind === "shield") archiveRising(t);
   else if (kind === "shatter" || kind === "backlash") shieldOutcome(t, kind === "shatter");
+  else if (kind === "eclipse") openEclipse(t);
+  else if (kind === "restore" || kind === "overwrite") resolveEclipse(t, kind === "restore");
   else resolveAttack(t, kind);
 }

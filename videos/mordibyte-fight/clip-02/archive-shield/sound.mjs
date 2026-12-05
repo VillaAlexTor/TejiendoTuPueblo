@@ -1,6 +1,8 @@
 // Original stereo Foley, written at the picture edit points. The traveling
 // thread moves between the speakers; the weight of the shield stays centered.
+import { recoveryScores } from "../archive-recovery/score.mjs";
 const scores = {
+  ...recoveryScores,
   shield: [
     ["field", 0.02, 7.31, 0.32, 0.08],
     ["stone", 0.46, 0.64, 0.26, 0.5],
@@ -72,6 +74,23 @@ export function archiveAudio(kind, duration) {
       const body = (hz) => Math.sin(tau * hz * t);
       let v = 0;
       switch (type) {
+        case "weft":
+          v = (0.27 * Math.sin(tau * (185 * t + 87 * t * t / d) + 4 * Math.sin(29 * t)) +
+            0.37 * mid + 0.32 * low) * Math.sin(Math.PI * u) ** 1.4 * (0.78 + 0.22 * Math.cos(48 * t));
+          break;
+        case "void":
+          v = (0.56 * Math.sin(tau * (96 * t - 28 * t * t / d)) + 0.24 * body(66) + 0.26 * low)
+            * envelope(t, d, 0.055, 0.16) * Math.exp(-2.3 * u);
+          break;
+        case "note1":
+        case "note2":
+        case "note3":
+        case "key": {
+          const pitch = { note1: 293.66, note2: 369.99, note3: 440, key: 587.33 }[type];
+          v = (0.64 * body(pitch) + 0.21 * body(pitch * 2.005) + 0.13 * body(pitch * 3.02)) *
+            Math.exp(-3.1 * u) * envelope(t, d, 0.018, 0.14);
+          break;
+        }
         case "field":
           v =
             (0.37 * body(55) +

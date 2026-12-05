@@ -90,6 +90,30 @@ describe("Mordibyte encounter", () => {
     ).toEqual({ phase: "cinematic" });
   });
 
+  it("only opens the village lock after the final film, persists it, and cannot open it twice", () => {
+    const action = {
+      type: "exchange",
+      action: { type: "unlock-village" },
+    } as const;
+    const film = {
+      phase: "arena",
+      exchange: { beat: "restore", bossLives: 0, heroLives: 1 },
+    } as const;
+    expect(beastEncounterReducer(film, action)).toBe(film);
+    const earned = beastEncounterReducer(film, {
+      type: "exchange",
+      action: { type: "clip-ended", clip: "restore" },
+    });
+    const freed = beastEncounterReducer(earned, action);
+    expect(freed).toEqual({ phase: "freed" });
+    expect(
+      parseBeastEncounterState(serializeBeastEncounterState(freed)),
+    ).toEqual(freed);
+    expect(beastEncounterReducer(freed, action)).toBe(freed);
+    expect(beastEncounterReducer(freed, { type: "trigger" })).toBe(freed);
+    expect(beastEncounterReducer(freed, { type: "enter-arena" })).toBe(freed);
+  });
+
   it("recovers safely from corrupt or unsupported saves", () => {
     expect(parseBeastEncounterState("not-json")).toEqual(
       createBeastEncounterState(),

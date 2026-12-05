@@ -7,7 +7,7 @@ import {
   type Exchange,
   type ExchangeAction,
 } from "../engine/firstExchange";
-import { t, type Language } from "../i18n/translate";
+import { t, type Language, type TranslationKey } from "../i18n/translate";
 import { useAppStore } from "../store/useAppStore";
 import "./FirstExchange.css";
 
@@ -18,13 +18,25 @@ type Props = {
   onExit: () => void;
 };
 
-function SessionReading({ language }: { language: Language }) {
+type EvidenceFilm = "shield" | "eclipse";
+const evidenceAt = { shield: 5.6, eclipse: 4.9 } as const;
+
+function ArchiveReading({
+  language,
+  film,
+}: {
+  language: Language;
+  film: EvidenceFilm;
+}) {
   return (
     <p className="duel__reading">
       <svg aria-hidden="true" viewBox="0 0 24 24">
         <path d="M3 4h18v13H3zM8 21h8m-4-4v4" />
       </svg>
-      {t(language, "battle.shield.reading")}
+      {t(
+        language,
+        film === "shield" ? "battle.shield.reading" : "battle.backup.reading",
+      )}
     </p>
   );
 }
@@ -45,6 +57,7 @@ function DuelClip({
   );
   const [failed, setFailed] = useState(false);
   const [reading, setReading] = useState(false);
+  const evidence = kind === "shield" || kind === "eclipse" ? kind : null;
   const label = t(language, `battle.clip.${kind}`);
   function play() {
     void video.current
@@ -67,12 +80,17 @@ function DuelClip({
         onEnded={onDone}
         onError={() => setFailed(true)}
         onTimeUpdate={
-          kind === "shield"
-            ? (event) => setReading(event.currentTarget.currentTime >= 5.6)
+          evidence
+            ? (event) =>
+                setReading(
+                  event.currentTarget.currentTime >= evidenceAt[evidence],
+                )
             : undefined
         }
       />
-      {reading && <SessionReading language={language} />}
+      {reading && evidence && (
+        <ArchiveReading language={language} film={evidence} />
+      )}
       <div className="duel__media-controls">
         {failed && <span role="status">{label}</span>}
         {manual && !failed && (
@@ -123,6 +141,62 @@ function LifeHearts({
   );
 }
 
+function resultView({
+  beat,
+  heroLives,
+  bossLives,
+  failedPower,
+  failedCopy,
+}: Exchange):
+  | { film: DuelFilm; title: TranslationKey; lesson: TranslationKey }
+  | undefined {
+  if (beat === "backup-result") {
+    if (!failedCopy)
+      return {
+        film: "restore",
+        title: "battle.backup.win",
+        lesson: "battle.backup.lesson.safe",
+      };
+    return {
+      film: "overwrite",
+      title: heroLives ? "battle.backup.hit" : "battle.backup.defeat",
+      lesson: `battle.backup.lesson.${failedCopy}`,
+    };
+  }
+  if (beat === "strike-result") {
+    if (!failedPower)
+      return {
+        film: "shatter",
+        title: "battle.shield.win",
+        lesson: "battle.shield.lesson.safe",
+      };
+    return {
+      film: "backlash",
+      title: heroLives ? "battle.shield.hit" : "battle.shield.defeat",
+      lesson: `battle.shield.lesson.${failedPower}`,
+    };
+  }
+  if (beat === "result") {
+    if (bossLives === 2)
+      return {
+        film: "counter",
+        title: "battle.counter",
+        lesson: "battle.lesson.safe",
+      };
+    return {
+      film: "hit",
+      title: heroLives ? "battle.hit" : "battle.defeat",
+      lesson: "battle.lesson.risk",
+    };
+  }
+}
+
+const choices = {
+  choice: { prefix: "battle", film: "attack" },
+  "strike-choice": { prefix: "battle.shield", film: "shield" },
+  "backup-choice": { prefix: "battle.backup", film: "eclipse" },
+} as const;
+
 export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
   const language = useAppStore((s) => s.language);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -135,20 +209,25 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
     previousLives.current = heroLives;
   }, [heroLives, practice, recordMistake]);
   const clip = isDuelFilm(beat) ? beat : null;
-  const strikeChoice = beat === "strike-choice";
-  const strikeResult = beat === "strike-result";
-  const still = strikeChoice
-    ? "shield"
-    : beat === "choice"
-      ? "attack"
-      : strikeResult
-        ? exchange.failedPower
-          ? "backlash"
-          : "shatter"
-        : bossLives === 2
-          ? "counter"
-          : "hit";
+  const choice =
+    beat === "choice" || beat === "strike-choice" || beat === "backup-choice"
+      ? choices[beat]
+      : undefined;
+  const result = resultView(exchange);
+  const still = choice?.film ?? result?.film;
   const next = resultAction(exchange);
+  const nextLabel = {
+    exit: "game.beast.arena.back",
+    "take-initiative": "battle.shield.start",
+    "face-eclipse": "battle.backup.start",
+    "unlock-village": "battle.backup.unlock",
+    retry:
+      beat === "backup-result"
+        ? "battle.backup.retry"
+        : beat === "strike-result"
+          ? "battle.shield.retry"
+          : "battle.retry",
+  } as const;
   useEffect(() => {
     (decision.current ?? heading.current)?.focus({ preventScroll: true });
   }, [beat]);
@@ -156,7 +235,10 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
     <div className="duel">
       <header className="duel__hud">
         <h2 ref={heading} tabIndex={-1}>
-          {t(language, "battle.round").replace("{round}", String(exchangeRound(beat)))}
+          {t(language, "battle.round").replace(
+            "{round}",
+            String(exchangeRound(beat)),
+          )}
         </h2>
         <LifeHearts lives={heroLives} side="hero" language={language} />
         <LifeHearts lives={bossLives} side="boss" language={language} />
@@ -169,20 +251,19 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
             language={language}
             onDone={() => onAction({ type: "clip-ended", clip })}
           />
-        ) : (
+        ) : still ? (
           <>
             <img src={`/assets/video/duel-${still}.webp`} alt="" />
-            {strikeChoice && <SessionReading language={language} />}
+            {choice && choice.film !== "attack" && (
+              <ArchiveReading language={language} film={choice.film} />
+            )}
           </>
-        )}
+        ) : null}
       </div>
-      {(beat === "choice" || strikeChoice) && (
+      {choice && (
         <section className="duel__decision" aria-labelledby="defense-question">
           <h3 id="defense-question" tabIndex={-1} ref={decision}>
-            {t(
-              language,
-              strikeChoice ? "battle.shield.question" : "battle.question",
-            )}
+            {t(language, `${choice.prefix}.question`)}
           </h3>
           <div className="duel__options">
             {(["A", "B", "C"] as const).map((letter) => (
@@ -192,63 +273,25 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
                 onClick={() => onAction({ type: "answer", answer: letter })}
               >
                 <strong>{letter}</strong>
-                {t(
-                  language,
-                  strikeChoice
-                    ? `battle.shield.option.${letter}`
-                    : `battle.option.${letter}`,
-                )}
+                {t(language, `${choice.prefix}.option.${letter}`)}
               </button>
             ))}
           </div>
         </section>
       )}
-      {(beat === "result" || strikeResult) && (
+      {result && (
         <section className="duel__decision" aria-live="polite">
           <h3 tabIndex={-1} ref={decision}>
-            {t(
-              language,
-              strikeResult
-                ? heroLives === 0
-                  ? "battle.shield.defeat"
-                  : exchange.failedPower
-                    ? "battle.shield.hit"
-                    : "battle.shield.win"
-                : bossLives === 2
-                  ? "battle.counter"
-                  : heroLives === 0
-                    ? "battle.defeat"
-                    : "battle.hit",
-            )}
+            {t(language, result.title)}
           </h3>
-          <p>
-            {t(
-              language,
-              strikeResult
-                ? exchange.failedPower
-                  ? `battle.shield.lesson.${exchange.failedPower}`
-                  : "battle.shield.lesson.safe"
-                : bossLives === 2
-                  ? "battle.lesson.safe"
-                  : "battle.lesson.risk",
-            )}
-          </p>
+          <p>{t(language, result.lesson)}</p>
           <button
             type="button"
             onClick={() =>
               next === "exit" ? onExit() : onAction({ type: next })
             }
           >
-            {t(
-              language,
-              next === "exit"
-                ? "game.beast.arena.back"
-                : next === "take-initiative"
-                  ? "battle.shield.start"
-                  : strikeResult
-                    ? "battle.shield.retry"
-                    : "battle.retry",
-            )}
+            {t(language, nextLabel[next])}
           </button>
         </section>
       )}
