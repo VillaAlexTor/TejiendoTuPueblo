@@ -1,9 +1,17 @@
 # Clip 5 - Picture and playback review
 
-The opening matches the keeper receiving the woven key at the end of the previous round. The wide shot establishes his planted stance and the closed turquoise padlock. The insert holds through contact and the wrist turn. The steel arch stays attached on the left as the right socket clears. The camera pulls back to follow eight lights to the village, then the game cuts to the playable plaza.
+## Grip and action
 
-The first picture pass exposed three distractions. The teeth disappeared into an oversize opening, the sleeve ended inside the close-up, and the key jumped vertically at the cut back to the wide. A rotating brass cylinder now receives the teeth. The painted cuff extends beyond the frame and the key meets the same cylinder on both sides of the cut. The bow is the smallest detail at phone width. The large arch and the visible empty socket carry the opening at that size.
+The keeper has the face, dark suit and wine-colored tie of the creator's reference. Thumb, forefinger, gold bow and shaft share the same painting in every exposure. The case has crossed loops of plied yarn and knots in the village colors. Eight trailing cords curve beyond the frame.
 
-The H.264 export contains 264 frames at 1920 × 1080 and 30 fps. The first frame and the encoded ending of the previous clip measured 0.9934 SSIM. The film and the separate 5.6-second plaza fanfare have stereo AAC at 48 kHz. Their measured peaks are -5.1 and -7.3 dBFS. The HyperFrames canvas preview reports a silent composition because the renderer adds the score and latch sounds during export. Levels and synchronization were checked against the files and cue timings. A listener can judge the final balance.
+The victory still and opening match on the same held key. At 1.10 seconds the camera cuts closer as the teeth approach the brass keyway. The hand keeps moving into the recessed opening. The cylinder turns with the wrist. At 3.87 seconds the camera follows the moving shackle, then eases back until the keeper and the empty right socket are visible together.
 
-Browser checks covered the natural transition, skipping, English and Spanish, global mute, keyboard, mobile portrait, short landscape, reduced motion and a missing film. The real plaza holds ten recognizable residents. The hero and villagers jump in staggered groups. The victory message waits for a rendered plaza frame. Normal saves resume both parts of the ending and replay preserves the completed village.
+An independent review at phone width caught an overlapping face and forearm during the reach and a jump in grip after the turn. Holding one drawing per shot keeps the fingers solid. Cutting on the latch lets the wrist relax while the camera follows the steel. At phone width the individual key teeth are the smallest detail. Their disappearance in the insert and the daylight beneath the shackle carry the action.
+
+## Encoded media
+
+The victory film runs for 174 frames (5.80 seconds). The unlock runs for 192 frames (6.40 seconds). Both are 1920 × 1080 H.264 at 30 fps with 48 kHz stereo AAC. The entrance of the key, tumblers and release have separate Foley cues. The measured peaks were -5.7 dBFS for the unlock and -7.3 dBFS for the separate plaza fanfare. The HyperFrames canvas preview reports silence because the local encoder adds this audio at export. Levels and cue timing were checked from the files. The mix has not been auditioned by a listener in this review.
+
+## Browser playback
+
+The playable final round loads the new victory movie and still. Activating the unlock plays the film and leads to ten neighbors cheering in the actual pixel plaza. Checks covered English, Spanish, the shared sound toggle, keyboard controls, reduced motion on a portrait phone, a missing video on short landscape, and continued movement in the freed village. Practice preserved the starting save. A normal save resumed at each ending checkpoint and retained the completed village after replay.

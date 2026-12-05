@@ -80,7 +80,7 @@ try {
     ["eclipse", 7.6, null],
     ["restore", 5.8, null],
     ["overwrite", 4.2, null],
-    ["unlock", 8.8, null],
+    ["unlock", 6.4, null],
   ]) {
     const requested = process.argv.slice(2);
     if (requested.length && !requested.includes(kind)) continue;

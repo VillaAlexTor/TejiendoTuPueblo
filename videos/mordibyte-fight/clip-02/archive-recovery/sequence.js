@@ -366,7 +366,8 @@ function resolveEclipse(t, recovered) {
     return;
   }
   if (recovered && t >= 3.7) {
-    receiveKey(t);
+    // The victory still and the next film meet on the same held key.
+    villageLockMedium(t - (5.8 - 1 / 30));
     return;
   }
   let cam;

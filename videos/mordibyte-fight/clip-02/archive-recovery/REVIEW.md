@@ -6,7 +6,7 @@ The opening frame picks up where the Archive shield fell. The decision holds on 
 
 A phone-size review caught two issues. The first cut sent the center cartridge into the reader in both outcomes. The successful take now follows the one-notch cartridge from the left. The shared failure shows the connector on the back, which fits either unsuccessful choice. A wider distortion wave, a shoulder recoil and dust under the trailing boot make the lost heart visible with the sound off.
 
-The fastest detail is the eight threads crossing the lips of the rift as it closes. The restored house stays visible through the next shot. The final close-up holds on the guardian catching the game's key.
+The fastest detail is the eight threads crossing the lips of the rift as it closes. The restored house stays visible through the next shot. The victory frame shows the keeper holding the key by its bow opposite the yarn-wrapped lock.
 
 ## Encoded media
 

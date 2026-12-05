@@ -2,10 +2,9 @@
 
 | Local time | Camera and action |
 | --- | --- |
-| 0.00-0.50 | Match the actual last frame of the Archive victory. The keeper has the woven gold key in his hand. |
-| 0.50-3.30 | Cut on the key to a dawn causeway. A low, slow push brings the keeper and the closed turquoise lock together. His feet plant, both elbows lift, and his near hand carries the key forward. Eight colored threads are still taut. |
-| 3.30-5.45 | Close on the grip and keyhole. The shaft slides into the brass rim. His thumb rolls over the bow and the wrist turns. The first small click is contact, the two deeper clicks are the tumblers and latch. |
-| 5.45-6.70 | Follow the steel arch upward. The left leg stays attached while the right leg lifts clear and swings out of its socket. The tension leaves the eight threads. |
-| 6.70-8.80 | Pull back. The keeper eases his arms down and looks toward the lights. The unlocked arch stays readable while eight strands of light travel toward the village. Cut to the actual pixel plaza. |
+| 0.00-1.10 | Start on the last pose of the Archive victory. The keeper looks at the brass keyway. His thumb and forefinger already hold the bow. His elbow leads the key toward the lock. Loops of colored yarn cross the turquoise case and tie into eight trailing cords. |
+| 1.10-2.73 | Cut closer as the hand finishes its approach. The teeth meet the keyway at 1.96 and disappear into the cylinder while the fingers still enclose the bow. |
+| 2.73-3.87 | Stay with the hand. The wrist rolls, the thumb folds over the ring and the tumbler clicks. The cylinder turns around the seated shaft. |
+| 3.87-6.40 | On the latch click, cut up to the steel arch. Its left leg stays captive as the right leg rises and swings free. Ease back to the keeper and the slack cords. Hold the open lock, then cut to the actual pixel plaza. |
 
-The plaza uses the playable hero, eight townspeople, the elder, and the archivist. Their staggered jumps and the answer to the key's musical phrase precede the victory card. No words are baked into the film. The ending can be skipped, resumed, or replayed.
+The gesture plays without written or spoken words. The game's language and sound controls stay available over the film. The keeper and ten villagers celebrate in the playable plaza after the lock opens.

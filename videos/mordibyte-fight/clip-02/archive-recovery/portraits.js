@@ -54,64 +54,6 @@ const tearGesture = [
     [21, 826],
   ],
 ];
-const keyGesture = [
-  [
-    [432, 337],
-    [565, 312],
-    [411, 19],
-    [158, 182],
-    [642, 246],
-    [528, 402],
-    [522, 454],
-    [361, 386],
-    [155, 409],
-    [81, 696],
-    [357, 694],
-    [446, 580],
-    [529, 586],
-    [660, 506],
-    [707, 678],
-    [649, 569],
-    [601, 513],
-    [725, 555],
-    [782, 392],
-    [852, 443],
-    [826, 505],
-    [708, 607],
-    [409, 524],
-    [262, 629],
-    [21, 673],
-    [713, 561],
-  ],
-  [
-    [444, 357],
-    [562, 336],
-    [417, 17],
-    [164, 185],
-    [642, 251],
-    [527, 413],
-    [511, 458],
-    [359, 394],
-    [155, 412],
-    [93, 718],
-    [368, 766],
-    [432, 674],
-    [531, 675],
-    [664, 514],
-    [693, 682],
-    [670, 581],
-    [662, 517],
-    [716, 528],
-    [740, 424],
-    [790, 410],
-    [838, 469],
-    [727, 604],
-    [413, 529],
-    [271, 650],
-    [18, 676],
-    [716, 549],
-  ],
-];
 
 function recoveryPortrait(id, poses, time, mix) {
   const art = paintings(id);
@@ -184,57 +126,5 @@ function pryOpenSky(t) {
   }
   const eye = pins[0];
   aura(eye[0] + 24, eye[1] - 5, 42, "255,155,100", 0.18 + open * 0.46);
-  ctx.restore();
-}
-
-function villageKey(x, y, scale, turn, t) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(turn);
-  ctx.scale(scale, scale);
-  aura(0, -9, 50, "68,247,206", 0.33 + 0.055 * Math.sin(t * 4));
-  const prop = document.getElementById("village-key");
-  const height = 84;
-  const width = (height * prop.naturalWidth) / prop.naturalHeight;
-  ctx.drawImage(prop, -width / 2, -height * 0.64, width, height);
-  ctx.restore();
-}
-
-function receiveKey(t) {
-  const approach = ease(t, 3.68, 5.47);
-  const catchKey = ease(t, 4.63, 5.46);
-  portraitBackdrop(t, -63 * approach, 507);
-  ctx.save();
-  ctx.translate(459 - 16 * approach, 259 + 17 * approach);
-  ctx.rotate(0.029 - 0.045 * approach);
-  const zoom = 0.7 + approach * 0.079;
-  ctx.scale(zoom, zoom);
-  ctx.translate(-419, -407);
-  const { pins, art } = recoveryPortrait(
-    "keeper-close",
-    keyGesture,
-    t,
-    catchKey,
-  );
-  const palm = pins.at(-1);
-  const falling = ease(t, 3.72, 4.77);
-  const x = palm[0] + 57 * (1 - falling),
-    y = palm[1] - 23 - (1 - falling) * 193;
-  villageKey(
-    x,
-    y,
-    1.24 + 0.17 * (1 - falling),
-    -0.35 + (1 - falling) * 2.15,
-    t,
-  );
-  // Only the lower shaft goes behind the front fingers when the hand closes.
-  if (catchKey > 0.04) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(palm[0] + 15, palm[1] + 22, 46, 13 * catchKey, -0.41, 0, tau);
-    ctx.clip();
-    ctx.drawImage(art.surface, -art.celPad, -art.celPad);
-    ctx.restore();
-  }
   ctx.restore();
 }
