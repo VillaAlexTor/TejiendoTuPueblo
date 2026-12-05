@@ -23,7 +23,7 @@ import {
   canOpenVillageBridge,
 } from "../engine/villageBridge";
 import { createPixelTextures, PIXEL_TEXTURES } from "./pixelTextures";
-import { VillageCelebration } from "./villageCelebration";
+import { VillageCelebration, type PlazaCue } from "./villageCelebration";
 
 const PATHS = [
   { x: 0, y: 1236, width: 5200, height: 132 },
@@ -133,7 +133,7 @@ type GameCanvasProps = {
   beastEncounterComplete?: boolean;
   beastEncounterPreview?: boolean;
   plazaGathered?: boolean;
-  onPlazaReady?: () => void;
+  onPlazaCue?: (cue: PlazaCue | undefined) => void;
   celebrating?: boolean;
 };
 
@@ -153,7 +153,7 @@ export function GameCanvas({
   beastEncounterComplete = false,
   beastEncounterPreview = false,
   plazaGathered = false,
-  onPlazaReady,
+  onPlazaCue,
   celebrating = false,
 }: GameCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -235,6 +235,7 @@ export function GameCanvas({
 
     void import("phaser").then(({ default: Phaser }) => {
       if (disposed || !hostRef.current) return;
+      const host = hostRef.current;
 
       class VillageScene extends Phaser.Scene {
         private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -244,7 +245,9 @@ export function GameCanvas({
         private playerSprite?: Phaser.GameObjects.Image;
         private playerMarker?: Phaser.GameObjects.Rectangle;
         private reunion?: VillageCelebration;
-        private partyBegan?: number;
+        private partySeconds = 0;
+        private partyCue?: PlazaCue;
+        private villageZoom = 1;
         private plazaCard?: Phaser.GameObjects.Container;
         private hammerPuzzleBeacon?: Phaser.GameObjects.Container;
         private bridgeWorksite?: Phaser.GameObjects.Container;
@@ -283,9 +286,6 @@ export function GameCanvas({
           if (plazaGathered && this.player && this.playerSprite) {
             this.reunion = new VillageCelebration(this, this.playerSprite);
             this.player.setDepth(18 + this.player.y / 100);
-            this.game.events.once(Phaser.Core.Events.POST_RENDER, () => {
-              if (!disposed) onPlazaReady?.();
-            });
           }
 
           this.cameras.main.setBounds(
@@ -331,27 +331,39 @@ export function GameCanvas({
             this.startBeastEncounter(false);
           }
           if (this.reunion && celebratingRef.current) {
-            if (this.partyBegan === undefined) {
+            if (!this.partyCue) {
               this.player
                 ?.setPosition(PLAYER_START.x, PLAYER_START.y)
                 .setDepth(18 + PLAYER_START.y / 100);
-              this.cameras.main
-                .setFollowOffset(0, -36)
-                .centerOn(PLAYER_START.x, PLAYER_START.y + 36);
+              this.playerSprite
+                ?.setTexture(PIXEL_TEXTURES.characters.player.idle)
+                .setFlipX(false);
+              this.cameras.main.stopFollow();
               this.moveTarget = undefined;
             }
-            this.partyBegan ??= time;
-            this.reunion.celebrate(
-              (time - this.partyBegan) / 1000,
+            const cue = this.reunion.celebrate(
+              this.partySeconds,
               this.reducedMotion,
+              this.villageZoom,
             );
+            this.partySeconds += Math.min(delta, 100) / 1000;
+            if (this.partyCue !== cue) {
+              this.partyCue = cue;
+              this.game.events.once(Phaser.Core.Events.POST_RENDER, () => {
+                if (!disposed && celebratingRef.current) onPlazaCue?.(cue);
+              });
+            }
             this.playerMarker?.setVisible(false);
             return;
           }
-          if (this.partyBegan !== undefined) {
+          if (this.partyCue) {
             this.reunion?.rest();
-            this.cameras.main.setFollowOffset(0, 0);
-            this.partyBegan = undefined;
+            this.cameras.main
+              .setZoom(this.villageZoom)
+              .startFollow(this.player!, true, 0.09, 0.09);
+            this.partyCue = undefined;
+            this.partySeconds = 0;
+            onPlazaCue?.(undefined);
             this.playerMarker?.setVisible(true);
           }
           if (pausedRef.current) return;
@@ -982,7 +994,8 @@ export function GameCanvas({
                 0.72,
                 1.16,
               );
-          this.cameras.main.setZoom(zoom);
+          this.villageZoom = zoom;
+          if (!this.partyCue) this.cameras.main.setZoom(zoom);
         };
 
         private drawTerrain() {
@@ -1867,7 +1880,7 @@ export function GameCanvas({
 
       const game = new Phaser.Game({
         type: Phaser.AUTO,
-        parent: hostRef.current,
+        parent: host,
         backgroundColor: "#4b9b48",
         scene: VillageScene,
         pixelArt: true,
@@ -1882,14 +1895,28 @@ export function GameCanvas({
         },
       });
 
-      destroyGame = () => game.destroy(true);
+      // A mobile rotation can reach Phaser before the browser lays out the host.
+      // Refresh against its settled size so the canvas and camera change together.
+      const layout = new ResizeObserver(() => {
+        const { clientWidth: width, clientHeight: height } = host;
+        if (!game.isBooted || !game.canvas || !width || !height) return;
+        if (game.scale.width !== width || game.scale.height !== height) {
+          game.scale.getParentBounds();
+          game.scale.refresh();
+        }
+      });
+      layout.observe(host);
+      destroyGame = () => {
+        layout.disconnect();
+        game.destroy(true);
+      };
     });
 
     return () => {
       disposed = true;
       destroyGame?.();
     };
-  }, [onMissionStart, onPlazaReady, plazaGathered]);
+  }, [onMissionStart, onPlazaCue, plazaGathered]);
 
   return <div ref={hostRef} className="game-canvas" aria-hidden="true" />;
 }

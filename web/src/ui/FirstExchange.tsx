@@ -57,31 +57,82 @@ export function DuelClip({
   );
   const [failed, setFailed] = useState(false);
   const [reading, setReading] = useState(false);
+  const [portrait, setPortrait] = useState(
+    () => kind === "unlock" && matchMedia("(orientation: portrait)").matches,
+  );
+  const landscapeFallback = useRef(false);
+  const resume = useRef<{ seconds: number; playing: boolean } | null>(null);
+  const film = portrait ? "unlock-portrait" : kind;
   const evidence = kind === "shield" || kind === "eclipse" ? kind : null;
   const label = t(language, `battle.clip.${kind}`);
   function play() {
     void video.current
       ?.play()
       .then(() => setManual(false))
-      .catch(() => setManual(true));
+      .catch((error: Error) => {
+        if (error.name !== "AbortError") setManual(true);
+      });
   }
   useEffect(() => {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
   }, []);
+  useEffect(() => {
+    if (kind !== "unlock") return;
+    const orientation = matchMedia("(orientation: portrait)");
+    function reframe() {
+      const player = video.current;
+      if (!player || player.ended || landscapeFallback.current) return;
+      resume.current ??= {
+        seconds: player.currentTime,
+        playing: !player.paused,
+      };
+      setFailed(false);
+      setPortrait(orientation.matches);
+    }
+    orientation.addEventListener("change", reframe);
+    return () => orientation.removeEventListener("change", reframe);
+  }, [kind]);
   return (
     <>
       <video
         ref={video}
-        src={`/assets/video/duel-${kind}.mp4`}
+        src={`/assets/video/duel-${film}.mp4`}
         poster={
-          kind === "unlock" ? "/assets/video/duel-restore.webp" : undefined
+          portrait
+            ? "/assets/video/duel-unlock-portrait-start.webp"
+            : kind === "unlock"
+              ? "/assets/video/duel-restore.webp"
+              : undefined
         }
         playsInline
         preload="auto"
         muted={muted}
         aria-label={label}
         onEnded={onDone}
-        onError={() => setFailed(true)}
+        onLoadedMetadata={({ currentTarget }) => {
+          const position = resume.current;
+          if (
+            !position ||
+            !currentTarget.currentSrc.endsWith(`/duel-${film}.mp4`)
+          )
+            return;
+          resume.current = null;
+          currentTarget.currentTime = Math.min(
+            position.seconds,
+            currentTarget.duration,
+          );
+          if (position.playing) play();
+        }}
+        onError={({ currentTarget }) => {
+          if (portrait) {
+            landscapeFallback.current = true;
+            resume.current ??= {
+              seconds: currentTarget.currentTime,
+              playing: !manual,
+            };
+            setPortrait(false);
+          } else setFailed(true);
+        }}
         onTimeUpdate={
           evidence
             ? (event) =>

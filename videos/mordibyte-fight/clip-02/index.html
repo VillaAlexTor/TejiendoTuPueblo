@@ -79,7 +79,18 @@
     <script src="village-finale/acting.js"></script>
     <script src="village-finale/sequence.js"></script>
     <script>
+      const portraitEnding = new URLSearchParams(location.search).get("framing") === "portrait";
+      const duration = portraitEnding ? 6.4 : 53.8;
+      if (portraitEnding) {
+        const composition = document.getElementById("duel");
+        canvas.width = 1080;
+        canvas.height = 1920;
+        composition.dataset.width = canvas.width;
+        composition.dataset.height = canvas.height;
+        canvas.dataset.duration = composition.dataset.duration = duration;
+      }
       function paint(time) {
+        if (portraitEnding) return shot(time, "unlock-portrait");
         if (time < 5.2) shot(time, "attack");
         else if (time < 9.2) shot(time - 5.2, "hit");
         else if (time < 13) shot(time - 9.2, "counter");
@@ -94,7 +105,7 @@
       let cursor = 0;
       window.__timelines = {
         duel: {
-          duration: () => 53.8,
+          duration: () => duration,
           time: () => cursor,
           seek(time) {
             cursor = time;

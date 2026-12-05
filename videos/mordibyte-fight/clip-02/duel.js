@@ -148,6 +148,11 @@ function debris(x, y, t, color) {
   ctx.restore();
 }
 function shot(t, kind) {
+  if (kind === "unlock-portrait") {
+    ctx.setTransform(canvas.width / 540, 0, 0, canvas.height / 960, 0, 0);
+    portraitVillageLock(t);
+    return;
+  }
   ctx.setTransform(canvas.width / 960, 0, 0, canvas.height / 540, 0, 0);
   if (kind === "attack") attackCoverage(t);
   else if (kind === "shield") archiveRising(t);

@@ -6,6 +6,8 @@ const ribbonColors = [
   0x36b765, 0x9af6bd, 0xffcd40, 0x6cd2f6, 0xe25cb4, 0xff9465, 0x88e7db,
   0xc3a2ff,
 ];
+export type PlazaCue = "greeting" | "cheering" | "victory";
+const greetingDuration = 3.75;
 const places = [
   [-198, -56],
   [-113, -127],
@@ -15,7 +17,7 @@ const places = [
   [-205, 56],
   [203, 61],
   [-109, 112],
-  [103, 113],
+  [76, 72],
   [3, 146],
 ];
 
@@ -31,9 +33,12 @@ export class VillageCelebration {
   private readonly ribbons: Phaser.GameObjects.Graphics;
   private readonly player: Phaser.GameObjects.Image;
   private readonly playerShadow: Phaser.GameObjects.Ellipse;
+  private readonly elder: Phaser.GameObjects.Image;
+  private readonly camera: Phaser.Cameras.Scene2D.Camera;
 
   constructor(scene: Phaser.Scene, player: Phaser.GameObjects.Image) {
     this.player = player;
+    this.camera = scene.cameras.main;
     const cast = PIXEL_TEXTURES.characters;
     const textures = [
       ...cast.villagers.map((c) => c.idle),
@@ -73,6 +78,7 @@ export class VillageCelebration {
         .setName("celebrant-" + (i + 1));
       return { image, shadow, idle, x: px, y: py, scale };
     });
+    this.elder = this.neighbors[cast.villagers.length].image;
     this.playerShadow = scene.add
       .ellipse(x, y + 47, 55, 11, 0x25223c, 0.32)
       .setDepth(17 + y / 100)
@@ -80,7 +86,35 @@ export class VillageCelebration {
     this.ribbons = scene.add.graphics().setDepth(53);
   }
 
-  celebrate(seconds: number, still: boolean) {
+  celebrate(seconds: number, still: boolean, villageZoom: number): PlazaCue {
+    const crowdTime = seconds - greetingDuration;
+    const camera = this.camera;
+    const closeZoom = Math.min(3.1, camera.width / 237, camera.height / 227);
+    const reveal = still
+      ? Number(crowdTime >= 0)
+      : Math.min(1, Math.max(0, crowdTime / 1.35));
+    const wide = reveal * reveal * (3 - 2 * reveal);
+    const { x, y } = PLAYER_START;
+    camera.setZoom(closeZoom + (villageZoom - closeZoom) * wide);
+    camera.centerOn(x + 58 * (1 - wide), y + 48 - 12 * wide);
+
+    if (crowdTime < 0) {
+      const wave = PIXEL_TEXTURES.characters.elderWave;
+      const index =
+        !still && seconds > 0.4 && seconds < 1.8
+          ? Math.floor((seconds - 0.4) / 0.27) % 2
+          : 0;
+      const raised = still || seconds >= 0.27;
+      this.elder.setTexture(
+        raised ? wave[index] : PIXEL_TEXTURES.characters.elder,
+      );
+      return "greeting";
+    }
+    this.cheer(crowdTime, still);
+    return crowdTime < 1.62 ? "cheering" : "victory";
+  }
+
+  private cheer(seconds: number, still: boolean) {
     this.neighbors.forEach(({ image, shadow, idle, x, y, scale }, i) => {
       const beat = still
         ? 0

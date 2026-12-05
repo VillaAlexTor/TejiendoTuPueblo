@@ -27,8 +27,7 @@ await page.route("http://duel.test/**", async (route) => {
   });
 });
 try {
-  await page.goto("http://duel.test/videos/mordibyte-fight/clip-02/index.html");
-  await page.evaluate(() => window.framesReady);
+  const compositionUrl = "http://duel.test/videos/mordibyte-fight/clip-02/index.html";
   const tone = (freq, t, decay) =>
     `sin(2*PI*${freq}*(t-${t}))*exp(-${decay}*(t-${t}))*gte(t,${t})`;
   const thump = (t) =>
@@ -81,9 +80,17 @@ try {
     ["restore", 5.8, null],
     ["overwrite", 4.2, null],
     ["unlock", 6.4, null],
+    ["unlock-portrait", 6.4, null],
   ]) {
+    const portrait = kind === "unlock-portrait";
+    const scoreKind = portrait ? "unlock" : kind;
     const requested = process.argv.slice(2);
-    if (requested.length && !requested.includes(kind)) continue;
+    if (requested.length && !requested.includes(kind) && !requested.includes(scoreKind)) continue;
+    const sceneUrl = compositionUrl + (portrait ? "?framing=portrait" : "");
+    if (page.url() !== sceneUrl) {
+      await page.goto(sceneUrl);
+      await page.evaluate(() => window.framesReady);
+    }
     const output = fileURLToPath(
       new URL("../../../web/public/assets/video/duel-" + kind + ".mp4", base),
     );
@@ -122,7 +129,7 @@ try {
       { stdio: ["pipe", "ignore", "inherit", sound ? "ignore" : "pipe"] },
     );
     const closed = once(ff, "close");
-    if (!sound) ff.stdio[3].end(archiveAudio(kind, length));
+    if (!sound) ff.stdio[3].end(archiveAudio(scoreKind, length));
     for (let i = 0; i < Math.round(length * 30); i++) {
       const frame = await page.evaluate(
         ([k, t]) => {
@@ -142,6 +149,10 @@ try {
       execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "s16le", "-ar", "48000",
         "-ac", "2", "-i", "pipe:0", "-c:a", "aac", "-b:a", "128k", fileURLToPath(score)],
         {input: archiveAudio("reunion", 5.6)});
+    }
+    if (portrait) {
+      execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", output, "-frames:v",
+        "1", "-quality", "86", output.replace(/\.mp4$/, "-start.webp")]);
     }
     execFileSync("ffmpeg", [
       "-loglevel",

@@ -51,6 +51,7 @@ const turningCels = makeCels(gripLandmarks);
 
 function paintedPose(id, cels, fraction, t, hero) {
   const art = paintings(id);
+  const squeeze = gripPressure(t) * gripUnit;
   const pins = cels[0].map(([x, y], i) => {
     // Most of the initial approach comes from the keeper leaning forward.
     // Keep the face and jacket in their original proportions at this angle.
@@ -61,7 +62,7 @@ function paintedPose(id, cels, fraction, t, hero) {
     let px = lerp(x, cels[1][i][0], u);
     let py = lerp(y, cels[1][i][1], u);
     if (hero && i >= 20 && t > keyInsertCut) {
-      const roll = ease(t, 2.73, 3.66) * (i < 26 ? 0.5 : 1);
+      const roll = keyTurn(t) * (i < 26 ? 0.5 : 1);
       const offset = py - 171 * gripUnit;
       px -= offset * 0.15 * roll;
       py -= offset * 0.25 * roll;
@@ -70,6 +71,12 @@ function paintedPose(id, cels, fraction, t, hero) {
       const lift = 1 - ease(t, 0.1, 1.9);
       px += lift * Math.sin(t * 2.2) * 1.8;
       py += lift * Math.sin(t * 2.7) * 1.6;
+    }
+    // Press the pad of the thumb against the bow while the shaft stays fixed.
+    if (!hero && i >= 10 && i <= 15) {
+      const pad = [0.28, 0.58, 0.92, 1, 0.75, 0.28][i - 10];
+      px += 7.5 * squeeze * pad;
+      py += 10 * squeeze * pad;
     }
     return [px, py];
   });
@@ -140,7 +147,7 @@ function turnPaintedKey(t, slotX, slotY, depth, turn) {
     1.64,
     -0.015 * (1 - turn),
     -0.26 * turn,
-    1.64 * (1 - 0.29 * turn),
+    1.64 * (1 - 0.37 * turn),
     0,
     0,
   );

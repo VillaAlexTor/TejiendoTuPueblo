@@ -71,6 +71,19 @@
   background: #101020 url("/assets/video/duel-unlock.webp") center / contain
     no-repeat;
 }
+@media (orientation: portrait) {
+  .village-ending--waiting {
+    background-image: url("/assets/video/duel-unlock-portrait.webp");
+  }
+}
+@media (min-aspect-ratio: 2/5) and (max-aspect-ratio: 9/16) {
+  .village-ending__film video[src$="unlock-portrait.mp4"] {
+    object-fit: cover;
+  }
+  .village-ending--waiting {
+    background-size: cover;
+  }
+}
 .village-ending__announcement {
   position: absolute;
   bottom: max(1.2rem, env(safe-area-inset-bottom));
@@ -86,6 +99,24 @@
   border-radius: 8px;
   background: #171b39f7;
   box-shadow: 0 5px 0 #14142ad9;
+}
+.village-ending__greeting {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.7rem 1rem 0.85rem;
+  color: var(--lana);
+  background: #181c39;
+  border: 2px solid #ddba7d;
+  border-radius: 6px;
+  font: 400 1.05rem/1.4 var(--font-body);
+  text-wrap: pretty;
+}
+.village-ending__greeting strong {
+  display: block;
+  margin-bottom: 0.12rem;
+  color: #ffdf98;
+  font: 400 1.25rem/1.1 var(--font-display);
 }
 .village-ending__message h3 {
   margin: 0;

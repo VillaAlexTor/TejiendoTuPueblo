@@ -70,6 +70,10 @@ export const PIXEL_TEXTURES = {
   },
   characters: {
     elder: "pixel-character-elder",
+    elderWave: [
+      "pixel-character-elder-wave-out",
+      "pixel-character-elder-wave-in",
+    ],
     archivist: "pixel-character-archivist",
     player: {
       idle: "pixel-character-player-idle",
@@ -716,8 +720,12 @@ function drawCave(graphics: Graphics) {
   });
 }
 
-function drawElder(graphics: Graphics, cheering = false) {
-  if (!cheering) pixelRect(graphics, PALETTE.night, 5, 65, 38, 5, 0.35);
+function drawElder(
+  graphics: Graphics,
+  pose: "idle" | "cheer" | "wave-out" | "wave-in" = "idle",
+) {
+  if (pose !== "cheer") pixelRect(graphics, PALETTE.night, 5, 65, 38, 5, 0.35);
+  const waving = pose === "wave-out" || pose === "wave-in";
   outlinedRect(graphics, 11, 43, 10, 22, PALETTE.nightLight, PALETTE.night, 2);
   outlinedRect(graphics, 26, 43, 10, 22, PALETTE.nightLight, PALETTE.night, 2);
   pixelRect(graphics, PALETTE.night, 8, 62, 15, 5);
@@ -731,8 +739,8 @@ function drawElder(graphics: Graphics, cheering = false) {
   pixelRect(graphics, PALETTE.wool, 11, 5, 25, 7);
   pixelRect(graphics, PALETTE.wool, 9, 9, 7, 12);
   pixelRect(graphics, PALETTE.wool, 31, 9, 7, 12);
-  pixelRect(graphics, PALETTE.night, 17, 15, 3, 3);
-  pixelRect(graphics, PALETTE.night, 27, 15, 3, 3);
+  pixelRect(graphics, PALETTE.night, waving ? 16 : 17, 15, 3, 3);
+  pixelRect(graphics, PALETTE.night, waving ? 26 : 27, 15, 3, 3);
   pixelRect(graphics, PALETTE.wool, 14, 24, 19, 15);
   pixelRect(graphics, PALETTE.wool, 11, 27, 7, 8);
   pixelRect(graphics, PALETTE.wool, 29, 27, 7, 8);
@@ -741,9 +749,15 @@ function drawElder(graphics: Graphics, cheering = false) {
   pixelRect(graphics, PALETTE.night, 41, 8, 4, 59);
   pixelRect(graphics, PALETTE.woodLight, 42, 9, 2, 57);
   pixelRect(graphics, PALETTE.saffronLight, 38, 7, 10, 5);
-  if (cheering) {
+  if (pose === "cheer") {
     outlinedRect(graphics, 2, 23, 9, 11, PALETTE.saffron, PALETTE.night, 2);
     outlinedRect(graphics, 1, 17, 7, 10, 0xc98b6e, PALETTE.night, 2);
+  } else if (waving) {
+    const wrist = pose === "wave-out" ? 0 : 4;
+    outlinedRect(graphics, 2, 24, 10, 10, PALETTE.saffron, PALETTE.night, 2);
+    outlinedRect(graphics, wrist + 1, 16, 7, 12, 0xc98b6e, PALETTE.night, 1);
+    outlinedRect(graphics, wrist, 11, 7, 8, 0xe2ac88, PALETTE.night, 1);
+    pixelRect(graphics, 0xc98b6e, wrist + 6, 15, 3, 4);
   }
 }
 
@@ -1175,8 +1189,11 @@ export function createPixelTextures(scene: Phaser.Scene): void {
     cheerTexture(PIXEL_TEXTURES.characters.elder),
     48,
     72,
-    (g) => drawElder(g, true),
+    (g) => drawElder(g, "cheer"),
   );
+  const wave = PIXEL_TEXTURES.characters.elderWave;
+  makeTexture(scene, wave[0], 48, 72, (g) => drawElder(g, "wave-out"));
+  makeTexture(scene, wave[1], 48, 72, (g) => drawElder(g, "wave-in"));
 
   const archivistPalette: CharacterPalette = {
     shirt: PALETTE.water,

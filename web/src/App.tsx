@@ -118,6 +118,7 @@ import {
   reconcileThreadProgressStorage,
 } from "./engine/threadProgress";
 import { GameCanvas } from "./game/GameCanvas";
+import type { PlazaCue } from "./game/villageCelebration";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t, type TranslationKey } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
@@ -467,8 +468,7 @@ function GamePreview({
   const [endingReplay, setEndingReplay] = useState<
     "unlocking" | "celebrating"
   >();
-  const [plazaReady, setPlazaReady] = useState(false);
-  const markPlazaReady = useCallback(() => setPlazaReady(true), []);
+  const [plazaCue, setPlazaCue] = useState<PlazaCue>();
   const progressStorage = previewBeastCollapse ? undefined : window.localStorage;
   const [firstThreadState, dispatchFirstThread] = useReducer(
     firstThreadReducer,
@@ -937,7 +937,7 @@ function GamePreview({
         <GameCanvas
           key={plazaGathered ? "freed" : "journey"}
           plazaGathered={plazaGathered}
-          onPlazaReady={markPlazaReady}
+          onPlazaCue={setPlazaCue}
           celebrating={endingPhase === "celebrating"}
           availableMissionIds={plazaGathered ? [] : availableMissionIds}
           hammerPuzzleAvailable={!villageFreed && eighthPieceRecovered && !hammerForged}
@@ -1381,14 +1381,14 @@ function GamePreview({
       {endingPhase && (
         <VillageEnding
           phase={endingPhase}
-          plazaReady={plazaReady}
+          cue={plazaCue}
           language={language}
           controls={<HeaderControls />}
-          onOpened={() =>
-            endingReplay
-              ? setEndingReplay("celebrating")
-              : dispatchBeastEncounter({ type: "lock-opened" })
-          }
+          onOpened={() => {
+            setPlazaCue(undefined);
+            if (endingReplay) setEndingReplay("celebrating");
+            else dispatchBeastEncounter({ type: "lock-opened" });
+          }}
           onLeave={() =>
             endingReplay
               ? setEndingReplay(undefined)
