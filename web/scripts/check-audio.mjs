@@ -73,7 +73,7 @@ try {
     });
   });
 
-  await page.goto(base);
+  await page.goto(new URL("?play", base).href);
   const musicPlaying = () =>
     page.waitForFunction(() =>
       window.tracks.some(

@@ -107,6 +107,7 @@ import type { PlazaCue } from "./game/villageCelebration";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
 import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
+import { SoundIcon } from "./ui/SoundIcon";
 import { FirstThreadMission } from "./ui/FirstThreadMission";
 import { FifthThreadMission } from "./ui/FifthThreadMission";
 import { BankCardDiscovery } from "./ui/BankCardDiscovery";
@@ -163,19 +164,6 @@ function readBeastCollapsePreview(): BeastEncounterState | undefined {
       exchange: { beat: "backup-choice", heroLives: 1, bossLives: 1 },
     };
   return undefined;
-}
-
-function SoundIcon({ muted }: { muted: boolean }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path d="M4 10v4h4l5 4V6L8 10H4Z" />
-      {muted ? (
-        <path d="m17 9 4 6m0-6-4 6" />
-      ) : (
-        <path d="M16 9.4a4 4 0 0 1 0 5.2M18.7 7a7 7 0 0 1 0 10" />
-      )}
-    </svg>
-  );
 }
 
 function ThreadLogo() {
@@ -801,7 +789,7 @@ function GamePreview({
           type="button"
           onClick={
             previewBeastCollapse
-              ? () => window.location.assign(window.location.pathname)
+              ? () => window.location.assign("?play")
               : returnHome
           }
         >

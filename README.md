@@ -2,7 +2,7 @@
 
 Mordibyte has locked the village away. Follow eight colored threads across a top-down village, help its residents make security decisions and recover eight puzzle pieces. Assemble the hammer in the plaza, weave a bridge and face Mordibyte in a three-round duel. Each side starts with three hearts. Winning returns the player to the village for the celebration.
 
-[Play Weave Your Village](https://villaalextor.github.io/TejiendoTuPueblo/)
+[Visit the village cover](https://villaalextor.github.io/TejiendoTuPueblo/) · [Enter the game directly](https://villaalextor.github.io/TejiendoTuPueblo/?play)
 
 ## How to play
 
@@ -20,7 +20,7 @@ npm ci
 npm run dev
 ```
 
-Open [the local game](http://localhost:5173/). The campaign works with the optional API unavailable. Local saves belong to the browser and site where the game was played.
+Open [the local cover](http://localhost:5173/) or [go straight to the game](http://localhost:5173/?play). The campaign works with the optional API unavailable. Local saves belong to the browser and site where the game was played.
 
 ## Optional AI guide
 
@@ -62,6 +62,6 @@ All 25 adversarial guide cases passed against a mock provider. Requests to revea
 
 ## GenHacks 2026
 
-Watch the 99-second demo to follow Mara’s payment request, ask the Thread Guide for help and face Mordibyte. The film is narrated in English. [Demo video](videos/genhacks-demo/weave-your-village.mp4) · [English captions](videos/genhacks-demo/weave-your-village.en.srt) · [Spanish captions](videos/genhacks-demo/weave-your-village.es.srt)
+The landing page opens with the floating house. Select **Enter game** to play or resume, explore the eight threads, or watch the 99-second demo. The video opens on Mara’s payment request and includes chapters for the AI guide and the encounter with Mordibyte. The recording is in English, with captions in both languages. [Watch the demo](https://villaalextor.github.io/TejiendoTuPueblo/#demo) · [Spanish recording script](videos/genhacks-demo/guion.es.md) · [Original video](videos/genhacks-demo/weave-your-village.mp4) · [English captions](videos/genhacks-demo/weave-your-village.en.srt) · [Spanish captions](videos/genhacks-demo/weave-your-village.es.srt)
 
 The submission text, chosen track, verified test results and remaining publishing steps are collected in the [Devpost handoff](docs/DEVPOST.md). First-time player observations and a physical Android check remain pending.

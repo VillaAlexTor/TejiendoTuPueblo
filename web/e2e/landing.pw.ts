@@ -1,0 +1,128 @@
+import { readFile } from "node:fs/promises";
+import { expect, test } from "@playwright/test";
+
+test("the cover opens the saved game and keeps language and sound on back and reload", async ({
+  page,
+}) => {
+  const visited: string[] = [];
+  page.on("request", (request) => visited.push(request.url()));
+  await page.goto("./");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Weave Your Village",
+  );
+  await expect(page.locator(".landing-enter")).toBeInViewport();
+  expect(
+    visited.some((url) =>
+      /\/assets\/(?:App-|phaser-|landing\/demo\.mp4)/.test(url),
+    ),
+  ).toBe(false);
+  await page.getByRole("button", { name: "Español" }).click();
+  const mute = page.locator(".landing-sound");
+  await mute.click();
+  await expect(mute).toHaveAttribute("aria-pressed", "true");
+  // A returning player may already have visited the plaza.
+  const key = "tejiendo-tu-pueblo:position:v1";
+  const saved = JSON.stringify({ x: 1600, y: 1360 });
+  await page.evaluate(
+    ([key, value]) => localStorage.setItem(key, value),
+    [key, saved],
+  );
+  await page.getByRole("link", { name: "Ir al juego" }).click();
+  await expect(page).toHaveURL(/\?play$/);
+  await expect(page.locator(".door-entry")).toBeVisible();
+  await expect(page.locator(".sound-toggle").first()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await page.reload();
+  await expect(page.locator(".door-entry")).toBeVisible();
+  expect(await page.evaluate((key) => localStorage.getItem(key), key)).toBe(
+    saved,
+  );
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Tejiendo tu Pueblo",
+  );
+  await expect(mute).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the demo plays and seeks by chapter, switches captions and downloads the Spanish script", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const film = page.locator(".landing-player video");
+  await page.getByRole("link", { name: /Watch the demo/ }).click();
+  await expect
+    .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
+    .toBeGreaterThan(0);
+  await expect(film).toHaveJSProperty("paused", false);
+  await expect
+    .poll(() =>
+      film.evaluate(
+        (el: HTMLVideoElement) =>
+          Array.from(el.textTracks).find((track) => track.mode === "showing")
+            ?.language,
+      ),
+    )
+    .toBe("en");
+  await page.getByRole("button", { name: /0:22.*AI/ }).click();
+  await expect
+    .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
+    .toBeGreaterThanOrEqual(22);
+  await page.getByRole("button", { name: "Español" }).click();
+  await expect
+    .poll(() =>
+      film.evaluate((el: HTMLVideoElement) => {
+        const track = Array.from(el.textTracks).find(
+          (track) => track.mode === "showing",
+        );
+        return track?.language === "es" && (track.cues?.length ?? 0) > 0;
+      }),
+    )
+    .toBe(true);
+  const mordibyte = page.getByRole("button", { name: /1:17.*Mordibyte/ });
+  await mordibyte.click();
+  await expect(mordibyte).toHaveAttribute("aria-current", "time");
+  await expect
+    .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
+    .toBeGreaterThanOrEqual(77);
+  await page.locator(".landing-sound").click();
+  await expect(film).toHaveJSProperty("muted", true);
+  await film.evaluate((el: HTMLVideoElement) => {
+    el.muted = false;
+  });
+  await expect(page.locator(".landing-sound")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Guion del video en español" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/\.es\.md$/);
+  const path = await file.path();
+  expect(await readFile(path!, "utf8")).toContain(
+    "¿Podrás liberar a todo el pueblo?",
+  );
+});
+
+test("the eight threads can be explored with a pointer and keyboard", async ({
+  page,
+}) => {
+  await page.goto("./#threads");
+  await expect(
+    page.getByRole("heading", { name: "Follow a thread" }),
+  ).toBeInViewport();
+  const sixth = page.getByRole("tab", { name: /^Thread 6 / });
+  await sixth.click();
+  await expect(page.getByRole("tabpanel")).toContainText("Mara");
+  await sixth.press("End");
+  await expect(page.getByRole("tabpanel")).toContainText("backup");
+  await page.getByRole("tab", { selected: true }).press("ArrowRight");
+  await expect(page.getByRole("tabpanel")).toContainText("noticeboard");
+  expect(
+    await page
+      .locator("html")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+});

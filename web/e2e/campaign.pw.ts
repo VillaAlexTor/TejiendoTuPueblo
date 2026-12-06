@@ -52,7 +52,7 @@ test("green house, mint house and mid-mission resume with the API offline", asyn
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route("**/api/hint", (route) => route.abort());
-  await page.goto("./");
+  await page.goto("./?play");
   await page.getByRole("button", { name: "Mute sound" }).click();
   await door(page).click();
   await page.locator(".story-stop").last().click();
@@ -145,7 +145,7 @@ test("woven bridge, last heart, retry, unlock and return to the freed village", 
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("./");
+  await page.goto("./?play");
   // Real versioned saves from completed engine rounds keep the long middle chapters independent of this journey.
   await page.evaluate(
     ({ saved, key }) => {
@@ -214,7 +214,7 @@ test("a blocked save still lets a new player enter the village", async ({
       },
     }),
   );
-  await page.goto("./");
+  await page.goto("./?play");
   await expect(page.getByRole("status")).toContainText("keep playing");
   await page.getByRole("button", { name: "Dismiss save notice" }).click();
   await door(page).click();

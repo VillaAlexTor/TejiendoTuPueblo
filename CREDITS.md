@@ -76,3 +76,5 @@ L3m0nCTF's beginner episodes *Behind the Curtain* and *Cookie Monster's Jar* ins
 The film uses actual browser captures of the English and Spanish game recorded with Playwright. The English exchange came from the hosted Groq guide. The Spanish response was recorded in a separate session with the guide API disconnected. The Mordibyte entrance, attack, face-off artwork, fonts and *Runner Corp* score use the game assets credited above.
 
 HyperFrames and its bundled GSAP timeline provided the edit. FFmpeg prepared the footage and sound mix. Local Kokoro-82M synthesis produced Mara's reading and the narrator's voice using the stock Heart and Michael voices. The notification tones were synthesized for this film. Python, NumPy, SoundFile and kokoro-onnx were used in production. [Kokoro model and license](https://huggingface.co/hexgrad/Kokoro-82M) · [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx)
+
+The campaign landing uses WebP versions of the game's open and closed floating house, its original sky, and a still of the in-game plaza. The embedded 720p demo and its English and Spanish WebVTT captions are web editions of the submission film.

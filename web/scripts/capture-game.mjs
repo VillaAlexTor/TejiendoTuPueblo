@@ -322,7 +322,7 @@ for (const target of targets) {
     viewport: { width: target.width, height: target.height },
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:5173/?play", { waitUntil: "networkidle" });
   await page
     .getByRole("button", { name: "Enter through the door" })
     .click({ force: true });

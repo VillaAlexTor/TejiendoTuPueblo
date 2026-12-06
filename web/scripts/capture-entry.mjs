@@ -24,7 +24,7 @@ for (const frame of frames) {
     viewport: { width: 1440, height: 900 },
   });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("http://127.0.0.1:5173/", {
+  await page.goto("http://127.0.0.1:5173/?play", {
     waitUntil: "domcontentloaded",
   });
   await page.evaluate(() => document.fonts.ready);

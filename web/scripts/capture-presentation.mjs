@@ -34,7 +34,7 @@ for (const target of targets) {
     viewport: { width: target.width, height: target.height },
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:5173/?play", { waitUntil: "networkidle" });
   const defaultLanguage = await page.locator("html").getAttribute("lang");
   if (defaultLanguage !== "en") {
     throw new Error(`Expected English by default, received ${defaultLanguage}`);

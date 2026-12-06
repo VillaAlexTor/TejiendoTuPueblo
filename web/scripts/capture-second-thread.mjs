@@ -137,7 +137,7 @@ for (const target of targets) {
     },
     { firstThread: completedFirstThread },
   );
-  await page.goto("http://127.0.0.1:5173/", { waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:5173/?play", { waitUntil: "networkidle" });
   await enterVillage(page);
   await page.waitForTimeout(500);
   await page.screenshot({

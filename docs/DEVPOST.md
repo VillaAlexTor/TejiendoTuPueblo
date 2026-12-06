@@ -38,7 +38,7 @@ A hosted AI can answer a question the lesson author never anticipated. It can al
 
 ## Links for the project page
 
-- [Play the game](https://villaalextor.github.io/TejiendoTuPueblo/)
+- [Visit the project and watch the demo](https://villaalextor.github.io/TejiendoTuPueblo/) · [Play the game directly](https://villaalextor.github.io/TejiendoTuPueblo/?play)
 - [Public source code](https://github.com/VillaAlexTor/TejiendoTuPueblo)
 
 ---
@@ -47,6 +47,6 @@ A hosted AI can answer a question the lesson author never anticipated. It can al
 
 The text above is ready for the project page. The deadline is December 26, 2026 at 6:00 p.m. in Bolivia (5:00 p.m. Eastern). [GenHacks submission requirements](https://genhacks-open.devpost.com/) · [Official rules](https://genhacks-open.devpost.com/rules)
 
-- Upload the [99-second demo](../videos/genhacks-demo/weave-your-village.mp4) to YouTube or Vimeo, allow embedding and paste the hosted video URL into Devpost. The [English captions](../videos/genhacks-demo/weave-your-village.en.srt) and [Spanish captions](../videos/genhacks-demo/weave-your-village.es.srt) are ready to import. Check playback in the embedded Devpost preview.
+- Upload the [99-second demo](../videos/genhacks-demo/weave-your-village.mp4) to YouTube or Vimeo, allow embedding and paste the hosted video URL into Devpost. The [English captions](../videos/genhacks-demo/weave-your-village.en.srt) and [Spanish captions](../videos/genhacks-demo/weave-your-village.es.srt) are ready to import. A [timed Spanish recording script](../videos/genhacks-demo/guion.es.md) accompanies the English narration. Check playback in the embedded Devpost preview.
 - Select the track above, add every participant from their own Devpost account and submit the entry. A published Devpost entry and its final video URL have yet to be confirmed.
 - First-time player observations and a physical Android check remain open in the [internal playtest record](playtests.md). The mobile evidence above comes from browser emulation.
