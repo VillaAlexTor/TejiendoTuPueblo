@@ -50,9 +50,9 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
   }, []);
 
   useEffect(() => {
-    const music = new Audio(AUDIO_ASSETS.titleMusic);
-    const door = new Audio(AUDIO_ASSETS.doorOpen);
-    const zoom = new Audio(AUDIO_ASSETS.doorZoom);
+    const music = new Audio();
+    const door = new Audio();
+    const zoom = new Audio();
     const audioLayers = [music, door, zoom] as const;
     let disposed = false;
     let waitingForPlaybackUnlock = false;
@@ -108,6 +108,11 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
     const startMusic = () => {
       if (disposed || villageAudioSuspended || useAppStore.getState().muted)
         return;
+      if (!music.src) {
+        music.src = AUDIO_ASSETS.titleMusic;
+        door.src = AUDIO_ASSETS.doorOpen;
+        zoom.src = AUDIO_ASSETS.doorZoom;
+      }
       music.muted = false;
       void music.play().catch(waitForPlaybackUnlock);
     };
@@ -137,7 +142,10 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
       }
     });
 
-    applyMutedState(useAppStore.getState().muted);
+    // Only the live mount should start media requests after a StrictMode remount.
+    queueMicrotask(() => {
+      if (!disposed) applyMutedState(useAppStore.getState().muted);
+    });
 
     return () => {
       disposed = true;
@@ -146,7 +154,13 @@ export function useAudioDirector({ started }: AudioDirectorOptions) {
       window.removeEventListener(AUDIO_RESUME_EVENT, startMusic);
       removePlaybackUnlock();
       pauseInstance();
-      audioLayers.forEach((audio) => activeAudio.delete(audio));
+      audioLayers.forEach((audio) => {
+        activeAudio.delete(audio);
+        if (audio.src) {
+          audio.removeAttribute("src");
+          audio.load();
+        }
+      });
       musicRef.current = null;
       doorRef.current = null;
       zoomRef.current = null;
