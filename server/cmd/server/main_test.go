@@ -14,10 +14,24 @@ import (
 
 func testApp() *app {
 	return &app{
-		tutor:            tutor.NewService(nil),
-		guard:            newBudgetGuard(10, 40, 900),
-		missionQuestions: newMissionQuestionGuard(6),
-		allowedOrigins:   allowedOrigins(""),
+		tutor: tutor.NewService(nil),
+		guard: newBudgetGuard(10, 40, 900),
+
+		allowedOrigins: allowedOrigins(""),
+	}
+}
+
+func TestGameAddressOpensThePublishedFrontend(t *testing.T) {
+	server := newServer(":0")
+	recorder := httptest.NewRecorder()
+	server.Handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/", nil))
+	if recorder.Code != http.StatusTemporaryRedirect || recorder.Header().Get("Location") != publicGameURL {
+		t.Fatalf("game redirect: %d %q", recorder.Code, recorder.Header().Get("Location"))
+	}
+	missing := httptest.NewRecorder()
+	server.Handler.ServeHTTP(missing, httptest.NewRequest(http.MethodGet, "/api/unknown", nil))
+	if missing.Code != http.StatusNotFound {
+		t.Fatalf("unknown API route: %d", missing.Code)
 	}
 }
 
@@ -225,20 +239,17 @@ func TestBudgetGuardLimitsRequestsPerMinute(t *testing.T) {
 	}
 }
 
-func TestHintHandlerEnforcesMissionQuestionLimit(t *testing.T) {
+func TestHintHandlerAllowsMoreThanSixQuestionsInOneMission(t *testing.T) {
 	application := testApp()
 	payload := []byte(`{"lang":"en","attackId":"first_thread_browser","level":1,"situation":{"nextFragment":"client"},"question":"What should I inspect?"}`)
 
 	for index := 0; index < 7; index++ {
 		request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
-		request.Header.Set("X-Game-Session", "mission-limit-session")
+		request.Header.Set("X-Game-Session", "returning-player")
 		recorder := httptest.NewRecorder()
 		application.hintHandler(recorder, request)
 
 		expected := http.StatusOK
-		if index == 6 {
-			expected = http.StatusTooManyRequests
-		}
 		if recorder.Code != expected {
 			t.Fatalf("request %d: expected status %d, got %d", index+1, expected, recorder.Code)
 		}
@@ -251,7 +262,7 @@ func TestCORSAllowsLocalDevelopmentOrigins(t *testing.T) {
 		w.WriteHeader(http.StatusNoContent)
 	}))
 
-	for _, origin := range []string{"http://localhost:5173", "http://127.0.0.1:5173"} {
+	for _, origin := range []string{"http://localhost:5173", "http://127.0.0.1:5173", publicGameOrigin} {
 		request := httptest.NewRequest(http.MethodOptions, "/", nil)
 		request.Header.Set("Origin", origin)
 		recorder := httptest.NewRecorder()

@@ -170,9 +170,13 @@ func offlineResponse(request Request) Response {
 	if index >= len(answers) {
 		index = len(answers) - 1
 	}
+	return localGuideReply(request, answers[index])
+}
+
+func localGuideReply(request Request, answer string) Response {
 	return Response{
-		Answer:    answers[index],
-		Level:     level,
+		Answer:    answer,
+		Level:     clampLevel(request.Level),
 		FollowUps: offlineFollowUps(request.Lang, request.AttackID),
 		Source:    "offline",
 	}
@@ -265,6 +269,9 @@ func conversationalResponse(request Request) (Response, bool) {
 }
 
 func fallbackResponse(request Request) Response {
+	if answer := matchedGuideAnswer(request); answer != "" {
+		return localGuideReply(request, answer)
+	}
 	if likelyChallengeQuestion(request.Question) || isMissionSpecificQuestion(request) {
 		return offlineResponse(request)
 	}

@@ -1,0 +1,419 @@
+[
+  {
+    "mission": "first_thread_browser",
+    "id": "source",
+    "words": [
+      "html",
+      "comment",
+      "comentario",
+      "fuente",
+      "source",
+      "browser files",
+      "archivos del navegador"
+    ],
+    "en": "Your browser receives the page source, including comments that never appear on the noticeboard. Compare the visible page with the same file in Sources.",
+    "es": "El navegador recibe el archivo completo, incluidos comentarios que el tablón nunca dibuja. Compara lo que ves en la página con ese archivo en Fuentes."
+  },
+  {
+    "mission": "first_thread_browser",
+    "id": "style",
+    "words": [
+      "css",
+      "style",
+      "estilo",
+      "styles"
+    ],
+    "en": "CSS describes how the board looks. A comment in a stylesheet can travel to the browser just like a comment in HTML.",
+    "es": "CSS describe el aspecto del tablón. Un comentario en la hoja de estilos llega al navegador igual que uno en HTML."
+  },
+  {
+    "mission": "second_thread_cookie",
+    "id": "encoding",
+    "words": [
+      "base64",
+      "encryption",
+      "cifrado",
+      "cifrar",
+      "decodificar",
+      "decode"
+    ],
+    "en": "Base64 represents bytes as text. Anyone with the label can read it. Authorization belongs on the server.",
+    "es": "Base64 representa bytes como texto. Cualquiera que tenga la etiqueta puede leerla. El servidor debe decidir los permisos."
+  },
+  {
+    "mission": "second_thread_cookie",
+    "id": "lab",
+    "words": [
+      "lab",
+      "laboratorio",
+      "copy",
+      "copiar",
+      "pegar",
+      "paste"
+    ],
+    "en": "The decoder accepts the label’s Value field. The name, domain and other columns describe the cookie and stay in the table.",
+    "es": "El decodificador acepta el campo Valor de la etiqueta. El nombre, el dominio y las demás columnas describen la cookie y quedan en la tabla."
+  },
+  {
+    "mission": "third_thread_hash",
+    "id": "salt",
+    "words": [
+      "salt",
+      "sal",
+      "aleatoria",
+      "random"
+    ],
+    "en": "A salt is a different random value for each account. It makes two equal passwords produce different stored hashes.",
+    "es": "La sal es un valor aleatorio distinto para cada cuenta. Así dos contraseñas iguales producen huellas almacenadas diferentes."
+  },
+  {
+    "mission": "third_thread_hash",
+    "id": "cost",
+    "words": [
+      "slow",
+      "lento",
+      "lenta",
+      "hashing",
+      "hash"
+    ],
+    "en": "A deliberately slow password hash makes each guess expensive. A legitimate sign-in only needs one comparison.",
+    "es": "Un hash de contraseña deliberadamente lento encarece cada intento. Para iniciar sesión basta una comparación."
+  },
+  {
+    "mission": "fourth_thread_cia",
+    "id": "cia",
+    "words": [
+      "cia",
+      "confidentiality",
+      "confidencialidad",
+      "integridad",
+      "integrity",
+      "availability",
+      "disponibilidad",
+      "promesa",
+      "promise"
+    ],
+    "en": "Ask what changed for the villagers. Could someone read private information, alter a record or keep people from using the archive? Each points to a different CIA property.",
+    "es": "Fíjate en lo que cambió para los vecinos. ¿Alguien pudo leer información privada, modificar un registro o impedir que se usara el archivo? Cada caso corresponde a una propiedad distinta de la tríada."
+  },
+  {
+    "mission": "fourth_thread_cia",
+    "id": "query",
+    "words": [
+      "sql",
+      "escape",
+      "escaping",
+      "escapar",
+      "parametros",
+      "parameters",
+      "consulta"
+    ],
+    "en": "A parameterized query keeps the database instructions fixed and sends form values separately as data. This also handles ordinary names that contain punctuation.",
+    "es": "Una consulta parametrizada mantiene fijas las instrucciones de la base de datos y envía aparte los valores del formulario. Así también admite nombres con signos de puntuación."
+  },
+  {
+    "mission": "fifth_thread_phishing",
+    "id": "sender",
+    "words": [
+      "sender",
+      "remitente",
+      "address",
+      "direccion",
+      "domain",
+      "dominio"
+    ],
+    "en": "Look at the whole address after the @ sign. A familiar display name is easy to copy. Which domain would you expect from this sender?",
+    "es": "Mira toda la dirección después de la arroba. Es fácil copiar un nombre conocido. ¿Qué dominio esperarías de ese remitente?"
+  },
+  {
+    "mission": "fifth_thread_phishing",
+    "id": "urgency",
+    "words": [
+      "urgency",
+      "urgent",
+      "urgente",
+      "urgencia",
+      "prisa",
+      "pressure",
+      "presion"
+    ],
+    "en": "A countdown makes it harder to stop and check. Open the service through a route you already know before responding to a deadline.",
+    "es": "Una cuenta regresiva te deja menos tiempo para comprobar. Abre el servicio por una vía que ya conozcas antes de responder a ese plazo."
+  },
+  {
+    "mission": "sixth_thread_transfer",
+    "id": "identity",
+    "words": [
+      "style",
+      "estilo",
+      "writes",
+      "escribe",
+      "familiar",
+      "identidad",
+      "identity"
+    ],
+    "en": "A message can sound like Mara even when someone else has her account. Which detail could you confirm with her outside the chat?",
+    "es": "Un mensaje puede sonar igual que Mara aunque otra persona controle su cuenta. ¿Qué detalle podrías confirmar con ella fuera del chat?"
+  },
+  {
+    "mission": "sixth_thread_transfer",
+    "id": "contact",
+    "words": [
+      "saved",
+      "guardado",
+      "guardada",
+      "contact",
+      "contacto",
+      "llamar",
+      "call"
+    ],
+    "en": "Call the number you already had for that person. A new number supplied in the same message leads back to whoever sent the request.",
+    "es": "Llama al número que ya tenías guardado. Un número nuevo enviado en el mismo mensaje vuelve a llevarte a quien hizo la petición."
+  },
+  {
+    "mission": "third_piece_device_basics",
+    "id": "updates",
+    "words": [
+      "update",
+      "updates",
+      "actualizar",
+      "actualizaciones",
+      "parche"
+    ],
+    "en": "Updates can fix security flaws in the operating system. Check the update screen in the device’s own settings.",
+    "es": "Las actualizaciones mejoran la protección del dispositivo al corregir fallas conocidas. Busca las disponibles en los ajustes del sistema."
+  },
+  {
+    "mission": "third_piece_device_basics",
+    "id": "permission",
+    "words": [
+      "permission",
+      "permissions",
+      "permisos",
+      "permiso",
+      "flashlight",
+      "linterna"
+    ],
+    "en": "Every extra permission adds risk. Think about a flashlight’s one job. Which access does it need to turn on the light?",
+    "es": "Piensa en la única tarea de una linterna. ¿Qué acceso necesitaría de verdad para encender la luz?"
+  },
+  {
+    "mission": "fourth_piece_password_vault",
+    "id": "fingerprint",
+    "words": [
+      "fingerprint",
+      "huella",
+      "coincide",
+      "matching"
+    ],
+    "en": "Matching fingerprints are evidence that two files have the same contents. Check who provided the reference fingerprint.",
+    "es": "Dos huellas iguales indican que los archivos tienen el mismo contenido. También necesitas una fuente de confianza para la huella de referencia."
+  },
+  {
+    "mission": "fourth_piece_password_vault",
+    "id": "recovery",
+    "words": [
+      "recovery",
+      "recuperacion",
+      "separate",
+      "separado",
+      "separada"
+    ],
+    "en": "Imagine losing access to the vault. A recovery copy kept separately can still be reached when the main vault is locked.",
+    "es": "Si la bóveda queda bloqueada, ¿qué evidencia tienes de que podrás abrir tu copia de recuperación por separado? Piensa dónde guardas lo que necesitas para recuperarla."
+  },
+  {
+    "mission": "fifth_piece_secure_bridge",
+    "id": "https",
+    "words": [
+      "https",
+      "honest",
+      "honesta",
+      "certificado",
+      "certificate"
+    ],
+    "en": "HTTPS protects the connection to the domain in the address bar. Check that domain too. A misleading site can have a valid certificate.",
+    "es": "HTTPS protege la conexión con el dominio de la barra de direcciones. Revisa también ese dominio. Un sitio engañoso puede tener un certificado válido."
+  },
+  {
+    "mission": "fifth_piece_secure_bridge",
+    "id": "hsts",
+    "words": [
+      "hsts",
+      "downgrade"
+    ],
+    "en": "HSTS tells the browser to use HTTPS for that host, even if a link asks for HTTP.",
+    "es": "HSTS indica al navegador que use HTTPS para ese sitio aunque un enlace pida HTTP."
+  },
+  {
+    "mission": "sixth_piece_photo_privacy",
+    "id": "location",
+    "words": [
+      "location",
+      "ubicacion",
+      "metadata",
+      "metadatos",
+      "sticker",
+      "geoetiqueta"
+    ],
+    "en": "Location can be stored in a photo’s metadata. Street signs and recognizable backgrounds can also reveal a place after metadata is removed.",
+    "es": "La ubicación puede quedarse en los metadatos de una foto. Antes de la publicación, revisa también los letreros y el fondo que podrían delatar el lugar."
+  },
+  {
+    "mission": "sixth_piece_photo_privacy",
+    "id": "profile",
+    "words": [
+      "profile",
+      "perfil",
+      "avatar"
+    ],
+    "en": "Someone can copy a profile picture. An independent conversation with the person gives you stronger evidence of identity.",
+    "es": "Alguien puede copiar una foto de perfil. Hablar con esa persona por otra vía te da una prueba de identidad más fuerte."
+  },
+  {
+    "mission": "seventh_thread_qr_payment",
+    "id": "logo",
+    "words": [
+      "logo",
+      "logotipo",
+      "sticker",
+      "pegatina"
+    ],
+    "en": "A copied logo can look convincing on a replacement QR sticker. Look for signs that another label was placed over the original.",
+    "es": "Un logotipo copiado puede parecer convincente en una etiqueta QR de reemplazo. Busca si han pegado otra encima de la original."
+  },
+  {
+    "mission": "seventh_thread_qr_payment",
+    "id": "payment",
+    "words": [
+      "paying",
+      "pagar",
+      "recipient",
+      "destinatario",
+      "beneficiario"
+    ],
+    "en": "Compare the recipient and merchant code in the payment app with the stall’s records before approving the amount.",
+    "es": "Compara el destinatario y el código comercial que muestra la aplicación con los del puesto antes de aprobar el importe."
+  },
+  {
+    "mission": "seventh_piece_account_sessions",
+    "id": "location",
+    "words": [
+      "location",
+      "ubicacion",
+      "ciudad",
+      "city"
+    ],
+    "en": "A login location is approximate. Compare the time, device and your activity before deciding whether a session was yours.",
+    "es": "La ubicación de un acceso es aproximada. Compara la hora, el dispositivo y tu actividad antes de decidir si la sesión era tuya."
+  },
+  {
+    "mission": "seventh_piece_account_sessions",
+    "id": "recovery",
+    "words": [
+      "recovery",
+      "recuperacion",
+      "worked",
+      "funciono"
+    ],
+    "en": "Reopen the session list through the official account settings. Check which devices still have access and who controls the recovery methods.",
+    "es": "Vuelve a abrir la lista de sesiones desde los ajustes oficiales. Comprueba qué dispositivos conservan acceso y quién controla los medios de recuperación."
+  },
+  {
+    "mission": "eighth_thread_ransomware",
+    "id": "backup",
+    "words": [
+      "backup",
+      "copia",
+      "copias",
+      "conectada",
+      "connected"
+    ],
+    "en": "A backup that stays connected can be changed during the same incident. Find when the separate copy was last restored successfully.",
+    "es": "Una copia que sigue conectada puede cambiar durante el mismo incidente. Busca cuándo se restauró con éxito la copia separada por última vez."
+  },
+  {
+    "mission": "eighth_thread_ransomware",
+    "id": "payment",
+    "words": [
+      "paying",
+      "pay",
+      "pagar",
+      "pago",
+      "guarantee",
+      "garantiza"
+    ],
+    "en": "A payment gives no guarantee that the files will open. Which recovery evidence does the village control itself?",
+    "es": "Pagar no garantiza que los archivos vuelvan a abrirse. ¿Qué prueba de recuperación está bajo el control del pueblo?"
+  },
+  {
+    "mission": "",
+    "id": "identity",
+    "words": [
+      "ai",
+      "ia",
+      "bot",
+      "robot"
+    ],
+    "en": "Yes, I’m the village AI. I’m better at untangling digital clues than tying my shoes. What caught your eye?",
+    "es": "Sí, soy la IA del pueblo. Se me da mejor desenredar pistas que atarme los zapatos. ¿Qué te llamó la atención?"
+  },
+  {
+    "mission": "",
+    "id": "pet",
+    "words": [
+      "dog",
+      "puppy",
+      "perro",
+      "cachorro",
+      "mascota",
+      "pet"
+    ],
+    "en": "I’d visit a shelter first. A village dog could probably sniff out clues faster than me! Shall we try one from this mission?",
+    "es": "Yo empezaría por un refugio. ¡Seguro que un perro del pueblo olfatea pistas mejor que yo! ¿Vemos una de esta misión?"
+  },
+  {
+    "mission": "",
+    "id": "json",
+    "words": [
+      "json"
+    ],
+    "en": "JSON is a text format for named values. For example, {\"color\":\"green\"} pairs a name with a color.",
+    "es": "JSON es un formato de texto para datos con nombre. Por ejemplo, {\"color\":\"verde\"} asocia un nombre con un color."
+  },
+  {
+    "mission": "",
+    "id": "greet",
+    "words": [
+      "hi",
+      "hello",
+      "hey",
+      "hola",
+      "buenas",
+      "saludos"
+    ],
+    "en": "Hey! I’ve got this end of the thread. Which part are you looking at?",
+    "es": "¡Buenas! Yo sujeto esta punta del hilo. ¿Qué parte estás mirando?"
+  },
+  {
+    "mission": "",
+    "id": "repair",
+    "words": [
+      "no respondiste",
+      "no contestaste",
+      "no sabes",
+      "didn t answer",
+      "did not answer",
+      "you missed"
+    ],
+    "en": "I missed what you meant. Give me the word or clue you wanted to ask about and we’ll take it from there.",
+    "es": "Se me escapó lo que querías decir. Dime la palabra o la pista que te interesa y la vemos juntos."
+  },
+  {
+    "mission": "",
+    "id": "unknown",
+    "words": [],
+    "en": "You’ve caught me outside my specialty. I can help with the clues in this mission. Which one should we look at together?",
+    "es": "Ahí me pillaste fuera de mi especialidad. Con las pistas de esta misión sí te puedo echar una mano. ¿Cuál vemos?"
+  }
+]

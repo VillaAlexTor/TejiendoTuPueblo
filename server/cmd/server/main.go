@@ -17,6 +17,8 @@ import (
 )
 
 const maxHintBodyBytes = 8 << 10
+const publicGameOrigin = "https://villaalextor.github.io"
+const publicGameURL = publicGameOrigin + "/TejiendoTuPueblo/"
 
 type healthResponse struct {
 	Status   string `json:"status"`
@@ -25,11 +27,11 @@ type healthResponse struct {
 }
 
 type app struct {
-	tutor            *tutor.Service
-	guard            *budgetGuard
-	missionQuestions *missionQuestionGuard
-	allowedOrigins   map[string]struct{}
-	aiConfigured     bool
+	tutor *tutor.Service
+	guard *budgetGuard
+
+	allowedOrigins map[string]struct{}
+	aiConfigured   bool
 }
 
 func healthHandler(aiConfigured bool) http.HandlerFunc {
@@ -80,17 +82,6 @@ func (application *app) hintHandler(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
 		return
 	}
-	missionSession := sessionID
-	if missionSession == "" {
-		missionSession = "ip:" + clientIP
-	}
-	if !application.missionQuestions.Allow(missionSession, request.AttackID, time.Now().UTC()) {
-		writeJSON(w, http.StatusTooManyRequests, map[string]string{
-			"error": "This mission's question limit has been reached.",
-		})
-		return
-	}
-
 	ctx, cancel := context.WithTimeout(r.Context(), 8*time.Second)
 	defer cancel()
 	writeJSON(w, http.StatusOK, application.tutor.Answer(ctx, request))
@@ -162,13 +153,14 @@ func newServer(address string) *http.Server {
 	}
 
 	application := &app{
-		tutor:            tutor.NewService(provider),
-		guard:            newBudgetGuard(10, 40, envInt("GLOBAL_DAILY_LIMIT", 900)),
-		missionQuestions: newMissionQuestionGuard(6),
-		allowedOrigins:   allowedOrigins(envString("ALLOWED_ORIGIN", "")),
-		aiConfigured:     provider != nil,
+		tutor: tutor.NewService(provider),
+		guard: newBudgetGuard(10, 40, envInt("GLOBAL_DAILY_LIMIT", 900)),
+
+		allowedOrigins: allowedOrigins(envString("ALLOWED_ORIGIN", "")),
+		aiConfigured:   provider != nil,
 	}
 	mux := http.NewServeMux()
+	mux.Handle("GET /{$}", http.RedirectHandler(publicGameURL, http.StatusTemporaryRedirect))
 	mux.HandleFunc("/api/health", healthHandler(application.aiConfigured))
 	mux.HandleFunc("/api/hint", application.hintHandler)
 
@@ -184,6 +176,7 @@ func newServer(address string) *http.Server {
 
 func allowedOrigins(configured string) map[string]struct{} {
 	origins := map[string]struct{}{
+		publicGameOrigin:        {},
 		"http://localhost:5173": {},
 		"http://127.0.0.1:5173": {},
 	}
@@ -241,37 +234,6 @@ type budgetGuard struct {
 type countWindow struct {
 	Start time.Time
 	Count int
-}
-
-type missionQuestionGuard struct {
-	mu        sync.Mutex
-	limit     int
-	dayStart  time.Time
-	questions map[string]int
-}
-
-func newMissionQuestionGuard(limit int) *missionQuestionGuard {
-	return &missionQuestionGuard{
-		limit:     limit,
-		questions: make(map[string]int),
-	}
-}
-
-func (guard *missionQuestionGuard) Allow(session, challenge string, now time.Time) bool {
-	guard.mu.Lock()
-	defer guard.mu.Unlock()
-
-	dayStart := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
-	if !guard.dayStart.Equal(dayStart) {
-		guard.dayStart = dayStart
-		guard.questions = make(map[string]int)
-	}
-	key := session + ":" + challenge
-	if guard.questions[key] >= guard.limit {
-		return false
-	}
-	guard.questions[key]++
-	return true
 }
 
 func newBudgetGuard(ipLimit, sessionLimit, globalLimit int) *budgetGuard {

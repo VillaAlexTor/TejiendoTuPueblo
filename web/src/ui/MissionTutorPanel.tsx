@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { askHintTutor, type HintTutorSource } from "../api/hintTutor";
+import { offlineGuideAnswer } from "../engine/offlineGuide";
 import type { MissionTutorCopy } from "../data/tutor";
 import type { Language } from "../i18n/translate";
 import "./MissionTutorPanel.css";
@@ -70,13 +71,6 @@ export function MissionTutorPanel({
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  const offlineAnswer = () => {
-    return (
-      offlineAnswers[Math.min(questionCount, offlineAnswers.length - 1)] ??
-      tutor.offlineAnswer
-    );
-  };
-
   const submitQuestion = async (question: string) => {
     const normalized = question.trim();
     if (normalized.length < 2 || pending) return;
@@ -126,7 +120,11 @@ export function MissionTutorPanel({
         {
           id: `offline-${Date.now()}`,
           role: "assistant",
-          text: offlineAnswer(),
+          text: offlineGuideAnswer({
+            question: normalized,
+            previousQuestion: messages.filter((message) => message.role === "user").at(-1)?.text,
+            mission: attackId, language, hints: offlineAnswers, generalHint: tutor.offlineAnswer,
+          }),
           source: "offline",
         },
       ]);

@@ -43,6 +43,20 @@ func testRequest() Request {
 	}
 }
 
+func TestGuideMatchesTopicRatherThanQuestionNumber(t *testing.T) {
+	service := NewService(nil)
+	for _, tc := range []struct{ question, want string }{
+		{"¿Por qué me meten tanta presión?", "cuenta regresiva"},
+		{"¿Qué miro en el remitente?", "arroba"},
+		{"¿Me das un ejemplo de JSON?", `{"color":"verde"}`},
+	} {
+		request := Request{Lang: "es", AttackID: "fifth_thread_phishing", Level: 1, Question: tc.question}
+		if got := service.Answer(context.Background(), request).Answer; !strings.Contains(got, tc.want) {
+			t.Errorf("%q: %q", tc.question, got)
+		}
+	}
+}
+
 func TestServiceUsesAIAndCachesSafeAnswers(t *testing.T) {
 	provider := fakeProvider{completion: Completion{
 		Relevant:  boolPointer(true),
