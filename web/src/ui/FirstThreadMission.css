@@ -21,7 +21,7 @@
   scrollbar-color: var(--hilo-inicial) #0d1232;
 }
 
-.first-thread-mission--complete .first-thread-header {
+.game-preview [role="dialog"] > .first-thread-header {
   position: sticky;
   top: 0;
 }

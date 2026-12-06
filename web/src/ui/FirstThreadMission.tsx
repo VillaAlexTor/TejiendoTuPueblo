@@ -274,35 +274,6 @@ export function FirstThreadMission({
             </DeveloperToolsShell>
           </div>
 
-          {inspectMenu ? (
-            <div
-              ref={inspectMenuRef}
-              className="inspection-context-menu"
-              role="menu"
-              style={{ left: inspectMenu.x, top: inspectMenu.y }}
-            >
-              <button
-                ref={inspectMenuButtonRef}
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setInspectMenu(undefined);
-                  dispatch({ type: "open-inspector" });
-                  window.requestAnimationFrame(() =>
-                    document
-                      .getElementById("first-thread-devtools-tab-elements")
-                      ?.focus(),
-                  );
-                }}
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M8 5H5v14h3M16 5h3v14h-3M10 9l4 3-4 3" />
-                </svg>
-                <span>{content.inspectAction}</span>
-              </button>
-            </div>
-          ) : null}
-
           <div
             className="first-thread-tutor-region"
             inert={state.inspectorOpen ? true : undefined}
@@ -323,6 +294,34 @@ export function FirstThreadMission({
           </div>
         </main>
       )}
+      {inspectMenu ? (
+        <div
+          ref={inspectMenuRef}
+          className="inspection-context-menu"
+          role="menu"
+          style={{ left: inspectMenu.x, top: inspectMenu.y }}
+        >
+          <button
+            ref={inspectMenuButtonRef}
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setInspectMenu(undefined);
+              dispatch({ type: "open-inspector" });
+              window.requestAnimationFrame(() =>
+                document
+                  .getElementById("first-thread-devtools-tab-elements")
+                  ?.focus(),
+              );
+            }}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M8 5H5v14h3M16 5h3v14h-3M10 9l4 3-4 3" />
+            </svg>
+            <span>{content.inspectAction}</span>
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

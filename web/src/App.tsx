@@ -1,91 +1,75 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { useAudioDirector } from "./audio/useAudioDirector";
 import {
   fifthThreadReducer,
-  parseFifthThreadState,
   serializeFifthThreadState,
 } from "./engine/fifthThread";
 import {
   fourthThreadReducer,
-  parseFourthThreadState,
   serializeFourthThreadState,
 } from "./engine/fourthThread";
 import {
   firstThreadReducer,
-  parseFirstThreadState,
   serializeFirstThreadState,
 } from "./engine/firstThread";
 import {
-  parseSecondThreadState,
   secondThreadReducer,
   serializeSecondThreadState,
 } from "./engine/secondThread";
 import {
-  parseSixthThreadState,
   serializeSixthThreadState,
   sixthThreadReducer,
 } from "./engine/sixthThread";
 import {
-  parseThirdThreadState,
   serializeThirdThreadState,
   thirdThreadReducer,
 } from "./engine/thirdThread";
 import {
-  parseThirdPieceState,
   serializeThirdPieceState,
   thirdPieceReducer,
 } from "./engine/thirdPiece";
 import {
   createFourthPieceState,
   fourthPieceReducer,
-  parseFourthPieceState,
   serializeFourthPieceState,
 } from "./engine/fourthPiece";
 import {
   createFifthPieceState,
   fifthPieceReducer,
-  parseFifthPieceState,
   serializeFifthPieceState,
 } from "./engine/fifthPiece";
 import {
   createSixthPieceState,
-  parseSixthPieceState,
   serializeSixthPieceState,
   sixthPieceReducer,
 } from "./engine/sixthPiece";
 import {
   createSeventhThreadState,
-  parseSeventhThreadState,
   serializeSeventhThreadState,
   seventhThreadReducer,
 } from "./engine/seventhThread";
 import {
   createSeventhPieceState,
-  parseSeventhPieceState,
   serializeSeventhPieceState,
   seventhPieceReducer,
 } from "./engine/seventhPiece";
 import {
   createEighthThreadState,
   eighthThreadReducer,
-  parseEighthThreadState,
   serializeEighthThreadState,
 } from "./engine/eighthThread";
 import {
   createHammerPuzzleState,
   hammerPuzzleReducer,
-  parseHammerPuzzleState,
   serializeHammerPuzzleState,
 } from "./engine/hammerPuzzle";
 import {
   createVillageBridgeState,
-  parseVillageBridgeState,
   serializeVillageBridgeState,
   villageBridgeReducer,
 } from "./engine/villageBridge";
 import {
   beastEncounterReducer,
-  parseBeastEncounterState,
   serializeBeastEncounterState,
   type BeastEncounterState,
 } from "./engine/beastEncounter";
@@ -93,12 +77,13 @@ import { isCommunityTrustCritical } from "./engine/communityTrust";
 import { startShieldExchange } from "./engine/firstExchange";
 import { VillageEnding } from "./ui/VillageEnding";
 import {
-  parsePlazaCardState,
   plazaCardReducer,
   serializePlazaCardState,
 } from "./engine/plazaCard";
 import {
   FIRST_THREAD_STORAGE_KEY,
+  OPEN_MISSION_KEY,
+  VILLAGE_POSITION_KEY,
   FIFTH_THREAD_STORAGE_KEY,
   FOURTH_THREAD_STORAGE_KEY,
   FOURTH_PIECE_STORAGE_KEY,
@@ -120,7 +105,7 @@ import {
 import { GameCanvas } from "./game/GameCanvas";
 import type { PlazaCue } from "./game/villageCelebration";
 import { BRAND_ASSETS, CHARACTER_ASSETS } from "./game/assets";
-import { t, type TranslationKey } from "./i18n/translate";
+import { t } from "./i18n/translate";
 import { useAppStore } from "./store/useAppStore";
 import { FirstThreadMission } from "./ui/FirstThreadMission";
 import { FifthThreadMission } from "./ui/FifthThreadMission";
@@ -141,47 +126,17 @@ import { VillageBridge } from "./ui/VillageBridge";
 import { BeastCollapse } from "./ui/BeastCollapse";
 import "./App.css";
 
-type MissionId =
-  | "first-thread"
-  | "second-thread"
-  | "third-thread"
-  | "fourth-thread"
-  | "fifth-thread"
-  | "sixth-thread"
-  | "third-piece"
-  | "fourth-piece"
-  | "fifth-piece"
-  | "sixth-piece"
-  | "seventh-thread"
-  | "seventh-piece"
-  | "eighth-thread"
-  | "hammer-puzzle"
-  | "village-bridge";
+import { campaignProgress, hasCampaignSave, isMission, loadCampaign, resumedMission, type MissionId } from "./engine/campaign";
+import { PLAYER_START, readVillagePosition, type Point } from "./engine/navigation";
+import { destinations } from "./data/campaign";
+import { createCampaignStorage } from "./store/campaignStorage";
 
-const MISSION_IDS: readonly MissionId[] = [
-  "first-thread",
-  "second-thread",
-  "third-thread",
-  "fourth-thread",
-  "fifth-thread",
-  "sixth-thread",
-  "third-piece",
-  "fourth-piece",
-  "fifth-piece",
-  "sixth-piece",
-  "seventh-thread",
-  "seventh-piece",
-  "eighth-thread",
-  "hammer-puzzle",
-  "village-bridge",
-];
+type CampaignStorage = ReturnType<typeof createCampaignStorage>;
 
 function readDevelopmentMissionPreview(): MissionId | undefined {
   if (!import.meta.env.DEV) return undefined;
   const candidate = new URLSearchParams(window.location.search).get("preview");
-  return MISSION_IDS.includes(candidate as MissionId)
-    ? (candidate as MissionId)
-    : undefined;
+  return isMission(candidate) ? candidate : undefined;
 }
 
 function readBeastCollapsePreview(): BeastEncounterState | undefined {
@@ -328,14 +283,15 @@ function SocialLinks() {
   );
 }
 
-function TitleScreen({
-  onEnterSound,
-  onStart,
-}: {
+function TitleScreen({ storage, onEnterSound, onStart }: {
+  storage: CampaignStorage;
   onEnterSound: () => void;
-  onStart: () => void;
+  onStart: (resume: boolean) => void;
 }) {
   const language = useAppStore((state) => state.language);
+  const [savedStop] = useState(() => hasCampaignSave(storage) ? campaignProgress(loadCampaign(storage)).stop : undefined);
+  const place = savedStop ? t(language, destinations[savedStop].place) : "";
+  const doorLabel = savedStop ? t(language, "entry.resumeDoor").replace("{place}", place) : t(language, "entry.door");
   const [entering, setEntering] = useState(false);
   const worldRef = useRef<HTMLDivElement>(null);
   const entryTimer = useRef<number | undefined>(undefined);
@@ -347,7 +303,7 @@ function TitleScreen({
     [],
   );
 
-  const enterThroughDoor = () => {
+  const enterThroughDoor = (replay = false) => {
     if (entering) return;
 
     onEnterSound();
@@ -394,7 +350,7 @@ function TitleScreen({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    entryTimer.current = window.setTimeout(onStart, reducedMotion ? 320 : 1320);
+    entryTimer.current = window.setTimeout(() => onStart(Boolean(savedStop) && !replay), reducedMotion ? 320 : 1320);
   };
 
   return (
@@ -413,8 +369,9 @@ function TitleScreen({
           </div>
           <p className="title-tagline">{t(language, "app.tagline")}</p>
           <p className="entry-instruction">
-            {t(language, "entry.instruction")}
+            {savedStop ? t(language, "entry.resume").replace("{place}", place) : t(language, "entry.instruction")}
           </p>
+          {savedStop && <button className="entry-replay" type="button" disabled={entering} onClick={() => enterThroughDoor(true)}>{t(language, "entry.replay")}</button>}
           <SocialLinks />
         </div>
 
@@ -435,11 +392,11 @@ function TitleScreen({
           <button
             className="door-entry"
             type="button"
-            aria-label={t(language, "entry.door")}
+            aria-label={doorLabel}
             disabled={entering}
-            onClick={enterThroughDoor}
+            onClick={() => enterThroughDoor()}
           >
-            <span className="sr-only">{t(language, "entry.door")}</span>
+            <span className="sr-only">{doorLabel}</span>
           </button>
           <span className="floating-world__shadow" />
         </div>
@@ -450,20 +407,28 @@ function TitleScreen({
 }
 
 function GamePreview({
+  storage,
   previewMissionId,
   previewBeastCollapse,
 }: Readonly<{
+  storage: CampaignStorage;
   previewMissionId?: MissionId;
   previewBeastCollapse?: BeastEncounterState;
-}> = {}) {
+}>) {
   const language = useAppStore((state) => state.language);
   const returnHome = useAppStore((state) => state.returnHome);
   const muted = useAppStore((state) => state.muted);
   const communityTrust = useAppStore((state) => state.communityTrust);
   const trustPenaltyEvent = useAppStore((state) => state.trustPenaltyEvent);
   const lastTrustLoss = useAppStore((state) => state.lastTrustLoss);
-  const [activeMissionId, setActiveMissionId] = useState<MissionId | undefined>(
-    previewMissionId,
+  const preview = Boolean(previewMissionId || previewBeastCollapse);
+  const progressStorage = preview ? undefined : storage;
+  const [saved] = useState(() => {
+    if (progressStorage) reconcileThreadProgressStorage(progressStorage);
+    return loadCampaign(storage);
+  });
+  const [activeMissionId, setActiveMissionId] = useState<MissionId | undefined>(() =>
+    previewMissionId ?? (!preview ? resumedMission(campaignProgress(saved).stop, storage.getItem(OPEN_MISSION_KEY)) : undefined)
   );
   const gameLayerRef = useRef<HTMLDivElement>(null);
   const restoreGameFocusRef = useRef(false);
@@ -474,192 +439,114 @@ function GamePreview({
     "unlocking" | "celebrating"
   >();
   const [plazaCue, setPlazaCue] = useState<PlazaCue>();
-  const progressStorage = previewBeastCollapse ? undefined : window.localStorage;
   const [firstThreadState, dispatchFirstThread] = useReducer(
     firstThreadReducer,
-    undefined,
-    () => {
-      if (progressStorage) reconcileThreadProgressStorage(progressStorage);
-      return parseFirstThreadState(
-        window.localStorage.getItem(FIRST_THREAD_STORAGE_KEY),
-      );
-    },
+    saved.firstThread,
   );
   const [secondThreadState, dispatchSecondThread] = useReducer(
     secondThreadReducer,
-    undefined,
-    () =>
-      parseSecondThreadState(
-        window.localStorage.getItem(SECOND_THREAD_STORAGE_KEY),
-      ),
+    saved.secondThread,
   );
   const [thirdThreadState, dispatchThirdThread] = useReducer(
     thirdThreadReducer,
-    undefined,
-    () =>
-      parseThirdThreadState(
-        window.localStorage.getItem(THIRD_THREAD_STORAGE_KEY),
-      ),
+    saved.thirdThread,
   );
   const [fourthThreadState, dispatchFourthThread] = useReducer(
     fourthThreadReducer,
-    undefined,
-    () =>
-      parseFourthThreadState(
-        window.localStorage.getItem(FOURTH_THREAD_STORAGE_KEY),
-      ),
+    saved.fourthThread,
   );
   const [plazaCardState, dispatchPlazaCard] = useReducer(
     plazaCardReducer,
-    undefined,
-    () =>
-      parsePlazaCardState(window.localStorage.getItem(PLAZA_CARD_STORAGE_KEY)),
+    saved.plazaCard,
   );
   const [fifthThreadState, dispatchFifthThread] = useReducer(
     fifthThreadReducer,
-    undefined,
-    () =>
-      parseFifthThreadState(
-        window.localStorage.getItem(FIFTH_THREAD_STORAGE_KEY),
-      ),
+    saved.fifthThread,
   );
   const [sixthThreadState, dispatchSixthThread] = useReducer(
     sixthThreadReducer,
-    undefined,
-    () =>
-      parseSixthThreadState(
-        window.localStorage.getItem(SIXTH_THREAD_STORAGE_KEY),
-      ),
+    saved.sixthThread,
   );
   const [thirdPieceState, dispatchThirdPiece] = useReducer(
     thirdPieceReducer,
-    undefined,
-    () =>
-      parseThirdPieceState(
-        window.localStorage.getItem(THIRD_PIECE_STORAGE_KEY),
-      ),
+    saved.thirdPiece,
   );
   const [fourthPieceState, dispatchFourthPiece] = useReducer(
     fourthPieceReducer,
-    undefined,
-    () =>
-      previewMissionId === "fourth-piece"
-        ? createFourthPieceState()
-        : parseFourthPieceState(
-            window.localStorage.getItem(FOURTH_PIECE_STORAGE_KEY),
-          ),
+    previewMissionId === "fourth-piece" ? createFourthPieceState() : saved.fourthPiece,
   );
   const [fifthPieceState, dispatchFifthPiece] = useReducer(
     fifthPieceReducer,
-    undefined,
-    () =>
-      previewMissionId === "fifth-piece"
-        ? createFifthPieceState()
-        : parseFifthPieceState(
-            window.localStorage.getItem(FIFTH_PIECE_STORAGE_KEY),
-          ),
+    previewMissionId === "fifth-piece" ? createFifthPieceState() : saved.fifthPiece,
   );
   const [sixthPieceState, dispatchSixthPiece] = useReducer(
     sixthPieceReducer,
-    undefined,
-    () =>
-      previewMissionId === "sixth-piece"
-        ? createSixthPieceState()
-        : parseSixthPieceState(
-            window.localStorage.getItem(SIXTH_PIECE_STORAGE_KEY),
-          ),
+    previewMissionId === "sixth-piece" ? createSixthPieceState() : saved.sixthPiece,
   );
   const [seventhThreadState, dispatchSeventhThread] = useReducer(
     seventhThreadReducer,
-    undefined,
-    () =>
-      previewMissionId === "seventh-thread"
-        ? createSeventhThreadState()
-        : parseSeventhThreadState(
-            window.localStorage.getItem(SEVENTH_THREAD_STORAGE_KEY),
-          ),
+    previewMissionId === "seventh-thread" ? createSeventhThreadState() : saved.seventhThread,
   );
   const [seventhPieceState, dispatchSeventhPiece] = useReducer(
     seventhPieceReducer,
-    undefined,
-    () =>
-      previewMissionId === "seventh-piece"
-        ? createSeventhPieceState()
-        : parseSeventhPieceState(
-            window.localStorage.getItem(SEVENTH_PIECE_STORAGE_KEY),
-          ),
+    previewMissionId === "seventh-piece" ? createSeventhPieceState() : saved.seventhPiece,
   );
   const [eighthThreadState, dispatchEighthThread] = useReducer(
     eighthThreadReducer,
-    undefined,
-    () =>
-      previewMissionId === "eighth-thread"
-        ? createEighthThreadState()
-        : parseEighthThreadState(
-            window.localStorage.getItem(EIGHTH_THREAD_STORAGE_KEY),
-          ),
+    previewMissionId === "eighth-thread" ? createEighthThreadState() : saved.eighthThread,
   );
   const [hammerPuzzleState, dispatchHammerPuzzle] = useReducer(
     hammerPuzzleReducer,
-    undefined,
-    () =>
-      previewMissionId === "hammer-puzzle"
-        ? createHammerPuzzleState()
-        : parseHammerPuzzleState(
-            window.localStorage.getItem(HAMMER_PUZZLE_STORAGE_KEY),
-          ),
+    previewMissionId === "hammer-puzzle" ? createHammerPuzzleState() : saved.hammerPuzzle,
   );
   const [villageBridgeState, dispatchVillageBridge] = useReducer(
     villageBridgeReducer,
-    undefined,
-    () =>
-      previewMissionId === "village-bridge"
-        ? createVillageBridgeState()
-        : parseVillageBridgeState(
-            window.localStorage.getItem(VILLAGE_BRIDGE_STORAGE_KEY),
-          ),
+    previewMissionId === "village-bridge" ? createVillageBridgeState() : saved.villageBridge,
   );
-  const [beastEncounterState, dispatchBeastEncounter] = useReducer(
-    beastEncounterReducer,
-    undefined,
-    (): BeastEncounterState =>
-      previewBeastCollapse ??
-      parseBeastEncounterState(
-        window.localStorage.getItem(BEAST_ENCOUNTER_STORAGE_KEY),
-      ),
-  );
-  const firstThreadRestored = firstThreadState.phase === "complete";
-  const secondThreadRestored =
-    firstThreadRestored && secondThreadState.phase === "complete";
-  const thirdThreadRestored =
-    secondThreadRestored && thirdThreadState.phase === "complete";
-  const fourthThreadRestored =
-    thirdThreadRestored && fourthThreadState.phase === "complete";
-  const fifthThreadRestored =
-    fourthThreadRestored &&
-    plazaCardState.collected &&
-    fifthThreadState.phase === "complete";
-  const sixthThreadRestored =
-    fifthThreadRestored && sixthThreadState.phase === "complete";
-  const thirdPieceRecovered =
-    sixthThreadRestored && thirdPieceState.phase === "complete";
-  const fourthPieceRecovered =
-    thirdPieceRecovered && fourthPieceState.phase === "complete";
-  const fifthPieceRecovered =
-    fourthPieceRecovered && fifthPieceState.phase === "complete";
-  const sixthPieceRecovered =
-    fifthPieceRecovered && sixthPieceState.phase === "complete";
-  const seventhThreadRestored =
-    sixthPieceRecovered && seventhThreadState.phase === "complete";
-  const seventhPieceRecovered =
-    seventhThreadRestored && seventhPieceState.phase === "complete";
-  const eighthThreadRestored =
-    seventhPieceRecovered && eighthThreadState.phase === "complete";
-  const eighthPieceRecovered = eighthThreadRestored;
-  const hammerForged =
-    eighthPieceRecovered && hammerPuzzleState.phase === "complete";
-  const villageBridgeBuilt =
-    hammerForged && villageBridgeState.phase === "complete";
+  const [beastEncounterState, dispatchBeastEncounter] = useReducer(beastEncounterReducer, previewBeastCollapse ?? saved.beast);
+  const progress = campaignProgress({
+    firstThread: firstThreadState,
+    secondThread: secondThreadState,
+    thirdThread: thirdThreadState,
+    fourthThread: fourthThreadState,
+    plazaCard: plazaCardState,
+    fifthThread: fifthThreadState,
+    sixthThread: sixthThreadState,
+    thirdPiece: thirdPieceState,
+    fourthPiece: fourthPieceState,
+    fifthPiece: fifthPieceState,
+    sixthPiece: sixthPieceState,
+    seventhThread: seventhThreadState,
+    seventhPiece: seventhPieceState,
+    eighthThread: eighthThreadState,
+    hammerPuzzle: hammerPuzzleState,
+    villageBridge: villageBridgeState,
+    beast: beastEncounterState,
+  });
+  const villageBridgeBuilt = progress.bridgeBuilt;
+  const [initialPosition] = useState(() => progressStorage && hasCampaignSave(storage)
+    ? readVillagePosition(storage.getItem(VILLAGE_POSITION_KEY), villageBridgeBuilt) : PLAYER_START);
+  const pendingPosition = useRef<Point | undefined>(undefined);
+  const rememberPosition = useCallback((point: Point) => { pendingPosition.current = point; }, []);
+  useEffect(() => {
+    if (!progressStorage) return;
+    const flush = () => {
+      if (!pendingPosition.current) return;
+      progressStorage.setItem(VILLAGE_POSITION_KEY, JSON.stringify(pendingPosition.current));
+      pendingPosition.current = undefined;
+    };
+    const timer = window.setInterval(flush, 1000);
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("keyup", flush);
+    document.addEventListener("visibilitychange", flush);
+    return () => {
+      flush();
+      window.clearInterval(timer);
+      window.removeEventListener("pagehide", flush);
+      window.removeEventListener("keyup", flush);
+      document.removeEventListener("visibilitychange", flush);
+    };
+  }, [progressStorage]);
   const encounterAvailable = Boolean(villageBridgeBuilt || previewBeastCollapse);
   const encounterPhase = encounterAvailable
     ? beastEncounterState.phase
@@ -684,91 +571,21 @@ function GamePreview({
   const missionOpen = activeMissionId !== undefined;
   const overlayOpen =
     missionOpen || cardRevealOpen || beastEncounterStarted || Boolean(endingPhase);
-  const plazaCardAvailable = fourthThreadRestored && !plazaCardState.collected;
-  const availableMissionIds: readonly MissionId[] = !firstThreadRestored
-    ? ["first-thread"]
-    : !secondThreadRestored
-      ? ["second-thread"]
-      : !thirdThreadRestored
-        ? ["third-thread"]
-        : !fourthThreadRestored
-          ? ["fourth-thread"]
-          : plazaCardState.collected && !fifthThreadRestored
-            ? ["fifth-thread"]
-            : fifthThreadRestored && !sixthThreadRestored
-              ? ["sixth-thread"]
-              : sixthThreadRestored && !thirdPieceRecovered
-                ? ["third-piece"]
-                : thirdPieceRecovered && !fourthPieceRecovered
-                  ? ["fourth-piece"]
-                  : fourthPieceRecovered && !fifthPieceRecovered
-                    ? ["fifth-piece"]
-                    : fifthPieceRecovered && !sixthPieceRecovered
-                      ? ["sixth-piece"]
-                      : sixthPieceRecovered && !seventhThreadRestored
-                        ? ["seventh-thread"]
-                        : seventhThreadRestored && !seventhPieceRecovered
-                          ? ["seventh-piece"]
-                          : seventhPieceRecovered && !eighthThreadRestored
-                            ? ["eighth-thread"]
-                            : [];
-  const objectiveRoute:
-    | Readonly<{
-        className: string;
-        labelKey: TranslationKey;
-      }>
-    | undefined = !firstThreadRestored
-    ? { className: "green", labelKey: "game.route.thread1" }
-    : !secondThreadRestored
-      ? { className: "mint", labelKey: "game.route.thread2" }
-      : !thirdThreadRestored
-        ? { className: "saffron", labelKey: "game.route.thread3" }
-        : !fourthThreadRestored
-          ? { className: "sky", labelKey: "game.route.thread4" }
-          : plazaCardState.collected && !fifthThreadRestored
-            ? { className: "fuchsia", labelKey: "game.route.thread5" }
-            : fifthThreadRestored && !sixthThreadRestored
-              ? { className: "coral", labelKey: "game.route.thread6" }
-              : sixthPieceRecovered && !seventhThreadRestored
-                ? { className: "orange", labelKey: "game.route.thread7" }
-                : seventhPieceRecovered && !eighthThreadRestored
-                  ? { className: "dark-red", labelKey: "game.route.thread8" }
-                  : undefined;
-  const openMission = useCallback((missionId: string) => {
-    if (missionId === "first-thread") {
-      dispatchFirstThread({ type: "close-inspector" });
-      setActiveMissionId(missionId);
-    } else if (missionId === "second-thread") {
-      dispatchSecondThread({ type: "close-devtools" });
-      setActiveMissionId(missionId);
-    } else if (missionId === "third-thread") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "fourth-thread") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "fifth-thread") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "sixth-thread") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "third-piece") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "fourth-piece") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "fifth-piece") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "sixth-piece") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "seventh-thread") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "seventh-piece") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "eighth-thread") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "hammer-puzzle") {
-      setActiveMissionId(missionId);
-    } else if (missionId === "village-bridge") {
-      setActiveMissionId(missionId);
-    }
+  const plazaCardAvailable = progress.stop === "plaza-card";
+  const destination = destinations[villageFreed ? "freed" : progress.stop];
+  const objectiveRoute = destination.route;
+  const availableMissionIds = isMission(progress.stop) ? [progress.stop] : [];
+  const openMission = useCallback((id: string) => {
+    if (!isMission(id)) return;
+    if (id === "first-thread") dispatchFirstThread({ type: "close-inspector" });
+    if (id === "second-thread") dispatchSecondThread({ type: "close-devtools" });
+    setActiveMissionId(id);
   }, []);
+
+  useEffect(() => {
+    if (activeMissionId) progressStorage?.setItem(OPEN_MISSION_KEY, activeMissionId);
+    else progressStorage?.removeItem(OPEN_MISSION_KEY);
+  }, [activeMissionId, progressStorage]);
 
   useEffect(() => {
     progressStorage?.setItem(
@@ -924,6 +741,7 @@ function GamePreview({
     setCardPickupEvent((event) => event + 1);
     setCardRevealOpen(true);
   }, []);
+  const closeCard = useCallback(() => setCardRevealOpen(false), []);
 
   return (
     <section
@@ -941,12 +759,14 @@ function GamePreview({
       >
         <GameCanvas
           key={plazaGathered ? "freed" : "journey"}
+          initialPosition={initialPosition}
+          onSafePosition={rememberPosition}
           plazaGathered={plazaGathered}
           onPlazaCue={setPlazaCue}
           celebrating={endingPhase === "celebrating"}
           availableMissionIds={plazaGathered ? [] : availableMissionIds}
-          hammerPuzzleAvailable={!villageFreed && eighthPieceRecovered && !hammerForged}
-          villageBridgeAvailable={!villageFreed && hammerForged && !villageBridgeBuilt}
+          hammerPuzzleAvailable={progress.stop === "hammer-puzzle"}
+          villageBridgeAvailable={progress.stop === "village-bridge"}
           villageBridgeBuilt={Boolean(
             villageBridgeBuilt || previewBeastCollapse,
           )}
@@ -990,7 +810,7 @@ function GamePreview({
           </svg>
           <span>{t(language, "game.back")}</span>
         </button>
-        {!beastEncounterStarted && !endingPhase && <HeaderControls />}
+        {!overlayOpen && <HeaderControls />}
         <div className="game-hud" aria-label={t(language, "game.status")}>
           <div className="game-clock">
             <span>{t(language, "game.day")}</span>
@@ -1014,47 +834,11 @@ function GamePreview({
             </div>
             <div className="game-stat game-stat--threads">
               <dt>{t(language, "game.threads")}</dt>
-              <dd>
-                {villageFreed || eighthThreadRestored
-                  ? "8/8"
-                  : seventhThreadRestored
-                    ? "7/8"
-                    : sixthThreadRestored
-                      ? "6/8"
-                      : fifthThreadRestored
-                        ? "5/8"
-                        : fourthThreadRestored
-                          ? "4/8"
-                          : thirdThreadRestored
-                            ? "3/8"
-                            : secondThreadRestored
-                              ? "2/8"
-                              : firstThreadRestored
-                                ? "1/8"
-                                : "0/8"}
-              </dd>
+              <dd>{villageFreed ? 8 : progress.threads}/8</dd>
             </div>
             <div className="game-stat game-stat--puzzles">
               <dt>{t(language, "game.puzzles")}</dt>
-              <dd>
-                {villageFreed || eighthPieceRecovered
-                  ? "8/8"
-                  : seventhPieceRecovered
-                    ? "7/8"
-                    : sixthPieceRecovered
-                      ? "6/8"
-                      : fifthPieceRecovered
-                        ? "5/8"
-                        : fourthPieceRecovered
-                          ? "4/8"
-                          : thirdPieceRecovered
-                            ? "3/8"
-                            : fourthThreadRestored
-                              ? "2/8"
-                              : thirdThreadRestored
-                                ? "1/8"
-                                : "0/8"}
-              </dd>
+              <dd>{villageFreed ? 8 : progress.pieces}/8</dd>
             </div>
             <div className="game-stat game-stat--cards">
               <dt>{t(language, "game.cards")}</dt>
@@ -1105,39 +889,7 @@ function GamePreview({
           </aside>
         ) : null}
         <aside
-          className={`game-objective ${
-            villageFreed ? "game-objective--freed" : villageBridgeBuilt
-              ? "game-objective--beast"
-              : hammerForged
-                ? "game-objective--bridge"
-                : eighthPieceRecovered
-                  ? "game-objective--hammer"
-                  : seventhPieceRecovered
-                    ? "game-objective--eighth"
-                    : seventhThreadRestored
-                      ? "game-objective--piece-seven"
-                      : sixthPieceRecovered
-                        ? "game-objective--seventh"
-                        : fifthPieceRecovered
-                          ? "game-objective--piece-six"
-                          : fourthPieceRecovered
-                            ? "game-objective--piece-five"
-                            : thirdPieceRecovered
-                              ? "game-objective--piece-four"
-                              : sixthThreadRestored
-                                ? "game-objective--piece"
-                                : fifthThreadRestored
-                                  ? "game-objective--sixth"
-                                  : plazaCardState.collected
-                                    ? "game-objective--fifth"
-                                    : thirdThreadRestored
-                                      ? "game-objective--fourth"
-                                      : secondThreadRestored
-                                        ? "game-objective--third"
-                                        : firstThreadRestored
-                                          ? "game-objective--second"
-                                          : "game-objective--first"
-          }`}
+          className={`game-objective game-objective--${destination.style}`}
           aria-labelledby="game-objective-title"
           aria-live={villageFreed ? "polite" : undefined}
         >
@@ -1159,82 +911,8 @@ function GamePreview({
                 {t(language, objectiveRoute.labelKey)}
               </span>
             ) : null}
-            <h2 id="game-objective-title">
-              {t(
-                language,
-                villageFreed ? "game.freed.title" : villageBridgeBuilt
-                  ? "game.objective.bridge.completed.title"
-                  : hammerForged
-                    ? "game.objective.bridge.title"
-                    : eighthPieceRecovered
-                      ? "game.objective.hammer.title"
-                      : seventhPieceRecovered
-                        ? "game.objective.eighth.title"
-                        : seventhThreadRestored
-                          ? "game.objective.seventhPiece.title"
-                          : sixthPieceRecovered
-                            ? "game.objective.seventh.title"
-                            : fifthPieceRecovered
-                              ? "game.objective.sixthPiece.title"
-                              : fourthPieceRecovered
-                                ? "game.objective.fifthPiece.title"
-                                : thirdPieceRecovered
-                                  ? "game.objective.fourthPiece.title"
-                                  : sixthThreadRestored
-                                    ? "game.objective.thirdPiece.title"
-                                    : fifthThreadRestored
-                                      ? "game.objective.sixth.title"
-                                      : plazaCardState.collected
-                                        ? "game.objective.fifth.title"
-                                        : fourthThreadRestored
-                                          ? "game.objective.card.title"
-                                          : thirdThreadRestored
-                                            ? "game.objective.fourth.title"
-                                            : secondThreadRestored
-                                              ? "game.objective.third.title"
-                                              : firstThreadRestored
-                                                ? "game.objective.second.title"
-                                                : "game.objective.title",
-              )}
-            </h2>
-            <p>
-              {t(
-                language,
-                villageFreed ? "game.freed.body" : villageBridgeBuilt
-                  ? "game.objective.bridge.completed.body"
-                  : hammerForged
-                    ? "game.objective.bridge.body"
-                    : eighthPieceRecovered
-                      ? "game.objective.hammer.body"
-                      : seventhPieceRecovered
-                        ? "game.objective.eighth.body"
-                        : seventhThreadRestored
-                          ? "game.objective.seventhPiece.body"
-                          : sixthPieceRecovered
-                            ? "game.objective.seventh.body"
-                            : fifthPieceRecovered
-                              ? "game.objective.sixthPiece.body"
-                              : fourthPieceRecovered
-                                ? "game.objective.fifthPiece.body"
-                                : thirdPieceRecovered
-                                  ? "game.objective.fourthPiece.body"
-                                  : sixthThreadRestored
-                                    ? "game.objective.thirdPiece.body"
-                                    : fifthThreadRestored
-                                      ? "game.objective.sixth.body"
-                                      : plazaCardState.collected
-                                        ? "game.objective.fifth.body"
-                                        : fourthThreadRestored
-                                          ? "game.objective.card.body"
-                                          : thirdThreadRestored
-                                            ? "game.objective.fourth.body"
-                                            : secondThreadRestored
-                                              ? "game.objective.third.body"
-                                              : firstThreadRestored
-                                                ? "game.objective.second.body"
-                                                : "game.objective.body",
-              )}
-            </p>
+            <h2 id="game-objective-title">{t(language, `${destination.copy}.title`)}</h2>
+            <p>{t(language, `${destination.copy}.body`)}</p>
             {encounterPhase === "freed" && (
               <button
                 type="button"
@@ -1379,8 +1057,9 @@ function GamePreview({
       ) : null}
       {cardRevealOpen ? (
         <BankCardDiscovery
+          controls={<HeaderControls />}
           language={language}
-          onClose={() => setCardRevealOpen(false)}
+          onClose={closeCard}
         />
       ) : null}
       {endingPhase && (
@@ -1689,6 +1368,13 @@ function PresentationScreen({ onComplete }: { onComplete: () => void }) {
 }
 
 function App() {
+  const [storage] = useState(() => createCampaignStorage(() => window.localStorage));
+  const canSave = useSyncExternalStore(storage.subscribe, storage.isPersistent);
+  const [noticeDismissed, setNoticeDismissed] = useState(false);
+  const language = useAppStore((state) => state.language);
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
   const started = useAppStore((state) => state.started);
   const startGame = useAppStore((state) => state.startGame);
   const [presentationComplete, setPresentationComplete] = useState(false);
@@ -1696,26 +1382,29 @@ function App() {
   const previewMissionId = readDevelopmentMissionPreview();
   const previewBeastCollapse = readBeastCollapsePreview();
 
-  const startPresentation = () => {
-    setPresentationComplete(false);
+  const enterVillage = (resume: boolean) => {
+    setPresentationComplete(resume);
     startGame();
   };
 
   return (
     <main className="app-shell">
+      {!canSave && !noticeDismissed && <aside className="save-notice" role="status"><span>{t(language, "save.unavailable")}</span><button type="button" aria-label={t(language, "save.dismiss")} onClick={() => setNoticeDismissed(true)}>×</button></aside>}
       {previewMissionId || previewBeastCollapse ? (
         <GamePreview
+          storage={storage}
           previewMissionId={previewMissionId}
           previewBeastCollapse={previewBeastCollapse}
         />
       ) : started && presentationComplete ? (
-        <GamePreview />
+        <GamePreview storage={storage} />
       ) : started ? (
         <PresentationScreen onComplete={() => setPresentationComplete(true)} />
       ) : (
         <TitleScreen
           onEnterSound={playEntrySounds}
-          onStart={startPresentation}
+          storage={storage}
+          onStart={enterVillage}
         />
       )}
     </main>

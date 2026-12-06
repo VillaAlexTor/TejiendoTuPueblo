@@ -28,6 +28,18 @@ interface AppStore {
   returnHome: () => void;
 }
 
+const languageStorageKey = "tejiendo-tu-pueblo:language:v1";
+
+function readInitialLanguage(): Language {
+  try {
+    return window.localStorage.getItem(languageStorageKey) === "es"
+      ? "es"
+      : "en";
+  } catch {
+    return "en";
+  }
+}
+
 function readInitialMutedState(): boolean {
   if (typeof window === "undefined") return false;
   try {
@@ -75,14 +87,18 @@ function persistCommunityTrust(state: CommunityTrustState): void {
 }
 
 export const useAppStore = create<AppStore>((set) => ({
-  language: "en",
+  language: readInitialLanguage(),
   muted: readInitialMutedState(),
   started: false,
   communityTrust: readInitialCommunityTrust(),
   trustPenaltyEvent: 0,
   lastTrustLoss: 0,
   setLanguage: (language) => {
-    document.documentElement.lang = language;
+    try {
+      window.localStorage.setItem(languageStorageKey, language);
+    } catch {
+      // The selection still applies when browser storage is unavailable.
+    }
     set({ language });
   },
   toggleMuted: () =>

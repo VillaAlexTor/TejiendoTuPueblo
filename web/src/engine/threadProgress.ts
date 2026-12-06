@@ -16,6 +16,9 @@ export const HAMMER_PUZZLE_STORAGE_KEY = "tejiendo-tu-pueblo:hammer-puzzle:v1";
 export const VILLAGE_BRIDGE_STORAGE_KEY = "tejiendo-tu-pueblo:village-bridge:v1";
 export const BEAST_ENCOUNTER_STORAGE_KEY = "tejiendo-tu-pueblo:beast-encounter:v1";
 
+export const VILLAGE_POSITION_KEY = "tejiendo-tu-pueblo:position:v1";
+export const OPEN_MISSION_KEY = "tejiendo-tu-pueblo:open-mission:v1";
+
 export const THREAD_PROGRESS_STORAGE_KEYS = Object.freeze([
   FIRST_THREAD_STORAGE_KEY,
   SECOND_THREAD_STORAGE_KEY,
@@ -47,6 +50,10 @@ export function reconcileThreadProgressStorage(
     index += 1
   ) {
     if (storage.getItem(THREAD_PROGRESS_STORAGE_KEYS[index]) !== null) continue;
+    if (index === 0) {
+      storage.removeItem(VILLAGE_POSITION_KEY);
+      storage.removeItem(OPEN_MISSION_KEY);
+    }
     THREAD_PROGRESS_STORAGE_KEYS.slice(index + 1).forEach((key) =>
       storage.removeItem(key),
     );
@@ -57,5 +64,5 @@ export function reconcileThreadProgressStorage(
 export function clearThreadProgressStorage(
   storage: Pick<Storage, "removeItem">,
 ): void {
-  THREAD_PROGRESS_STORAGE_KEYS.forEach((key) => storage.removeItem(key));
+  for (const key of [...THREAD_PROGRESS_STORAGE_KEYS, OPEN_MISSION_KEY, VILLAGE_POSITION_KEY]) storage.removeItem(key);
 }

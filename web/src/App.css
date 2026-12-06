@@ -345,7 +345,10 @@
   opacity: 0;
 }
 
-.title-screen--entering .header-controls,
+.title-screen--entering .header-controls {
+  z-index: 41;
+}
+
 .title-screen--entering .title-copy {
   pointer-events: none;
   opacity: 0;
@@ -594,6 +597,43 @@
   }
 }
 
+.entry-replay {
+  padding: .4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.save-notice {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: max(.6rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: max-content;
+  max-width: min(92vw, 35rem);
+  padding: .6rem .8rem;
+  background: var(--indigo-noche);
+  color: var(--lana);
+  border: 2px solid var(--azafran);
+  border-radius: .6rem;
+}
+.save-notice button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+
 .game-stat--threads dd {
   color: #ff75b8;
 }
@@ -613,6 +653,7 @@
   display: grid;
   place-items: center;
   padding: 1.25rem;
+  padding-top: 5rem;
   background: rgba(10, 13, 43, 0.9);
 }
 
@@ -624,7 +665,8 @@
   gap: 1rem 2.5rem;
   width: min(61rem, 100%);
   padding: clamp(1.4rem, 4vw, 3rem);
-  overflow: hidden;
+  max-height: 100%;
+  overflow-y: auto;
   border: 3px solid #66c9f2;
   border-radius: 14px;
   color: var(--lana);
@@ -860,13 +902,13 @@
 
 @media (max-width: 760px) {
   .bank-card-reveal {
-    padding: 0.7rem;
+    padding: 4.5rem 0.7rem 0.7rem;
   }
 
   .bank-card-reveal__panel {
     grid-template-columns: 1fr;
     gap: 1rem;
-    max-height: calc(100dvh - 1.4rem);
+    max-height: 100%;
     padding: 1.25rem;
     overflow-y: auto;
   }

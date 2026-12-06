@@ -259,6 +259,21 @@ function pointInsideExpandedRect(
   );
 }
 
+export function readVillagePosition(raw: string | null, bridgeBuilt: boolean): Point {
+  if (!raw) return PLAYER_START;
+  try {
+    const p = JSON.parse(raw);
+    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y) ||
+        p.x < PLAYER_RADIUS || p.x > VILLAGE_WORLD.width - PLAYER_RADIUS ||
+        p.y < PLAYER_RADIUS || p.y > VILLAGE_WORLD.height - PLAYER_RADIUS ||
+        BUILDING_SOLIDS.some((solid) => pointInsideExpandedRect(p, solid, PLAYER_RADIUS)) ||
+        touchesWater(p, PLAYER_RADIUS, bridgeBuilt)) return PLAYER_START;
+    return { x: p.x, y: p.y };
+  } catch {
+    return PLAYER_START;
+  }
+}
+
 function pointOnSafeSurface(
   point: Point,
   rect: SolidRect,

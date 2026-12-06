@@ -1,0 +1,309 @@
+{
+  "tejiendo-tu-pueblo:first-thread:v1": {
+    "version": 5,
+    "state": {
+      "phase": "complete",
+      "activeFile": "drafts/green-thread.txt",
+      "openedFiles": [
+        "page",
+        "index.html",
+        "style.css",
+        "robots.txt",
+        "drafts/green-thread.txt"
+      ],
+      "collectedFragments": [
+        "client",
+        "side",
+        "public"
+      ],
+      "fragmentEntryStatus": {
+        "client": "idle",
+        "side": "idle",
+        "public": "idle"
+      },
+      "hintLevel": 0,
+      "pathStatus": "idle",
+      "inspectorOpen": false,
+      "activeDevToolsTab": "elements"
+    }
+  },
+  "tejiendo-tu-pueblo:second-thread:v1": {
+    "version": 4,
+    "progressionVersion": 1,
+    "state": {
+      "phase": "complete",
+      "devToolsOpen": false,
+      "decoderOpen": false,
+      "activeDevToolsTab": "elements",
+      "cookiesExpanded": true,
+      "cookieOriginSelected": true,
+      "cookieInspected": true,
+      "cookieValue": "eyJ1c2VyIjoid2VhdmVyIiwicm9sZSI6ImFkbWluIn0=",
+      "cookieDraft": "eyJ1c2VyIjoid2VhdmVyIiwicm9sZSI6ImFkbWluIn0=",
+      "decoderInput": "eyJ1c2VyIjoid2VhdmVyIiwicm9sZSI6Imd1ZXN0In0=",
+      "decodedValue": "{\"user\":\"weaver\",\"role\":\"guest\"}",
+      "editorValue": "{\"user\":\"weaver\",\"role\":\"admin\"}",
+      "encodedValue": "eyJ1c2VyIjoid2VhdmVyIiwicm9sZSI6ImFkbWluIn0=",
+      "status": "saved"
+    }
+  },
+  "tejiendo-tu-pueblo:third-thread:v1": {
+    "version": 2,
+    "state": {
+      "phase": "complete",
+      "candidateInput": "mordibyte2026",
+      "attemptedCandidates": [
+        {
+          "candidate": "mordibyte2026",
+          "hash": "1694adb05bd809d6d2c6b225123a4e35f7e7e29ac7e7b42630d5aee7e66c5929"
+        }
+      ],
+      "selectedDefenses": [
+        "slow-hash",
+        "unique-passphrase"
+      ],
+      "status": "idle",
+      "restoredThreads": 1,
+      "puzzlePieces": 1
+    }
+  },
+  "tejiendo-tu-pueblo:fourth-thread:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "classifications": {
+        "exposed-records": "confidentiality",
+        "altered-records": "integrity",
+        "offline-catalog": "availability"
+      },
+      "verificationRuns": 1,
+      "status": "idle",
+      "restoredThreads": 1,
+      "puzzlePieces": 1,
+      "queryOption": "parameterized-query",
+      "verification": {
+        "validLogin": true,
+        "untrustedInputIsData": true,
+        "wrongPasswordRejected": true
+      },
+      "valueOption": "bind-values"
+    }
+  },
+  "tejiendo-tu-pueblo:plaza-card:v1": {
+    "version": 1,
+    "state": {
+      "collected": true
+    }
+  },
+  "tejiendo-tu-pueblo:fifth-thread:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "currentIndex": 5,
+      "completedEmailIds": [
+        "telenodo-receipt",
+        "marea-alert",
+        "pagoqr-report",
+        "archive-share",
+        "teacher-reset"
+      ],
+      "restoredThreads": 1
+    }
+  },
+  "tejiendo-tu-pueblo:sixth-thread:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "contactInspected": true,
+      "paymentInspected": true,
+      "restoredThreads": 1
+    }
+  },
+  "tejiendo-tu-pueblo:third-piece:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "systemUpdated": true,
+      "permissions": {
+        "contacts": false,
+        "microphone": false,
+        "location": false
+      },
+      "backupEnabled": true,
+      "status": "idle",
+      "recoveredPieces": 1,
+      "lockChoice": "long-pin"
+    }
+  },
+  "tejiendo-tu-pueblo:fourth-piece:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "selectedAccounts": [
+        "school-cloud",
+        "telenodo"
+      ],
+      "selectedWords": [
+        "comet",
+        "lantern",
+        "pebble",
+        "velvet"
+      ],
+      "mfaCode": "",
+      "status": "idle",
+      "recoveredPieces": 1,
+      "recoveryChoice": "sealed-copy"
+    }
+  },
+  "tejiendo-tu-pueblo:fifth-piece:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "selectedEvidence": [
+        "hostname",
+        "validity",
+        "issuer"
+      ],
+      "selectedFixes": [
+        "force-https",
+        "hsts"
+      ],
+      "status": "idle",
+      "recoveredPieces": 1,
+      "selectedConnection": "verified-https",
+      "downgradeAction": "cancel-report"
+    }
+  },
+  "tejiendo-tu-pueblo:sixth-piece:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "selectedClues": [
+        "house-number",
+        "school-badge",
+        "trip-note",
+        "live-location"
+      ],
+      "selectedProtections": [
+        "crop-background",
+        "remove-location"
+      ],
+      "selectedCloneEvidence": [
+        "similar-handle",
+        "new-account",
+        "no-history"
+      ],
+      "status": "idle",
+      "recoveredPieces": 1,
+      "audience": "trusted-contacts",
+      "timing": "after-return",
+      "cloneAction": "report-verify"
+    }
+  },
+  "tejiendo-tu-pueblo:seventh-thread:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "selectedStallClues": [
+        "raised-corner",
+        "second-adhesive",
+        "covered-original"
+      ],
+      "selectedPaymentEvidence": [
+        "recipient-mismatch",
+        "merchant-code-mismatch"
+      ],
+      "status": "idle",
+      "restoredThreads": 1,
+      "decision": "stop-verify"
+    }
+  },
+  "tejiendo-tu-pueblo:seventh-piece:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "selectedSessionEvidence": [
+        "unknown-device",
+        "recovery-change"
+      ],
+      "selectedContainmentActions": [
+        "sign-out-unknown",
+        "unique-password",
+        "restore-recovery"
+      ],
+      "selectedRecoveryProof": [
+        "unknown-session-gone",
+        "recovery-restored"
+      ],
+      "status": "idle",
+      "recoveredPieces": 1
+    }
+  },
+  "tejiendo-tu-pueblo:eighth-thread:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "selectedEvidence": [
+        "renamed-files",
+        "ransom-note",
+        "files-unreadable"
+      ],
+      "responseOrder": [
+        "disconnect-network",
+        "report-incident",
+        "preserve-evidence",
+        "check-other-devices"
+      ],
+      "status": "idle",
+      "restoredThreads": 1,
+      "selectedBackup": "offsite-verified"
+    }
+  },
+  "tejiendo-tu-pueblo:hammer-puzzle:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "slots": [
+        "claw",
+        "head-left",
+        "head-center",
+        "head-right",
+        "collar",
+        "handle-upper",
+        "handle-lower",
+        "pommel"
+      ],
+      "status": "idle"
+    }
+  },
+  "tejiendo-tu-pueblo:village-bridge:v1": {
+    "version": 1,
+    "state": {
+      "phase": "complete",
+      "anchors": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "threads": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "planks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

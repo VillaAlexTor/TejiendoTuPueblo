@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PLAZA_CARD_DETAILS } from "../data/plazaCard";
 import { t, type Language } from "../i18n/translate";
 
 type BankCardDiscoveryProps = Readonly<{
+  controls: ReactNode;
   language: Language;
   onClose: () => void;
 }>;
 
 export function BankCardDiscovery({
+  controls,
   language,
   onClose,
 }: BankCardDiscoveryProps) {
@@ -60,15 +62,16 @@ export function BankCardDiscovery({
   };
 
   return (
-    <div className="bank-card-reveal" role="presentation">
-      <section
-        ref={panelRef}
-        className="bank-card-reveal__panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="bank-card-reveal-title"
-        aria-describedby="bank-card-reveal-description"
-      >
+    <section
+      ref={panelRef}
+      className="bank-card-reveal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bank-card-reveal-title"
+      aria-describedby="bank-card-reveal-description"
+    >
+      {controls}
+      <div className="bank-card-reveal__panel">
         <span className="bank-card-reveal__rays" aria-hidden="true" />
         <div className="bank-card-reveal__copy">
           <h2 id="bank-card-reveal-title">
@@ -136,7 +139,7 @@ export function BankCardDiscovery({
               ? t(language, "game.card.copy.failed")
               : ""}
         </p>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

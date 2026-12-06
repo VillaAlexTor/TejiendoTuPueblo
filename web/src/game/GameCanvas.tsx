@@ -12,6 +12,7 @@ import {
   touchesDoor,
   touchesWater,
   type BuildingKind,
+  type Point,
 } from "../engine/navigation";
 import { canCollectPlazaCard } from "../engine/plazaCard";
 import { canOpenHammerPuzzle } from "../engine/hammerPuzzle";
@@ -118,6 +119,8 @@ const THREAD_COLORS = [
 ] as const;
 
 type GameCanvasProps = {
+  initialPosition?: Point;
+  onSafePosition?: (where: Point) => void;
   availableMissionIds?: readonly string[];
   onMissionStart?: (missionId: string) => void;
   onPlazaCardCollect?: () => void;
@@ -138,6 +141,8 @@ type GameCanvasProps = {
 };
 
 export function GameCanvas({
+  initialPosition = PLAYER_START,
+  onSafePosition,
   availableMissionIds = ["first-thread"],
   onMissionStart,
   onPlazaCardCollect,
@@ -156,6 +161,7 @@ export function GameCanvas({
   onPlazaCue,
   celebrating = false,
 }: GameCanvasProps) {
+  const spawn = useRef(initialPosition);
   const hostRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
   const celebratingRef = useRef(celebrating);
@@ -432,6 +438,7 @@ export function GameCanvas({
               this.startDrowning();
               return;
             }
+            onSafePosition?.(nextPosition);
             sprite.setFlipX(direction.x < 0);
             const frame = Math.floor(time / 145) % 2 === 0 ? "walkA" : "walkB";
             sprite.setTexture(PIXEL_TEXTURES.characters.player[frame]);
@@ -608,6 +615,7 @@ export function GameCanvas({
           this.tweens.killTweensOf(ripple);
           ripple.destroy();
           player.setPosition(PLAYER_START.x, PLAYER_START.y);
+          onSafePosition?.(PLAYER_START);
           player.setDepth(18 + PLAYER_START.y / 100);
           sprite
             .setPosition(0, 0)
@@ -1866,12 +1874,13 @@ export function GameCanvas({
           this.playerSprite = this.add
             .image(0, 0, PIXEL_TEXTURES.characters.player.idle)
             .setScale(2.02);
-          this.player = this.add.container(PLAYER_START.x, PLAYER_START.y, [
+          const start = plazaGathered ? PLAYER_START : spawn.current;
+          this.player = this.add.container(start.x, start.y, [
             this.playerSprite,
           ]);
           this.player.setSize(82, 112);
           this.playerMarker = this.add
-            .rectangle(PLAYER_START.x, PLAYER_START.y + 40, 34, 34, 0x000000, 0)
+            .rectangle(start.x, start.y + 40, 34, 34, 0x000000, 0)
             .setStrokeStyle(5, 0xfff3a6, 1)
             .setAngle(45)
             .setDepth(17);
@@ -1916,7 +1925,7 @@ export function GameCanvas({
       disposed = true;
       destroyGame?.();
     };
-  }, [onMissionStart, onPlazaCue, plazaGathered]);
+  }, [onMissionStart, onPlazaCue, onSafePosition, plazaGathered]);
 
   return <div ref={hostRef} className="game-canvas" aria-hidden="true" />;
 }
