@@ -193,6 +193,9 @@ test("woven bridge, last heart, retry, unlock and return to the freed village", 
   await ending.getByRole("button", { name: "Skip clip" }).click();
   await ending.getByRole("button", { name: "ES", exact: true }).click();
   await expect(ending.locator("audio")).toHaveJSProperty("muted", true);
+  await expect(ending.getByRole("heading", { name: "¡Ganaste!" })).toBeVisible({
+    timeout: 30_000,
+  });
   await ending.getByRole("button", { name: "Seguir explorando" }).click();
   await page.reload();
   await expect(door(page)).toHaveAccessibleName("Continuar en el pueblo libre");

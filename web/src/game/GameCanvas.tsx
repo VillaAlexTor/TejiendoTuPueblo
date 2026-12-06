@@ -251,7 +251,7 @@ export function GameCanvas({
         private playerSprite?: Phaser.GameObjects.Image;
         private playerMarker?: Phaser.GameObjects.Rectangle;
         private reunion?: VillageCelebration;
-        private partySeconds = 0;
+        private celebrationStartedAt?: number;
         private partyCue?: PlazaCue;
         private villageZoom = 1;
         private plazaCard?: Phaser.GameObjects.Container;
@@ -337,6 +337,7 @@ export function GameCanvas({
             this.startBeastEncounter(false);
           }
           if (this.reunion && celebratingRef.current) {
+            this.celebrationStartedAt ??= time;
             if (!this.partyCue) {
               this.player
                 ?.setPosition(PLAYER_START.x, PLAYER_START.y)
@@ -348,11 +349,10 @@ export function GameCanvas({
               this.moveTarget = undefined;
             }
             const cue = this.reunion.celebrate(
-              this.partySeconds,
+              (time - this.celebrationStartedAt) / 1000,
               this.reducedMotion,
               this.villageZoom,
             );
-            this.partySeconds += Math.min(delta, 100) / 1000;
             if (this.partyCue !== cue) {
               this.partyCue = cue;
               this.game.events.once(Phaser.Core.Events.POST_RENDER, () => {
@@ -368,7 +368,7 @@ export function GameCanvas({
               .setZoom(this.villageZoom)
               .startFollow(this.player!, true, 0.09, 0.09);
             this.partyCue = undefined;
-            this.partySeconds = 0;
+            this.celebrationStartedAt = undefined;
             onPlazaCue?.(undefined);
             this.playerMarker?.setVisible(true);
           }

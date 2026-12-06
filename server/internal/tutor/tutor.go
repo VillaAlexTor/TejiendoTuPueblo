@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -1097,6 +1098,11 @@ func (provider *GroqProvider) Complete(ctx context.Context, systemPrompt, userPr
 		"max_completion_tokens": 220,
 		"response_format":       map[string]string{"type": "json_object"},
 	}
+	if strings.HasPrefix(provider.model, "openai/gpt-oss-") {
+		// The provider counts reasoning and the final JSON against the same budget.
+		payload["reasoning_effort"] = "low"
+		payload["max_completion_tokens"] = 300
+	}
 	body, err := json.Marshal(payload)
 	if err != nil {
 		return Completion{}, err
@@ -1114,13 +1120,15 @@ func (provider *GroqProvider) Complete(ctx context.Context, systemPrompt, userPr
 	}
 	defer response.Body.Close()
 	if response.StatusCode < 200 || response.StatusCode >= 300 {
+		log.Printf("Groq completion HTTP status %d", response.StatusCode)
 		_, _ = io.Copy(io.Discard, io.LimitReader(response.Body, 1024))
 		return Completion{}, fmt.Errorf("Groq returned status %d", response.StatusCode)
 	}
 
 	var result struct {
 		Choices []struct {
-			Message struct {
+			FinishReason string `json:"finish_reason"`
+			Message      struct {
 				Content string `json:"content"`
 			} `json:"message"`
 		} `json:"choices"`
@@ -1130,6 +1138,9 @@ func (provider *GroqProvider) Complete(ctx context.Context, systemPrompt, userPr
 	}
 	if len(result.Choices) == 0 {
 		return Completion{}, fmt.Errorf("%w: Groq returned no choices", ErrInvalidCompletion)
+	}
+	if result.Choices[0].FinishReason == "length" {
+		log.Print("Groq completion reached its token budget")
 	}
 	var completion Completion
 	if err := json.Unmarshal([]byte(result.Choices[0].Message.Content), &completion); err != nil {

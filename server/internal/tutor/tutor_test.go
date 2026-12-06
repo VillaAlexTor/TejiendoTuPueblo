@@ -2,7 +2,10 @@ package tutor
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"io"
+	"net/http"
 	"strings"
 	"testing"
 )
@@ -10,6 +13,43 @@ import (
 type fakeProvider struct {
 	completion Completion
 	err        error
+}
+
+type testTransport func(*http.Request) (*http.Response, error)
+
+func (f testTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestGroqCompletionBudget(t *testing.T) {
+	for _, tc := range []struct {
+		model, effort string
+		budget        int
+	}{{"openai/gpt-oss-20b", "low", 300}, {"standard-chat", "", 220}} {
+		t.Run(tc.model, func(t *testing.T) {
+			client := &http.Client{Transport: testTransport(func(r *http.Request) (*http.Response, error) {
+				var payload struct {
+					Model  string `json:"model"`
+					Effort string `json:"reasoning_effort"`
+					Budget int    `json:"max_completion_tokens"`
+				}
+				if err := json.NewDecoder(r.Body).Decode(&payload); err != nil {
+					t.Fatal(err)
+				}
+				if payload.Model != tc.model || payload.Effort != tc.effort || payload.Budget != tc.budget {
+					t.Fatalf("unexpected completion settings: %#v", payload)
+				}
+				const body = `{"choices":[{"finish_reason":"stop","message":{"content":"{\"relevant\":true,\"answer\":\"Check the sender.\"}"}}]}`
+				return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body))}, nil
+			})}
+			provider, err := NewGroqProvider("test", tc.model, "", client)
+			if err != nil {
+				t.Fatal(err)
+			}
+			completion, err := provider.Complete(context.Background(), "Return JSON.", "What should I check?")
+			if err != nil || completion.Answer != "Check the sender." {
+				t.Fatalf("unexpected guide response: %#v, %v", completion, err)
+			}
+		})
+	}
 }
 
 func (provider fakeProvider) Complete(context.Context, string, string) (Completion, error) {
