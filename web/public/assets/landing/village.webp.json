@@ -1,4 +1,4 @@
 {
-  "prompt": "Original in-game Phaser plaza as recorded for the GenHacks gameplay demo using Playwright. Source frame .impeccable/review/genhacks-film/plaza.png (1600 by 900). Cropped at x=216, y=98 to 1168 by 657 using FFmpeg. Artwork and project credits are in CREDITS.md.",
-  "createdAt": "2026-12-06T18:16:36.828Z"
+  "prompt": "Cursor-free screenshot of the working Phaser plaza at world position (1600,1360), taken with Playwright after entering the game. Cropped at x=216, y=98 to 1168 by 657 with FFmpeg.",
+  "createdAt": "2026-12-06T18:58:11.510Z"
 }

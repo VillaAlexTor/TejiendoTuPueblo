@@ -17,3 +17,13 @@ Demo de GenHacks · 1 min 39 s. La primera voz lee el mensaje de la cuenta de Ma
 | 1:17 a 1:25 | Sonido de la escena | Se levanta el viento. Mordibyte salta y aterriza con un golpe sordo. Deja que se oiga el impacto. |
 | 1:25 a 1:33 | Jugador | Tres corazones cada uno. Cuando llega el ataque, tu próxima decisión de seguridad es tu defensa. |
 | 1:33 a 1:39 | Jugador | Protegiste a Mara. ¿Podrás liberar a todo el pueblo? |
+
+## Qué se ve en la grabación
+
+| Inicio | Imagen del juego |
+| --- | --- |
+| 0:00 | El mensaje aparece en el chat de Mara. Quien juega revisa la actividad de la cuenta y el destino del pago. |
+| 0:22 | Escribe una pregunta en la guía, lee la respuesta y elige llamar a la farmacia. Después de detener el pago, se recupera el hilo. |
+| 0:53 | La misión se ve en español. Se muestra una respuesta de la guía integrada con la conexión a la IA desactivada. |
+| 1:01 | El personaje camina por la plaza. En el buzón se clasifica un correo. Luego se encaja la última pieza del martillo, se terminan las tablas y el personaje cruza el puente. |
+| 1:17 | Mordibyte salta, aterriza y ataca. Se ven los corazones, la elección de defensa y el contraataque. |

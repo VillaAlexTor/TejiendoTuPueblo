@@ -22,3 +22,7 @@ Visitor mode is Persuade. The main link welcomes first-time players and GenHacks
 **FORM.** Extend the approved title composition and GenHacks film into a scrollable game cover. Seed: none (pinned). Chapters seek the actual video.
 
 **FINISH.** Test English and Spanish, mobile and desktop, keyboard focus, reduced motion, film captions, native history and saved campaign entry. Check the deployed link.
+
+## Motion
+
+A woven seam travels with the visitor's scroll to uncover three actual views along the route from the plaza to Mordibyte. The same three stops can be selected directly. The house rises slightly against the sky on departure. A reading-progress strand follows the sticky header. Native scrolling controls the pace in both directions. Reduced motion and short screens use a static picture switcher. Only the visible journey updates on animation frames.

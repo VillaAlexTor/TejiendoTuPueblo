@@ -1,6 +1,68 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
+test("scroll uncovers the route in both directions and its stops also work with the keyboard", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./#journey");
+  const journey = page.locator("#journey");
+  await expect(journey).toHaveAttribute("data-layout", "scroll");
+  await journey.evaluate((el) => {
+    const stage = el.querySelector<HTMLElement>(".journey-stage")!;
+    const top = parseFloat(getComputedStyle(stage).top);
+    const start = window.scrollY + el.getBoundingClientRect().top - top;
+    window.scrollTo({
+      top: start + (el.clientHeight - stage.offsetHeight) * 0.28,
+      behavior: "instant",
+    });
+  });
+  const art = journey.locator(".journey-picture");
+  await expect
+    .poll(() =>
+      art.evaluate((el) =>
+        parseFloat(getComputedStyle(el).getPropertyValue("--wipe-1")),
+      ),
+    )
+    .toBeGreaterThan(20);
+  await expect(
+    journey.getByRole("button", { name: /woven bridge/i }),
+  ).toHaveAttribute("aria-current", "step");
+  await journey.getByRole("button", { name: /duel/i }).focus();
+  await page.keyboard.press("Enter");
+  await expect(journey.getByRole("button", { name: /duel/i })).toHaveAttribute(
+    "aria-current",
+    "step",
+  );
+  await journey.getByRole("button", { name: /plaza/i }).click();
+  await expect(journey.getByRole("button", { name: /plaza/i })).toHaveAttribute(
+    "aria-current",
+    "step",
+  );
+  await expect(page.locator(".landing-enter")).toBeInViewport();
+});
+
+test("reduced motion and a short viewport offer all three scenes without a scroll animation", async ({
+  page,
+}) => {
+  await page.goto("./#journey");
+  const journey = page.locator("#journey");
+  await expect(journey).toHaveAttribute("data-layout", "direct");
+  await page.getByRole("button", { name: "Español" }).click();
+  await journey.getByRole("button", { name: /El duelo/ }).click();
+  await expect(journey.getByRole("img")).toHaveAccessibleName(/Mordibyte/);
+  await expect(journey.locator("figcaption")).toContainText("Tres corazones");
+  await page.setViewportSize({ width: 640, height: 320 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(journey).toHaveAttribute("data-layout", "direct");
+  await journey.getByRole("button", { name: /El puente tejido/ }).click();
+  await expect(journey.locator("figcaption")).toContainText("martillo");
+  await expect(page.locator(".landing-player video")).not.toHaveAttribute(
+    "src",
+    /.+/,
+  );
+});
+
 test("the cover opens the saved game and keeps language and sound on back and reload", async ({
   page,
 }) => {
@@ -82,6 +144,9 @@ test("the demo plays and seeks by chapter, switches captions and downloads the S
     )
     .toBe(true);
   const mordibyte = page.getByRole("button", { name: /1:17.*Mordibyte/ });
+  const village = page.getByRole("button", { name: /1:01.*retos/ });
+  await village.click();
+  await expect(village).toHaveAttribute("aria-current", "time");
   await mordibyte.click();
   await expect(mordibyte).toHaveAttribute("aria-current", "time");
   await expect

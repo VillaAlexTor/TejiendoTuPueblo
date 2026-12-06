@@ -12,6 +12,7 @@ import { t, type Language } from "../i18n/translate";
 import { useAppStore } from "../store/useAppStore";
 import { SoundIcon } from "../ui/SoundIcon";
 import { DemoPlayer, type DemoControls } from "./DemoPlayer";
+import { VillageJourney } from "./VillageJourney";
 import { Arrow, PlayIcon } from "./Icons";
 import "./LandingPage.css";
 
@@ -119,7 +120,7 @@ export function LandingPage({
   useEffect(() => {
     // Static hosting serves one HTML shell. Its section IDs exist after React mounts.
     const section = document.getElementById(window.location.hash.slice(1));
-    section?.scrollIntoView();
+    section?.scrollIntoView({ behavior: "instant" });
   }, []);
   return (
     <div className="landing-page" id="cover">
@@ -137,6 +138,7 @@ export function LandingPage({
             <span>{title}</span>
           </a>
           <nav aria-label={t(language, "landing.nav")} className="landing-nav">
+            <a href="#journey">{t(language, "landing.tour")}</a>
             <a href="#demo">{t(language, "landing.navDemo")}</a>
             <a href="#threads">{t(language, "landing.navThreads")}</a>
           </nav>
@@ -211,8 +213,8 @@ export function LandingPage({
                   <span>{t(language, "landing.watch")}</span>
                   <small>1:39</small>
                 </a>
-                <a className="landing-explore" href="#threads">
-                  {t(language, "landing.explore")} <Arrow direction="down" />
+                <a className="landing-explore" href="#journey">
+                  {t(language, "landing.tour")} <Arrow direction="down" />
                 </a>
               </div>
             </div>
@@ -265,6 +267,7 @@ export function LandingPage({
             />
           </svg>
         </section>
+        <VillageJourney language={language} />
         <DemoPlayer ref={demo} language={language} />
         <ThreadIndex language={language} />
       </main>

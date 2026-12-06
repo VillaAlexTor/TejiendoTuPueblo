@@ -39,6 +39,7 @@ A hosted AI can answer a question the lesson author never anticipated. It can al
 ## Links for the project page
 
 - [Visit the project and watch the demo](https://villaalextor.github.io/TejiendoTuPueblo/) · [Play the game directly](https://villaalextor.github.io/TejiendoTuPueblo/?play)
+- [Watch the recorded gameplay](https://villaalextor.github.io/TejiendoTuPueblo/#demo). The four chapters cover Mara's payment request, the AI guide, the village challenges and Mordibyte.
 - [Public source code](https://github.com/VillaAlexTor/TejiendoTuPueblo)
 
 ---

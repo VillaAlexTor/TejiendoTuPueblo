@@ -12,9 +12,11 @@ import { useAppStore } from "../store/useAppStore";
 import { Arrow, PlayIcon } from "./Icons";
 
 const media = publicAsset("assets/landing/");
+const demoUrl = media + "demo.mp4?cut=gameplay";
 const chapters = [
   { start: 0, time: "0:00", key: "landing.chapter1" },
   { start: 22, time: "0:22", key: "landing.chapter2" },
+  { start: 61.4, time: "1:01", key: "landing.chapterVillage" },
   { start: 77, time: "1:17", key: "landing.chapter3" },
 ] as const;
 
@@ -45,8 +47,7 @@ export function DemoPlayer({
     if (!video) return;
     setStatus("ready");
     setOpened(true);
-    if (!video.hasAttribute("src") || video.error)
-      video.src = media + "demo.mp4";
+    if (!video.hasAttribute("src") || video.error) video.src = demoUrl;
     if (video.readyState >= 1) {
       pendingSeek.current = null;
       video.currentTime = seconds;
@@ -121,13 +122,14 @@ export function DemoPlayer({
               }}
               onTimeUpdate={(event) => {
                 const time = event.currentTarget.currentTime;
-                setChapter(
-                  time >= chapters[2].start
-                    ? 2
-                    : time >= chapters[1].start
-                      ? 1
-                      : 0,
-                );
+                let current = 0;
+                for (
+                  let i = 1;
+                  i < chapters.length && time >= chapters[i].start;
+                  i++
+                )
+                  current = i;
+                setChapter(current);
               }}
             >
               <track
@@ -173,7 +175,7 @@ export function DemoPlayer({
                   : "landing.pressPlay",
               )}{" "}
               {status === "failed" && (
-                <a href={media + "demo.mp4"}>
+                <a href={demoUrl}>
                   {t(language, "landing.videoOpen")} <Arrow />
                 </a>
               )}

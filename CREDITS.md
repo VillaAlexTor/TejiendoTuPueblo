@@ -77,4 +77,6 @@ The film uses actual browser captures of the English and Spanish game recorded w
 
 HyperFrames and its bundled GSAP timeline provided the edit. FFmpeg prepared the footage and sound mix. Local Kokoro-82M synthesis produced Mara's reading and the narrator's voice using the stock Heart and Michael voices. The notification tones were synthesized for this film. Python, NumPy, SoundFile and kokoro-onnx were used in production. [Kokoro model and license](https://huggingface.co/hexgrad/Kokoro-82M) · [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx)
 
-The campaign landing uses WebP versions of the game's open and closed floating house, its original sky, and a still of the in-game plaza. The embedded 720p demo and its English and Spanish WebVTT captions are web editions of the submission film.
+The revised gameplay edit uses Playwright recordings of the working pharmacy, guide, inbox, hammer workbench, bridge and duel. The entrance, attack and counterattack use the same footage as the game. The English hosted reply and Spanish offline reply were captured in separate sessions. The 1080p submission master and the 720p web edition share the same edit and narration.
+
+The cover uses WebP versions of the game's open and closed floating house and its original sky. The scroll sequence uses the recorded plaza and bridge crossing and a still from the in-game Mordibyte entrance. FFmpeg prepared the three frames. The cover plays the game demo with English and Spanish WebVTT captions.
