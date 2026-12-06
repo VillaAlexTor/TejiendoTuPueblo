@@ -202,6 +202,11 @@ function readBeastCollapsePreview(): BeastEncounterState | undefined {
       phase: "arena",
       exchange: { beat: "strike-result", heroLives: 3, bossLives: 1 },
     };
+  if (preview === "beast-defeat")
+    return {
+      phase: "arena",
+      exchange: { beat: "backup-choice", heroLives: 1, bossLives: 1 },
+    };
   return undefined;
 }
 

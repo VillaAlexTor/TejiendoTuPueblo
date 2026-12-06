@@ -6,6 +6,18 @@ import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { archiveAudio } from "./archive-shield/sound.mjs";
 const base = new URL(".", import.meta.url);
+const videoAssets = new URL("../../../web/public/assets/video/", base);
+const requested = process.argv.slice(2);
+
+function saveFrame(output, edge) {
+  const seek = edge === "start" ? [] : ["-sseof", "-0.04"];
+  const suffix = edge === "start" ? "-start.webp" : ".webp";
+  execFileSync("ffmpeg", [
+    "-loglevel", "error", "-y", ...seek, "-i", output,
+    "-frames:v", "1", "-quality", "86", output.replace(/\.mp4$/, suffix),
+  ]);
+}
+
 const browser = await chromium.launch({
   channel: process.env.BATTLE_BROWSER || "msedge",
 });
@@ -84,16 +96,13 @@ try {
   ]) {
     const portrait = kind === "unlock-portrait";
     const scoreKind = portrait ? "unlock" : kind;
-    const requested = process.argv.slice(2);
     if (requested.length && !requested.includes(kind) && !requested.includes(scoreKind)) continue;
     const sceneUrl = compositionUrl + (portrait ? "?framing=portrait" : "");
     if (page.url() !== sceneUrl) {
       await page.goto(sceneUrl);
       await page.evaluate(() => window.framesReady);
     }
-    const output = fileURLToPath(
-      new URL("../../../web/public/assets/video/duel-" + kind + ".mp4", base),
-    );
+    const output = fileURLToPath(new URL("duel-" + kind + ".mp4", videoAssets));
     const ff = spawn(
       "ffmpeg",
       [
@@ -150,24 +159,22 @@ try {
         "-ac", "2", "-i", "pipe:0", "-c:a", "aac", "-b:a", "128k", fileURLToPath(score)],
         {input: archiveAudio("reunion", 5.6)});
     }
-    if (portrait) {
-      execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", output, "-frames:v",
-        "1", "-quality", "86", output.replace(/\.mp4$/, "-start.webp")]);
-    }
+    if (portrait) saveFrame(output, "start");
+    saveFrame(output, "end");
+  }
+  if (!requested.length || requested.includes("hit") || requested.includes("defeat")) {
+    // Reuse the original recoil, landing and Foley. End on the planted
+    // elbow, before the ordinary hit sequence has the keeper stand up.
+    const hit = fileURLToPath(new URL("duel-hit.mp4", videoAssets));
+    const defeat = fileURLToPath(new URL("duel-defeat.mp4", videoAssets));
     execFileSync("ffmpeg", [
-      "-loglevel",
-      "error",
-      "-y",
-      "-sseof",
-      "-0.04",
-      "-i",
-      output,
-      "-frames:v",
-      "1",
-      "-quality",
-      "86",
-      output.replace(/\.mp4$/, ".webp"),
+      "-loglevel", "error", "-y", "-ss", "0.566667", "-i", hit, "-t", "1.333333",
+      "-vf", "scale=1280:-2", "-af", "afade=t=in:d=0.025,afade=t=out:st=1.1:d=0.22",
+      "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac",
+      "-b:a", "96k", "-movflags", "+faststart", defeat,
     ]);
+    saveFrame(defeat, "start");
+    saveFrame(defeat, "end");
   }
 } finally {
   await browser.close();

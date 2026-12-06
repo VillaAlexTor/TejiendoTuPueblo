@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   advanceExchange,
   exchangeRound,
+  isExchangeDefeated,
   readExchange,
   resultAction,
   startExchange,
@@ -47,6 +48,34 @@ describe("first exchange", () => {
     }
     expect(s.beat).toBe("result");
   });
+});
+
+describe("the last heart", () => {
+  it.each([
+    ["choice", "A", 3, "hit", "result"],
+    ["choice", "C", 3, "hit", "result"],
+    ["strike-choice", "A", 2, "backlash", "strike-result"],
+    ["strike-choice", "B", 2, "backlash", "strike-result"],
+    ["backup-choice", "B", 1, "overwrite", "backup-result"],
+    ["backup-choice", "C", 1, "overwrite", "backup-result"],
+  ] as const)(
+    "ends %s on %s and restores the same defeat from older saves",
+    (beat, answer, bossLives, film, result) => {
+      const before = { beat, heroLives: 1, bossLives };
+      const lost = advanceExchange(before, { type: "answer", answer });
+      expect(isExchangeDefeated(before)).toBe(false);
+      expect(isExchangeDefeated(lost)).toBe(true);
+      expect(lost).toMatchObject({ beat: result, heroLives: 0, bossLives });
+      expect(readExchange({ ...lost, beat: film })).toEqual(lost);
+      expect(readExchange(lost)).toEqual(lost);
+      expect(resultAction(lost)).toBe("exit");
+      expect(advanceExchange(lost, { type: "clip-ended", clip: film })).toBe(
+        lost,
+      );
+      expect(advanceExchange(lost, { type: "answer", answer })).toBe(lost);
+      expect(advanceExchange(lost, { type: "retry" })).toBe(lost);
+    },
+  );
 });
 
 describe("the Archive shield", () => {

@@ -35,6 +35,18 @@ export function isDuelFilm(beat: Exchange["beat"]): beat is DuelFilm {
   return Object.hasOwn(clipEnd, beat);
 }
 
+export function isExchangeDefeated(state: Exchange): boolean {
+  return state.heroLives === 0;
+}
+
+// A last hit goes straight to that round's result. Older saves can still
+// refer to the ordinary hit film, in which the character gets back up.
+function settleLastHit(state: Exchange): Exchange {
+  return isExchangeDefeated(state) && isDuelFilm(state.beat)
+    ? { ...state, beat: clipEnd[state.beat] }
+    : state;
+}
+
 export function exchangeRound(beat: Exchange["beat"]): 1 | 2 | 3 {
   const decision = isDuelFilm(beat) ? clipEnd[beat] : beat;
   if (decision === "backup-choice" || decision === "backup-result") return 3;
@@ -44,7 +56,7 @@ export function exchangeRound(beat: Exchange["beat"]): 1 | 2 | 3 {
 export function resultAction(
   state: Exchange,
 ): "retry" | "take-initiative" | "face-eclipse" | "unlock-village" | "exit" {
-  if (state.heroLives === 0) return "exit";
+  if (isExchangeDefeated(state)) return "exit";
   if (state.beat === "result")
     return state.bossLives === 2 ? "take-initiative" : "retry";
   if (state.beat === "strike-result")
@@ -65,27 +77,31 @@ export function advanceExchange(
   if (state.beat === "choice" && action.type === "answer") {
     return action.answer === "B"
       ? { ...state, beat: "counter", bossLives: state.bossLives - 1 }
-      : { ...state, beat: "hit", heroLives: state.heroLives - 1 };
+      : settleLastHit({
+          ...state,
+          beat: "hit",
+          heroLives: state.heroLives - 1,
+        });
   }
   if (state.beat === "strike-choice" && action.type === "answer") {
     return action.answer === "C"
       ? { ...state, beat: "shatter", bossLives: state.bossLives - 1 }
-      : {
+      : settleLastHit({
           ...state,
           beat: "backlash",
           failedPower: action.answer,
           heroLives: state.heroLives - 1,
-        };
+        });
   }
   if (state.beat === "backup-choice" && action.type === "answer") {
     return action.answer === "A"
       ? { beat: "restore", heroLives: state.heroLives, bossLives: 0 }
-      : {
+      : settleLastHit({
           beat: "overwrite",
           heroLives: state.heroLives - 1,
           bossLives: 1,
           failedCopy: action.answer,
-        };
+        });
   }
   if (
     state.beat === "result" ||
@@ -119,7 +135,7 @@ export function readExchange(value: unknown): Exchange {
     ((heroLives > 0 && (beat === "attack" || beat === "choice")) ||
       (heroLives < 3 && (beat === "hit" || beat === "result")))
   )
-    return { beat, heroLives, bossLives };
+    return settleLastHit({ beat, heroLives, bossLives });
   if (
     bossLives === 2 &&
     heroLives > 0 &&
@@ -138,7 +154,7 @@ export function readExchange(value: unknown): Exchange {
     (beat === "backlash" || beat === "strike-result") &&
     (failedPower === "A" || failedPower === "B")
   )
-    return { beat, heroLives, bossLives, failedPower };
+    return settleLastHit({ beat, heroLives, bossLives, failedPower });
   if (
     bossLives === 1 &&
     heroLives > 0 &&
@@ -154,7 +170,7 @@ export function readExchange(value: unknown): Exchange {
     (beat === "overwrite" || beat === "backup-result") &&
     (failedCopy === "B" || failedCopy === "C")
   )
-    return { beat, heroLives, bossLives, failedCopy };
+    return settleLastHit({ beat, heroLives, bossLives, failedCopy });
   if (
     bossLives === 0 &&
     heroLives > 0 &&
