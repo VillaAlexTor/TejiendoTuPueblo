@@ -1,3 +1,4 @@
+import { publicAsset } from "../game/assets";
 import { useEffect, useRef, useState } from "react";
 import { t, type Language } from "../i18n/translate";
 import { useAppStore } from "../store/useAppStore";
@@ -76,12 +77,12 @@ export function DuelDefeat({
       data-landed={landed}
       aria-label={t(language, "battle.defeat.fall")}
     >
-      <img src="/assets/video/duel-defeat.webp" alt="" />
+      <img src={publicAsset("assets/video/duel-defeat.webp")} alt="" />
       {!landed && (
         <video
           ref={video}
-          src="/assets/video/duel-defeat.mp4"
-          poster="/assets/video/duel-defeat-start.webp"
+          src={publicAsset("assets/video/duel-defeat.mp4")}
+          poster={publicAsset("assets/video/duel-defeat-start.webp")}
           playsInline
           muted={muted}
           preload="auto"

@@ -26,3 +26,7 @@ Thumbs.db
 # Local Impeccable runtime files
 .impeccable/config.local.json
 .impeccable/review/
+
+# Local HyperFrames runtime and verification artifacts
+videos/**/.hyperframes/
+videos/**/renders/verify*/

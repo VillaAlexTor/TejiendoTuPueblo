@@ -1,6 +1,6 @@
 name: ci
 
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   web:
@@ -18,9 +18,19 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      - run: npm run build
+      - run: npm run build -- --base=/TejiendoTuPueblo/
+        env:
+          VITE_API_BASE_URL: https://tejiendotupueblo-production.up.railway.app
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:campaign
       - run: node scripts/check-i18n.mjs
       - run: "! grep -rE '(gsk_|AIza|sk-)[A-Za-z0-9_-]{10,}' dist || (echo 'possible secret in bundle' && exit 1)"
+
+      - name: Upload the playable site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/dist
 
   server:
     runs-on: ubuntu-latest
@@ -34,3 +44,22 @@ jobs:
           go-version: '1.22'
       - run: go vet ./...
       - run: go test ./...
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [web, server]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified campaign
+        id: deployment
+        uses: actions/deploy-pages@v4

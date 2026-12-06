@@ -1,3 +1,4 @@
+import { publicAsset } from "../game/assets";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { suspendVillageAudio } from "../audio/useAudioDirector";
 import type { BeastEncounterState } from "../engine/beastEncounter";
@@ -31,7 +32,7 @@ type Props = Readonly<{
   onReplay: () => void;
 }>;
 
-const CINEMATIC_SOURCE = "/assets/video/mordibyte-arrival.mp4?audio=original";
+const CINEMATIC_SOURCE = publicAsset("assets/video/mordibyte-arrival.mp4?audio=original");
 
 export function BeastCollapse({
   phase,

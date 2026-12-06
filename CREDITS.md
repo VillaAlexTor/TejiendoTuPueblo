@@ -5,6 +5,9 @@
 - `web/public/assets/brand/floating-home-lock.png` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is embedded in the PNG and stored at `.impeccable/assets/floating-home-lock.prompt.txt`.
 - `web/public/assets/brand/floating-home-lock-open.png` — generated with OpenAI's built-in image generation tool on 2026-11-30 as a door-open animation frame derived from `floating-home-lock.png`; resized to the matching 1400 × 1200 canvas. Exact prompt is stored at `.impeccable/assets/floating-home-lock-open.prompt.txt`.
 - `web/public/assets/brand/sky-hero.webp` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is stored in the Impeccable provenance sidecar and at `.impeccable/assets/sky-hero.prompt.txt`.
+- `docs/concepts/mordibyte-reference.png` and `videos/mordibyte-fight/clip-01/assets/mordibyte-ready.png` — original Mordibyte concept and transparent combat pose generated with OpenAI's built-in image generation tool on 2026-12-04. The exact combat-pose prompt is stored in `videos/mordibyte-fight/clip-01/ASSET_PROMPTS.md`.
+- `videos/mordibyte-fight/clip-01/assets/hero-ready.png` — combat-pose adaptation generated with OpenAI's built-in image generation tool on 2026-12-04 from the owner's approved creator avatar. The exact prompt is stored in `videos/mordibyte-fight/clip-01/ASSET_PROMPTS.md`.
+- `videos/mordibyte-fight/clip-01/assets/mordibyte-rear.png` and `clip01-first-frame-v3.png` — rear-view Mordibyte cutout and rocky-arena opening frame generated with OpenAI's built-in image generation tool on 2026-12-04 for the revised aerial entrance. Their production prompts and role are documented in `videos/mordibyte-fight/clip-01/ASSET_PROMPTS.md`.
 - `web/public/assets/video/mordibyte-arrival.mp4` uses the original HeyGen Video 1 picture and synchronized action audio from `videos/mordibyte-fight/clip-01/renders/clip-01-animated-v3.mp4`. The alternate music edit is retained in the clip project.
 - OpenAI ImageGen drew the eight Mordibyte poses, eight hero attack poses and eight hero reaction poses in `videos/mordibyte-fight/clip-02/assets/{mordibyte-keys,hero-keys,hero-reactions}.webp`. The references were the approved character artwork and the final frame of the entrance generated with HeyGen Video 1. That frame is also the opening exposure of the attack. The final-heart animation reuses the fall and its original impact sound from this sequence in all three rounds.
 - OpenAI ImageGen drew the two close-up poses of each fighter in `videos/mordibyte-fight/clip-02/assets/boss-close.webp` and `hero-close.webp`, using those combat poses as references. The moving camera, projected arena floor, lighting and shot transitions were rendered locally.
@@ -26,13 +29,16 @@ No third-party brand marks or external stock assets are included in these files.
 
 ## Audio
 
-The arena still at `web/public/assets/video/mordibyte-faceoff.webp` is a frame from the credited Mordibyte entrance clip.
+The three first-exchange films (`web/public/assets/video/duel-*.mp4`) use the credited hero and Mordibyte combat artwork and a rock sample from the entrance. The motion-comic choreography, energy seal, particles and synthesized sound cues were authored for the game. The corresponding WebP decision and result frames come from these films. Source composition and renderer: `videos/mordibyte-fight/clip-02/`.
 
 The attack, fall and counterattack were animated locally by matching joints across the painted poses and rendering intermediate frames. Both outcomes start on the decision frame. The energy effects and dust wakes were drawn on the original arena artwork in the HyperFrames composition. FFmpeg synthesized the synchronized sound cues and encoded the three films.
+
+The arena still at `web/public/assets/video/mordibyte-faceoff.webp` is a frame from the credited Mordibyte entrance clip.
 
 - `web/public/audio/runner-corp.mp3` — **Runner Corp** by DSTechnician, downloaded from [Pixabay](https://pixabay.com/music/ambient-runner-corp-110851/) under the Pixabay Content License. Re-encoded from 256 kbps to 96 kbps MP3 for web delivery; the composition is otherwise unchanged.
 - `web/public/audio/door-opening.mp3` — **Door Opening 2** by SoundReality, downloaded from [Pixabay](https://pixabay.com/sound-effects/door-opening-2-455061/) under the Pixabay Content License. Trimmed to 1.25 seconds with a short ending fade and re-encoded to 112 kbps MP3.
 - `web/public/audio/door-zoom-whoosh.mp3` — **Whoosh Transition 5** by SoundReality, downloaded from [Pixabay](https://pixabay.com/sound-effects/film-special-effects-whoosh-transition-5-208026/) under the Pixabay Content License. Time-compressed to the 1.25-second door transition, given a short ending fade, and re-encoded to 112 kbps MP3.
+- `videos/mordibyte-fight/clip-01/assets/music/evil-boss-appears-short.mp3` — **Evil Boss Appears Short - Instrumental** by UniqueCreativeAudio (P Richmond), downloaded from [Pixabay](https://pixabay.com/music/action-evil-boss-appears-short-instrumental-178343/) under the Pixabay Content License. `clip01-battle-intro.mp3` is an 8.083-second excerpt beginning at 6.2 seconds, with short edge fades and adjusted gain so its main impact aligns with Mordibyte's landing.
 - Pixabay permits free use, adaptation, and inclusion inside a larger creative work without required attribution. The original audio must not be redistributed on a standalone basis. License summary: [Pixabay Content License](https://pixabay.com/service/license-summary/).
 
 ## Fonts
@@ -49,6 +55,8 @@ The attack, fall and counterattack were animated locally by matching joints acro
 
 - OpenAI Codex was used for design direction, implementation, testing, and documentation.
 - OpenAI's built-in image generation tool produced the approved title composition and its separated build assets. Exact prompts and provenance are stored under `.impeccable/`.
+- HyperFrames 0.10.15 was used to author, validate, preview, and render the original Mordibyte battle demonstration clips from locally stored project assets.
+- HeyGen Video 1, accessed through HyperFrames Media Use with the project owner's explicit approval, generated the articulated character motion for `videos/mordibyte-fight/clip-01/assets/clip01-motion.mp4`, the revised diagonal confrontation `clip01-motion-v2.mp4`, and the back-turn, aerial approach, and impact take `clip01-motion-v3.mp4` on 2026-12-04. All source frames and exact motion prompts are stored with the clip project and its HyperFrames media ledger.
 
 ## Runtime AI providers
 

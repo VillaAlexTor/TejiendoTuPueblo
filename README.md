@@ -1,76 +1,65 @@
 # Tejiendo tu Pueblo / Weave Your Village
 
-Protect a village's digital life, one connection at a time.
+Mordibyte has locked the village away. Follow eight colored threads across a top-down village, help its residents make security decisions and recover eight puzzle pieces. Assemble the hammer in the plaza, weave a bridge and face Mordibyte in a three-round duel. Each side starts with three hearts. Winning returns the player to the village for the celebration.
 
-Tejiendo tu Pueblo is a browser strategy game for GenHacks 2026, wrapped in a CTF-inspired rescue story. Mordibyte, the Unraveler, has captured the village and sealed it behind the lock in the logo. Players solve progressively harder security challenges, reconnect every thread, recover the final key, defeat the monster, and free the village.
+[Play Weave Your Village](https://villaalextor.github.io/TejiendoTuPueblo/)
 
-English is the default language, with Spanish available at any time. Progress will be saved locally so the complete journey remains resumable without an account, backend, or AI connection.
+## How to play
 
-## Current state
+Open the house door. On your first visit, walk through the introduction and enter the plaza. Move with the arrow keys or WASD, or tap the map to walk. Follow the green thread and touch the door of the house by the water. Later challenges cover phishing, payments, account recovery, privacy and backups.
 
-The first playable security thread is complete: players cross the village, enter the green house, inspect browser-delivered files, recover three fragments, and restore the thread. Its bilingual Thread Guide accepts up to six free-text questions through an optional hosted AI service, redirects unrelated questions back to the current evidence, and automatically falls back to curated built-in guidance.
+The same door resumes a saved journey, including an unfinished mission or duel. You can also replay the introduction. The game saves progress, language and sound preferences in the current browser. If storage is unavailable, the game can continue in memory for that visit. English is the default. The ES/EN and sound controls are available throughout the adventure.
 
 ## Run locally
 
-### Web
-
-Requirements: Node.js 24+ and npm.
+The web client uses Node.js 24+ and npm.
 
 ```bash
 cd web
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open [the local game](http://localhost:5173/). The campaign works with the optional API unavailable. Local saves belong to the browser and site where the game was played.
 
-```bash
-npm run lint
-npm test
-npm run build
-```
+## Optional AI guide
 
-### Optional server
-
-Requirements: Go 1.22+.
-
-Create a free Groq API key and export the variables shown in `server/.env.example` before running the server. Environment files are ignored by Git. The server still runs without a key and returns offline guidance.
+The Go server keeps the provider key private. Configure it using `server/.env.example`, then run the server.
 
 ```bash
 cd server
 go run ./cmd/server
+```
+
+Vite proxies `/api` to the local server. A static deployment can set `VITE_API_BASE_URL` to a hosted API. The server accepts the public game origin and any additional exact origins configured in `ALLOWED_ORIGIN`. Production runs the Go API on Railway. Its root redirects to the playable site on GitHub Pages. [API status](https://tejiendotupueblo-production.up.railway.app/api/health)
+
+Players may keep asking questions in a mission. The hosted API has per-minute and daily budgets. When a budget is exhausted or the service is unreachable, the client answers locally. The guide uses the current mission and question to explain concepts in English or Spanish. Questions sent to the hosted AI may reach Groq. The game does not persist chat transcripts.
+
+## Code and verification
+
+- `web/src/engine` contains deterministic game rules, campaign progression and save validation.
+- `web/src/game` renders the village with Phaser. React provides the controls, missions, guide and cinematics.
+- `server/internal/tutor` builds the optional AI responses and contains the bilingual answer data bundled into the client.
+- `web/e2e` exercises real browser controls on desktop and a touch phone profile. The journey covers a new game, the green-to-mint handoff, reloading inside a mission, unavailable storage, a bridge crossing, defeat, retry and returning after victory. The bridge test starts with a versioned save from the engine fixtures.
+
+```bash
+cd web
+npm run lint
+npm test
+node scripts/check-i18n.mjs
+npm run build -- --base=/TejiendoTuPueblo/
+npx playwright install chromium
+npm run test:campaign
+```
+
+```bash
+cd server
+go vet ./...
 go test ./...
 ```
 
-`GET http://localhost:8080/api/health` reports whether Groq is configured. `POST /api/hint` is the rate-limited tutor endpoint. The development server proxies `/api` to Go automatically; set `VITE_API_BASE_URL` to the deployed backend URL for a production web build.
+The Go suite includes 25 adversarial guide cases against a test provider. GitHub Actions checks both parts and deploys the tested client from `main`. The published client loads its game assets independently of Railway. [Credits and asset provenance](CREDITS.md)
 
-The web experience does not require the server or any AI provider.
+## GenHacks 2026
 
-### Free hosted setup
-
-Deploy the repository as a Railway service and set `RAILWAY_DOCKERFILE_PATH=server/Dockerfile`. Add `GROQ_API_KEY`, `GROQ_MODEL`, and the deployed frontend URL as `ALLOWED_ORIGIN`. Configure `/api/health` as the service healthcheck path. No provider key is ever sent to the browser.
-
-## Architecture
-
-- `web/src/engine`: pure deterministic TypeScript simulation. No React or Phaser imports are allowed here.
-- `web/src/game`: Phaser rendering and the centralized asset manifest.
-- `web/src/ui`: React interface components as the project grows.
-- `web/src/store`: Zustand UI and bridge state.
-- `web/src/i18n`: all player-facing interface text in Spanish and English.
-- `server`: optional Go AI proxy with rate limits, daily budgets, response caching, grounded prompts, output guards, and offline fallback.
-
-## AI safety checks
-
-The Thread Guide treats player text as untrusted data, classifies whether each question belongs to the active challenge, retries one invalid provider response, strips URLs, and prevents early solution leaks. Harmless unrelated questions receive a brief AI-generated conversational bridge back to the current evidence; prompt-injection attempts and provider failures use deterministic built-in guidance. The six-question mission budget is enforced in both the browser and the API. The current automated adversarial suite passes 25/25 cases without sending those injection prompts to the provider. Run it with `cd server && go test ./test/injection`.
-
-## Accessibility and resilience
-
-The interface supports keyboard operation, visible focus, reduced motion, bilingual switching, and non-color state encoding. The game is designed to remain fully playable with the backend unavailable.
-
-## Credits
-
-See [CREDITS.md](CREDITS.md) for generated art provenance, fonts, libraries, and AI-tool disclosure.
-
-## Event
-
-Built during GenHacks 2026. Final live link, demo video, chosen track, security results, and playtest evidence will be added before submission.
+Built for GenHacks 2026. The submission video and first-time player observations are pending.

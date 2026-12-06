@@ -1,3 +1,4 @@
+import { publicAsset } from "../game/assets";
 import { useEffect, useRef, type ReactNode } from "react";
 import { suspendVillageAudio } from "../audio/useAudioDirector";
 import type { PlazaCue } from "../game/villageCelebration";
@@ -50,7 +51,7 @@ export function VillageEnding({
         <>
           <audio
             ref={music}
-            src="/audio/plaza-reunion.m4a"
+            src={publicAsset("audio/plaza-reunion.m4a")}
             preload="auto"
             muted={muted}
           />

@@ -1,3 +1,4 @@
+import { publicAsset } from "../game/assets";
 import { useEffect, useRef, useState } from "react";
 import {
   exchangeRound,
@@ -98,12 +99,12 @@ export function DuelClip({
     <>
       <video
         ref={video}
-        src={`/assets/video/duel-${film}.mp4`}
+        src={publicAsset(`assets/video/duel-${film}.mp4`)}
         poster={
           portrait
-            ? "/assets/video/duel-unlock-portrait-start.webp"
+            ? publicAsset("assets/video/duel-unlock-portrait-start.webp")
             : kind === "unlock"
-              ? "/assets/video/duel-restore.webp"
+              ? publicAsset("assets/video/duel-restore.webp")
               : undefined
         }
         playsInline
@@ -294,7 +295,7 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
         <link
           rel="preload"
           as="image"
-          href="/assets/video/duel-defeat-start.webp"
+          href={publicAsset("assets/video/duel-defeat-start.webp")}
           media="(prefers-reduced-motion: no-preference)"
         />
       )}
@@ -321,7 +322,7 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
             />
           ) : still ? (
             <>
-              <img src={`/assets/video/duel-${still}.webp`} alt="" />
+              <img src={publicAsset(`assets/video/duel-${still}.webp`)} alt="" />
               {choice && choice.film !== "attack" && (
                 <ArchiveReading language={language} film={choice.film} />
               )}

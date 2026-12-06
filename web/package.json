@@ -9,6 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:campaign": "playwright test",
+    "preview:campaign": "vite preview --host 127.0.0.1 --port 4175 --strictPort --base=/TejiendoTuPueblo/",
     "test:watch": "vitest",
     "format": "prettier --write ."
   },
