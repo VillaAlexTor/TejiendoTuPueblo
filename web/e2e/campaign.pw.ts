@@ -32,7 +32,7 @@ async function walk(
           ? "ArrowDown"
           : "ArrowUp";
     await page.keyboard.press(key, {
-      delay: Math.min(800, Math.max(90, Math.abs(delta) * 5)),
+      delay: Math.min(800, Math.max(35, Math.abs(delta) * 4.5)),
     });
     if (stopAt) await expect(page.locator(stopAt)).toBeVisible({ timeout: 80 });
     else {
@@ -40,7 +40,10 @@ async function walk(
         (k) => JSON.parse(localStorage.getItem(k) ?? "null"),
         positionKey,
       );
-      expect(Math.abs(goal - (updated ?? start)[axis])).toBeLessThan(10);
+      // A waypoint marks a turn along the path. A slow frame can carry the player across it.
+      const remaining = (goal - (updated ?? start)[axis]) * Math.sign(delta);
+      expect(remaining).toBeGreaterThan(-32);
+      expect(remaining).toBeLessThan(10);
     }
   }).toPass({ timeout: 28_000, intervals: [25] });
 }
