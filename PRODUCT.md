@@ -16,11 +16,11 @@ The primary players are students and everyday people aged 13 and older learning 
 
 ## Product Purpose
 
-Tejiendo tu Pueblo is a seven-day browser strategy game wrapped in a CTF-inspired rescue story. Mordibyte, the Unraveler, has captured the village and sealed it behind the turquoise lock in the logo. Players solve progressively harder security challenges, reconnect its threads, recover the final key, defeat the monster, and free the village. Success means understanding general digital security, reasoning through difficult evidence, and leaving with useful real-life habits.
+Tejiendo tu Pueblo is a browser adventure about everyday digital safety. Mordibyte has sealed the village behind the turquoise lock in the logo. Players reconnect eight threads, collect eight puzzle pieces and build a bridge to the final duel. Recovering the key opens the lock and returns the player to the village celebration.
 
 ## Positioning
 
-Unlike quiz-based cyber-awareness games, challenges change a living network of relationships. Every villager is a thread, every completed challenge restores a connection, and reconnecting the full weave reveals the final key needed to face Mordibyte.
+Each challenge puts a security decision in the context of a relationship. Mara’s pharmacy account can send a believable payment request even when someone else is using it. The player can stop the payment, warn her and restore the thread to her pharmacy.
 
 ## Operating Context
 
@@ -29,15 +29,15 @@ The game is played in a browser, must remain fully playable without a backend or
 ## Capabilities and Constraints
 
 - Pure, deterministic, seeded TypeScript simulation under `web/src/engine`, separate from React and Phaser rendering.
-- Seven-day loop with villagers, trust edges, resources, five attacks, spread, reports, scoring, hints, and lessons.
+- Eight color- and symbol-coded thread routes, eight puzzle pieces and a village Trust score that drops on mistakes.
 - CTF-inspired progression with guided introductory challenges, genuinely difficult final challenges, restored threads, a final key, and a monster confrontation that frees the village.
 - Versioned local save and resume that works without an account, backend, or AI.
-- Optional AI hints and tutor with a complete offline fallback.
+- A bilingual AI guide accepts free-form questions. The built-in guide takes over when the hosted service is unavailable.
 - No secrets in the repository or client bundle.
 - Fictional brands only: Banco Marea, TeleNodo, and PagoQR Nudo.
 - Player-facing text lives only in locale or data files.
 - External dependencies, assets, fonts, and AI tools must be declared in `CREDITS.md`.
-- Final hosting target, secondary AI provider, and submission track remain explicit owner decisions.
+- GitHub Pages hosts the client and Railway hosts the optional Go API for Groq. The prepared entry targets the GenHacks AI and cybersecurity track.
 
 ## Brand Commitments
 
@@ -48,8 +48,8 @@ The confirmed name is **Tejiendo tu Pueblo** / **Weave Your Village**. The ident
 - Full product and technical specification: `PROJECT_SPEC.md`.
 - Sprint construction guide and seed data: `BUILD.md`.
 - Project working rules: `AGENTS.md`.
-- GenHacks requirements were supplied by the owner as a pasted source attachment.
-- No real playtest results, testimonials, final art, or deployment evidence exists yet and none may be fabricated.
+- The public build, asset credits, recorded walkthrough and verification commands are linked in the [release guide](README.md).
+- The [submission handoff](docs/DEVPOST.md) lists the official requirements and distinguishes the tested build from pending first-time player observations.
 
 ## Product Principles
 

@@ -2,6 +2,8 @@
 
 Project: **Tejiendo tu Pueblo** (Weave Your Village). Companion to `PROJECT_SPEC.md` (what and why) and `AGENTS.md` (rules). This file is the **how**: sprint prompts, seed files, tests, and templates. Where this file and `PROJECT_SPEC.md` disagree, stop and ask.
 
+The sprint prompts and sample video outline below record the original plan. The released game follows an eight-thread rescue campaign. For its actual controls, submission copy, film and remaining publication steps, use the [game guide](README.md) and [GenHacks handoff](docs/DEVPOST.md).
+
 ---
 
 ## 0. How to work with this file

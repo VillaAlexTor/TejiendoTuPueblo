@@ -2,6 +2,8 @@
 
 ## Generated visual assets
 
+The playable media ships in `web/public`. Some paths under `videos/mordibyte-fight/clip-01/assets` and `clip-01/renders` refer to the local production archive. The public repository includes the [entrance film](web/public/assets/video/mordibyte-arrival.mp4) and [art direction and prompts](videos/mordibyte-fight/clip-01/ASSET_PROMPTS.md).
+
 - `web/public/assets/brand/floating-home-lock.png` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is embedded in the PNG and stored at `.impeccable/assets/floating-home-lock.prompt.txt`.
 - `web/public/assets/brand/floating-home-lock-open.png` — generated with OpenAI's built-in image generation tool on 2026-11-30 as a door-open animation frame derived from `floating-home-lock.png`; resized to the matching 1400 × 1200 canvas. Exact prompt is stored at `.impeccable/assets/floating-home-lock-open.prompt.txt`.
 - `web/public/assets/brand/sky-hero.webp` — generated with OpenAI's built-in image generation tool on 2026-11-30, using the project-approved composition at `.impeccable/mocks/neutral-realistic-final.png` as the visual reference. Exact generation prompt is stored in the Impeccable provenance sidecar and at `.impeccable/assets/sky-hero.prompt.txt`.
@@ -50,15 +52,27 @@ The arena still at `web/public/assets/video/mordibyte-faceoff.webp` is a frame f
 ## Libraries
 
 - React, React DOM, Vite, TypeScript, Tailwind CSS, Zustand, Phaser 3, Vitest, Playwright, PostCSS, Autoprefixer, Prettier, and Oxlint. Versions and license metadata are pinned in `web/package-lock.json`.
+- The client started with the Vite React and TypeScript template. The campaign engine, bilingual investigations, map and duel were developed for this game. [Vite starter templates](https://github.com/vitejs/vite/tree/main/packages/create-vite)
+
+## Learning references
+
+L3m0nCTF's beginner episodes *Behind the Curtain* and *Cookie Monster's Jar* inspired the choice of browser inspection and cookies as introductory subjects. The game uses its own village story, clues and interface. [L3m0nCTF Beginner Channel](https://beginner.l3m0nctf.xyz/)
 
 ## AI tools used during development
 
 - OpenAI Codex was used for design direction, implementation, testing, and documentation.
 - OpenAI's built-in image generation tool produced the approved title composition and its separated build assets. Exact prompts and provenance are stored under `.impeccable/`.
 - HyperFrames 0.10.15 was used to author, validate, preview, and render the original Mordibyte battle demonstration clips from locally stored project assets.
+- Impeccable supported the visual design workflow for the game's interface. The project design is recorded in [DESIGN.md](DESIGN.md).
 - HeyGen Video 1, accessed through HyperFrames Media Use with the project owner's explicit approval, generated the articulated character motion for `videos/mordibyte-fight/clip-01/assets/clip01-motion.mp4`, the revised diagonal confrontation `clip01-motion-v2.mp4`, and the back-turn, aerial approach, and impact take `clip01-motion-v3.mp4` on 2026-12-04. All source frames and exact motion prompts are stored with the clip project and its HyperFrames media ledger.
 
 ## Runtime AI providers
 
 - **GroqCloud** — optional hosted inference for the bilingual Thread Guide through Groq's OpenAI-compatible API. The configured model ID is supplied through `GROQ_MODEL`; no provider credential is included in the repository or client bundle.
 - Runtime AI is optional. Curated offline guidance remains available whenever the proxy or provider is unavailable, sleeping, or rate-limited.
+
+## GenHacks submission film
+
+The film uses actual browser captures of the English and Spanish game recorded with Playwright. The English exchange came from the hosted Groq guide. The Spanish response was recorded in a separate session with the guide API disconnected. The Mordibyte entrance, attack, face-off artwork, fonts and *Runner Corp* score use the game assets credited above.
+
+HyperFrames and its bundled GSAP timeline provided the edit. FFmpeg prepared the footage and sound mix. Local Kokoro-82M synthesis produced Mara's reading and the narrator's voice using the stock Heart and Michael voices. The notification tones were synthesized for this film. Python, NumPy, SoundFile and kokoro-onnx were used in production. [Kokoro model and license](https://huggingface.co/hexgrad/Kokoro-82M) · [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx)

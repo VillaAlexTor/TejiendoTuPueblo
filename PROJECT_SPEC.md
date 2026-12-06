@@ -4,6 +4,8 @@ English title: **Weave Your Village**. Tagline: _Protect a village's digital lif
 
 This document is the single source of truth for the project. Read it fully before writing code. If something here is ambiguous or conflicts with reality (an API changed, a license differs), stop and ask instead of guessing.
 
+**GenHacks release.** The playable campaign follows eight threads and eight puzzle pieces to a hammer, bridge and three-round duel. Trust tracks mistakes. Players can ask the mission guide repeatedly, with local answers when hosted inference is unavailable. The seven-day simulation and sample resource budgets below record the original design. The [release guide](README.md) and [submission handoff](docs/DEVPOST.md) describe the build available to judges.
+
 ---
 
 ## 0. Ground rules for the coding agent
@@ -447,22 +449,20 @@ Dates are targets; **feature freeze Dec 20**, submission **Dec 24**.
 
 ## 12. Submission checklist
 
-- [ ] Public repo with README (what it is, how to play, how it was built, setup steps, test key or note that the game runs without keys)
-- [ ] Live link works with and without backend
-- [ ] Video ≤ 3:00, embeddable
-- [ ] Project page: name, description, how built, tools used, track, all teammates added
-- [ ] AI use declared: development tools (coding agents, local models) and runtime (provider chain)
-- [ ] `CREDITS.md` complete (assets, fonts, libraries, AI tools)
-- [ ] Repo history shows work during the event window
-- [ ] Injection-test results and playtest quotes included
+- [x] Public source, setup instructions, playable link and optional API configuration in the [README](README.md).
+- [x] Hosted game loads. Browser tests cover the optional API being unavailable.
+- [x] The [99-second demonstration](videos/genhacks-demo/weave-your-village.mp4) shows Mara’s request, both guides and Mordibyte. English and Spanish caption files accompany it.
+- [x] English description, tools, AI disclosure and track prepared in the [Devpost handoff](docs/DEVPOST.md).
+- [x] External assets, creator-supplied artwork, fonts, libraries and AI tools documented in [credits](CREDITS.md).
+- [x] Repository history begins November 30, 2026, during the event. The guide test results are recorded in the README.
+- [ ] Add the embeddable YouTube or Vimeo URL, confirm the full team and submit the project page on Devpost.
 
-**Video outline (≈3:00):**
-0:00 Hook: the problem in one sentence (15 s) · 0:15 Gameplay: attack spreads along threads, player reacts (60 s) · 1:15 AI hints and tutor answering a real question (40 s) · 1:55 Hardening the AI against injection, with results (20 s) · 2:15 Playtest quotes and real-life card (25 s) · 2:40 Where to play (15 s).
+The internal playtest plan in section 10 still needs first-time participants and consent for any published quotations.
 
 ---
 
-## 13. Open decisions (ask the owner before guessing)
+## 13. Release decisions
 
-1. Final secondary AI provider (Cerebras vs Gemini) after checking current free-tier terms.
-2. Hosting target for the Go proxy.
-3. Final track selection at submission.
+1. Groq is the hosted AI provider. The game bundles a local guide for provider and network failures.
+2. Railway hosts the Go proxy and GitHub Pages hosts the client.
+3. The Devpost draft targets **AI, Agentic Systems, Cybersecurity, and Dev Tools**. The entrant selects the track when submitting.

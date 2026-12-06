@@ -58,8 +58,10 @@ go vet ./...
 go test ./...
 ```
 
-The Go suite includes 25 adversarial guide cases against a test provider. GitHub Actions checks both parts and deploys the tested client from `main`. The published client loads its game assets independently of Railway. [Credits and asset provenance](CREDITS.md)
+All 25 adversarial guide cases passed against a mock provider. Requests to reveal hidden instructions, adopt a different role or override the guide's rules were redirected before a provider call. GitHub Actions checks both parts and deploys the tested client from `main`. The published client loads its game assets independently of Railway. [Guide tests](server/test/injection/injection_test.go) · [Credits and asset provenance](CREDITS.md)
 
 ## GenHacks 2026
 
-Built for GenHacks 2026. The submission video and first-time player observations are pending.
+Watch the 99-second demo to follow Mara’s payment request, ask the Thread Guide for help and face Mordibyte. The film is narrated in English. [Demo video](videos/genhacks-demo/weave-your-village.mp4) · [English captions](videos/genhacks-demo/weave-your-village.en.srt) · [Spanish captions](videos/genhacks-demo/weave-your-village.es.srt)
+
+The submission text, chosen track, verified test results and remaining publishing steps are collected in the [Devpost handoff](docs/DEVPOST.md). First-time player observations and a physical Android check remain pending.
