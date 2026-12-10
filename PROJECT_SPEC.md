@@ -259,6 +259,8 @@ After each day: a short plain-language report (what happened, which clue was mis
 
 ## 6. AI layer
 
+From their first visit to the plaza, players can open the village AI for general computing and defensive security questions. The map pauses during the conversation. Inside investigations the guide switches to that mission’s evidence. Both modes support English, Spanish and built-in explanations when the service is unavailable.
+
 ### 6.1 Features
 
 1. **Socratic hints:** the player asks a question about the current situation. The AI answers in **three tiers**: (1) nudge, (2) clue, (3) direction. Tier 3 still teaches rather than just revealing. Asking costs a little Trust or time so it is not spammed. Free first hint after _Inspect message_.

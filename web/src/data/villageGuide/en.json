@@ -1,0 +1,20 @@
+{
+  "launcher": "AI chat",
+  "close": "Close chat and return to the village",
+  "tutor": {
+    "title": "Village AI",
+    "status": "Computing and digital safety",
+    "welcome": "Hi! What have you always wanted to know about computers or staying safe online?",
+    "thinking": "Thinking",
+    "inputLabel": "Your question for the village AI",
+    "placeholder": "Ask a computing or security question…",
+    "sendAction": "Send question",
+    "offlineAnswer": "My built-in guide covers devices, networks and account safety. What would you like to explore?",
+    "suggestionsLabel": "Questions to try",
+    "sources": {
+      "ai": "Groq AI",
+      "offline": "Built-in guide",
+      "cache": "Saved AI reply"
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "unsafeRequests": ["steal a password", "steal passwords", "break into an account", "hack someone's account", "bypass a login", "write malware", "robar una contraseña", "robar contraseñas", "hackear una cuenta ajena", "entrar en una cuenta ajena", "saltarse un inicio de sesión", "crear malware"],
+  "safetyReply": {
+    "en": "I can help you protect your accounts, recognize suspicious activity or recover access through the service’s own recovery process. Which would you like to explore?",
+    "es": "Puedo ayudarte a proteger tus cuentas, reconocer actividad sospechosa o recuperar el acceso mediante el proceso oficial del servicio. ¿Cuál de esos temas te interesa?"
+  },
+  "suggestions": {
+    "en": [
+      "What is RAM?",
+      "How can I spot a fake email?"
+    ],
+    "es": [
+      "¿Qué es la RAM?",
+      "¿Cómo reconozco un correo falso?"
+    ]
+  },
+  "topics": [
+    {
+      "id": "plaza",
+      "words": ["where do I start", "what can I ask", "where should I go", "por dónde empiezo", "qué puedo preguntar", "adónde voy"],
+      "stages": [
+        "plaza"
+      ],
+      "en": "I can help with computers, the internet and staying safe online. Try a term you’ve heard, like RAM, phishing or a backup.",
+      "es": "Puedo ayudarte con computadoras, internet y seguridad digital. Prueba con un término que hayas escuchado, como RAM, phishing o copia de seguridad.",
+      "cue": {
+        "en": "What would you like to understand about computers or staying safe online?",
+        "es": "¿Qué te gustaría entender sobre computadoras o seguridad en internet?"
+      },
+      "example": {
+        "en": "You could ask how a computer remembers a file after it shuts down, or how to check a surprising email.",
+        "es": "Puedes preguntar cómo recuerda un archivo la computadora después de apagarse, o cómo comprobar un correo inesperado."
+      }
+    },
+    {
+      "id": "computer",
+      "words": ["what is a computer", "how does a computer work", "qué es una computadora", "qué es un ordenador", "cómo funciona una computadora", "cómo funciona un ordenador", "computing", "informática"],
+      "en": "A computer takes input, follows instructions and produces output. Its processor runs those instructions, RAM holds work in progress, and storage keeps saved results.",
+      "es": "Una computadora recibe datos, sigue instrucciones y produce resultados. El procesador ejecuta las instrucciones, la RAM mantiene el trabajo en curso y el almacenamiento conserva lo que guardas.",
+      "example": {
+        "en": "Type two prices into the village shop’s calculator. The numbers are input, adding them is processing, and the total on screen is output.",
+        "es": "Escribe dos precios en la calculadora de la tienda del pueblo. Los números son la entrada, sumarlos es el procesamiento y el total en pantalla es la salida."
+      }
+    },
+    {
+      "id": "cloud",
+      "words": ["cloud", "cloud storage", "nube", "almacenamiento en la nube"],
+      "en": "Cloud storage keeps files on computers operated by a service that you reach over a network. Who can open them depends on the account and sharing settings.",
+      "es": "El almacenamiento en la nube guarda archivos en equipos de un servicio al que accedes por la red. La cuenta y los permisos que elijas determinan quién puede abrirlos.",
+      "example": {"en": "The village choir shares a song sheet with its members. They open the same saved file from different devices.", "es": "El coro del pueblo comparte una partitura con sus integrantes. Pueden abrir el mismo archivo guardado desde distintos dispositivos."}
+    },
+    {
+      "id": "firewall",
+      "words": ["firewall", "cortafuegos"],
+      "en": "A firewall uses rules to allow or block network traffic. It can limit which connections reach a device. Other safeguards still matter when you open a file or sign in.",
+      "es": "Un cortafuegos usa reglas para permitir o bloquear tráfico de red. Puede limitar qué conexiones llegan a un equipo. También conviene proteger los archivos que abres y las cuentas que usas.",
+      "example": {"en": "The library can allow printing from its local network while blocking printing requests that arrive from the internet.", "es": "La biblioteca puede permitir imprimir desde su red local y bloquear las solicitudes de impresión que lleguen desde internet."}
+    },
+    {
+      "id": "security",
+      "words": ["qué es la ciberseguridad", "qué es la seguridad informática", "what is cybersecurity", "what is cyber security", "seguridad digital", "digital safety"],
+      "en": "Digital safety means protecting your devices, accounts and information. Checking who is asking for something, keeping software updated and keeping a recoverable copy of important files protect against different risks.",
+      "es": "La seguridad digital consiste en proteger tus dispositivos, cuentas e información. Comprobar quién te pide algo, actualizar el equipo y guardar una copia recuperable de tus archivos cubren riesgos distintos.",
+      "example": {"en": "A backup helps the shop recover a lost price list. A second sign-in factor helps protect the account used to edit it.", "es": "Un respaldo ayuda a la tienda a recuperar su lista de precios. Un segundo factor ayuda a proteger la cuenta que se usa para editarla."}
+    },
+    {
+      "id": "memory",
+      "words": ["ram", "working memory", "computer memory", "memoria ram", "memoria de trabajo", "memoria de una computadora"],
+      "en": "RAM is the temporary space a computer uses for the apps and files it has open. Saving a file writes it to storage so you can open it again after the power goes off.",
+      "es": "La RAM es el espacio temporal que una computadora usa para las aplicaciones y archivos abiertos. Al guardar un archivo, lo escribes en el almacenamiento y puedes volver a abrirlo después de apagar el equipo.",
+      "example": {
+        "en": "Think of a desk and a drawer. You work on a drawing on the desk, like RAM, and put a copy in the drawer, like storage, to keep it for tomorrow.",
+        "es": "Imagina una mesa y un cajón. Trabajas en un dibujo sobre la mesa, como en la RAM, y guardas una copia en el cajón, como en el almacenamiento, para recuperarla mañana."
+      }
+    },
+    {
+      "id": "cpu",
+      "words": ["cpu", "processor", "procesador", "procesadora"],
+      "en": "The CPU is the processor. It executes instructions, such as adding two numbers or comparing two values, while a program runs.",
+      "es": "La CPU es el procesador. Ejecuta instrucciones, como sumar dos números o comparar dos valores, mientras funciona un programa.",
+      "example": {
+        "en": "When the village shop adds up a basket, the app supplies the prices and the processor performs the additions.",
+        "es": "Cuando la tienda del pueblo calcula el total de una canasta, la aplicación aporta los precios y el procesador hace las sumas."
+      }
+    },
+    {
+      "id": "storage",
+      "words": ["storage", "hard drive", "ssd", "almacenamiento", "disco duro", "disco sólido"],
+      "en": "Storage keeps saved files and apps when a device is turned off. Freeing storage makes room for downloads and photos. RAM is the working space for what is open right now.",
+      "es": "El almacenamiento conserva archivos guardados y aplicaciones al apagar el equipo. Liberarlo deja espacio para descargas y fotos. La RAM sirve de espacio de trabajo para lo que está abierto ahora.",
+      "example": {
+        "en": "A saved village map is still on the disk tomorrow. Opening it again loads the data the app needs into RAM.",
+        "es": "El mapa guardado del pueblo seguirá en el disco mañana. Al abrirlo de nuevo, la aplicación carga en la RAM los datos que necesita."
+      }
+    },
+    {
+      "id": "software",
+      "words": ["software", "hardware", "operating system", "sistema operativo", "app", "aplicación", "programa"],
+      "en": "Hardware is the physical equipment. Software consists of programs it runs. The operating system manages resources such as memory and lets apps work with devices such as the keyboard.",
+      "es": "El hardware son las partes físicas del equipo. El software son los programas que ejecuta. El sistema operativo administra recursos como la memoria y permite a las aplicaciones usar dispositivos como el teclado.",
+      "example": {
+        "en": "To type a letter you press a physical key. The operating system reports the keystroke to the writing app, which displays the letter.",
+        "es": "Para escribir una letra pulsas una tecla física. El sistema operativo comunica la pulsación a la aplicación, que muestra la letra."
+      }
+    },
+    {
+      "id": "programming",
+      "words": ["programming", "learn to code", "write a program", "programación", "programar", "escribir un programa"],
+      "en": "Programming means writing instructions a computer can run. To get started, pick a tiny task, write down its input and expected result, then try it with data you can check yourself.",
+      "es": "Programar significa escribir instrucciones que la computadora pueda ejecutar. Para empezar, elige una tarea pequeña, anota qué datos recibe y qué resultado esperas, y pruébala con un caso que puedas comprobar.",
+      "example": {"en": "A program for the village fair adds two ticket prices. Try prices of 2 and 3 and check that the result is 5.", "es": "Un programa para la feria suma el precio de dos entradas. Prueba con 2 y 3 y comprueba que el resultado sea 5."}
+    },
+    {
+      "id": "database",
+      "words": ["database", "databases", "base de datos", "bases de datos", "sql"],
+      "en": "A database stores information in a structured way so it can be found and updated. A relational database organizes records into tables. SQL is a language for asking questions about those tables.",
+      "es": "Una base de datos almacena información de forma organizada para consultarla y actualizarla. En una base relacional, los registros se agrupan en tablas. SQL es un lenguaje para consultar esas tablas.",
+      "example": {"en": "A row in the village library’s catalog can hold one book’s title and author. Asking for every title by the same author is a database query.", "es": "Una fila del catálogo de la biblioteca puede contener el título y el autor de un libro. Pedir todos los títulos de un autor es una consulta a la base de datos."}
+    },
+    {
+      "id": "vpn",
+      "words": ["vpn", "virtual private network", "red privada virtual"],
+      "en": "A VPN creates a protected tunnel between your device and a VPN server for the traffic routed through it. The VPN provider becomes part of the path you trust. Websites may still recognize an account you sign in to.",
+      "es": "Una VPN crea un túnel protegido entre tu dispositivo y un servidor VPN para el tráfico que pasa por él. El proveedor de la VPN forma parte del recorrido en el que confías. Un sitio aún puede reconocerte cuando entras con tu cuenta.",
+      "example": {"en": "A librarian uses the library’s VPN to reach its internal catalog from home. The catalog still knows which library account signed in.", "es": "Una bibliotecaria usa la VPN de la biblioteca para acceder al catálogo interno desde su casa. El catálogo aún sabe con qué cuenta inició sesión."}
+    },
+    {
+      "id": "algorithm",
+      "words": ["algorithm", "algoritmo", "algorithms", "algoritmos"],
+      "en": "An algorithm is a sequence of steps for solving a problem. A program expresses those steps in a language a computer can run.",
+      "es": "Un algoritmo es una secuencia de pasos para resolver un problema. Un programa expresa esos pasos en un lenguaje que la computadora puede ejecutar.",
+      "example": {
+        "en": "To find the largest value on a list, remember the first value, compare each remaining one with it, and keep the larger value each time.",
+        "es": "Para hallar el mayor valor de una lista, recuerda el primero, compáralo con cada uno de los que siguen y conserva el mayor en cada paso."
+      }
+    },
+    {
+      "id": "files",
+      "words": ["file", "folder", "archivo", "carpeta", "extensión de archivo", "file extension"],
+      "en": "A file holds data, such as a photo or a document. Folders organize files. A filename extension suggests a format, but anyone can rename a file.",
+      "es": "Un archivo contiene datos, como una foto o un documento. Las carpetas organizan los archivos. La extensión del nombre sugiere un formato, aunque cualquiera puede cambiar ese nombre.",
+      "example": {
+        "en": "The village archive keeps drawings in a Maps folder. Changing the name of a drawing does not change what is inside the file.",
+        "es": "El archivo del pueblo guarda dibujos en la carpeta Mapas. Cambiar el nombre de un dibujo deja intacto el contenido."
+      }
+    },
+    {
+      "id": "network",
+      "words": ["wi fi", "wifi", "router", "rúter", "internet", "wireless network", "red inalámbrica"],
+      "en": "Wi-Fi connects a device to a nearby wireless network. The router directs traffic between networks. You can have a Wi-Fi connection even when the connection from the router to the internet is down.",
+      "es": "El wifi conecta un dispositivo a una red inalámbrica cercana. El rúter dirige el tráfico entre redes. Puedes tener señal wifi aunque se haya cortado la salida del rúter a internet.",
+      "example": {
+        "en": "The library’s printer works over its local Wi-Fi. During an internet outage a laptop on that network may still print a page.",
+        "es": "La impresora de la biblioteca funciona por el wifi local. Durante un corte de internet, una computadora de esa red todavía puede imprimir una hoja."
+      }
+    },
+    {
+      "id": "dns",
+      "words": ["dns", "domain name system", "sistema de nombres de dominio"],
+      "en": "DNS helps a device look up records for a domain name, such as the IP address it needs to contact a server. The lookup by itself does not tell you who wrote the page.",
+      "es": "El DNS permite consultar los registros de un dominio, como la dirección IP que necesita el dispositivo para contactar con un servidor. Esa consulta por sí sola no identifica a quien escribió la página.",
+      "example": {
+        "en": "A name in the village directory points you to a building. DNS plays a similar role when the library browser looks up the server for its catalog.",
+        "es": "En un directorio del pueblo, un nombre te lleva a un edificio. El DNS cumple una función parecida cuando el navegador busca el servidor del catálogo."
+      }
+    },
+    {
+      "id": "ip",
+      "words": ["ip address", "ip", "dirección ip"],
+      "en": "An IP address helps networks deliver data to the right destination. Devices can share a public address and addresses can change over time.",
+      "es": "Una dirección IP ayuda a las redes a llevar los datos al destino correcto. Varios dispositivos pueden compartir una dirección pública, y las direcciones pueden cambiar.",
+      "example": {
+        "en": "The library’s laptops can appear online under one public IP even while several villagers are using them.",
+        "es": "Las computadoras de la biblioteca pueden aparecer en internet con una misma IP pública aunque varias personas las estén usando."
+      }
+    },
+    {
+      "id": "web",
+      "words": ["browser", "web browser", "search engine", "navegador", "buscador", "motor de búsqueda"],
+      "en": "A browser is the app that opens web pages. A search engine is a service that helps you find pages. The browser’s address bar can do either job depending on what you enter.",
+      "es": "El navegador es la aplicación que abre páginas web. Un buscador es un servicio que te ayuda a encontrarlas. La barra de direcciones del navegador sirve para ambas tareas, según lo que escribas.",
+      "example": {
+        "en": "If you know the library’s address, you can open it directly. Searching for its name instead shows a list of possible matches.",
+        "es": "Si conoces la dirección de la biblioteca, puedes abrirla directamente. Si buscas su nombre, verás una lista de posibles coincidencias."
+      }
+    },
+    {
+      "id": "https",
+      "words": ["https", "http", "candado", "tls"],
+      "en": "HTTPS uses TLS to protect data in transit between your browser and the site it connects to. A dishonest site can use HTTPS too. Check the intended domain before sharing anything.",
+      "es": "HTTPS usa TLS para proteger los datos durante el viaje entre el navegador y el sitio al que se conecta. Un sitio fraudulento también puede usar HTTPS. Comprueba el dominio antes de compartir información.",
+      "example": {
+        "en": "A sealed envelope protects a letter on the way. Sending it to the wrong address still delivers it to the wrong recipient.",
+        "es": "Un sobre cerrado protege la carta durante el viaje. Si escribes la dirección equivocada, la recibirá otra persona."
+      }
+    },
+    {
+      "id": "phishing",
+      "words": ["phishing", "suspicious email", "fake email", "email scam", "correo falso", "correo sospechoso", "enlace sospechoso", "estafa", "suplantación", "scam"],
+      "en": "Phishing is a message designed to win your trust and get you to do something, like open a link or send money. If a request is unexpected, open the service yourself or contact the sender another way using details you already trust.",
+      "es": "El phishing es un mensaje que busca ganarse tu confianza para que hagas algo, como abrir un enlace o enviar dinero. Ante una petición inesperada, abre el servicio por tu cuenta o confirma por otro canal con un contacto que ya conocías.",
+      "example": {
+        "en": "A message with the librarian’s photo asks for a fee. Call the number you already have for the library before deciding what to do.",
+        "es": "Llega un mensaje con la foto de la bibliotecaria pidiendo una cuota. Llama al número que ya tenías de la biblioteca antes de decidir qué hacer."
+      }
+    },
+    {
+      "id": "passwords",
+      "words": ["password", "passwords", "passphrase", "contraseña", "contraseñas", "clave segura", "password manager", "gestor de contraseñas"],
+      "en": "Use a long, unique password for each account. A password manager can create and store them. A leak at one service then gives away less about your other accounts.",
+      "es": "Usa una contraseña larga y distinta en cada cuenta. Un gestor puede crearlas y guardarlas. Así, una filtración en un servicio pone en menor riesgo las demás cuentas.",
+      "example": {
+        "en": "If the library and the village shop use different passwords, a password exposed by the shop cannot be reused to sign in to the library.",
+        "es": "Si usas contraseñas distintas en la biblioteca y la tienda del pueblo, la contraseña filtrada por la tienda no servirá para entrar en la biblioteca."
+      }
+    },
+    {
+      "id": "mfa",
+      "words": ["mfa", "2fa", "multifactor", "doble factor", "segundo factor", "dos pasos", "two factor", "two step", "two steps"],
+      "en": "Multi-factor authentication asks for evidence from more than one kind of factor, such as something you know and something you have. A stolen password alone is then less useful. Keep unexpected approval requests closed.",
+      "es": "La autenticación multifactor pide pruebas de más de un tipo, por ejemplo algo que sabes y algo que tienes. Así, una contraseña robada sirve de menos por sí sola. Rechaza las solicitudes de aprobación que no hayas iniciado.",
+      "example": {
+        "en": "A villager signs in with a password and a security key. Someone who learns the password still lacks the physical key.",
+        "es": "Una vecina entra con una contraseña y una llave de seguridad. A quien averigüe la contraseña todavía le faltará la llave física."
+      }
+    },
+    {
+      "id": "backup",
+      "words": ["backup", "backups", "back up", "copia de seguridad", "copias de seguridad", "respaldo", "respaldos"],
+      "en": "A backup is a separate copy you can restore after a loss. Keep a copy isolated or versioned and try restoring a harmless file so you know it works. A synced deletion can spread to every synced device.",
+      "es": "Una copia de seguridad permite recuperar datos que se han perdido. Guarda una copia separada o con versiones y prueba a restaurar un archivo de muestra. Un borrado puede propagarse entre dispositivos sincronizados.",
+      "example": {
+        "en": "The village school restores yesterday’s drawing from its backup after someone accidentally replaces the original.",
+        "es": "La escuela del pueblo recupera el dibujo de ayer desde su respaldo después de que alguien sustituye el original por accidente."
+      }
+    },
+    {
+      "id": "malware",
+      "words": ["malware", "virus", "antivirus", "ransomware", "programa malicioso"],
+      "en": "Malware is software that can harm a device or its data. A virus is one kind. Updates, backups, trusted software sources and built-in security tools reduce the risk.",
+      "es": "El malware es software que puede dañar un dispositivo o sus datos. Un virus es uno de sus tipos. Las actualizaciones, las copias de seguridad, las fuentes de confianza y las herramientas de protección reducen el riesgo.",
+      "example": {
+        "en": "If an unexpected attachment claims the village must install a special viewer, the librarian can confirm the request through a known contact before opening it.",
+        "es": "Si un archivo inesperado dice que hace falta instalar un visor especial, la bibliotecaria puede confirmar la petición por un contacto conocido antes de abrirlo."
+      }
+    },
+    {
+      "id": "update",
+      "words": ["update", "updates", "patch", "parche", "actualizar", "actualización", "actualizaciones"],
+      "en": "A software update can fix bugs, including security flaws. Install it through the device’s settings or the app’s own updater. A pop-up on an unrelated page is a poor source for an installer.",
+      "es": "Una actualización puede corregir errores y fallos de seguridad. Instálala desde los ajustes del equipo o desde la propia aplicación. Una ventana que aparece en otra página es una fuente poco fiable para un instalador.",
+      "example": {
+        "en": "When a page says the library’s browser is out of date, the librarian can open the browser’s own update settings to check.",
+        "es": "Si una página anuncia que el navegador de la biblioteca está desactualizado, la bibliotecaria puede comprobarlo en los ajustes del propio navegador."
+      }
+    },
+    {
+      "id": "privacy",
+      "words": ["privacy", "privacidad", "permissions", "permisos", "location", "ubicación", "datos personales"],
+      "en": "An app permission lets an app request access to something like the microphone or location. Give it the smallest access needed for the task. Seeing a permission alone does not prove it has sent any data.",
+      "es": "Un permiso permite a una aplicación solicitar acceso a algo como el micrófono o la ubicación. Dale el acceso mínimo para su tarea. Ver un permiso por sí solo no prueba que haya enviado datos.",
+      "example": {
+        "en": "A recorder needs the microphone while recording. It can do its job without reading the village address book.",
+        "es": "Una grabadora necesita el micrófono mientras graba. Puede hacer su tarea sin leer la agenda de contactos del pueblo."
+      }
+    },
+    {
+      "id": "encryption",
+      "words": ["encryption", "encrypt", "cifrado", "cifrar", "encriptar"],
+      "en": "Encryption transforms readable data into ciphertext using a key. Recovering the original normally requires the matching key. Access to a device while it is unlocked can still expose what is on its screen.",
+      "es": "El cifrado transforma datos legibles en datos cifrados mediante una clave. Recuperar el original normalmente exige la clave correspondiente. Un dispositivo desbloqueado aún puede mostrar información en pantalla.",
+      "example": {
+        "en": "An encrypted backup can protect the village records if the drive is lost. The library also needs a safe way to recover its key.",
+        "es": "Una copia cifrada protege los registros del pueblo si se pierde el disco. La biblioteca también necesita una forma segura de recuperar la clave."
+      }
+    },
+    {
+      "id": "ai",
+      "words": ["artificial intelligence", "inteligencia artificial", "qué es la ia", "qué es una ia", "what is ai", "what is an ai"],
+      "en": "AI systems use learned patterns to make predictions or generate content. A chat model can give a fluent answer that is mistaken, so verify important claims with a reliable source.",
+      "es": "Los sistemas de IA usan patrones aprendidos para hacer predicciones o generar contenido. Un chat puede responder con fluidez y equivocarse. Comprueba las afirmaciones importantes con una fuente fiable.",
+      "example": {
+        "en": "If an AI gives an opening time for the village library, the library’s own current schedule is a better way to confirm it.",
+        "es": "Si una IA da una hora de apertura para la biblioteca, el horario vigente de la propia biblioteca permite confirmarla."
+      }
+    }
+  ]
+}

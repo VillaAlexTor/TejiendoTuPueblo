@@ -1,0 +1,20 @@
+{
+  "launcher": "Chat IA",
+  "close": "Cerrar el chat y volver al pueblo",
+  "tutor": {
+    "title": "IA del pueblo",
+    "status": "Informática y seguridad digital",
+    "welcome": "¡Hola! ¿Qué te gustaría entender sobre computadoras o cómo cuidarte en internet?",
+    "thinking": "Pensando",
+    "inputLabel": "Tu pregunta para la IA del pueblo",
+    "placeholder": "Pregunta de informática o seguridad…",
+    "sendAction": "Enviar pregunta",
+    "offlineAnswer": "Mi guía integrada cubre dispositivos, redes y protección de cuentas. ¿Qué te gustaría explorar?",
+    "suggestionsLabel": "Preguntas para empezar",
+    "sources": {
+      "ai": "IA de Groq",
+      "offline": "Guía integrada",
+      "cache": "Respuesta de IA guardada"
+    }
+  }
+}

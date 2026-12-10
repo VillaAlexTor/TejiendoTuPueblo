@@ -1,0 +1,198 @@
+.village-guide-launcher,
+.village-guide__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: 700 0.94rem/1 var(--font-body);
+}
+
+.village-guide-launcher {
+  gap: 0.45rem;
+  min-height: 2.9rem;
+  padding: 0.45rem 0.75rem;
+  border: 3px solid var(--indigo-noche);
+  border-radius: 8px;
+  color: var(--lana);
+  background: #1b2844;
+  box-shadow: 0 5px 0 rgba(10, 13, 43, 0.72);
+  white-space: nowrap;
+}
+
+.village-guide-launcher svg {
+  width: 1.35rem;
+  color: #7ce0d4;
+}
+
+.village-guide-launcher:hover,
+.village-guide__close:hover {
+  background: #304868;
+}
+
+.village-guide-launcher:focus-visible,
+.village-guide :focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.village-guide {
+  position: fixed;
+  inset: var(--guide-viewport-top, 0px) max(1rem, env(safe-area-inset-right))
+    auto auto;
+  width: min(29rem, calc(100% - 2rem));
+  height: min(33rem, calc(var(--guide-viewport-height, 100dvh) - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #34466a;
+  border-radius: 10px;
+  background: #171e46;
+  color: var(--lana);
+  box-shadow: 0 12px 36px rgba(8, 11, 39, 0.45);
+}
+
+.village-guide::backdrop {
+  background: rgba(11, 17, 45, 0.36);
+}
+
+.village-guide .mission-help-panel.mission-tutor {
+  --hilo-inicial: #42bfb4;
+  --hilo-inicial-claro: #8be2d4;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 1rem;
+  border: 0;
+  background: #171e46;
+  box-shadow: none;
+}
+
+.village-guide .mission-tutor__heading {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #465377;
+}
+
+.village-guide .mission-tutor__knot {
+  width: 1.65rem;
+  margin-inline: 0.2rem;
+}
+
+.village-guide .mission-tutor__heading h2 {
+  font: 400 1.4rem/1.05 var(--font-display);
+}
+
+.village-guide__tools,
+.game-preview .village-guide .header-controls {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.village-guide .header-controls .control-divider {
+  display: none;
+}
+
+.game-preview .village-guide .language-switch,
+.game-preview .village-guide .sound-toggle,
+.village-guide__close {
+  border: 0;
+  border-radius: 5px;
+  background: #27305a;
+  color: var(--lana);
+  box-shadow: none;
+}
+
+.game-preview .village-guide .language-switch {
+  padding: 2px;
+}
+
+.game-preview .village-guide .language-switch__option {
+  min-width: 2.1rem;
+  min-height: 2.35rem;
+  padding: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.game-preview .village-guide .sound-toggle,
+.village-guide__close {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+
+.village-guide__close svg,
+.village-guide .sound-toggle svg {
+  width: 1.1rem;
+}
+
+.village-guide .mission-tutor__message p {
+  font: 400 1rem/1.45 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.village-guide .mission-tutor__suggestions {
+  flex-wrap: wrap;
+}
+
+.village-guide .mission-tutor__suggestions button {
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-height: 2.25rem;
+  border-radius: 5px;
+}
+
+.village-guide .mission-tutor textarea {
+  min-height: 3rem;
+  font-size: 1rem;
+  resize: none;
+}
+
+@media (max-width: 480px) {
+  .village-guide-launcher {
+    gap: 0.3rem;
+    min-height: 2.65rem;
+    padding-inline: 0.5rem;
+  }
+
+  .village-guide {
+    inset-inline-end: max(0.5rem, env(safe-area-inset-right));
+    width: calc(100% - 1rem);
+    height: min(35rem, calc(var(--guide-viewport-height, 100dvh) - 1rem));
+    margin-top: 0.5rem;
+  }
+
+  .village-guide .mission-help-panel.mission-tutor {
+    padding: 0.75rem;
+  }
+
+  .village-guide .mission-tutor__heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .village-guide .mission-tutor__knot {
+    display: none;
+  }
+}
+
+@media (min-width: 781px) and (max-width: 990px) {
+  .village-guide-launcher {
+    position: absolute;
+    inset-block-start: calc(100% + 0.65rem);
+    inset-inline-end: 0;
+  }
+}
+
+@media (max-height: 420px) {
+  .village-guide .mission-help-panel.mission-tutor {
+    gap: 0.4rem;
+  }
+
+  .village-guide .mission-tutor__heading {
+    padding-bottom: 0.35rem;
+  }
+}

@@ -137,6 +137,16 @@ func TestHintHandlerSupportsSecondThreadCookieTutor(t *testing.T) {
 	}
 }
 
+func TestVillageGuideNeedsNoMissionProgress(t *testing.T) {
+	payload := []byte(`{"lang":"es","attackId":"village_general","level":1,"question":"¿Qué es la RAM?"}`)
+	recorder := httptest.NewRecorder()
+	testApp().hintHandler(recorder, httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload)))
+	var reply tutor.Response
+	if recorder.Code != http.StatusOK || json.Unmarshal(recorder.Body.Bytes(), &reply) != nil || !strings.Contains(reply.Answer, "espacio temporal") || len(reply.FollowUps) != 2 {
+		t.Fatal(recorder.Code, reply)
+	}
+}
+
 func TestHintHandlerSupportsFourthThreadCIATutor(t *testing.T) {
 	payload := []byte(`{"lang":"en","attackId":"fourth_thread_cia","level":2,"situation":{"stage":"query"},"question":"How should I repair this boundary?"}`)
 	request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))

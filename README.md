@@ -8,6 +8,8 @@ Mordibyte has locked the village away. Follow eight colored threads across a top
 
 Open the house door. On your first visit, walk through the introduction and enter the plaza. Move with the arrow keys or WASD, or tap the map to walk. Follow the green thread and touch the door of the house by the water. Later challenges cover phishing, payments, account recovery, privacy and backups.
 
+Use **AI chat** next to the language and sound controls as soon as you reach the village. Ask about computing or digital safety, then close the chat to keep walking. The conversation stays available when you reopen it while exploring. Inside an investigation, the guide follows that mission’s evidence.
+
 The same door resumes a saved journey, including an unfinished mission or duel. You can also replay the introduction. The game saves progress, language and sound preferences in the current browser. If storage is unavailable, the game can continue in memory for that visit. English is the default. The ES/EN and sound controls are available throughout the adventure.
 
 ## Run locally
@@ -34,6 +36,8 @@ go run ./cmd/server
 Vite proxies `/api` to the local server. A static deployment can set `VITE_API_BASE_URL` to a hosted API. The server accepts the public game origin and any additional exact origins configured in `ALLOWED_ORIGIN`. Production runs the Go API on Railway. Its root redirects to the playable site on GitHub Pages. [API status](https://tejiendotupueblo-production.up.railway.app/api/health)
 
 Players may keep asking questions in all 13 investigations, including when the service is unavailable. The guide uses the current stage and up to two recent exchanges in the selected language. A different email, mission or language starts a fresh context. Requests for a hint increase its detail. The browser has its own bilingual lessons and examples.
+
+The village chat accepts general educational questions independently of mission progress. The hosted service can explain new topics, and the built-in guide covers common subjects such as RAM, Wi-Fi, phishing and backups in English and Spanish.
 
 The browser keeps messages with recognizable private details, such as declared passwords, card numbers and recovery codes, on the device and omits them from later requests. Other questions, recent context and game observations may reach Groq. The proxy checks incoming text again. The game does not persist chat transcripts.
 

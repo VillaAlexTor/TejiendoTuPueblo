@@ -2,6 +2,66 @@ import { expect, test, type Page } from "@playwright/test";
 import checkpoint from "./fixtures/bridge-checkpoint.json" with { type: "json" };
 import en from "../src/data/sixthThread/en.json" with { type: "json" };
 import es from "../src/data/sixthThread/es.json" with { type: "json" };
+import villageEn from "../src/data/villageGuide/en.json" with { type: "json" };
+import villageEs from "../src/data/villageGuide/es.json" with { type: "json" };
+
+test("the first plaza has an optional bilingual computing chat and pauses walking during typing", async ({ page }) => {
+  const requests: { attackId: string; question: string; lang: string; history?: { question: string }[] }[] = [];
+  await page.route("**/api/hint", (route) => {
+    requests.push(route.request().postDataJSON());
+    if (requests.length > 1) return route.abort();
+    return route.fulfill({ json: {
+      source: "ai", level: 1, followUps: [],
+      answer: "RAM holds the data your open apps are working with.",
+    } });
+  });
+  await page.goto("./?play");
+  await page.locator(".door-entry").press("Enter");
+  await page.locator(".story-stop").last().click();
+  await page.locator(".presentation-next").click();
+  await expect(page.locator(".game-stat--threads dd")).toHaveText("0/8");
+  await expect(page.locator(".game-canvas canvas")).toBeVisible();
+  const launcher = page.locator(".village-guide-launcher");
+  const chat = page.getByRole("dialog");
+  await expect(chat).toHaveCount(0);
+  await launcher.focus();
+  await launcher.press("Enter");
+  await expect(chat).toHaveAccessibleName(villageEn.tutor.title);
+  const input = chat.getByRole("textbox");
+  const last = chat.locator(".mission-tutor__message--assistant").last();
+  const position = () => page.evaluate(() => localStorage.getItem("tejiendo-tu-pueblo:position:v1"));
+  const before = await position();
+  await input.focus();
+  await input.pressSequentially("wasd", { delay: 70 });
+  await input.press("ArrowLeft", { delay: 140 });
+  await expect(input).toHaveValue("wasd");
+  expect(await position()).toBe(before);
+  await chat.getByRole("button", { name: "What is RAM?" }).click();
+  await expect(input).toBeFocused();
+  await input.press("Enter");
+  await expect(last).toContainText(villageEn.tutor.sources.ai);
+  expect(requests[0]).toMatchObject({ attackId: "village_general", lang: "en" });
+  await page.keyboard.press("Escape");
+  await expect(chat).toHaveCount(0);
+  await expect(launcher).toBeFocused();
+  await page.keyboard.press("ArrowRight", { delay: 250 });
+  await expect.poll(position).not.toBe(before);
+  await launcher.click();
+  await input.fill("An example?");
+  await input.press("Enter");
+  await expect(last).toContainText("desk");
+  expect(requests[1].history?.[0].question).toBe("What is RAM?");
+  await chat.getByRole("button", { name: "ES", exact: true }).click();
+  await expect(chat).toHaveAccessibleName(villageEs.tutor.title);
+  await input.fill("¿Cómo reconozco un correo falso?");
+  await input.press("Enter");
+  await expect(last).toContainText("otro canal");
+  await expect(last).toContainText(villageEs.tutor.sources.offline);
+  expect(requests[2].history).toBeUndefined();
+  await chat.getByRole("button", { name: villageEs.close }).click();
+  await expect(launcher).toBeFocused();
+  await expect(page.locator(".game-stat--threads dd")).toHaveText("0/8");
+});
 
 async function openMara(page: Page) {
   await page.goto("./?play");

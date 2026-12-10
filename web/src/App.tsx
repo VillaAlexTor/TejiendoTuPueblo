@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useAudioDirector } from "./audio/useAudioDirector";
 import {
   fifthThreadReducer,
@@ -124,6 +124,7 @@ import { SeventhPieceMission } from "./ui/SeventhPieceMission";
 import { EighthThreadMission } from "./ui/EighthThreadMission";
 import { HammerPuzzle } from "./ui/HammerPuzzle";
 import { VillageBridge } from "./ui/VillageBridge";
+import { VillageGuide } from "./ui/VillageGuide";
 import { BeastCollapse } from "./ui/BeastCollapse";
 import "./App.css";
 
@@ -199,7 +200,7 @@ function ThreadLogo() {
   );
 }
 
-function HeaderControls() {
+function HeaderControls({ children }: { children?: ReactNode }) {
   const language = useAppStore((state) => state.language);
   const setLanguage = useAppStore((state) => state.setLanguage);
   const muted = useAppStore((state) => state.muted);
@@ -207,6 +208,7 @@ function HeaderControls() {
 
   return (
     <div className="header-controls">
+      {children}
       <div
         className="language-switch"
         role="group"
@@ -422,6 +424,7 @@ function GamePreview({
   const restoreGameFocusRef = useRef(false);
   const [waterHazardEvent, setWaterHazardEvent] = useState(0);
   const [cardRevealOpen, setCardRevealOpen] = useState(false);
+  const [villageGuideOpen, setVillageGuideOpen] = useState(false);
   const [cardPickupEvent, setCardPickupEvent] = useState(0);
   const [endingReplay, setEndingReplay] = useState<
     "unlocking" | "celebrating"
@@ -760,7 +763,7 @@ function GamePreview({
           )}
           beastEncounterComplete={beastEncounterStarted || plazaGathered}
           beastEncounterPreview={Boolean(previewBeastCollapse) && !plazaGathered}
-          paused={overlayOpen}
+          paused={overlayOpen || villageGuideOpen}
           plazaCardAvailable={!villageFreed && plazaCardAvailable}
           onMissionStart={openMission}
           onPlazaCardCollect={collectPlazaCard}
@@ -798,7 +801,11 @@ function GamePreview({
           </svg>
           <span>{t(language, "game.back")}</span>
         </button>
-        {!overlayOpen && <HeaderControls />}
+        {!overlayOpen && (
+          <HeaderControls>
+            <VillageGuide language={language} onOpenChange={setVillageGuideOpen} controls={<HeaderControls />} />
+          </HeaderControls>
+        )}
         <div className="game-hud" aria-label={t(language, "game.status")}>
           <div className="game-clock">
             <span>{t(language, "game.day")}</span>

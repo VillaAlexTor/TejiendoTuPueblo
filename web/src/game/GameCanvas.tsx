@@ -315,8 +315,11 @@ export function GameCanvas({
         update(time: number, delta: number) {
           const keyboard = this.input.keyboard;
           if (keyboard && pausedRef.current !== this.keyboardCapturePaused) {
-            if (pausedRef.current) keyboard.disableGlobalCapture();
-            else keyboard.enableGlobalCapture();
+            keyboard.resetKeys();
+            if (pausedRef.current) {
+              keyboard.disableGlobalCapture();
+              this.moveTarget = undefined;
+            } else keyboard.enableGlobalCapture();
             this.keyboardCapturePaused = pausedRef.current;
           }
           if (

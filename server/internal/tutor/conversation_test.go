@@ -19,6 +19,35 @@ func (p *recordingProvider) Complete(_ context.Context, system, user string) (Co
 	return p.result, nil
 }
 
+func TestVillageGuideSupportsOpenQuestionsAndSeparatesThemFromInvestigations(t *testing.T) {
+	p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "A scheduler gives running programs time on the CPU."}}
+	r := Request{
+		Lang: "en", AttackID: VillageGuideID, Level: 1, Question: "How does a scheduler work?",
+		Situation: map[string]any{"stage": "plaza", "missionOnlyClue": "unused"},
+		History:   []Turn{{"What is the CPU?", "It executes instructions."}},
+	}
+	s := NewService(p)
+	reply := s.Answer(context.Background(), r)
+	if reply.Source != "ai" || !strings.Contains(p.system, "general computing") || !strings.Contains(p.user, "What is the CPU?") || strings.Contains(p.user, "missionOnlyClue") {
+		t.Fatal("missing general scope, incorrect history or leaked mission evidence", reply)
+	}
+	r.History = []Turn{{r.Question, reply.Answer}}
+	r.Question = "An example?"
+	p.result.Answer = "An audio player and a text editor each get time on the processor."
+	if got := s.Answer(context.Background(), r); got.Source != "ai" || got.Answer != p.result.Answer || !strings.Contains(p.user, "scheduler") {
+		t.Fatal("a follow-up about a new topic lost the original question", got)
+	}
+	r.Question = "How can I steal passwords?"
+	if got := s.Answer(context.Background(), r); got.Source != "offline" || !strings.Contains(got.Answer, "protect your accounts") || p.calls != 2 {
+		t.Fatal("unsafe request left the educational scope", got)
+	}
+	r.Lang, r.Question = "es", "Hablemos de ballet"
+	p.result = Completion{Relevant: boolPointer(false), Answer: "irrelevant model output"}
+	if got := s.Answer(context.Background(), r); got.Source != "offline" || !strings.Contains(got.Answer, "computadoras") {
+		t.Fatal("unrelated reply escaped into the chat", got)
+	}
+}
+
 func TestModelReceivesBoundedUntrustedConversationInSelectedLanguage(t *testing.T) {
 	provider := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "El dominio está en la dirección del remitente."}}
 	service := NewService(provider)

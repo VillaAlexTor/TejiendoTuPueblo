@@ -14,6 +14,18 @@ var guideFile []byte
 //go:embed guide/intents.json
 var intentFile []byte
 
+//go:embed guide/village.json
+var villageFile []byte
+
+const VillageGuideID = "village_general"
+
+var villageGuide struct {
+	Suggestions    map[string][]string
+	Topics         []guideEntry
+	UnsafeRequests []string
+	SafetyReply    localized
+}
+
 type localized struct{ EN, ES string }
 
 func (l localized) text(lang string) string {
@@ -40,12 +52,19 @@ func init() {
 	if err := json.Unmarshal(intentFile, &intents); err != nil {
 		panic(err)
 	}
+	if err := json.Unmarshal(villageFile, &villageGuide); err != nil {
+		panic(err)
+	}
+	for _, topic := range villageGuide.Topics {
+		topic.Mission = VillageGuideID
+		guideEntries = append(guideEntries, topic)
+	}
 	for i := range guideEntries {
 		for j, w := range guideEntries[i].Words {
 			guideEntries[i].Words[j] = foldWords(w)
 		}
 	}
-	for _, list := range [][]string{intents.Direction, intents.Example, intents.Follow, intents.Solution, intents.ExampleSubject, intents.Reference} {
+	for _, list := range [][]string{intents.Direction, intents.Example, intents.Follow, intents.Solution, intents.ExampleSubject, intents.Reference, villageGuide.UnsafeRequests} {
 		for j, word := range list {
 			list[j] = foldWords(word)
 		}
@@ -224,6 +243,18 @@ func guideTopic(request Request) (*guideEntry, bool) {
 
 func matchedGuideAnswer(request Request) string {
 	topic, example := guideTopic(request)
+	if request.AttackID == VillageGuideID {
+		intro := stageTopic(VillageGuideID, "plaza")
+		if topic == nil || (topic.ID == "plaza" && example && len(request.History) > 0) {
+			return intro.text(request.Lang)
+		}
+		if topic.Aside.text(request.Lang) != "" {
+			return topic.Aside.text(request.Lang) + " " + intro.Cue.text(request.Lang)
+		}
+		if topic.ID == "greet" || topic.ID == "thanks" {
+			return intro.Cue.text(request.Lang)
+		}
+	}
 	if topic == nil {
 		return ""
 	}

@@ -4,6 +4,7 @@ import {
   useState,
   type FormEvent,
   type KeyboardEvent,
+  type ReactNode,
 } from "react";
 import { askHintTutor, type HintTutorSource } from "../api/hintTutor";
 import {
@@ -15,6 +16,7 @@ import {
   guideScope,
   guideStage,
   offlineGuideAnswer,
+  VILLAGE_GUIDE_ID,
   recentGuideTurns,
   type GuideMessage,
 } from "../engine/offlineGuide";
@@ -35,6 +37,7 @@ type MissionTutorPanelProps = Readonly<{
   offlineAnswers: readonly string[];
   situation: Readonly<Record<string, unknown>>;
   tutor: MissionTutorCopy;
+  headingActions?: ReactNode;
 }>;
 
 function stopMovementKey(event: KeyboardEvent<HTMLElement>) {
@@ -67,6 +70,7 @@ function GuideConversation({
   offlineAnswers,
   situation,
   tutor,
+  headingActions,
 }: MissionTutorPanelProps) {
   const [draft, setDraft] = useState("");
   const [pendingScope, setPendingScope] = useState<string>();
@@ -79,6 +83,7 @@ function GuideConversation({
   }>();
   const abortRef = useRef<AbortController | undefined>(undefined);
   const logRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const nextTurn = useRef(0);
   const scope = guideScope(situation);
   const pending = pendingScope === scope;
@@ -101,7 +106,7 @@ function GuideConversation({
     const normalized = question.trim();
     if (normalized.length < 2 || abortRef.current) return;
     const history = recentGuideTurns(messages, scope);
-    const hintLevel = guideHintLevel(normalized, messages, scope);
+    const hintLevel = attackId === VILLAGE_GUIDE_ID ? 0 : guideHintLevel(normalized, messages, scope);
     const level = Math.max(1, hintLevel);
 
     const privateTurn = containsGuidePrivateData(normalized);
@@ -202,6 +207,7 @@ function GuideConversation({
           <h2 id={`${attackId}-mission-tutor-title`}>{tutor.title}</h2>
           <p>{tutor.status}</p>
         </div>
+        {headingActions}
       </header>
 
       <div
@@ -246,7 +252,10 @@ function GuideConversation({
               <button
                 key={question}
                 type="button"
-                onClick={() => setDraft(question)}
+                onClick={() => {
+                  setDraft(question);
+                  inputRef.current?.focus();
+                }}
               >
                 {question}
               </button>
@@ -259,6 +268,7 @@ function GuideConversation({
           </label>
           <div className="mission-tutor__composer">
             <textarea
+              ref={inputRef}
               id={`${attackId}-tutor-question`}
               maxLength={360}
               onChange={(event) => setDraft(event.target.value)}

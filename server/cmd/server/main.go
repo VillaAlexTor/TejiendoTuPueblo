@@ -106,7 +106,8 @@ func validateHintRequest(request tutor.Request) error {
 	if request.Lang != "en" && request.Lang != "es" {
 		return errors.New("Language must be en or es.")
 	}
-	if request.AttackID != "first_thread_browser" &&
+	if request.AttackID != tutor.VillageGuideID &&
+		request.AttackID != "first_thread_browser" &&
 		request.AttackID != "second_thread_cookie" &&
 		request.AttackID != "third_thread_hash" &&
 		request.AttackID != "fifth_thread_phishing" &&
