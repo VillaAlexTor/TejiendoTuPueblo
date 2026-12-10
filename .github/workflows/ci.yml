@@ -21,7 +21,12 @@ jobs:
       - run: npm run build -- --base=/TejiendoTuPueblo/
         env:
           VITE_API_BASE_URL: https://tejiendotupueblo-production.up.railway.app
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium for campaign tests
+        run: |
+          if ! npx playwright install --with-deps chromium; then
+            sleep 15
+            npx playwright install --with-deps chromium
+          fi
       - run: npm run test:campaign
       - run: node scripts/check-i18n.mjs
       - run: "! grep -rE '(gsk_|AIza|sk-)[A-Za-z0-9_-]{10,}' dist || (echo 'possible secret in bundle' && exit 1)"
