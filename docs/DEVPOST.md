@@ -14,13 +14,13 @@ Most people know to look for a suspicious link. A harder question is what to do 
 
 ## What it does
 
-Tejiendo tu Pueblo is a bilingual browser adventure for students and anyone beginning to learn digital safety. In one mission, a message from Mara’s pharmacy account asks for 48 bolivianos. Players can inspect the request, ask the Thread Guide a question and call a number saved before the message arrived. The real Mara answers and explains what happened to her account. The player can stop the simulated payment and warn her.
+Tejiendo tu Pueblo is a bilingual browser adventure for students and anyone beginning to learn digital safety. From their first visit to the plaza, players can open the AI chat to ask how a computer works or how to protect an account. During missions, the guide helps them reason through the evidence. In one mission, a message from Mara’s pharmacy account asks for 48 bolivianos. Players can inspect the request, ask the guide a question and call a number saved before the message arrived. The real Mara answers and explains what happened to her account. The player can stop the simulated payment and warn her.
 
 Eight colored threads lead to missions about phishing, accounts, privacy, payments and recovery. Players earn puzzle pieces, assemble a hammer, weave a bridge and face Mordibyte. Both fighters start with three hearts. Choosing how to respond to an incident determines who loses a heart. Progress, language and sound preferences are saved in the current browser.
 
 ## How we built it
 
-Phaser 3 draws the village. React displays investigations, the chat and the duel. TypeScript reducers decide what each choice does, so a saved game can be reloaded and its rules can be tested independently of the graphics. GitHub Pages serves the game. An optional Go service on Railway sends mission context and a player’s question to Groq. When the provider is unavailable, a bilingual guide bundled with the game still works. Players keep control of every decision.
+Phaser 3 draws the village. React displays investigations, the chat and the duel. TypeScript reducers decide what each choice does, so a saved game can be reloaded and its rules can be tested independently of the graphics. GitHub Pages serves the game. An optional Go service on Railway sends a player’s question to Groq and includes the current lesson during a mission. When the provider is unavailable, a bilingual guide bundled with the game still works. Players keep control of every decision.
 
 ## A challenge we solved
 
@@ -28,7 +28,7 @@ A hosted AI can answer a question the lesson author never anticipated. It can al
 
 ## What we verified
 
-209 frontend unit tests pass. Browser tests cover the landing, campaign and bilingual guide on desktop and an emulated Pixel 7. In Mara’s chat, the player can ask for an example even when the service drops between turns. A separate Go test confirms that all 25 adversarial test questions are redirected before reaching the mock provider. The next learning question is whether a first-time player remembers to verify a payment request independently in a different scenario.
+Browser tests cover the landing, campaign and bilingual guide on desktop and an emulated Pixel 7. We also entered the published plaza with zero threads, asked the live AI a question in each language, and disconnected the browser to check that the built-in guide could still explain RAM and give an example. In Mara’s chat, the player can ask for an example even when the service drops between turns. A separate Go test confirms that all 25 adversarial test questions are redirected before reaching the mock provider. The next learning question is whether a first-time player remembers to verify a payment request independently in a different scenario. [Automated test results](https://github.com/VillaAlexTor/TejiendoTuPueblo/actions/workflows/ci.yml)
 
 ## Tools, AI and prior work
 
