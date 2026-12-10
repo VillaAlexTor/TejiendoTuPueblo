@@ -23,6 +23,10 @@ const direction = phrases(intents.direction);
 const examples = phrases(intents.example);
 const solutions = phrases(intents.solution);
 const continuations = new Set(phrases(intents.follow));
+const exampleSubjects = phrases(intents.exampleSubject);
+const references = new Set(phrases(intents.reference));
+const unknown = entries.find((entry) => entry.id === "unknown")!;
+const clarifyExample = entries.find((entry) => entry.id === "clarify-example")!;
 
 function containsWords(text: string, words: string) {
   return (" " + text + " ").includes(" " + words + " ");
@@ -58,6 +62,7 @@ export type GuideMessage = Readonly<{
   text: string;
   scope?: string;
   hintLevel?: number;
+  privateTurn?: boolean;
 }>;
 
 export function recentGuideTurns(
@@ -70,7 +75,8 @@ export function recentGuideTurns(
     const question = messages[i - 1];
     if (reply.scope !== scope || question.scope !== scope) break;
     if (reply.role === "assistant" && question.role === "user") {
-      turns.unshift({ question: question.text, answer: reply.text });
+      if (!question.privateTurn)
+        turns.unshift({ question: question.text, answer: reply.text });
       i--;
     }
   }
@@ -103,6 +109,44 @@ function matchEntry(mission: string, text: string): GuideEntry | undefined {
   return best;
 }
 
+function namesNewExampleSubject(text: string) {
+  for (const prefix of exampleSubjects) {
+    const [, subject] = (" " + text).split(" " + prefix + " ");
+    if (subject)
+      return !references.has(subject.replace(/ (please|por favor)$/, ""));
+  }
+  return false;
+}
+
+function priorTopic(mission: string, language: Language, turn: GuideTurn) {
+  return (
+    entries.find(
+      (entry) =>
+        (!entry.mission || entry.mission === mission) &&
+        [
+          entry[language],
+          entry.example?.[language],
+          entry.alternative?.[language],
+        ].includes(turn.answer),
+    ) ?? matchEntry(mission, normalized(turn.question))
+  );
+}
+
+function workedExample(
+  topic: GuideEntry,
+  language: Language,
+  history: readonly GuideTurn[],
+) {
+  const example = topic.example?.[language];
+  if (!example) return topic[language];
+  const previous = history.map((turn) => turn.answer);
+  if (!previous.includes(example)) return example;
+  const alternative = topic.alternative?.[language];
+  return alternative && !previous.includes(alternative)
+    ? alternative
+    : clarifyExample[language];
+}
+
 export function offlineGuideAnswer(options: {
   question: string;
   history?: readonly GuideTurn[];
@@ -129,15 +173,24 @@ export function offlineGuideAnswer(options: {
   );
   const wantsSolution = solutions.some((phrase) => containsWords(text, phrase));
   let topic = wantsSolution ? undefined : matchEntry(mission, text);
+  const unrelatedExample = example && !topic && namesNewExampleSubject(text);
+  if (unrelatedExample) return unknown[language];
   if (!wantsSolution && (follow || example)) {
     if (!topic || follow || topic.id === "greet") {
       topic = undefined;
       for (const turn of [...history].reverse()) {
-        const previous = matchEntry(mission, normalized(turn.question));
+        const previous = priorTopic(mission, language, turn);
         if (
           previous &&
           (previous.mission ||
-            !["repair", "greet", "thanks", "frustration"].includes(previous.id))
+            ![
+              "repair",
+              "greet",
+              "thanks",
+              "frustration",
+              "unknown",
+              "clarify-example",
+            ].includes(previous.id))
         ) {
           topic = previous;
           break;
@@ -147,12 +200,28 @@ export function offlineGuideAnswer(options: {
     topic ??= current;
     if (topic) {
       const explanation = topic[language];
-      const illustration = topic.example?.[language];
-      if (illustration && (example || history.at(-1)?.answer === explanation))
-        return illustration;
+      if (example || history.at(-1)?.answer === explanation)
+        return workedExample(topic, language, history);
       return explanation;
     }
   }
+  if (
+    !wantsSolution &&
+    mission === "sixth_thread_transfer" &&
+    (topic?.aside || (!topic && !requestsGuideHint(question) && !follow))
+  ) {
+    return (
+      (topic?.aside ?? unknown.aside)![language] +
+      " " +
+      (current?.cue?.[language] ?? options.generalHint)
+    );
+  }
+  if (
+    topic?.mission === "seventh_thread_qr_payment" &&
+    topic.id === "payment" &&
+    level === 1
+  )
+    return topic.cue![language];
   if (topic && !(topic.id === "greet" && requestsGuideHint(question)))
     return topic[language];
   if (wantsSolution || requestsGuideHint(question) || follow || example) {
@@ -166,5 +235,5 @@ export function offlineGuideAnswer(options: {
       options.generalHint
     );
   }
-  return entries.find((entry) => entry.id === "unknown")![language];
+  return unknown[language];
 }

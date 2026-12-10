@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -12,10 +13,46 @@ import (
 	"tejiendo-tu-pueblo/server/internal/tutor"
 )
 
+type healthyGuideProvider struct{}
+
+func (healthyGuideProvider) Complete(context.Context, string, string) (tutor.Completion, error) {
+	relevant := true
+	return tutor.Completion{Relevant: &relevant, Answer: "Compare the two observations."}, nil
+}
+
+func TestHostedBudgetReturnsLocalHelpAndAnExposedDeadline(t *testing.T) {
+	app := testApp()
+	app.tutor = tutor.NewServiceWithLimits(healthyGuideProvider{}, 1, 10)
+	handler := app.cors(http.HandlerFunc(app.hintHandler))
+	for i, question := range []string{"Why can a browser draw this board?", "What is the browser reading?"} {
+		payload, _ := json.Marshal(tutor.Request{Lang: "en", AttackID: "first_thread_browser", Level: 1, Question: question})
+		request := httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload))
+		request.Header.Set("Origin", publicGameOrigin)
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		var reply tutor.Response
+		if response.Code != 200 || json.Unmarshal(response.Body.Bytes(), &reply) != nil {
+			t.Fatal(response.Code)
+		}
+		if i == 0 && (reply.Source != "ai" || response.Header().Get("Retry-After") != "") {
+			t.Fatal(reply)
+		}
+		if i == 1 && (reply.Source != "offline" || reply.Answer == "" || response.Header().Get("Retry-After") == "" || response.Header().Get("Access-Control-Expose-Headers") != "Retry-After") {
+			t.Fatal(reply)
+		}
+	}
+	r := httptest.NewRecorder()
+	healthHandler(app.tutor)(r, httptest.NewRequest(http.MethodGet, "/api/health", nil))
+	var info healthResponse
+	if json.Unmarshal(r.Body.Bytes(), &info) != nil || info.AI != "configured" || info.Runtime.ProviderCalls != 1 || info.Runtime.State != "responding" || info.Runtime.OfflineReasons["hosted_budget"] != 1 {
+		t.Fatal(info)
+	}
+}
+
 func testApp() *app {
 	return &app{
 		tutor: tutor.NewService(nil),
-		guard: newBudgetGuard(10, 40, 900),
+		guard: newTrafficGuard(10),
 
 		allowedOrigins: allowedOrigins(""),
 	}
@@ -38,7 +75,7 @@ func TestGameAddressOpensThePublishedFrontend(t *testing.T) {
 func TestHealthHandler(t *testing.T) {
 	request := httptest.NewRequest(http.MethodGet, "/api/health", nil)
 	recorder := httptest.NewRecorder()
-	healthHandler(false)(recorder, request)
+	healthHandler(tutor.NewService(nil))(recorder, request)
 
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, recorder.Code)
@@ -55,7 +92,7 @@ func TestHealthHandler(t *testing.T) {
 func TestHealthHandlerRejectsOtherMethods(t *testing.T) {
 	request := httptest.NewRequest(http.MethodPost, "/api/health", nil)
 	recorder := httptest.NewRecorder()
-	healthHandler(false)(recorder, request)
+	healthHandler(tutor.NewService(nil))(recorder, request)
 
 	if recorder.Code != http.StatusMethodNotAllowed {
 		t.Fatalf("expected status %d, got %d", http.StatusMethodNotAllowed, recorder.Code)
@@ -252,14 +289,14 @@ func TestHintHistoryLimitsAtHTTPBoundary(t *testing.T) {
 }
 
 func TestBudgetGuardLimitsRequestsPerMinute(t *testing.T) {
-	guard := newBudgetGuard(2, 40, 900)
+	guard := newTrafficGuard(2)
 	now := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)
 	for index := 0; index < 2; index++ {
-		if allowed, _ := guard.Allow("127.0.0.1", "session", now); !allowed {
+		if allowed, _ := guard.Allow("127.0.0.1", now); !allowed {
 			t.Fatal("expected request to be allowed")
 		}
 	}
-	if allowed, _ := guard.Allow("127.0.0.1", "session", now); allowed {
+	if allowed, _ := guard.Allow("127.0.0.1", now); allowed {
 		t.Fatal("expected third request to be limited")
 	}
 }
@@ -298,6 +335,9 @@ func TestCORSAllowsLocalDevelopmentOrigins(t *testing.T) {
 		}
 		if got := recorder.Header().Get("Access-Control-Allow-Origin"); got != origin {
 			t.Fatalf("origin %q: unexpected allowed origin %q", origin, got)
+		}
+		if recorder.Header().Get("Access-Control-Expose-Headers") != "Retry-After" {
+			t.Fatal("browser clients cannot read the cooldown")
 		}
 	}
 }

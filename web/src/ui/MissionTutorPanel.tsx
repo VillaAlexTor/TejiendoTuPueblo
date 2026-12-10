@@ -7,6 +7,10 @@ import {
 } from "react";
 import { askHintTutor, type HintTutorSource } from "../api/hintTutor";
 import {
+  containsGuidePrivateData,
+  privateGuideMessage,
+} from "../engine/guidePrivacy";
+import {
   guideHintLevel,
   guideScope,
   guideStage,
@@ -75,6 +79,7 @@ function GuideConversation({
   }>();
   const abortRef = useRef<AbortController | undefined>(undefined);
   const logRef = useRef<HTMLDivElement>(null);
+  const nextTurn = useRef(0);
   const scope = guideScope(situation);
   const pending = pendingScope === scope;
   const followUps =
@@ -99,10 +104,13 @@ function GuideConversation({
     const hintLevel = guideHintLevel(normalized, messages, scope);
     const level = Math.max(1, hintLevel);
 
+    const privateTurn = containsGuidePrivateData(normalized);
+    const turnId = ++nextTurn.current;
     const userMessage: TutorMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${turnId}`,
       role: "user",
-      text: normalized,
+      text: privateTurn ? privateGuideMessage[language] : normalized,
+      privateTurn,
       scope,
       hintLevel,
     };
@@ -129,7 +137,7 @@ function GuideConversation({
       setMessages((current) => [
         ...current,
         {
-          id: `assistant-${Date.now()}`,
+          id: `assistant-${turnId}`,
           role: "assistant",
           text: response.answer,
           source: response.source,
@@ -149,7 +157,7 @@ function GuideConversation({
       setMessages((current) => [
         ...current,
         {
-          id: `offline-${Date.now()}`,
+          id: `offline-${turnId}`,
           role: "assistant",
           text: offlineGuideAnswer({
             question: normalized,

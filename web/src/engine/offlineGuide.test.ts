@@ -175,3 +175,101 @@ describe("short-lived guide context", () => {
     expect(guideHintLevel("hello", messages, other)).toBe(0);
   });
 });
+
+describe("campaign prompts and conversational detours", () => {
+  const content = import.meta.glob<{ tutor?: { suggestions: string[] } }>(
+    "../data/*/{en,es}.json",
+    { eager: true, import: "default" },
+  );
+  const directories = [
+    "firstThread",
+    "secondThread",
+    "thirdThread",
+    "fourthThread",
+    "fifthThread",
+    "sixthThread",
+    "seventhThread",
+    "eighthThread",
+    "thirdPiece",
+    "fourthPiece",
+    "fifthPiece",
+    "sixthPiece",
+    "seventhPiece",
+  ];
+  const fallback = lessons.find((entry) => entry.id === "unknown")!;
+  it("understands all 52 questions offered by the mission buttons", () => {
+    let buttons = 0;
+    for (const dir of directories) {
+      const prefix = dir.replace(/(Thread|Piece)/, "_$1_").toLowerCase();
+      const topic = lessons.find(
+        (entry) => entry.mission.startsWith(prefix) && entry.stages?.length,
+      )!;
+      for (const language of ["es", "en"] as const) {
+        const suggestions =
+          content[`../data/${dir}/${language}.json`].tutor!.suggestions;
+        for (const question of suggestions) {
+          const reply = offlineGuideAnswer({
+            question,
+            mission: topic.mission,
+            stage: topic.stages![0],
+            language,
+            generalHint: "",
+            hints: [],
+          });
+          expect(reply, question).toBeTruthy();
+          expect(reply, question).not.toContain(fallback[language]);
+          expect(reply, question).not.toContain(fallback.aside![language]);
+          buttons++;
+        }
+      }
+    }
+    expect(buttons).toBe(52);
+  });
+  it("keeps a joke safe, understands yesterday’s order and gives a genuinely different example", () => {
+    const base = {
+      language: "es" as const,
+      mission: "sixth_thread_transfer",
+      stage: "decision",
+      hints: [],
+      generalHint: "",
+    };
+    const joke = offlineGuideAnswer({
+      ...base,
+      question: "¿Mi perro podría ser alcalde?",
+    });
+    expect(joke).toContain("galletas");
+    expect(joke).toContain("contacto que ya tenías");
+    const question = "¿Y qué pasa si recuerda lo de ayer?";
+    const answer = offlineGuideAnswer({ ...base, question });
+    expect(answer).toContain("historial");
+    const first = {
+      question: "¿Un ejemplo?",
+      answer: offlineGuideAnswer({
+        ...base,
+        question: "¿Un ejemplo?",
+        history: [{ question, answer }],
+      }),
+    };
+    const second = offlineGuideAnswer({
+      ...base,
+      question: "Otro ejemplo, por favor",
+      history: [first],
+    });
+    expect(first.answer).toContain("farmacia");
+    expect(second).toContain("compañera");
+    expect(
+      offlineGuideAnswer({
+        ...base,
+        question: "¿Me das un ejemplo de una receta de pan?",
+        history: [first],
+      }),
+    ).toContain("harina");
+    expect(
+      offlineGuideAnswer({
+        ...base,
+        question: "¿Un ejemplo de cerámica?",
+        history: [first],
+      }),
+    ).not.toContain("farmacia");
+  });
+});

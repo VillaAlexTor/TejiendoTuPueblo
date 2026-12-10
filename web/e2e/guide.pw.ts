@@ -1,7 +1,33 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import checkpoint from "./fixtures/bridge-checkpoint.json" with { type: "json" };
 import en from "../src/data/sixthThread/en.json" with { type: "json" };
 import es from "../src/data/sixthThread/es.json" with { type: "json" };
+
+async function openMara(page: Page) {
+  await page.goto("./?play");
+  await page.evaluate((saved) => {
+    for (const gate of [
+      "first-thread",
+      "second-thread",
+      "third-thread",
+      "fourth-thread",
+      "plaza-card",
+      "fifth-thread",
+    ]) {
+      const key = "tejiendo-tu-pueblo:" + gate + ":v1";
+      localStorage.setItem(
+        key,
+        JSON.stringify(saved[key as keyof typeof saved]),
+      );
+    }
+    localStorage.setItem("tejiendo-tu-pueblo:open-mission:v1", "sixth-thread");
+  }, checkpoint);
+  await page.reload();
+  await page.locator(".door-entry").press("Enter");
+  const mission = page.getByRole("dialog");
+  await mission.getByRole("button", { name: en.startAction }).click();
+  return mission;
+}
 
 test("Mara’s guide remembers a follow-up across a service failure and resets context when the evidence or language changes", async ({
   page,
@@ -27,28 +53,7 @@ test("Mara’s guide remembers a follow-up across a service failure and resets c
       },
     });
   });
-  await page.goto("./?play");
-  await page.evaluate((saved) => {
-    for (const gate of [
-      "first-thread",
-      "second-thread",
-      "third-thread",
-      "fourth-thread",
-      "plaza-card",
-      "fifth-thread",
-    ]) {
-      const key = "tejiendo-tu-pueblo:" + gate + ":v1";
-      localStorage.setItem(
-        key,
-        JSON.stringify(saved[key as keyof typeof saved]),
-      );
-    }
-    localStorage.setItem("tejiendo-tu-pueblo:open-mission:v1", "sixth-thread");
-  }, checkpoint);
-  await page.reload();
-  await page.locator(".door-entry").click();
-  const mission = page.getByRole("dialog");
-  await mission.getByRole("button", { name: en.startAction }).click();
+  const mission = await openMara(page);
   const composer = mission.locator(".mission-tutor textarea");
   const reply = mission.locator(".mission-tutor__message--assistant").last();
   const ask = async (q: string) => {
@@ -81,4 +86,68 @@ test("Mara’s guide remembers a follow-up across a service failure and resets c
   await expect(reply).toContainText(es.tutor.sources.offline);
   expect(requests[4].lang).toBe("es");
   expect(requests[4].history).toBeUndefined();
+});
+
+test("private details stay on the device and a temporary limit never disables the conversation", async ({
+  page,
+}) => {
+  const payloads: string[] = [];
+  await page.route("**/api/hint", async (route) => {
+    payloads.push(route.request().postData() ?? "");
+    if (payloads.length === 1)
+      return route.fulfill({
+        status: 429,
+        headers: {
+          "Retry-After": "60",
+          "Access-Control-Expose-Headers": "Retry-After",
+        },
+        body: "{}",
+      });
+    return route.fulfill({
+      json: {
+        source: "ai",
+        level: 1,
+        answer:
+          payloads.length === 2
+            ? "   "
+            : "Use a contact saved before the request.",
+        followUps: [],
+      },
+    });
+  });
+  const mission = await openMara(page);
+  await mission.getByRole("button", { name: "ES", exact: true }).click();
+  const composer = mission.locator(".mission-tutor textarea");
+  const replies = mission.locator(".mission-tutor__message--assistant");
+  const ask = async (question: string) => {
+    const before = await replies.count();
+    await composer.fill(question);
+    await composer.press("Enter");
+    await expect(replies).toHaveCount(before + 1);
+    return replies.nth(before);
+  };
+  const privateMessage = await ask(
+    "Mi contraseña de ejemplo sería DEMO-SOLO-PRUEBA",
+  );
+  await expect(privateMessage).toContainText("dato privado");
+  await expect(mission.locator(".mission-tutor__log")).not.toContainText(
+    "DEMO-SOLO",
+  );
+  expect(payloads).toHaveLength(0);
+  await expect(await ask("¿Y si recuerda lo de ayer?")).toContainText(
+    "historial",
+  );
+  await expect(await ask("¿Mi perro podría ser alcalde?")).toContainText(
+    "galletas",
+  );
+  expect(payloads).toHaveLength(1);
+  await page.clock.setFixedTime(new Date(Date.now() + 70_000));
+  await expect(
+    await ask("¿Cómo funciona la llamada por otro canal?"),
+  ).toContainText(es.tutor.sources.offline);
+  await expect(await ask("¿Por qué usar un contacto previo?")).toContainText(
+    es.tutor.sources.ai,
+  );
+  expect(payloads).toHaveLength(3);
+  expect(payloads.join(" ")).not.toContain("DEMO-SOLO");
 });

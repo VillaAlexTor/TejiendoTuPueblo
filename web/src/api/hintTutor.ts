@@ -1,5 +1,10 @@
 import type { Language } from "../i18n/translate";
 import type { GuideTurn } from "../engine/offlineGuide";
+import {
+  containsGuidePrivateData,
+  privateGuideObservation,
+  privateGuideReply,
+} from "../engine/guidePrivacy";
 
 export type HintTutorSource = "ai" | "offline" | "cache";
 
@@ -21,6 +26,37 @@ type HintTutorRequest = Readonly<{
 }>;
 
 const SESSION_KEY = "weave-your-village:tutor-session";
+const COOLDOWN_KEY = "weave-your-village:tutor-retry-at";
+let retryAt = 0;
+let ephemeralSession: string | undefined;
+
+function cooldownDeadline() {
+  try {
+    const stored = Number(window.sessionStorage.getItem(COOLDOWN_KEY));
+    if (Number.isFinite(stored)) return Math.max(retryAt, stored);
+  } catch {
+    // In-memory cooldowns still work when browser storage is unavailable.
+  }
+  return retryAt;
+}
+
+function rememberCooldown(header: string | null) {
+  retryAt = Math.max(cooldownDeadline(), nextAttempt(header, Date.now()));
+  try {
+    window.sessionStorage.setItem(COOLDOWN_KEY, String(retryAt));
+  } catch {
+    // This tab can keep the deadline in memory.
+  }
+}
+
+function nextAttempt(header: string | null, now: number) {
+  if (header !== null && /^\d+$/.test(header)) {
+    const seconds = Number(header);
+    if (Number.isSafeInteger(seconds)) return now + seconds * 1000;
+  }
+  const date = header ? Date.parse(header) : NaN;
+  return Number.isFinite(date) ? Math.max(now, date) : now + 60_000;
+}
 
 function getSessionId(): string {
   try {
@@ -30,7 +66,11 @@ function getSessionId(): string {
     window.sessionStorage.setItem(SESSION_KEY, created);
     return created;
   } catch {
-    return "ephemeral-session";
+    ephemeralSession ??= Array.from(
+      crypto.getRandomValues(new Uint8Array(16)),
+      (byte) => byte.toString(16).padStart(2, "0"),
+    ).join("");
+    return ephemeralSession;
   }
 }
 
@@ -39,9 +79,13 @@ function isHintTutorResponse(value: unknown): value is HintTutorResponse {
   const candidate = value as Partial<HintTutorResponse>;
   return (
     typeof candidate.answer === "string" &&
-    typeof candidate.level === "number" &&
+    /[^\s\p{Cf}]/u.test(candidate.answer) &&
+    Array.from(candidate.answer).length <= 600 &&
+    [1, 2, 3].includes(candidate.level ?? 0) &&
     Array.isArray(candidate.followUps) &&
-    candidate.followUps.every((item) => typeof item === "string") &&
+    candidate.followUps.every(
+      (item) => typeof item === "string" && item.trim().length > 0,
+    ) &&
     ["ai", "offline", "cache"].includes(candidate.source ?? "")
   );
 }
@@ -55,6 +99,23 @@ export async function askHintTutor({
   situation,
   signal,
 }: HintTutorRequest): Promise<HintTutorResponse> {
+  if (
+    containsGuidePrivateData(question) ||
+    privateGuideObservation(situation)
+  ) {
+    return {
+      answer: privateGuideReply[language],
+      source: "offline",
+      level,
+      followUps: [],
+    };
+  }
+  if (Date.now() < cooldownDeadline()) throw new Error("Tutor cooldown active");
+  const safeHistory = history?.filter(
+    (turn) =>
+      !containsGuidePrivateData(turn.question) &&
+      !containsGuidePrivateData(turn.answer),
+  );
   const baseURL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
   const response = await fetch(`${baseURL}/api/hint`, {
     method: "POST",
@@ -68,17 +129,23 @@ export async function askHintTutor({
       level,
       situation,
       question,
-      ...(history?.length ? { history } : {}),
+      ...(safeHistory?.length ? { history: safeHistory } : {}),
     }),
     signal,
   });
 
   if (!response.ok) {
+    if (response.status === 429 || response.status === 503) {
+      rememberCooldown(response.headers.get("Retry-After"));
+    }
     throw new Error(`Tutor request failed with status ${response.status}`);
   }
   const result: unknown = await response.json();
   if (!isHintTutorResponse(result)) {
     throw new Error("Tutor returned an invalid response");
   }
-  return result;
+  if (result.source === "offline" && response.headers.has("Retry-After")) {
+    rememberCooldown(response.headers.get("Retry-After"));
+  }
+  return { ...result, answer: result.answer.trim() };
 }

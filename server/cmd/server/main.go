@@ -21,20 +21,20 @@ const publicGameOrigin = "https://villaalextor.github.io"
 const publicGameURL = publicGameOrigin + "/TejiendoTuPueblo/"
 
 type healthResponse struct {
-	Status   string `json:"status"`
-	AI       string `json:"ai"`
-	Provider string `json:"provider"`
+	Status   string              `json:"status"`
+	AI       string              `json:"ai"`
+	Provider string              `json:"provider"`
+	Runtime  tutor.RuntimeStatus `json:"runtime"`
 }
 
 type app struct {
 	tutor *tutor.Service
-	guard *budgetGuard
+	guard *trafficGuard
 
 	allowedOrigins map[string]struct{}
-	aiConfigured   bool
 }
 
-func healthHandler(aiConfigured bool) http.HandlerFunc {
+func healthHandler(service *tutor.Service) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			http.Error(w, http.StatusText(http.StatusMethodNotAllowed), http.StatusMethodNotAllowed)
@@ -42,13 +42,15 @@ func healthHandler(aiConfigured bool) http.HandlerFunc {
 		}
 
 		aiStatus := "offline"
-		if aiConfigured {
+		runtime := service.RuntimeStatus()
+		if runtime.State != "not_configured" {
 			aiStatus = "configured"
 		}
 		writeJSON(w, http.StatusOK, healthResponse{
 			Status:   "ok",
 			AI:       aiStatus,
 			Provider: "groq",
+			Runtime:  runtime,
 		})
 	}
 }
@@ -61,9 +63,9 @@ func (application *app) hintHandler(w http.ResponseWriter, r *http.Request) {
 
 	clientIP := requestIP(r)
 	sessionID := strings.TrimSpace(r.Header.Get("X-Game-Session"))
-	allowed, retryAfter := application.guard.Allow(clientIP, sessionID, time.Now().UTC())
+	allowed, retryAfter := application.guard.Allow(clientIP, time.Now().UTC())
 	if !allowed {
-		w.Header().Set("Retry-After", strconv.Itoa(int(retryAfter.Seconds())+1))
+		setRetryAfter(w, retryAfter)
 		writeJSON(w, http.StatusTooManyRequests, map[string]string{
 			"error": "The tutor is resting. Please try again shortly.",
 		})
@@ -84,7 +86,20 @@ func (application *app) hintHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 8*time.Second)
 	defer cancel()
-	writeJSON(w, http.StatusOK, application.tutor.Answer(ctx, request))
+	request.Session = sessionID
+	if request.Session == "" {
+		request.Session = "ip:" + clientIP
+	}
+	reply := application.tutor.Answer(ctx, request)
+	if reply.RetryAfter > 0 {
+		setRetryAfter(w, reply.RetryAfter)
+	}
+	writeJSON(w, http.StatusOK, reply)
+}
+
+func setRetryAfter(w http.ResponseWriter, wait time.Duration) {
+	seconds := (wait + time.Second - 1) / time.Second
+	w.Header().Set("Retry-After", strconv.FormatInt(int64(seconds), 10))
 }
 
 func validateHintRequest(request tutor.Request) error {
@@ -133,6 +148,7 @@ func (application *app) cors(next http.Handler) http.Handler {
 		if origin != "" && originAllowed {
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Game-Session")
+			w.Header().Set("Access-Control-Expose-Headers", "Retry-After")
 			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 			w.Header().Set("Vary", "Origin")
 		}
@@ -163,15 +179,14 @@ func newServer(address string) *http.Server {
 	}
 
 	application := &app{
-		tutor: tutor.NewService(provider),
-		guard: newBudgetGuard(10, 40, envInt("GLOBAL_DAILY_LIMIT", 900)),
+		tutor: tutor.NewServiceWithLimits(provider, 40, envInt("GLOBAL_DAILY_LIMIT", 900)),
+		guard: newTrafficGuard(10),
 
 		allowedOrigins: allowedOrigins(envString("ALLOWED_ORIGIN", "")),
-		aiConfigured:   provider != nil,
 	}
 	mux := http.NewServeMux()
 	mux.Handle("GET /{$}", http.RedirectHandler(publicGameURL, http.StatusTemporaryRedirect))
-	mux.HandleFunc("/api/health", healthHandler(application.aiConfigured))
+	mux.HandleFunc("/api/health", healthHandler(application.tutor))
 	mux.HandleFunc("/api/hint", application.hintHandler)
 
 	return &http.Server{
@@ -200,6 +215,7 @@ func allowedOrigins(configured string) map[string]struct{} {
 
 func writeJSON(w http.ResponseWriter, status int, value any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(value)
@@ -231,69 +247,30 @@ func envInt(key string, fallback int) int {
 	return value
 }
 
-type budgetGuard struct {
-	mu            sync.Mutex
-	ipLimit       int
-	sessionLimit  int
-	globalLimit   int
-	minuteWindows map[string]countWindow
-	sessionDays   map[string]countWindow
-	globalDay     countWindow
+type trafficGuard struct {
+	mu      sync.Mutex
+	ipLimit int
+	minute  time.Time
+	counts  map[string]int
 }
 
-type countWindow struct {
-	Start time.Time
-	Count int
+func newTrafficGuard(ipLimit int) *trafficGuard {
+	return &trafficGuard{ipLimit: ipLimit}
 }
 
-func newBudgetGuard(ipLimit, sessionLimit, globalLimit int) *budgetGuard {
-	return &budgetGuard{
-		ipLimit:       ipLimit,
-		sessionLimit:  sessionLimit,
-		globalLimit:   globalLimit,
-		minuteWindows: make(map[string]countWindow),
-		sessionDays:   make(map[string]countWindow),
-	}
-}
-
-func (guard *budgetGuard) Allow(ip, session string, now time.Time) (bool, time.Duration) {
+func (guard *trafficGuard) Allow(ip string, now time.Time) (bool, time.Duration) {
 	guard.mu.Lock()
 	defer guard.mu.Unlock()
 
 	minuteStart := now.Truncate(time.Minute)
-	ipWindow := guard.minuteWindows[ip]
-	if !ipWindow.Start.Equal(minuteStart) {
-		ipWindow = countWindow{Start: minuteStart}
+	if minuteStart != guard.minute {
+		guard.minute, guard.counts = minuteStart, make(map[string]int)
 	}
-	if ipWindow.Count >= guard.ipLimit {
+	if guard.counts[ip] >= guard.ipLimit {
 		return false, minuteStart.Add(time.Minute).Sub(now)
 	}
 
-	dayStart := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
-	if !guard.globalDay.Start.Equal(dayStart) {
-		guard.globalDay = countWindow{Start: dayStart}
-		guard.sessionDays = make(map[string]countWindow)
-	}
-	if guard.globalDay.Count >= guard.globalLimit {
-		return false, dayStart.Add(24 * time.Hour).Sub(now)
-	}
-
-	if session == "" {
-		session = "ip:" + ip
-	}
-	sessionWindow := guard.sessionDays[session]
-	if !sessionWindow.Start.Equal(dayStart) {
-		sessionWindow = countWindow{Start: dayStart}
-	}
-	if sessionWindow.Count >= guard.sessionLimit {
-		return false, dayStart.Add(24 * time.Hour).Sub(now)
-	}
-
-	ipWindow.Count++
-	sessionWindow.Count++
-	guard.globalDay.Count++
-	guard.minuteWindows[ip] = ipWindow
-	guard.sessionDays[session] = sessionWindow
+	guard.counts[ip]++
 	return true, 0
 }
 

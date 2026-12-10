@@ -33,7 +33,11 @@ go run ./cmd/server
 
 Vite proxies `/api` to the local server. A static deployment can set `VITE_API_BASE_URL` to a hosted API. The server accepts the public game origin and any additional exact origins configured in `ALLOWED_ORIGIN`. Production runs the Go API on Railway. Its root redirects to the playable site on GitHub Pages. [API status](https://tejiendotupueblo-production.up.railway.app/api/health)
 
-Players may keep asking questions in a mission. The guide uses the current stage and up to two recent exchanges from that stage to understand follow-ups in English or Spanish. A new email, mission or language starts a fresh context. Only requests for a hint increase its detail. The hosted API has per-minute and daily budgets. When it is unavailable, the browser uses the same collection of teaching cues, explanations and worked examples across all 13 investigations. The question, recent context and game observations may reach Groq. The game does not persist chat transcripts.
+Players may keep asking questions in all 13 investigations, including when the service is unavailable. The guide uses the current stage and up to two recent exchanges in the selected language. A different email, mission or language starts a fresh context. Requests for a hint increase its detail. The browser has its own bilingual lessons and examples.
+
+The browser keeps messages with recognizable private details, such as declared passwords, card numbers and recovery codes, on the device and omits them from later requests. Other questions, recent context and game observations may reach Groq. The proxy checks incoming text again. The game does not persist chat transcripts.
+
+The proxy limits traffic per IP. Only outgoing model calls, including format retries, consume the daily session and project budgets. The browser honors service cooldowns across reloads. The health endpoint reports the most recent provider outcome, timestamps, and aggregate counts of replies, fallback reasons and response times since the proxy started. Browser-only replies are outside those counts. [API status](https://tejiendotupueblo-production.up.railway.app/api/health)
 
 ## Code and verification
 

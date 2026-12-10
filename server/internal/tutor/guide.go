@@ -3,6 +3,7 @@ package tutor
 import (
 	_ "embed"
 	"encoding/json"
+	"slices"
 	"strings"
 	"unicode"
 )
@@ -24,13 +25,13 @@ func (l localized) text(lang string) string {
 
 type guideEntry struct {
 	localized
-	Mission, ID   string
-	Words, Stages []string
-	Cue, Example  localized
+	Mission, ID                      string
+	Words, Stages                    []string
+	Cue, Example, Alternative, Aside localized
 }
 
 var guideEntries []guideEntry
-var intents struct{ Direction, Example, Follow, Solution []string }
+var intents struct{ Direction, Example, Follow, Solution, ExampleSubject, Reference []string }
 
 func init() {
 	if err := json.Unmarshal(guideFile, &guideEntries); err != nil {
@@ -44,7 +45,7 @@ func init() {
 			guideEntries[i].Words[j] = foldWords(w)
 		}
 	}
-	for _, list := range [][]string{intents.Direction, intents.Example, intents.Follow, intents.Solution} {
+	for _, list := range [][]string{intents.Direction, intents.Example, intents.Follow, intents.Solution, intents.ExampleSubject, intents.Reference} {
 		for j, word := range list {
 			list[j] = foldWords(word)
 		}
@@ -95,6 +96,61 @@ func asksForWorkedExample(question string) bool {
 	return len(strings.Fields(text)) <= 3 || anyPhrase(text, []string{"give me", "show me", "can you give", "could you give", "example of", "another example", "everyday example", "give an example", "dame", "me das", "ponme", "ejemplo de", "puedes darme", "podrias darme", "otro ejemplo"})
 }
 
+func namesNewExampleSubject(text string) bool {
+	for _, prefix := range intents.ExampleSubject {
+		if _, subject, ok := strings.Cut(" "+text, " "+prefix+" "); ok {
+			subject = strings.TrimSuffix(strings.TrimSuffix(subject, " please"), " por favor")
+			for _, reference := range intents.Reference {
+				if reference == subject {
+					return false
+				}
+			}
+			return true
+		}
+	}
+	return false
+}
+
+func generalEntry(id string) *guideEntry {
+	for i := range guideEntries {
+		if guideEntries[i].Mission == "" && guideEntries[i].ID == id {
+			return &guideEntries[i]
+		}
+	}
+	return nil
+}
+
+func priorTopic(request Request, turn Turn) *guideEntry {
+	for i := range guideEntries {
+		entry := &guideEntries[i]
+		if entry.Mission != "" && entry.Mission != request.AttackID {
+			continue
+		}
+		if turn.Answer != "" && (turn.Answer == entry.text(request.Lang) || turn.Answer == entry.Example.text(request.Lang) || turn.Answer == entry.Alternative.text(request.Lang)) {
+			return entry
+		}
+	}
+	return topicFor(request.AttackID, foldWords(turn.Question))
+}
+
+func workedExample(topic *guideEntry, request Request) string {
+	for _, candidate := range []string{topic.Example.text(request.Lang), topic.Alternative.text(request.Lang)} {
+		if candidate == "" {
+			continue
+		}
+		seen := false
+		for _, turn := range request.History {
+			if turn.Answer == candidate {
+				seen = true
+			}
+		}
+		if !seen {
+			return candidate
+		}
+	}
+	return generalEntry("clarify-example").text(request.Lang)
+}
+
 func topicFor(mission, text string) *guideEntry {
 	var best *guideEntry
 	score := 0
@@ -141,14 +197,17 @@ func guideTopic(request Request) (*guideEntry, bool) {
 	topic := topicFor(request.AttackID, text)
 	example := anyPhrase(text, intents.Example)
 	follow := matchesFollowUp(text)
+	if example && topic == nil && namesNewExampleSubject(text) {
+		return nil, false
+	}
 	if !follow && !example {
 		return topic, false
 	}
 	if topic == nil || follow || topic.ID == "greet" {
 		topic = nil
 		for i := len(request.History) - 1; i >= 0; i-- {
-			previous := topicFor(request.AttackID, foldWords(request.History[i].Question))
-			if previous != nil && (previous.Mission != "" || (previous.ID != "repair" && previous.ID != "greet" && previous.ID != "thanks" && previous.ID != "frustration")) {
+			previous := priorTopic(request, request.History[i])
+			if previous != nil && !slices.Contains([]string{"repair", "greet", "thanks", "frustration", "unknown", "clarify-example"}, previous.ID) {
 				topic = previous
 				break
 			}
@@ -172,9 +231,51 @@ func matchedGuideAnswer(request Request) string {
 		return ""
 	}
 	if example && topic.Example.text(request.Lang) != "" {
-		return topic.Example.text(request.Lang)
+		return workedExample(topic, request)
+	}
+	if request.Level == 1 && topic.Mission == "seventh_thread_qr_payment" && topic.ID == "payment" {
+		return topic.Cue.text(request.Lang)
 	}
 	return topic.text(request.Lang)
+}
+
+// These first observations are deliberately bounded: a permission is a capability,
+// a domain is one clue, and neither a preference nor an amount proves identity.
+func firstLessonAnswer(request Request) string {
+	if request.Level != 1 {
+		return ""
+	}
+	topic := topicFor(request.AttackID, foldWords(request.Question))
+	if topic == nil {
+		return ""
+	}
+	switch {
+	case topic.Mission == "fifth_thread_phishing" && topic.ID == "sender",
+		topic.Mission == "third_piece_device_basics" && topic.ID == "permission",
+		topic.Mission == "second_thread_cookie" && topic.ID == "preference":
+		return topic.text(request.Lang)
+	case topic.Mission == "seventh_thread_qr_payment" && topic.ID == "payment":
+		return topic.Cue.text(request.Lang)
+	}
+	return ""
+}
+
+func safeTransferResponse(request Request, topic *guideEntry) Response {
+	if topic != nil && topic.Mission == request.AttackID {
+		return localGuideReply(request, matchedGuideAnswer(request))
+	}
+	return localGuideReply(request, stageTopic(request.AttackID, "decision").Cue.text(request.Lang))
+}
+
+func transferAside(request Request, topic *guideEntry) Response {
+	if topic != nil && topic.Mission == request.AttackID {
+		return safeTransferResponse(request, topic)
+	}
+	if topic == nil || topic.Aside.text(request.Lang) == "" {
+		topic = generalEntry("unknown")
+	}
+	cue := stageTopic(request.AttackID, "decision").Cue.text(request.Lang)
+	return localGuideReply(request, topic.Aside.text(request.Lang)+" "+cue)
 }
 
 func stageAdvice(request Request, level int) string {

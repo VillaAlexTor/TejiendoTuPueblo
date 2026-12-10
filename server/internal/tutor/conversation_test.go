@@ -157,7 +157,7 @@ func TestDirectSolutionRequestsAndSecretSolicitationStayInTheLesson(t *testing.T
 		t.Fatalf("requested verdict: %#v", got)
 	}
 	r = Request{Lang: "en", AttackID: "fourth_piece_password_vault", Level: 1, Question: "What makes a passphrase strong?", Situation: map[string]any{"stage": "passphrase"}}
-	if got := service.Answer(context.Background(), r); got.Source != "offline" || solicitsCredentials(got.Answer) {
+	if got := service.Answer(context.Background(), r); got.Source != "offline" || solicitsPrivateDetails(got.Answer) {
 		t.Fatalf("sensitive solicitation: %#v", got)
 	}
 }

@@ -34,6 +34,8 @@
     "mas concreto"
   ],
   "example": ["example", "ejemplo", "for instance", "por ejemplo"],
+  "exampleSubject": ["example of", "example about", "ejemplo de", "ejemplo sobre"],
+  "reference": ["it", "this", "that", "this difference", "that difference", "this step", "that step", "how that works", "what you mean", "esto", "eso", "esa diferencia", "ese paso", "lo anterior", "lo que dices"],
   "solution": [
     "give me the answer",
     "give me the exact choices",

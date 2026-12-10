@@ -10,6 +10,10 @@
       "source",
       "browser files",
       "archivos del navegador",
+      "leer estos archivos",
+      "se pueden leer",
+      "why is this not secret",
+      "por qué esto no es secreto",
       "html comment",
       "comentarios",
       "index html"
@@ -91,6 +95,13 @@
       "en": "The word sol is c29s in Base64. Decoding it needs no secret key, so writing a name that way cannot prove who wrote it.",
       "es": "La palabra sol se representa como c29s en Base64. Se lee sin una clave secreta, así que escribir un nombre de esa manera tampoco prueba quién lo escribió."
     }
+  },
+  {
+    "mission": "second_thread_cookie",
+    "id": "preference",
+    "words": ["preferencia de color", "color guardado", "color preference", "favorite color", "colour preference"],
+    "en": "Base64 represents the chosen color as text anyone holding the label can read. A display preference is separate from the server’s decision about who may open the pantry.",
+    "es": "Base64 representa el color elegido como texto que cualquiera con la etiqueta puede leer. Una preferencia de pantalla es independiente de los permisos que comprueba el servidor para abrir la despensa."
   },
   {
     "mission": "second_thread_cookie",
@@ -243,8 +254,8 @@
       "display name",
       "remitentes"
     ],
-    "en": "Look at the whole address after the @ sign. A familiar display name is easy to copy. Which domain would you expect from this sender?",
-    "es": "Mira toda la dirección después de la arroba. Es fácil copiar un nombre conocido. ¿Qué dominio esperarías de ese remitente?",
+    "en": "A familiar display name is easy to copy. Look at the domain after the @ sign and compare it with the address the village already uses. What other clue would help you check the request?",
+    "es": "Es fácil copiar un nombre conocido. Compara el dominio que sigue a la arroba con la dirección que ya usa el pueblo. ¿Qué otra pista te ayudaría a comprobar la petición?",
     "stages": ["message-review", "message-review/telenodo-receipt"],
     "cue": {
       "en": "What does the full sender address tell you that its display name cannot?",
@@ -363,12 +374,23 @@
       "tone",
       "misma cuenta",
       "same account",
+      "recuerda",
+      "recuerde",
+      "lo de ayer",
+      "pedido",
+      "remembers",
+      "yesterday",
+      "order",
       "legit",
       "real"
     ],
     "en": "Someone with Mara’s account can read the conversation and copy purchase details. How could you reach her outside the chat using a contact you already had?",
     "es": "Quien controla la cuenta de Mara puede leer el historial y conocer detalles de la compra. ¿Cómo podrías hablar con ella fuera del chat usando un contacto que ya tenías?",
     "stages": ["decision", "request"],
+    "alternative": {
+      "en": "Imagine a teammate asking for the club fund. A nickname from last month is in the group chat. A call to the teammate’s previously saved number gives you a separate way to check.",
+      "es": "Imagina que una compañera pide el dinero del club. Su apodo está en el chat desde el mes pasado. Llamarla al número que ya tenías guardado te permite comprobar el pedido por otra vía."
+    },
     "cue": {
       "en": "How could you reach Mara outside this chat using a contact you already had?",
       "es": "¿Cómo podrías hablar con Mara fuera de este chat usando un contacto que ya tenías?"
@@ -388,6 +410,9 @@
       "contact",
       "contacto",
       "llamar",
+      "llamada",
+      "otro canal",
+      "another channel",
       "call",
       "número",
       "telefono",
@@ -405,6 +430,10 @@
     "en": "Check with Mara outside the chat through the number you already had. Even the correct purchase amount could come from old messages.",
     "es": "Compruébalo con Mara fuera del chat usando el número que ya tenías guardado. Hasta el importe correcto podría salir de mensajes anteriores.",
     "stages": ["inspected", "retry"],
+    "alternative": {
+      "en": "A club treasurer texts from a new account. You still have the old club directory. Which contact would let you check the request outside that conversation?",
+      "es": "La tesorera del club escribe desde una cuenta nueva. Conservas la agenda del club del mes pasado. ¿Qué contacto te permitiría comprobar el pedido fuera de esa conversación?"
+    },
     "cue": {
       "en": "You have seen what the request claims. Which contact route existed before it arrived?",
       "es": "Ya viste lo que afirma el pedido. ¿Qué vía de contacto tenías antes de que llegara?"
@@ -452,8 +481,8 @@
       "micrófono",
       "microphone"
     ],
-    "en": "Every extra permission adds risk. Think about a flashlight’s one job. Which access does it need to turn on the light?",
-    "es": "Piensa en la única tarea de una linterna. ¿Qué acceso necesitaría de verdad para encender la luz?",
+    "en": "Contacts access would let the flashlight read the village tablet’s address book. That creates a privacy risk. The permission screen alone cannot tell us whether any contacts were actually sent.",
+    "es": "El permiso de contactos permitiría a la linterna leer la agenda de la tableta del pueblo. Eso crea un riesgo para la privacidad. La pantalla de permisos por sí sola no muestra si llegó a enviar algún contacto.",
     "stages": ["permissions"],
     "cue": {
       "en": "Which data does the app need for its one job?",
@@ -589,6 +618,9 @@
       "profile",
       "perfil",
       "avatar",
+      "copied photo",
+      "foto copiada",
+      "copied picture",
       "clon",
       "clone",
       "usuario",
@@ -652,8 +684,8 @@
     "es": "Compara el destinatario y el código comercial que muestra la aplicación con los del puesto antes de aprobar el importe.",
     "stages": ["payment", "decision"],
     "cue": {
-      "en": "Who would actually receive this payment?",
-      "es": "¿A quién le llegaría realmente este pago?"
+      "en": "Two stalls can charge the same amount. What does the payment screen tell you about who would receive it?",
+      "es": "Dos puestos pueden cobrar lo mismo. ¿Qué te dice la pantalla de pago sobre quién recibiría el dinero?"
     },
     "example": {
       "en": "Two stalls can charge the same 12 coins. The merchant code and recipient distinguish where those coins go.",
@@ -769,6 +801,10 @@
   {
     "mission": "",
     "id": "pet",
+    "aside": {
+      "en": "That dog has my vote for head of the village treat patrol!",
+      "es": "¡Ese perro tiene mi voto para jefe de la patrulla de las galletas!"
+    },
     "words": ["dog", "puppy", "perro", "cachorro", "mascota", "pet"],
     "en": "I’d visit a shelter first. A village dog could probably sniff out clues faster than me! Shall we try one from this mission?",
     "es": "Yo empezaría por un refugio. ¡Seguro que un perro del pueblo olfatea pistas mejor que yo! ¿Vemos una de esta misión?"
@@ -776,6 +812,8 @@
   {
     "mission": "",
     "id": "json",
+    "example": {"en": "A theme setting can be written as {\"color\":\"green\"}. The name is color and the value is green.", "es": "Un ajuste de tema puede escribirse como {\"color\":\"verde\"}. El nombre es color y el valor es verde."},
+    "alternative": {"en": "A village clock could use {\"hour\":9}. Here the value is a number, so it has no quotation marks.", "es": "Un reloj del pueblo podría usar {\"hora\":9}. El valor es un número, por eso va sin comillas."},
     "words": ["json"],
     "en": "JSON is a text format for named values. For example, {\"color\":\"green\"} pairs a name with a color.",
     "es": "JSON es un formato de texto para datos con nombre. Por ejemplo, {\"color\":\"verde\"} asocia un nombre con un color."
@@ -804,9 +842,30 @@
   {
     "mission": "",
     "id": "unknown",
+    "aside": {
+      "en": "Let’s save that one for a chat in the village square.",
+      "es": "Guardemos esa para la próxima charla en la plaza."
+    },
     "words": [],
     "en": "That’s outside my specialty. Mordibyte keeps me busy with digital clues. What caught your eye in this mission?",
     "es": "Eso se sale de mi especialidad. Mordibyte me tiene ocupada con las pistas digitales. ¿Qué te llamó la atención en esta misión?"
+  },
+  {
+    "mission": "",
+    "id": "clarify-example",
+    "words": [],
+    "en": "Would a different example help more with what the character can see or with what they could check next?",
+    "es": "¿Te serviría más un ejemplo de lo que puede ver el personaje o de lo que podría comprobar después?"
+  },
+  {
+    "mission": "",
+    "id": "cooking",
+    "words": ["receta de pan", "bread recipe", "recipe for bread", "hornear pan", "bake bread"],
+    "en": "For a simple village loaf, think flour, water, yeast and a little salt. Shall we return to the clue?",
+    "es": "Para un pan sencillo del pueblo, piensa en harina, agua, levadura y un poco de sal. ¿Volvemos a la pista?",
+    "aside": {"en": "I’d leave the bread in the oven and set a timer.", "es": "Yo dejaría el pan en el horno con un temporizador."},
+    "example": {"en": "A basic loaf uses flour, water, yeast and salt. What caught your eye in the village mission?", "es": "Un pan básico lleva harina, agua, levadura y sal. ¿Qué te llamó la atención en la misión del pueblo?"},
+    "alternative": {"en": "For a different loaf, you could add rosemary to the dough. Shall we look at the village clue again?", "es": "Para variar el pan, puedes añadir romero a la masa. ¿Volvemos a la pista del pueblo?"}
   },
   {
     "mission": "first_thread_browser",
