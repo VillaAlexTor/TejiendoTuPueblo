@@ -87,6 +87,14 @@ func matchesFollowUp(text string) bool {
 	return false
 }
 
+func asksForWorkedExample(question string) bool {
+	text := foldWords(question)
+	if !anyPhrase(text, intents.Example) {
+		return false
+	}
+	return len(strings.Fields(text)) <= 3 || anyPhrase(text, []string{"give me", "show me", "can you give", "could you give", "example of", "another example", "everyday example", "give an example", "dame", "me das", "ponme", "ejemplo de", "puedes darme", "podrias darme", "otro ejemplo"})
+}
+
 func topicFor(mission, text string) *guideEntry {
 	var best *guideEntry
 	score := 0

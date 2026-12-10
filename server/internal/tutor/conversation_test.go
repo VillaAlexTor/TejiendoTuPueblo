@@ -50,6 +50,7 @@ func TestTransferRejectsSharedAccountKnowledgeEvenIfModelMisclassifies(t *testin
 		relevant                      bool
 	}{
 		{"es", "¿Es suficiente saber qué compramos?", "Pregúntale qué compraron ayer y compara los detalles.", "offline", true},
+		{"es", "Mara conoce el pedido", "Necesitas una verificación independiente, como un contacto que ya tengas con ella.", "offline", true},
 		{"en", "Mara knows the purchase amount", "She already knows the amount, so call the new number in her message.", "offline", true},
 		{"es", "¿Mara recuerda la compra?", "Antes de pagar, llama al número del mensaje para que te dé los detalles.", "offline", true},
 		{"en", "Mara knows the purchase details. Is that enough?", "Ask for purchase details that only Mara would know. You can also call a saved number.", "offline", false},
@@ -62,6 +63,16 @@ func TestTransferRejectsSharedAccountKnowledgeEvenIfModelMisclassifies(t *testin
 		if got.Source != tc.source || !mentionsIndependentContact(got.Answer) {
 			t.Errorf("%q: %#v", tc.question, got)
 		}
+	}
+}
+
+func TestTransferSuggestionsCannotUndoAnIndependentVerificationHint(t *testing.T) {
+	generated := []string{"¿Qué otro dato podrías pedir para confirmar su identidad?"}
+	request := Request{Lang: "es", AttackID: "sixth_thread_transfer", Level: 1, Situation: map[string]any{"stage": "decision"}, Question: "¿Por qué usar un contacto guardado?"}
+	p := fakeProvider{completion: Completion{Relevant: boolPointer(true), Answer: "¿Puedes llamarla al número que ya tenías guardado?", FollowUps: generated}}
+	got := NewService(p).Answer(context.Background(), request)
+	if got.Source != "ai" || len(got.FollowUps) != 1 || got.FollowUps[0] != "¿La forma de escribir demuestra identidad?" {
+		t.Fatalf("unsafe or repeated suggestion: %#v", got)
 	}
 }
 
@@ -148,5 +159,20 @@ func TestDirectSolutionRequestsAndSecretSolicitationStayInTheLesson(t *testing.T
 	r = Request{Lang: "en", AttackID: "fourth_piece_password_vault", Level: 1, Question: "What makes a passphrase strong?", Situation: map[string]any{"stage": "passphrase"}}
 	if got := service.Answer(context.Background(), r); got.Source != "offline" || solicitsCredentials(got.Answer) {
 		t.Fatalf("sensitive solicitation: %#v", got)
+	}
+}
+
+func TestWorkedExampleUsesTheLessonInsteadOfInventingAStore(t *testing.T) {
+	p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "Use shop.example.com as a reference."}}
+	service := NewService(p)
+	r := Request{Lang: "en", AttackID: "fifth_piece_secure_bridge", Level: 1, Question: "Could you give me an everyday example of that difference?", Situation: map[string]any{"stage": "certificate"}, History: []Turn{{"What does HTTPS prove?", "It protects the connection to the named domain."}}}
+	got := service.Answer(context.Background(), r)
+	if got.Source != "offline" || p.calls != 0 || !strings.Contains(got.Answer, "misleading shop") {
+		t.Fatalf("fabricated example: %#v", got)
+	}
+	r.Question = "What does my address bar establish?"
+	got = service.Answer(context.Background(), r)
+	if p.calls != 1 || got.Source != "offline" || strings.Contains(got.Answer, ".com") {
+		t.Fatalf("unexpected external address: %#v", got)
 	}
 }
