@@ -207,6 +207,17 @@
   },
   {
     "mission": "fourth_thread_cia",
+    "id": "record-accuracy",
+    "words": ["accurate", "accuracy", "merely readable", "still readable", "original mistake", "trusted copy", "integrity and availability", "integridad y disponibilidad", "exactitud", "solo legible", "registro legible", "dato correcto", "es correcto", "es exacto", "error original", "copia de confianza"],
+    "en": "Availability means authorized villagers can open the record when they need it. Checking integrity against a trusted copy can show whether its contents changed. A mistake in the original entry can survive both checks.",
+    "es": "Hay disponibilidad si las personas autorizadas pueden abrir el registro cuando lo necesitan. Comprobar la integridad con una copia de confianza permite detectar cambios. Un error al anotar el dato original puede pasar ambas comprobaciones.",
+    "example": {
+      "en": "The clinic entered a 9 o’clock visit as 10. Both calendars still show 10 and both open normally. The appointment slip would help the village check the original entry.",
+      "es": "La clínica anotó a las diez una cita que era a las nueve. Las dos agendas se abren y ambas dicen diez. El comprobante de la cita ayudaría a revisar el dato original."
+    }
+  },
+  {
+    "mission": "fourth_thread_cia",
     "id": "query",
     "words": [
       "sql",

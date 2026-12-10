@@ -112,6 +112,31 @@ func TestRepeatedExamplesAndExplicitTopicChanges(t *testing.T) {
 	}
 }
 
+func TestArchiveSeparatesAccuracyFromIntegrityAndAvailability(t *testing.T) {
+	p := &recordingProvider{}
+	s := NewService(p)
+	for _, tc := range []struct{ lang, question, fact, example string }{
+		{"en", "How does the archive distinguish whether a record is accurate or merely readable?", "mistake in the original", "appointment slip"},
+		{"es", "¿Un registro legible prueba que el dato es correcto?", "error al anotar", "comprobante"},
+	} {
+		for level := 1; level <= 3; level++ {
+			r := Request{Lang: tc.lang, AttackID: "fourth_thread_cia", Level: level, Question: tc.question, Situation: map[string]any{"stage": "triage"}}
+			first := s.Answer(context.Background(), r)
+			if !strings.Contains(first.Answer, tc.fact) {
+				t.Fatal(first.Answer)
+			}
+			r.History = []Turn{{r.Question, first.Answer}}
+			r.Question = "An example?"
+			if got := s.Answer(context.Background(), r); !strings.Contains(got.Answer, tc.example) {
+				t.Fatal(got.Answer)
+			}
+		}
+	}
+	if p.calls != 0 {
+		t.Fatal("the lesson allowed a generated assertion about accuracy")
+	}
+}
+
 func TestEverySuggestedFollowUpWorksDuringAnOutage(t *testing.T) {
 	service := NewService(nil)
 	missions, err := knowledgeFiles.ReadDir("kb/en")

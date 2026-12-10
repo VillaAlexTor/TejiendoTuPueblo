@@ -177,6 +177,23 @@ describe("short-lived guide context", () => {
 });
 
 describe("campaign prompts and conversational detours", () => {
+  it("explains how an inaccurate original can stay intact and available", () => {
+    const ask = (question: string, language: "es" | "en") =>
+      offlineGuideAnswer({
+        mission: "fourth_thread_cia",
+        stage: "triage",
+        language,
+        question,
+        hints: [],
+        generalHint: "",
+      });
+    expect(
+      ask("Is an accurate record the same as a readable one?", "en"),
+    ).toContain("mistake in the original");
+    expect(
+      ask("¿Un registro legible prueba que el dato es correcto?", "es"),
+    ).toContain("error al anotar");
+  });
   const content = import.meta.glob<{ tutor?: { suggestions: string[] } }>(
     "../data/*/{en,es}.json",
     { eager: true, import: "default" },

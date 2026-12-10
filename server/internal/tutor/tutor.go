@@ -113,7 +113,7 @@ func (service *Service) Answer(ctx context.Context, request Request) (reply Resp
 			return localGuideReply(request, workedExample(topic, request))
 		}
 	}
-	if answer := firstLessonAnswer(request); answer != "" {
+	if answer := groundedLessonAnswer(request); answer != "" {
 		return localGuideReply(request, answer)
 	}
 	key := ""
