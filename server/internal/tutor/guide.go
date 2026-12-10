@@ -239,14 +239,13 @@ func matchedGuideAnswer(request Request) string {
 	return topic.text(request.Lang)
 }
 
-// Use the authored distinction when a single observation cannot establish the
-// conclusion on its own. The first hint should leave the player's decision open.
+// Keep established lesson facts consistent while leaving the player's decision open.
 func groundedLessonAnswer(request Request) string {
 	topic := topicFor(request.AttackID, foldWords(request.Question))
 	if topic == nil {
 		return ""
 	}
-	if topic.Mission == "fourth_thread_cia" && topic.ID == "record-accuracy" {
+	if topic.Mission == "fourth_thread_cia" && (topic.ID == "record-accuracy" || topic.ID == "access-rights") {
 		return topic.text(request.Lang)
 	}
 	if request.Level != 1 {

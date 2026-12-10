@@ -177,6 +177,30 @@ describe("short-lived guide context", () => {
 });
 
 describe("campaign prompts and conversational detours", () => {
+  it.each([
+    ["en", "Why do the library helpers have different access rights?", "open it and read", "An example?", "timetable"],
+    ["es", "¿Qué permite el acceso de solo lectura?", "abrirlo y leer", "¿Un ejemplo?", "horario"],
+  ] as const)(
+    "explains read-only access and a follow-up example in %s",
+    (language, question, fact, followUp, example) => {
+      const context = {
+        mission: "fourth_thread_cia",
+        stage: "triage",
+        language,
+        hints: [],
+        generalHint: "",
+      };
+      const answer = offlineGuideAnswer({ ...context, question });
+      expect(answer).toContain(fact);
+      const next = offlineGuideAnswer({
+        ...context,
+        question: followUp,
+        history: [{ question, answer }],
+      });
+      expect(next).toContain(example);
+    },
+  );
+
   it("explains how an inaccurate original can stay intact and available", () => {
     const ask = (question: string, language: "es" | "en") =>
       offlineGuideAnswer({

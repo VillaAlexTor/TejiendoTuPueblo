@@ -5,6 +5,7 @@ Esta misión es un laboratorio ficticio y sin conexión de respuesta a incidente
 ## Evidencia CIA
 
 - La confidencialidad falla cuando alguien sin autorización lee información protegida.
+- El acceso de solo lectura a un documento permite abrirlo y leer el contenido autorizado. Modificarlo requiere permiso de escritura. Si alguien solo puede consultar un catálogo, tiene acceso a las fichas, que son otro recurso.
 - La integridad falla cuando un registro cambia sin una acción aprobada y trazable.
 - Comparar con una referencia de confianza ayuda a detectar cambios. Un dato que se anotó mal desde el principio puede seguir coincidiendo. Un registro legible también pudo alterarse. Describe las comprobaciones que muestre la evidencia del archivo.
 - La disponibilidad falla cuando usuarios legítimos no pueden acceder a un servicio cuando lo necesitan.

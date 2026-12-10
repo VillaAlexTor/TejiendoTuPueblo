@@ -5,6 +5,7 @@ This mission is a fictional, offline incident-response lab. It teaches defensive
 ## CIA evidence
 
 - Confidentiality fails when protected information is read by someone who is not authorized.
+- Read-only access to a document lets a person open and read the authorized content. Changing the document requires write permission. A person who can only browse a catalog has access to its listings, which is a different resource.
 - Integrity fails when a record changes without an approved, traceable action.
 - A match against a trusted reference can help detect changes. An entry that was wrong when it was written can still match. A readable record can also have been altered. Refer to the evidence shown in the archive before describing any check.
 - Availability fails when legitimate users cannot reach a service when they need it.

@@ -218,6 +218,20 @@
   },
   {
     "mission": "fourth_thread_cia",
+    "id": "access-rights",
+    "words": [
+      "read only", "read access", "read permission", "access rights", "write access", "least privilege",
+      "solo lectura", "permiso de lectura", "permisos de lectura", "derechos de acceso", "permisos de acceso", "permisos distintos", "permisos diferentes", "permiso de escritura", "mínimo privilegio"
+    ],
+    "en": "With read-only access to a book, a village helper can open it and read every page they are allowed to see. Editing those pages requires write permission. A helper who only answers readers’ questions needs just the first permission.",
+    "es": "Con acceso de solo lectura a un libro, un vecino puede abrirlo y leer las páginas que tiene permiso de ver. Para editar esas páginas necesita permiso de escritura. A quien solo responde consultas le basta con poder leer.",
+    "example": {
+      "en": "At the village station, one helper opens the timetable to tell travelers when buses leave. Another helper also updates the timetable when a departure changes. They need different permissions on the same document.",
+      "es": "En la estación del pueblo, una persona abre el horario para decirles a los viajeros cuándo sale el autobús. Otra también actualiza el horario cuando cambia una salida. Necesitan permisos distintos sobre el mismo documento."
+    }
+  },
+  {
+    "mission": "fourth_thread_cia",
     "id": "query",
     "words": [
       "sql",
