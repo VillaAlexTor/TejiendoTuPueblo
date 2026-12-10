@@ -83,8 +83,8 @@
     }
   },
   "hints": [
-    "A hash is compared, not decrypted. Start by reading the exact salt:candidate format.",
-    "Build the candidate only from Elio's two clues, preserving lowercase text and the year with no separators.",
+    "A hash is a fingerprint. Which parts of Elio’s two records can you compare?",
+    "A salt is a different random value for each record. Why could two records for the same password have different fingerprints?",
     "After the match, choose a deliberately slow password-hashing function and a habit that prevents password reuse."
   ],
   "successTitle": "The yellow thread remembers",

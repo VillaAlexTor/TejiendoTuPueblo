@@ -7,4 +7,4 @@
 - Una ubicación cercana y posible no supera al historial del dispositivo ni a un cambio no autorizado.
 - La recuperación debe comprobarse revisando otra vez el estado: la sesión desconocida desapareció y se restauró el destino de recuperación confiable.
 - Un periodo corto sin alertas o una ubicación distinta no prueban que regresó el control.
-- No reveles la combinación completa de respuestas en los niveles 1 o 2. Pregunta qué demuestra cada observación.
+- No reveles la combinación completa de respuestas. Pregunta qué demuestra cada observación.

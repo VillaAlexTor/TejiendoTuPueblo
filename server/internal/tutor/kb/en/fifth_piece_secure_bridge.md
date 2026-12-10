@@ -6,4 +6,4 @@
 - Certificate trust combines an exact hostname match, current validity dates, and a chain to a trusted issuer. A padlock color or decorative icon is not certificate evidence.
 - Every sensitive request must remain on HTTPS. A secure page that submits a form to HTTP creates a downgrade and exposes the submitted data.
 - A server redirect moves HTTP requests to HTTPS. HSTS tells a browser to remember HTTPS and reject later downgrade attempts for that hostname. Both are useful, but HSTS begins after a trusted secure visit unless the hostname is preloaded.
-- Guide only the current gate. At levels 1 and 2, explain the check or risk without listing the exact road, certificate choices, response, and repair pair together.
+- Guide only the current gate. Explain the check or risk without listing the exact road, certificate choices, response, and repair pair together.

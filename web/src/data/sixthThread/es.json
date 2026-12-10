@@ -43,7 +43,7 @@
   "tutor": {
     "title": "Guía del Hilo IA",
     "status": "Pregunta sobre confianza, solicitudes de pago o verificación independiente.",
-    "welcome": "Esta solicitud está diseñada para ser creíble. Puedo ayudarte a razonar sobre lo que el mensaje demuestra y lo que no.",
+    "welcome": "Conoces a Mara de la farmacia. ¿Qué parte del pedido te inspira confianza o te da ganas de comprobarlo?",
     "thinking": "La Guía del Hilo está pensando.",
     "inputLabel": "Tu pregunta para la Guía del Hilo",
     "placeholder": "¿Qué verifico si el mensaje parece normal?",
@@ -62,8 +62,8 @@
   },
   "hints": [
     "La solicitud puede ser creíble y aun así venir de una cuenta robada. Pregunta qué evidencia es independiente de este chat.",
-    "Un dispositivo nuevo y un proveedor plausible son contexto, no pruebas. Usa información de contacto guardada antes de la solicitud.",
-    "Verifica con Mara mediante el número guardado antes de autorizar la tarjeta de Banco Marea."
+    "Quien tenga acceso al chat puede leer las compras anteriores. ¿Tenías otra forma de hablar con Mara antes de recibir el mensaje?",
+    "Piensa en una llamada al número que ya tenías guardado. ¿Qué podrías comprobar allí que no puedes confirmar en este chat?"
   ],
   "successTitle": "Verificaste la confianza en vez de asumirla",
   "successBody": "La solicitud fue escrita desde la cuenta real de Mara, pero Mara no la controlaba. Detuviste el pago y la ayudaste a comenzar la recuperación del acceso.",

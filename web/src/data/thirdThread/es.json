@@ -83,8 +83,8 @@
     }
   },
   "hints": [
-    "Un hash se compara, no se descifra. Empieza leyendo el formato exacto sal:candidato.",
-    "Construye el candidato solo con las dos pistas de Elio, conservando el alias en minúsculas y el año sin separadores.",
+    "Un hash es una huella. ¿Qué partes de los dos registros de Elio puedes comparar?",
+    "La sal es un valor aleatorio distinto para cada registro. ¿Por qué dos registros de la misma contraseña podrían tener huellas distintas?",
     "Después de la coincidencia, elige una función de hash deliberadamente lenta y un hábito que evite reutilizar contraseñas."
   ],
   "successTitle": "El hilo amarillo recuerda",

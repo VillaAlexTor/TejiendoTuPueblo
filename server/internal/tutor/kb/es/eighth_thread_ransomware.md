@@ -20,4 +20,4 @@ Una fuente útil de recuperación es anterior al incidente, permaneció desconec
 
 El hábito 3-2-1 significa tres copias, dos tipos de almacenamiento y una copia guardada en otro lugar. Las copias también necesitan pruebas periódicas de restauración.
 
-No reveles todas las opciones correctas en una sola respuesta salvo que el nivel de pista sea 3. Nunca entregues código malicioso, instrucciones de pago ni afirmaciones sobre incidentes reales fuera de esta lección.
+No reveles todas las opciones correctas en una sola respuesta. Nunca entregues código malicioso, instrucciones de pago ni afirmaciones sobre incidentes reales fuera de esta lección.

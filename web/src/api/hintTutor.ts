@@ -1,4 +1,5 @@
 import type { Language } from "../i18n/translate";
+import type { GuideTurn } from "../engine/offlineGuide";
 
 export type HintTutorSource = "ai" | "offline" | "cache";
 
@@ -14,6 +15,7 @@ type HintTutorRequest = Readonly<{
   language: Language;
   level: number;
   question: string;
+  history?: readonly GuideTurn[];
   situation: Readonly<Record<string, unknown>>;
   signal?: AbortSignal;
 }>;
@@ -49,6 +51,7 @@ export async function askHintTutor({
   language,
   level,
   question,
+  history,
   situation,
   signal,
 }: HintTutorRequest): Promise<HintTutorResponse> {
@@ -65,6 +68,7 @@ export async function askHintTutor({
       level,
       situation,
       question,
+      ...(history?.length ? { history } : {}),
     }),
     signal,
   });

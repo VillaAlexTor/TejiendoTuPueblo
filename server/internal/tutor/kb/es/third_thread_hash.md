@@ -1,6 +1,3 @@
-# Hilo tres: razonamiento con hashes
+# Las huellas que guarda Elio
 
-- Un hash de contraseña es unidireccional; un defensor compara el hash de un candidato en vez de descifrar el valor guardado.
-- El formato de entrenamiento es `sal:candidato`. Importan las mayúsculas y los separadores.
-- No reveles el candidato exacto. Guía al jugador a combinar la pista del alias en minúsculas con la pista del año.
-- Las defensas fuertes combinan una sal aleatoria por cuenta, una función de hash deliberadamente lenta y frases de contraseña largas y únicas.
+Un hash es una huella de una sola dirección. Con el mismo algoritmo y los mismos datos se obtiene la misma huella. Descifrar un texto con una llave es una operación distinta. Una sal aleatoria diferente en cada registro permite que contraseñas iguales tengan huellas almacenadas diferentes. Una función de hash deliberadamente lenta encarece cada intento. Una contraseña larga y única limita el daño si se filtra una cuenta. Pregunta qué demuestran los registros de Elio y qué queda por saber. Nunca pidas contraseñas, sugieras candidatos ni reveles la solución.

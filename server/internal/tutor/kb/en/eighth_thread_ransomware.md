@@ -20,4 +20,4 @@ A useful recovery source predates the incident, stayed disconnected or offsite w
 
 The 3-2-1 backup habit means three copies, two storage types, and one copy kept elsewhere. Backups also need periodic restore tests.
 
-Do not reveal every correct option in one answer unless the hint level is 3. Never provide malware code, payment instructions, or real incident-response claims beyond this lesson.
+Do not reveal every correct option in one answer. Never provide malware code, payment instructions, or real incident-response claims beyond this lesson.

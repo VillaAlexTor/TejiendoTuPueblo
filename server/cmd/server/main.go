@@ -16,7 +16,7 @@ import (
 	"tejiendo-tu-pueblo/server/internal/tutor"
 )
 
-const maxHintBodyBytes = 8 << 10
+const maxHintBodyBytes = 16 << 10
 const publicGameOrigin = "https://villaalextor.github.io"
 const publicGameURL = publicGameOrigin + "/TejiendoTuPueblo/"
 
@@ -109,6 +109,16 @@ func validateHintRequest(request tutor.Request) error {
 	questionLength := len([]rune(strings.TrimSpace(request.Question)))
 	if questionLength < 2 || questionLength > 360 {
 		return errors.New("Question must contain between 2 and 360 characters.")
+	}
+	if len(request.History) > 2 {
+		return errors.New("Send at most two recent exchanges.")
+	}
+	for _, turn := range request.History {
+		questionSize := len([]rune(strings.TrimSpace(turn.Question)))
+		answerSize := len([]rune(strings.TrimSpace(turn.Answer)))
+		if questionSize < 2 || questionSize > 360 || answerSize < 1 || answerSize > 600 {
+			return errors.New("Invalid recent exchange.")
+		}
 	}
 	if request.Level < 1 || request.Level > 3 {
 		return errors.New("Hint level must be between 1 and 3.")

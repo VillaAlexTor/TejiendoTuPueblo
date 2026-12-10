@@ -226,6 +226,31 @@ func TestHintHandlerRejectsUnknownFields(t *testing.T) {
 	}
 }
 
+func TestHintHistoryLimitsAtHTTPBoundary(t *testing.T) {
+	good := tutor.Turn{Question: "Which address?", Answer: "Check the sender field."}
+	for _, tc := range []struct {
+		name   string
+		turns  []tutor.Turn
+		status int
+	}{
+		{"older client", nil, 200}, {"two turns", []tutor.Turn{good, good}, 200}, {"too many", []tutor.Turn{good, good, good}, 400},
+		{"missing reply", []tutor.Turn{{Question: "Why?"}}, 400}, {"long reply", []tutor.Turn{{Question: "Why?", Answer: strings.Repeat("ñ", 601)}}, 400},
+		{"long question", []tutor.Turn{{Question: strings.Repeat("á", 361), Answer: "Reply"}}, 400},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			payload, err := json.Marshal(tutor.Request{Lang: "en", AttackID: "fifth_thread_phishing", Level: 1, Question: "Why?", History: tc.turns})
+			if err != nil {
+				t.Fatal(err)
+			}
+			recorder := httptest.NewRecorder()
+			testApp().hintHandler(recorder, httptest.NewRequest(http.MethodPost, "/api/hint", bytes.NewReader(payload)))
+			if recorder.Code != tc.status {
+				t.Fatalf("status %d: %s", recorder.Code, recorder.Body.String())
+			}
+		})
+	}
+}
+
 func TestBudgetGuardLimitsRequestsPerMinute(t *testing.T) {
 	guard := newBudgetGuard(2, 40, 900)
 	now := time.Date(2026, 12, 1, 12, 0, 0, 0, time.UTC)

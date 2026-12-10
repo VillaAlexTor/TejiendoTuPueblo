@@ -7,4 +7,4 @@
 - A plausible nearby location does not override device history or an unauthorized settings change.
 - Recovery must be verified by checking account state again: the unknown session is gone and the trusted recovery destination is restored.
 - A short quiet period or a changed location is not proof that control returned.
-- Do not reveal the complete combination of correct choices at hint levels 1 or 2. Ask what each observation proves.
+- Do not reveal the complete combination of correct choices. Ask what each observation proves.

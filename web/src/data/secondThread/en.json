@@ -118,7 +118,7 @@
   "hints": [
     "The cookie value starts with eyJ, a common clue that Base64 contains JSON.",
     "After decoding, compare which fields describe identity and authorization.",
-    "Modify only the field that controls permission, keep the rest of the JSON intact, and encode it again."
+    "A label can describe someone. What evidence should the server use before granting a permission?"
   ],
   "assembledLabel": "Recovered lesson",
   "successTitle": "Second thread restored",

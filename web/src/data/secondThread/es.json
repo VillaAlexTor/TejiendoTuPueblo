@@ -123,7 +123,7 @@
   "hints": [
     "El valor comienza con eyJ, una señal común de que Base64 contiene JSON.",
     "Después de decodificar, compara qué campos describen identidad y autorización.",
-    "Modifica únicamente el campo que controla el permiso, conserva el resto del JSON y vuelve a codificarlo."
+    "Una etiqueta puede describir a alguien. ¿Qué evidencia debería usar el servidor antes de conceder un permiso?"
   ],
   "assembledLabel": "Lección recuperada",
   "successTitle": "Segundo hilo restaurado",

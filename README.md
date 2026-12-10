@@ -33,7 +33,7 @@ go run ./cmd/server
 
 Vite proxies `/api` to the local server. A static deployment can set `VITE_API_BASE_URL` to a hosted API. The server accepts the public game origin and any additional exact origins configured in `ALLOWED_ORIGIN`. Production runs the Go API on Railway. Its root redirects to the playable site on GitHub Pages. [API status](https://tejiendotupueblo-production.up.railway.app/api/health)
 
-Players may keep asking questions in a mission. The hosted API has per-minute and daily budgets. When a budget is exhausted or the service is unreachable, the client answers locally. The guide uses the current mission and question to explain concepts in English or Spanish. Questions sent to the hosted AI may reach Groq. The game does not persist chat transcripts.
+Players may keep asking questions in a mission. The guide uses the current stage and up to two recent exchanges from that stage to understand follow-ups in English or Spanish. A new email, mission or language starts a fresh context. Only requests for a hint increase its detail. The hosted API has per-minute and daily budgets. When it is unavailable, the browser uses the same collection of teaching cues, explanations and worked examples across all 13 investigations. The question, recent context and game observations may reach Groq. The game does not persist chat transcripts.
 
 ## Code and verification
 

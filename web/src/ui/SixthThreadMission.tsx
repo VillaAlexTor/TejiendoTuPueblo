@@ -311,7 +311,11 @@ function SixthThreadRequest({
         offlineAnswers={content.hints}
         situation={{
           phase: state.phase,
-          stage: "decision",
+          stage: state.feedback
+            ? "retry"
+            : state.contactInspected && state.paymentInspected
+              ? "inspected"
+              : "decision",
           contactInspected: state.contactInspected,
           paymentInspected: state.paymentInspected,
           amount: content.amountValue,

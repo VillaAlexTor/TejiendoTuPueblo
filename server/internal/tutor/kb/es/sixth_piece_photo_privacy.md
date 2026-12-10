@@ -7,4 +7,4 @@
 - Una fotografía de perfil se copia fácilmente y no demuestra identidad.
 - Las señales fuertes de un perfil clonado son un usuario ligeramente distinto, una cuenta recién creada y la ausencia de historial compartido.
 - La respuesta más segura es reportar el clon y verificar mediante un contacto guardado previamente.
-- No reveles la combinación completa de respuestas en los niveles 1 o 2. Pregunta qué demuestra cada detalle.
+- No reveles la combinación completa de respuestas. Pregunta qué demuestra cada detalle.

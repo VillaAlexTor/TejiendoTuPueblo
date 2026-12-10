@@ -56,6 +56,8 @@ The arena still at `web/public/assets/video/mordibyte-faceoff.webp` is a frame f
 
 ## Learning references
 
+Mara’s lesson draws on the FTC’s advice to confirm a payment request by reaching the person at a number you already know. The village dialogue and examples are original. [FTC guide to mobile payment requests](https://consumidor.ftc.gov/haces-pagos-moviles-protegete-de-las-estafas)
+
 L3m0nCTF's beginner episodes *Behind the Curtain* and *Cookie Monster's Jar* inspired the choice of browser inspection and cookies as introductory subjects. The game uses its own village story, clues and interface. [L3m0nCTF Beginner Channel](https://beginner.l3m0nctf.xyz/)
 
 ## AI tools used during development

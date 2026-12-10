@@ -7,4 +7,4 @@
 - Compara el nombre esperado del destinatario y el código comercial con la pantalla de confirmación antes de pagar.
 - Si alguno de esos campos de identidad no coincide, detén el pago, avisa al vendedor y usa un QR de reemplazo cuyo destino pueda verificarse.
 - Un pago pequeño de prueba todavía envía dinero al destino equivocado y no sirve para comprobar identidad.
-- No reveles la combinación completa de respuestas en los niveles 1 o 2. Pregunta qué demuestra cada señal.
+- No reveles la combinación completa de respuestas. Pregunta qué demuestra cada señal.

@@ -28,7 +28,7 @@ A hosted AI can answer a question the lesson author never anticipated. It can al
 
 ## What we verified
 
-192 frontend unit tests pass. Six browser runs cover desktop and an emulated Pixel 7, including saving, resuming, losing the duel and returning after a victory. In a separate Go test, the guide redirected all 25 adversarial test questions before they reached the mock provider. The next learning question is whether a first-time player remembers to verify a payment request independently when given a different scenario.
+209 frontend unit tests pass. Browser tests cover the landing, campaign and bilingual guide on desktop and an emulated Pixel 7. In Mara’s chat, the player can ask for an example even when the service drops between turns. A separate Go test confirms that all 25 adversarial test questions are redirected before reaching the mock provider. The next learning question is whether a first-time player remembers to verify a payment request independently in a different scenario.
 
 ## Tools, AI and prior work
 

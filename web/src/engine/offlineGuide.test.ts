@@ -1,12 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { offlineGuideAnswer } from "./offlineGuide";
+import lessons from "../../../server/internal/tutor/guide/answers.json";
+import {
+  guideHintLevel,
+  guideScope,
+  guideStage,
+  offlineGuideAnswer,
+  recentGuideTurns,
+  type GuideMessage,
+} from "./offlineGuide";
 
 const answer = (question: string, previousQuestion?: string) =>
   offlineGuideAnswer({
     language: "es",
     mission: "fifth_thread_phishing",
     question,
-    previousQuestion,
+    history: previousQuestion
+      ? [{ question: previousQuestion, answer: "¿En qué te fijarías?" }]
+      : [],
     hints: ["Examina el tablón."],
     generalHint: "Observa la evidencia.",
   });
@@ -28,5 +38,140 @@ describe("offline conversations", () => {
     );
     expect(answer("¿Quién ganó el partido?")).toContain("especialidad");
     expect(answer("¿Qué debería revisar primero?")).toBe("Examina el tablón.");
+  });
+});
+
+const missions = [
+  ...new Set(lessons.map((entry) => entry.mission).filter(Boolean)),
+];
+
+describe("stage-specific teaching", () => {
+  it.each(missions)(
+    "has three different teaching steps in both languages for every stage in %s",
+    (mission) => {
+      for (const entry of lessons.filter((item) => item.mission === mission)) {
+        for (const stage of entry.stages ?? []) {
+          for (const language of ["en", "es"] as const) {
+            const hints = [1, 2, 3].map((level) =>
+              offlineGuideAnswer({
+                mission,
+                stage,
+                language,
+                level,
+                question: language === "en" ? "What next?" : "¿Qué sigue?",
+                hints: [],
+                generalHint: "",
+              }),
+            );
+            expect(hints).toEqual([
+              entry.cue?.[language],
+              entry[language],
+              entry.example?.[language],
+            ]);
+            expect(new Set(hints).size).toBe(3);
+            expect(hints.every((hint) => Boolean(hint?.trim()))).toBe(true);
+          }
+        }
+      }
+    },
+  );
+
+  it("connects a follow-up to the prior topic and respects an explicit change of subject", () => {
+    const base = {
+      mission: "fifth_thread_phishing",
+      stage: "message-review",
+      language: "es" as const,
+      hints: [],
+      generalHint: "",
+    };
+    const question = "¿Por qué importa la urgencia?";
+    const answer = offlineGuideAnswer({ ...base, question });
+    const history = [{ question, answer }];
+    expect(
+      offlineGuideAnswer({ ...base, history, question: "¿Un ejemplo?" }),
+    ).toContain("solo por hoy");
+    expect(
+      offlineGuideAnswer({
+        ...base,
+        history,
+        question: "¿Un ejemplo de JSON?",
+      }),
+    ).toContain('"verde"');
+    expect(
+      offlineGuideAnswer({
+        ...base,
+        history,
+        question: "no respondiste a mi pregunta",
+      }),
+    ).not.toBe(answer);
+  });
+
+  it("offers independent contact for Mara and a different example about the known number", () => {
+    const base = {
+      mission: "sixth_thread_transfer",
+      stage: "decision",
+      language: "es" as const,
+      hints: [],
+      generalHint: "",
+    };
+    expect(
+      offlineGuideAnswer({ ...base, question: "Hola, estoy atascado" }),
+    ).toContain("fuera de este chat");
+    expect(
+      offlineGuideAnswer({ ...base, question: "Dame la respuesta" }),
+    ).toContain("contacto que ya tenías");
+    const question = "¿Basta con que conozca los detalles de la compra?";
+    const answer = offlineGuideAnswer({ ...base, question });
+    expect(answer).toContain("contacto que ya tenías");
+    expect(
+      offlineGuideAnswer({
+        ...base,
+        history: [{ question, answer }],
+        question: "un ejemplo",
+      }),
+    ).toContain("número de la farmacia");
+  });
+});
+
+describe("short-lived guide context", () => {
+  const scope = guideScope({ stage: "message-review", emailId: "marea-alert" });
+  const other = guideScope({
+    stage: "message-review",
+    emailId: "archive-share",
+  });
+  const pair = (q: string, level: number): GuideMessage[] => [
+    { role: "user", text: q, scope, hintLevel: level },
+    { role: "assistant", text: "Reply " + q, scope, hintLevel: level },
+  ];
+  it("sends only the last two completed exchanges for this email", () => {
+    expect(guideStage({ nextFragment: "client", inspectorOpen: true })).toBe(
+      "client-open",
+    );
+    const messages = [
+      ...pair("first", 0),
+      ...pair("second", 1),
+      ...pair("third", 1),
+    ];
+    expect(
+      recentGuideTurns(messages, scope).map((turn) => turn.question),
+    ).toEqual(["second", "third"]);
+    expect(recentGuideTurns(messages, other)).toEqual([]);
+    expect(
+      guideStage({ stage: "message-review", emailId: "archive-share" }),
+    ).toBe("message-review/archive-share");
+  });
+  it("advances only explicit requests for direction, up to three, and resets on a new email", () => {
+    const messages = pair("first", 1);
+    for (const q of [
+      "hola",
+      "Thanks for your help!",
+      "Gracias por la ayuda",
+      "¿Por qué?",
+      "¿Un ejemplo?",
+    ])
+      expect(guideHintLevel(q, messages, scope)).toBe(1);
+    expect(guideHintLevel("Otra pista", messages, scope)).toBe(2);
+    expect(guideHintLevel("Another clue", pair("last", 3), scope)).toBe(3);
+    expect(guideHintLevel("hello", messages, other)).toBe(0);
   });
 });

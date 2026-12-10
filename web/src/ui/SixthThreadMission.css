@@ -519,10 +519,22 @@
     overflow: visible;
   }
   .sixth-thread-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
+    overflow: auto;
     padding-bottom: 2rem;
   }
+  .transfer-stage {
+    grid-template-rows: auto;
+    overflow: visible;
+  }
+  .village-chat,
+  .payment-sheet {
+    overflow: visible;
+  }
   .sixth-thread-tutor {
-    min-height: 36rem;
+    height: clamp(30rem, 70dvh, 40rem);
   }
 }
 

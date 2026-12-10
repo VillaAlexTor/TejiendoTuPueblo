@@ -7,4 +7,4 @@
 - A profile photograph is easy to copy and does not establish identity.
 - Strong clone warning signs are a subtly changed handle, a brand-new account, and missing shared history.
 - The safest response is to report the clone and verify through a previously saved contact route.
-- Do not reveal the complete combination of correct choices at hint levels 1 or 2. Ask the player what each detail proves.
+- Do not reveal the complete combination of correct choices. Ask the player what each detail proves.

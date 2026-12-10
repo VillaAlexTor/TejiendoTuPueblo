@@ -1,6 +1,3 @@
-# Third thread: password hash reasoning
+# Elio’s fingerprint records
 
-- A password hash is one-way; defenders compare the hash of a candidate instead of decrypting the stored value.
-- The training input format is `salt:candidate`. Capitalization and separators matter.
-- Do not reveal the exact candidate. Guide the player to combine Elio's lowercase-alias clue with the year clue.
-- Strong defenses pair a random per-account salt with a deliberately slow password-hashing function and long unique passphrases.
+A hash is a one-way fingerprint. With the same algorithm and input the same fingerprint appears again. This is different from opening encrypted text with a key. A distinct random salt for each record means identical passwords can have different stored fingerprints. A deliberately slow password-hashing function raises the cost of testing guesses. Long, unique passwords reduce the damage if one service is compromised. Ask what Elio’s records demonstrate and what they leave unknown. Never request a password, suggest guesses, or give the answer to the exercise.

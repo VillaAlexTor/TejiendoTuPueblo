@@ -7,4 +7,4 @@
 - Compare the expected recipient name and merchant code with the confirmation screen before paying.
 - When either identity field differs, stop, tell the vendor, and use a replacement QR whose destination the vendor can verify.
 - A small test payment still sends money to the wrong destination and should not be used as identity verification.
-- Do not reveal the complete combination of correct choices at hint levels 1 or 2. Ask what each clue proves.
+- Do not reveal the complete combination of correct choices. Ask what each clue proves.

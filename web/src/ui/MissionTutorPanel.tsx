@@ -6,17 +6,23 @@ import {
   type KeyboardEvent,
 } from "react";
 import { askHintTutor, type HintTutorSource } from "../api/hintTutor";
-import { offlineGuideAnswer } from "../engine/offlineGuide";
+import {
+  guideHintLevel,
+  guideScope,
+  guideStage,
+  offlineGuideAnswer,
+  recentGuideTurns,
+  type GuideMessage,
+} from "../engine/offlineGuide";
 import type { MissionTutorCopy } from "../data/tutor";
 import type { Language } from "../i18n/translate";
 import "./MissionTutorPanel.css";
 
-type TutorMessage = Readonly<{
-  id: string;
-  role: "assistant" | "user";
-  text: string;
-  source?: HintTutorSource;
-}>;
+type TutorMessage = GuideMessage &
+  Readonly<{
+    id: string;
+    source?: HintTutorSource;
+  }>;
 
 type MissionTutorPanelProps = Readonly<{
   attackId: string;
@@ -44,7 +50,13 @@ function stopMovementKey(event: KeyboardEvent<HTMLElement>) {
   }
 }
 
-export function MissionTutorPanel({
+export function MissionTutorPanel(props: MissionTutorPanelProps) {
+  return (
+    <GuideConversation key={props.attackId + ":" + props.language} {...props} />
+  );
+}
+
+function GuideConversation({
   attackId,
   className = "",
   language,
@@ -53,43 +65,53 @@ export function MissionTutorPanel({
   tutor,
 }: MissionTutorPanelProps) {
   const [draft, setDraft] = useState("");
-  const [pending, setPending] = useState(false);
+  const [pendingScope, setPendingScope] = useState<string>();
   const [messages, setMessages] = useState<readonly TutorMessage[]>([
     { id: "welcome", role: "assistant", text: tutor.welcome },
   ]);
-  const [followUps, setFollowUps] = useState<readonly string[]>(
-    tutor.suggestions,
-  );
-  const [questionCount, setQuestionCount] = useState(0);
+  const [suggested, setSuggested] = useState<{
+    scope: string;
+    questions: readonly string[];
+  }>();
   const abortRef = useRef<AbortController | undefined>(undefined);
   const logRef = useRef<HTMLDivElement>(null);
+  const scope = guideScope(situation);
+  const pending = pendingScope === scope;
+  const followUps =
+    suggested?.scope === scope ? suggested.questions : tutor.suggestions;
 
   useEffect(() => {
     const log = logRef.current;
     if (log) log.scrollTop = log.scrollHeight;
   }, [messages, pending]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+      abortRef.current = undefined;
+    };
+  }, [scope]);
 
   const submitQuestion = async (question: string) => {
     const normalized = question.trim();
-    if (normalized.length < 2 || pending) return;
-
-    const nextQuestionCount = questionCount + 1;
-    setQuestionCount(nextQuestionCount);
+    if (normalized.length < 2 || abortRef.current) return;
+    const history = recentGuideTurns(messages, scope);
+    const hintLevel = guideHintLevel(normalized, messages, scope);
+    const level = Math.max(1, hintLevel);
 
     const userMessage: TutorMessage = {
       id: `user-${Date.now()}`,
       role: "user",
       text: normalized,
+      scope,
+      hintLevel,
     };
     setMessages((current) => [...current, userMessage]);
     setDraft("");
-    setFollowUps([]);
-    setPending(true);
+    setSuggested({ scope, questions: [] });
+    setPendingScope(scope);
 
     const controller = new AbortController();
-    abortRef.current?.abort();
     abortRef.current = controller;
     const timeout = window.setTimeout(() => controller.abort(), 9_000);
 
@@ -97,11 +119,13 @@ export function MissionTutorPanel({
       const response = await askHintTutor({
         attackId,
         language,
-        level: Math.min(3, nextQuestionCount),
+        level,
+        history,
         question: normalized,
         situation,
         signal: controller.signal,
       });
+      if (abortRef.current !== controller) return;
       setMessages((current) => [
         ...current,
         {
@@ -109,12 +133,19 @@ export function MissionTutorPanel({
           role: "assistant",
           text: response.answer,
           source: response.source,
+          scope,
+          hintLevel,
         },
       ]);
-      setFollowUps(
-        response.followUps.length > 0 ? response.followUps : tutor.suggestions,
-      );
+      setSuggested({
+        scope,
+        questions:
+          response.followUps.length > 0
+            ? response.followUps
+            : tutor.suggestions,
+      });
     } catch {
+      if (abortRef.current !== controller) return;
       setMessages((current) => [
         ...current,
         {
@@ -122,16 +153,26 @@ export function MissionTutorPanel({
           role: "assistant",
           text: offlineGuideAnswer({
             question: normalized,
-            previousQuestion: messages.filter((message) => message.role === "user").at(-1)?.text,
-            mission: attackId, language, hints: offlineAnswers, generalHint: tutor.offlineAnswer,
+            history,
+            level,
+            stage: guideStage(situation),
+            mission: attackId,
+            language,
+            hints: offlineAnswers,
+            generalHint: tutor.offlineAnswer,
           }),
           source: "offline",
+          scope,
+          hintLevel,
         },
       ]);
-      setFollowUps(tutor.suggestions);
+      setSuggested({ scope, questions: tutor.suggestions });
     } finally {
       window.clearTimeout(timeout);
-      setPending(false);
+      if (abortRef.current === controller) {
+        abortRef.current = undefined;
+      }
+      if (!abortRef.current) setPendingScope(undefined);
     }
   };
 
@@ -215,7 +256,11 @@ export function MissionTutorPanel({
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={(event) => {
                 stopMovementKey(event);
-                if (event.key === "Enter" && !event.shiftKey) {
+                if (
+                  event.key === "Enter" &&
+                  !event.shiftKey &&
+                  !event.nativeEvent.isComposing
+                ) {
                   event.preventDefault();
                   event.currentTarget.form?.requestSubmit();
                 }

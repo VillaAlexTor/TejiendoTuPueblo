@@ -43,7 +43,7 @@
   "tutor": {
     "title": "Thread Guide AI",
     "status": "Ask about trust, payment requests, or independent verification.",
-    "welcome": "This request is intentionally believable. I can help you reason about what the message proves - and what it cannot prove.",
+    "welcome": "You know Mara from the pharmacy. What about this request makes you trust it or want to check it?",
     "thinking": "The Thread Guide is thinking.",
     "inputLabel": "Your question for the Thread Guide",
     "placeholder": "What should I verify if the message looks normal?",
@@ -62,8 +62,8 @@
   },
   "hints": [
     "The request can be believable and still come from a compromised account. Ask what evidence is independent of this chat.",
-    "A new device and a plausible supplier are context, not proof. Use contact information saved before the request.",
-    "Verify with Mara through the previously saved number before authorizing the Banco Marea card."
+    "Someone reading the chat can see old purchases. What other way did you have to reach Mara before this message arrived?",
+    "Think about a call to the number you already saved. What could you confirm there that you cannot confirm inside this chat?"
   ],
   "successTitle": "You verified trust instead of assuming it",
   "successBody": "The request was written from Mara's real account, but Mara was not controlling it. You stopped the payment and helped her begin recovering access.",
