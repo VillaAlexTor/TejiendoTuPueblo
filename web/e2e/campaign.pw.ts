@@ -52,6 +52,9 @@ test("green house, mint house and mid-mission resume with the API offline", asyn
   page,
   isMobile,
 }) => {
+  // Two full village walks can exceed two minutes on a software-rendered CI runner.
+  // Each waypoint still has its own 28-second limit for detecting a blocked path.
+  test.setTimeout(210_000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route("**/api/hint", (route) => route.abort());
