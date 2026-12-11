@@ -14,7 +14,31 @@
       "¿Cómo reconozco un correo falso?"
     ]
   },
+  "unknownReply": {
+    "en": "I don’t have a reliable answer to that here. What else would you like to explore about computers or staying safe online?",
+    "es": "No tengo una respuesta fiable para eso aquí. ¿Qué más te gustaría explorar sobre computadoras o seguridad digital?"
+  },
   "topics": [
+    {
+      "id": "base64",
+      "words": ["Base64", "Base 64"],
+      "en": "Base64 represents bytes as text. Anyone who has that text can decode it without a key.",
+      "es": "Base64 representa bytes como texto. Cualquiera que tenga ese texto puede decodificarlo sin una clave.",
+      "example": {
+        "en": "Two people can read the same note written in a different alphabet if they both know the alphabet. Base64 has a public alphabet.",
+        "es": "Dos personas pueden leer una nota escrita con otro alfabeto si ambas conocen ese alfabeto. El de Base64 es público."
+      }
+    },
+    {
+      "id": "private-browsing",
+      "words": ["incognito", "private browsing", "private window", "navegación privada", "ventana privada"],
+      "en": "Private browsing limits the history saved on this device. Websites can still recognize an account you sign in to, and the network can still see some connection information.",
+      "es": "La navegación privada limita el historial que queda en este dispositivo. Los sitios web pueden reconocerte si inicias sesión, y la red todavía puede ver algunos datos de la conexión.",
+      "example": {
+        "en": "Open your school account in a private window. The school still knows which account signed in, even after you close the window.",
+        "es": "Si abres tu cuenta escolar en una ventana privada, la escuela sabe qué cuenta inició sesión incluso después de cerrar la ventana."
+      }
+    },
     {
       "id": "plaza",
       "words": ["where do I start", "what can I ask", "where should I go", "por dónde empiezo", "qué puedo preguntar", "adónde voy"],

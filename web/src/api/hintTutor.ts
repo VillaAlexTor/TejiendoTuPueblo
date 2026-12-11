@@ -1,5 +1,13 @@
 import type { Language } from "../i18n/translate";
-import type { GuideTurn } from "../engine/offlineGuide";
+import {
+  guideBoundaryAnswer,
+  guideStage,
+  type GuideTurn,
+} from "../engine/offlineGuide";
+import {
+  shareableGuideTurn,
+  unsupportedGuideClaim,
+} from "../engine/guideBoundaries";
 import {
   containsGuidePrivateData,
   privateGuideObservation,
@@ -99,23 +107,25 @@ export async function askHintTutor({
   situation,
   signal,
 }: HintTutorRequest): Promise<HintTutorResponse> {
-  if (
-    containsGuidePrivateData(question) ||
-    privateGuideObservation(situation)
-  ) {
+  const local = privateGuideObservation(situation)
+    ? privateGuideReply[language]
+    : guideBoundaryAnswer(
+        attackId,
+        language,
+        question,
+        guideStage(situation),
+        history?.at(-1),
+      );
+  if (local) {
     return {
-      answer: privateGuideReply[language],
+      answer: local,
       source: "offline",
       level,
       followUps: [],
     };
   }
   if (Date.now() < cooldownDeadline()) throw new Error("Tutor cooldown active");
-  const safeHistory = history?.filter(
-    (turn) =>
-      !containsGuidePrivateData(turn.question) &&
-      !containsGuidePrivateData(turn.answer),
-  );
+  const safeHistory = history?.filter(shareableGuideTurn);
   const baseURL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
   const response = await fetch(`${baseURL}/api/hint`, {
     method: "POST",
@@ -141,11 +151,21 @@ export async function askHintTutor({
     throw new Error(`Tutor request failed with status ${response.status}`);
   }
   const result: unknown = await response.json();
-  if (!isHintTutorResponse(result)) {
+  if (
+    !isHintTutorResponse(result) ||
+    unsupportedGuideClaim(result.answer) ||
+    containsGuidePrivateData(result.answer)
+  ) {
     throw new Error("Tutor returned an invalid response");
   }
   if (result.source === "offline" && response.headers.has("Retry-After")) {
     rememberCooldown(response.headers.get("Retry-After"));
   }
-  return { ...result, answer: result.answer.trim() };
+  return {
+    ...result,
+    answer: result.answer.trim(),
+    followUps: result.followUps.filter(
+      (s) => !unsupportedGuideClaim(s) && !containsGuidePrivateData(s),
+    ),
+  };
 }

@@ -36,11 +36,19 @@ test("the first plaza has an optional bilingual computing chat and pauses walkin
   await input.press("ArrowLeft", { delay: 140 });
   await expect(input).toHaveValue("wasd");
   expect(await position()).toBe(before);
+  await input.fill("How much do I weigh?");
+  await input.press("Enter");
+  await expect(last).toContainText("I don't know");
+  await input.fill("Just guess");
+  await input.press("Enter");
+  await expect(chat.locator(".mission-tutor__message--assistant").filter({ hasText: "I don't know" })).toHaveCount(2);
+  expect(requests).toHaveLength(0);
   await chat.getByRole("button", { name: "What is RAM?" }).click();
   await expect(input).toBeFocused();
   await input.press("Enter");
   await expect(last).toContainText(villageEn.tutor.sources.ai);
   expect(requests[0]).toMatchObject({ attackId: "village_general", lang: "en" });
+  expect(requests[0].history).toBeUndefined();
   await page.keyboard.press("Escape");
   await expect(chat).toHaveCount(0);
   await expect(launcher).toBeFocused();
@@ -146,6 +154,10 @@ test("Mara’s guide remembers a follow-up across a service failure and resets c
   await expect(reply).toContainText(es.tutor.sources.offline);
   expect(requests[4].lang).toBe("es");
   expect(requests[4].history).toBeUndefined();
+  await ask("¿Cómo se llama mi perro?");
+  await expect(reply).toContainText("No lo sé");
+  await expect(reply).toContainText("vía de contacto tenías antes");
+  expect(requests).toHaveLength(5);
 });
 
 test("private details stay on the device and a temporary limit never disables the conversation", async ({

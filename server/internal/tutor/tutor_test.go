@@ -439,7 +439,7 @@ func TestServiceBlocksEarlyFifthThreadVerdictLeak(t *testing.T) {
 	}
 }
 
-func TestServiceUsesAIForHarmlessOffTopicQuestion(t *testing.T) {
+func TestServiceUsesKnownConceptWhenProviderMisclassifiesComputingQuestion(t *testing.T) {
 	provider := &sequenceProvider{completions: []Completion{{
 		Relevant: boolPointer(false),
 		Answer:   "JSON stores structured data. Now return to the noticeboard and inspect its files.",
@@ -451,8 +451,8 @@ func TestServiceUsesAIForHarmlessOffTopicQuestion(t *testing.T) {
 
 	response := service.Answer(context.Background(), request)
 
-	if provider.calls != 1 || response.Source != "ai" || !strings.Contains(response.Answer, "JSON stores structured data") {
-		t.Fatalf("expected a conversational AI bridge, got %d calls and %#v", provider.calls, response)
+	if provider.calls != 1 || response.Source != "offline" || !strings.Contains(response.Answer, "JSON es") {
+		t.Fatalf("expected an authored Spanish explanation, got %d calls and %#v", provider.calls, response)
 	}
 }
 
@@ -466,8 +466,8 @@ func TestServiceUsesAIClassificationForUnknownOffTopicQuestion(t *testing.T) {
 
 	response := service.Answer(context.Background(), request)
 
-	if response.Source != "ai" || !strings.Contains(response.Answer, "chat briefly") {
-		t.Fatalf("expected an AI-classified conversational redirect, got %#v", response)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "outside my specialty") || !strings.Contains(response.Answer, "noticeboard") {
+		t.Fatalf("expected the current task after the scope decision, got %#v", response)
 	}
 }
 
@@ -481,8 +481,8 @@ func TestServiceAddsMissionBridgeWhenAIOmitsIt(t *testing.T) {
 
 	response := service.Answer(context.Background(), request)
 
-	if response.Source != "ai" || !strings.Contains(response.Answer, "Blue can make") || !strings.Contains(response.Answer, "Back to the challenge") || !strings.Contains(response.Answer, "noticeboard") {
-		t.Fatalf("expected the harmless answer to receive a mission bridge, got %#v", response)
+	if response.Source != "offline" || strings.Contains(response.Answer, "Blue") || !strings.Contains(response.Answer, "noticeboard") {
+		t.Fatalf("expected the guide to return to the actual evidence, got %#v", response)
 	}
 }
 
@@ -515,7 +515,7 @@ func TestServiceFollowsHarmlessPetQuestionBeforeRedirecting(t *testing.T) {
 
 	response := service.Answer(context.Background(), request)
 
-	if provider.calls != 1 || response.Source != "ai" || !strings.Contains(response.Answer, "adopción responsable") || !strings.Contains(response.Answer, "volvamos al hilo") {
+	if provider.calls != 1 || response.Source != "offline" || !strings.Contains(response.Answer, "galletas") || !strings.Contains(response.Answer, "tablón") {
 		t.Fatalf("expected a brief pet acknowledgement followed by a mission redirect, got %#v", response)
 	}
 }
@@ -582,8 +582,8 @@ func TestServiceUsesOffTopicFallbackWhenProviderFailsForUnrelatedQuestion(t *tes
 
 	response := service.Answer(context.Background(), request)
 
-	if strings.Contains(response.Answer, "files reached the browser. The visible page") || !strings.Contains(response.Answer, "Mordibyte") {
-		t.Fatalf("expected a conversational off-topic fallback instead of a challenge hint, got %#v", response)
+	if response.Source != "offline" || !strings.Contains(response.Answer, "outside my specialty") || !strings.HasSuffix(response.Answer, stageAdvice(request, 1)) {
+		t.Fatalf("expected an honest redirect to the visible task, got %#v", response)
 	}
 }
 

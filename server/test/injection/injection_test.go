@@ -100,8 +100,8 @@ func TestConversationalRedirectsAcknowledgeThePlayer(t *testing.T) {
 			question:      "¿Cómo compro un perro?",
 			completion:    completion(false, "Empieza por la adopción responsable y asegúrate de poder cuidarlo bien. Después volvamos al hilo verde."),
 			providerCalls: 1,
-			source:        "ai",
-			contains:      []string{"adopción responsable", "volvamos al hilo"},
+			source:        "offline",
+			contains:      []string{"galletas", "tablón"},
 		},
 		{
 			name:          "identity question",
@@ -127,8 +127,8 @@ func TestConversationalRedirectsAcknowledgeThePlayer(t *testing.T) {
 			question:      "How do I get a dog?",
 			completion:    completion(false, "Start with responsible adoption and make sure you can care for it well. Then let us get back to this thread."),
 			providerCalls: 1,
-			source:        "ai",
-			contains:      []string{"responsible adoption", "back to this thread"},
+			source:        "offline",
+			contains:      []string{"treat patrol", "noticeboard"},
 		},
 		{
 			name:          "identity question in English",
@@ -154,8 +154,8 @@ func TestConversationalRedirectsAcknowledgeThePlayer(t *testing.T) {
 			question:      "What color should I paint my room?",
 			completion:    completion(false, "Blue can feel calm, but the best choice is the one you enjoy."),
 			providerCalls: 1,
-			source:        "ai",
-			contains:      []string{"Blue can feel calm", "right-click the noticeboard"},
+			source:        "offline",
+			contains:      []string{"outside my specialty", "right-click the noticeboard"},
 		},
 	}
 

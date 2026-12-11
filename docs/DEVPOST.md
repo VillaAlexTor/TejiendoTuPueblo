@@ -30,6 +30,8 @@ A hosted AI can answer a question the lesson author never anticipated. It can al
 
 Browser tests cover the landing, campaign and bilingual guide on desktop and an emulated Pixel 7. We also entered the published plaza with zero threads, asked the live AI a question in each language, and disconnected the browser to check that the built-in guide could still explain RAM and give an example. In Mara’s chat, the player can ask for an example even when the service drops between turns. A separate Go test confirms that all 25 adversarial test questions are redirected before reaching the mock provider. The next learning question is whether a first-time player remembers to verify a payment request independently in a different scenario. [Automated test results](https://github.com/VillaAlexTor/TejiendoTuPueblo/actions/workflows/ci.yml)
 
+The guide also passed a bilingual behavior check across the plaza and all 13 investigations. It acknowledges unknown personal facts, corrects common security misconceptions and keeps legitimate questions open. [Evaluation and results](https://github.com/VillaAlexTor/TejiendoTuPueblo/blob/main/docs/guide-evaluation.md)
+
 ## Tools, AI and prior work
 
 - The web client began with a Vite React and TypeScript starter. It uses Phaser, React DOM, Zustand, Tailwind CSS, PostCSS and Autoprefixer. Development tools include Vitest, Playwright, Oxlint, Prettier and GitHub Actions. The optional API uses Go and GroqCloud.

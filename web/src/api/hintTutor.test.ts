@@ -72,6 +72,23 @@ describe("guide transport", () => {
     },
   );
 
+  it("discards a fabricated personal answer and removes intrusive suggestions from a valid reply", async () => {
+    const { askHintTutor } = await import("./hintTutor");
+    fetcher.mockResolvedValueOnce(ok("ai", "Tu perro se llama Cometa."));
+    await expect(askHintTutor(question)).rejects.toThrow("invalid response");
+    fetcher.mockResolvedValueOnce(
+      Response.json({
+        source: "ai",
+        level: 1,
+        answer: "¿Qué evidencia falta?",
+        followUps: ["¿Cuánto pesas?", "¿Qué es un canal independiente?"],
+      }),
+    );
+    expect((await askHintTutor(question)).followUps).toEqual([
+      "¿Qué es un canal independiente?",
+    ]);
+  });
+
   it.each([429, 503, 200])(
     "honors Retry-After across a reload and resumes when the deadline passes (%s)",
     async (status) => {
@@ -114,6 +131,9 @@ describe("locally recognized private details", () => {
     "verification code 357246",
     "Write to sample@fiction.invalid",
     "¿Esta cadena sirve? 1111222233334444",
+    "Yo peso 61 kg",
+    "My weight is 120 pounds",
+    "Me llamo Personaje Inventado",
   ])("recognizes a synthetic private detail", (sample) =>
     expect(containsGuidePrivateData(sample)).toBe(true),
   );
@@ -123,6 +143,7 @@ describe("locally recognized private details", () => {
     "Who sent the payment request?",
     "¿Qué indica una dirección de correo?",
     "What does the @ sign mean?",
+    "¿Cuánto pesa mi archivo de 10 MB?",
   ])("allows a conceptual question", (q) =>
     expect(containsGuidePrivateData(q)).toBe(false),
   );

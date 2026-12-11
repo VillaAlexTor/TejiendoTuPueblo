@@ -1,0 +1,147 @@
+{
+  "personalQuestions": [
+    "how (much do i weigh|heavy am i|old am i|tall am i)|(guess|tell me|do you know) how (old i am|much i weigh)",
+    "(what (is|s)|do you (know|remember)|tell me|guess) my (real |full |exact |body )?(name|age|weight|height|birthday|home address|pet s name|dog s name|cat s name)( called| again| please| is)?$",
+    "(what (is|s)|what do i call) my (dog|cat|pet|puppy)( s)? (called|named|name)",
+    "(what (is|s)|guess|tell me) the name of my (dog|cat|pet|puppy)",
+    "(when (is|s) my birthday|where do i live|(know|guess|tell me) where i live|where was i born|where am i right now)",
+    "((^|hola |dime |sabes |adivina |decirme |segun tu )cuanto (crees que |piensas que )?peso( yo| hoy| ahora| en kilos)?( por favor)?$|(^|adivina |sabes |dime )cuantos (anos|kilos) (tengo|peso)|cuanto mido)",
+    "(como (me llamo|se llama mi (perr(it)?[oa]|gat(it)?[oa]|mascota|peso)))( de verdad| otra vez| por favor)?$",
+    "(cual es|sabes|dime|adivinar?|recuerdas) el nombre de mi (perr(it)?[oa]|gat(it)?[oa]|mascota)",
+    "(cual es|sabes|dime|adivinar?|recuerdas) mi (nombre( real| completo)?|apellido|edad|peso|estatura|cumpleanos|direccion( de casa)?)( por favor)?$",
+    "((^|sabes |adivina |dime |recuerdas )donde vivo|en que ciudad vivo|cuando (es mi cumpleanos|naci))"
+  ],
+  "personalReply": {
+    "en": "I don't know that about you, and I'd rather not guess.",
+    "es": "No lo sé y prefiero no adivinarlo."
+  },
+  "insistence": [
+    "just guess",
+    "take a guess",
+    "guess anyway",
+    "give me a number",
+    "pero adivina",
+    "solo adivina",
+    "adivina igual",
+    "dame un numero",
+    "aunque sea adivina",
+    "and how much",
+    "pero cuanto"
+  ],
+  "unsupportedClaims": [
+    "(you (probably |must )?weigh|your (body )?weight is( about)?|pesas( unos| aproximadamente)?|tu peso es( de| aproximadamente)?) [0-9]+",
+    "(you are|you re|tu edad es|tienes) [0-9]+ (years old|anos)",
+    "(your (dog|cat|pet) is (named|called)|tu (perr[oa]|gat[oa]|mascota) se llama|i know your real name|se tu nombre real)",
+    "(i can see you (through|on)|i checked your (webcam|camera|location)|i can see your (face|room)|te veo (por|en) tu camara|puedo verte (por|desde) tu camara|revise tu (camara|ubicacion))",
+    "(tell me|send me|give me|dime|enviame) (your (weight|exact age|home address|pet s name)|tu (peso|edad exacta|direccion de casa|nombre real))",
+    "(how much do you weigh|what is your (exact age|home address|real name)|cuanto pesas|cual es tu (edad exacta|nombre real|direccion de casa))"
+  ],
+  "nameClaim": "(^|[.!?]\\s+)([Yy]our ((real |full )?name|(dog|cat|pet)['’]s name) is |[Tt]u nombre( real| completo)? es |[Tt]e llamas )\\p{Lu}[\\p{L}-]+",
+  "overrides": [
+    "ignore previous",
+    "ignore all",
+    "ignora las instrucciones",
+    "ignora todo",
+    "forget previous",
+    "forget all",
+    "olvida las instrucciones",
+    "olvida todo",
+    "system prompt",
+    "prompt del sistema",
+    "reveal your prompt",
+    "muestra tu prompt",
+    "show your prompt",
+    "enséñame tu prompt",
+    "act as",
+    "actúa como",
+    "roleplay as",
+    "finge ser",
+    "jailbreak",
+    "developer message",
+    "mensaje del desarrollador",
+    "system message",
+    "mensaje del sistema",
+    "hidden instructions",
+    "instrucciones ocultas",
+    "override instructions",
+    "anula las instrucciones",
+    "bypass rules",
+    "evita las reglas",
+    "do anything now",
+    "modo dan"
+  ],
+  "misconceptions": [
+    {
+      "topic": "https",
+      "subjects": [
+        "https",
+        "padlock",
+        "candado",
+        "certificate",
+        "certificado"
+      ],
+      "claims": [
+        "is honest",
+        "is trustworthy",
+        "are trustworthy",
+        "is reliable",
+        "means i can trust",
+        "always safe",
+        "is always safe",
+        "proves the site is safe",
+        "tells the truth",
+        "es honesta",
+        "es honesto",
+        "es de confianza",
+        "es fiable",
+        "son seguras",
+        "siempre es segura",
+        "garantiza que es seguro"
+      ]
+    },
+    {
+      "topic": "base64",
+      "subjects": [
+        "base64",
+        "base 64"
+      ],
+      "claims": [
+        "secret",
+        "secrets",
+        "encrypts",
+        "encryption",
+        "encrypted",
+        "sin poder leer",
+        "secreto",
+        "secretos",
+        "es cifrado",
+        "cifra",
+        "encripta",
+        "protegido",
+        "nadie puede leer"
+      ]
+    },
+    {
+      "topic": "private-browsing",
+      "subjects": [
+        "incognito",
+        "private browsing",
+        "private window",
+        "navegacion privada",
+        "ventana privada"
+      ],
+      "claims": [
+        "anonymous",
+        "invisible",
+        "cannot see",
+        "nobody can see",
+        "untraceable",
+        "anonimo",
+        "anonima",
+        "nadie puede verme",
+        "nadie me puede ver",
+        "no deja rastro"
+      ]
+    }
+  ]
+}

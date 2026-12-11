@@ -24,6 +24,7 @@ var villageGuide struct {
 	Topics         []guideEntry
 	UnsafeRequests []string
 	SafetyReply    localized
+	UnknownReply   localized
 }
 
 type localized struct{ EN, ES string }
@@ -245,7 +246,10 @@ func matchedGuideAnswer(request Request) string {
 	topic, example := guideTopic(request)
 	if request.AttackID == VillageGuideID {
 		intro := stageTopic(VillageGuideID, "plaza")
-		if topic == nil || (topic.ID == "plaza" && example && len(request.History) > 0) {
+		if topic == nil {
+			return villageGuide.UnknownReply.text(request.Lang)
+		}
+		if topic.ID == "plaza" && example && len(request.History) > 0 {
 			return intro.text(request.Lang)
 		}
 		if topic.Aside.text(request.Lang) != "" {
@@ -304,10 +308,14 @@ func transferAside(request Request, topic *guideEntry) Response {
 	if topic != nil && topic.Mission == request.AttackID {
 		return safeTransferResponse(request, topic)
 	}
+	return contextualAside(request, topic)
+}
+
+func contextualAside(request Request, topic *guideEntry) Response {
 	if topic == nil || topic.Aside.text(request.Lang) == "" {
 		topic = generalEntry("unknown")
 	}
-	cue := stageTopic(request.AttackID, "decision").Cue.text(request.Lang)
+	cue := stageAdvice(request, 1)
 	return localGuideReply(request, topic.Aside.text(request.Lang)+" "+cue)
 }
 

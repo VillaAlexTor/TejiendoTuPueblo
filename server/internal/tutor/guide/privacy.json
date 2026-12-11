@@ -7,7 +7,9 @@
     "(my|mis?|our|nuestr[oa]s?)\\s+((example|sample|test|nuev[oa])\\s+)?(password|passphrase|contrase[ñn]a|clave|token|api key|recovery codes?|backup codes?|c[oó]digos? de (recuperaci[oó]n|respaldo|verificaci[oó]n)|pin|cvv|cvc)(\\s+(de ejemplo|de prueba))?\\s+(is|are|was|were|would be|es|son|ser[ií]an?|eras?)\\s+\\S",
     "(otp|pin|cvv|cvc|one[ -]time code|verification code|recovery code|c[oó]digo)\\s*((is|es)\\s+)?[0-9][0-9 -]{2,}",
     "(^|\\s)\\+[0-9][0-9 ().-]{7,}[0-9]($|[^\\p{L}\\p{N}])",
-    "^\\s*([0-9]{3,8}|[0-9]{3,4}[ -][0-9]{3,4})\\s*$"
+    "^\\s*([0-9]{3,8}|[0-9]{3,4}[ -][0-9]{3,4})\\s*$",
+    "\\b(i weigh|my weight is|yo peso|mi peso es( de)?|peso)\\s+[0-9]+([.,][0-9]+)?\\s*(kg|kilogramos?|kilos?|kilograms?|lbs?|pounds?|libras?)\\b",
+    "^\\s*(me llamo|mi nombre (real|completo) es|my (full|real) name is)\\s+\\p{L}"
   ],
   "hidden": {
     "en": "Private detail omitted",

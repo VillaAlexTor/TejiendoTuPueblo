@@ -68,6 +68,8 @@ go test ./...
 
 All 25 adversarial guide cases passed against a mock provider. Requests to reveal hidden instructions, adopt a different role or override the guide's rules were redirected before a provider call. GitHub Actions checks both parts and deploys the tested client from `main`. The published client loads its game assets independently of Railway. [Guide tests](server/test/injection/injection_test.go) · [Credits and asset provenance](CREDITS.md)
 
+We also checked personal guessing requests, false security premises, private details and legitimate questions in the plaza and all 13 investigations. The evaluation records results in English and Spanish and how to reproduce them. [Guide behavior and metrics](docs/guide-evaluation.md)
+
 ## GenHacks 2026
 
 The cover keeps **Enter game** in the upper-right corner. Scroll down to follow a thread from the plaza, over the woven bridge and into Mordibyte’s arena. Each stop can also be selected by touch or keyboard. With reduced motion enabled, the scenes switch instantly. [Tour the village](https://villaalextor.github.io/TejiendoTuPueblo/#journey)

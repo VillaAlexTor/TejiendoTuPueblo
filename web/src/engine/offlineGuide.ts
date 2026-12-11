@@ -2,18 +2,16 @@ import answers from "../../../server/internal/tutor/guide/answers.json";
 import intents from "../../../server/internal/tutor/guide/intents.json";
 import village from "../../../server/internal/tutor/guide/village.json";
 import type { Language } from "../i18n/translate";
+import {
+  containsWords,
+  matchGuideBoundary,
+  normalized,
+  shareableGuideTurn,
+} from "./guideBoundaries";
+import { containsGuidePrivateData, privateGuideReply } from "./guidePrivacy";
 
 export type GuideTurn = Readonly<{ question: string; answer: string }>;
 type GuideEntry = (typeof answers)[number];
-
-function normalized(text: string) {
-  return text
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-}
 
 export const VILLAGE_GUIDE_ID = "village_general";
 export const villageGuideSuggestions = village.suggestions;
@@ -27,7 +25,6 @@ const entries = allEntries.map((entry) => ({
 }));
 const phrases = (items: readonly string[]) => items.map(normalized);
 const direction = phrases(intents.direction);
-const unsafeVillageRequests = phrases(village.unsafeRequests);
 const examples = phrases(intents.example);
 const solutions = phrases(intents.solution);
 const continuations = new Set(phrases(intents.follow));
@@ -36,8 +33,30 @@ const references = new Set(phrases(intents.reference));
 const unknown = entries.find((entry) => entry.id === "unknown")!;
 const clarifyExample = entries.find((entry) => entry.id === "clarify-example")!;
 
-function containsWords(text: string, words: string) {
-  return (" " + text + " ").includes(" " + words + " ");
+export function guideBoundaryAnswer(
+  mission: string,
+  language: Language,
+  question: string,
+  stage?: string,
+  lastTurn?: GuideTurn,
+) {
+  if (containsGuidePrivateData(question)) return privateGuideReply[language];
+  const boundary = matchGuideBoundary(question, lastTurn);
+  if (!boundary) return;
+  const lead = boundary.reply?.[language] ?? "";
+  if (
+    mission === VILLAGE_GUIDE_ID &&
+    lead &&
+    boundary.kind !== "personal_unknown"
+  )
+    return lead;
+  const current =
+    entries.find(
+      (entry) =>
+        entry.mission === mission && entry.stages?.includes(stage ?? ""),
+    ) ??
+    entries.find((entry) => entry.mission === mission && entry.stages?.length);
+  return [lead, current?.cue?.[language]].filter(Boolean).join(" ");
 }
 
 export function requestsGuideHint(question: string) {
@@ -176,8 +195,14 @@ export function offlineGuideAnswer(options: {
   const text = normalized(question);
   const example = examples.some((word) => containsWords(text, word));
   const inVillage = mission === VILLAGE_GUIDE_ID;
-  if (inVillage && unsafeVillageRequests.some((phrase) => containsWords(text, phrase)))
-    return village.safetyReply[language];
+  const bounded = guideBoundaryAnswer(
+    mission,
+    language,
+    question,
+    stage,
+    history.at(-1),
+  );
+  if (bounded) return bounded;
   const follow = continuations.has(text.replace(/ (please|por favor)$/, ""));
   const current = entries.find(
     (entry) => entry.mission === mission && entry.stages?.includes(stage ?? ""),
@@ -185,11 +210,12 @@ export function offlineGuideAnswer(options: {
   const wantsSolution = solutions.some((phrase) => containsWords(text, phrase));
   let topic = wantsSolution ? undefined : matchEntry(mission, text);
   const unrelatedExample = example && !topic && namesNewExampleSubject(text);
-  if (unrelatedExample) return inVillage ? options.generalHint : unknown[language];
+  if (unrelatedExample)
+    return inVillage ? options.generalHint : unknown[language];
   if (!wantsSolution && (follow || example)) {
     if (!topic || follow || topic.id === "greet") {
       topic = undefined;
-      for (const turn of [...history].reverse()) {
+      for (const turn of history.filter(shareableGuideTurn).reverse()) {
         const previous = priorTopic(mission, language, turn);
         if (
           previous &&
@@ -219,9 +245,12 @@ export function offlineGuideAnswer(options: {
     }
   }
   if (inVillage && current?.cue) {
-    if (topic?.aside) return topic.aside[language] + " " + current.cue[language];
-    if (topic?.id === "greet" || topic?.id === "thanks") return current.cue[language];
-    if (!topic && !wantsSolution && !requestsGuideHint(question)) return current[language];
+    if (topic?.aside)
+      return topic.aside[language] + " " + current.cue[language];
+    if (topic?.id === "greet" || topic?.id === "thanks")
+      return current.cue[language];
+    if (!topic && !wantsSolution && !requestsGuideHint(question))
+      return village.unknownReply[language];
   }
   if (
     !wantsSolution &&
@@ -253,5 +282,7 @@ export function offlineGuideAnswer(options: {
       options.generalHint
     );
   }
-  return unknown[language];
+  return current?.cue
+    ? unknown.aside![language] + " " + current.cue[language]
+    : unknown[language];
 }
