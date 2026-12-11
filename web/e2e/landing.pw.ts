@@ -109,16 +109,18 @@ test("the cover opens the saved game and keeps language and sound on back and re
   await expect(mute).toHaveAttribute("aria-pressed", "true");
 });
 
-test("the demo plays and seeks by chapter, switches captions and downloads the Spanish script", async ({
+test("changing language selects the narrated cut, its chapters, captions and script", async ({
   page,
 }) => {
   await page.goto("./");
   const film = page.locator(".landing-player video");
+  await expect(page.locator(".landing-length")).toHaveText("1:39");
   await page.getByRole("link", { name: /Watch the demo/ }).click();
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
     .toBeGreaterThan(0);
   await expect(film).toHaveJSProperty("paused", false);
+  await expect(film).toHaveAttribute("src", /\/demo\.mp4/);
   await expect
     .poll(() =>
       film.evaluate(
@@ -133,25 +135,37 @@ test("the demo plays and seeks by chapter, switches captions and downloads the S
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
     .toBeGreaterThanOrEqual(22);
   await page.getByRole("button", { name: "Español" }).click();
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4$/);
+  await expect(film).toHaveJSProperty("duration", 156);
+  await expect(film).toHaveJSProperty("paused", false);
+  await expect(page.getByRole("button", { name: /1:01.*IA/ })).toHaveAttribute(
+    "aria-current",
+    "time",
+  );
   await expect
     .poll(() =>
       film.evaluate((el: HTMLVideoElement) => {
         const track = Array.from(el.textTracks).find(
           (track) => track.mode === "showing",
         );
-        return track?.language === "es" && (track.cues?.length ?? 0) > 0;
+        return (
+          track?.language === "es" &&
+          (track.cues?.[0] as VTTCue | undefined)?.text.includes(
+            "ciberseguridad",
+          )
+        );
       }),
     )
     .toBe(true);
-  const mordibyte = page.getByRole("button", { name: /1:17.*Mordibyte/ });
-  const village = page.getByRole("button", { name: /1:01.*retos/ });
+  const mordibyte = page.getByRole("button", { name: /2:14.*Mordibyte/ });
+  const village = page.getByRole("button", { name: /1:34.*retos/ });
   await village.click();
   await expect(village).toHaveAttribute("aria-current", "time");
   await mordibyte.click();
   await expect(mordibyte).toHaveAttribute("aria-current", "time");
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
-    .toBeGreaterThanOrEqual(77);
+    .toBeGreaterThanOrEqual(134.6);
   await page.locator(".landing-sound").click();
   await expect(film).toHaveJSProperty("muted", true);
   await film.evaluate((el: HTMLVideoElement) => {
@@ -166,9 +180,25 @@ test("the demo plays and seeks by chapter, switches captions and downloads the S
   const file = await download;
   expect(file.suggestedFilename()).toMatch(/\.es\.md$/);
   const path = await file.path();
-  expect(await readFile(path!, "utf8")).toContain(
-    "¿Podrás liberar a todo el pueblo?",
+  const script = await readFile(path!, "utf8");
+  expect(script).toContain(
+    "¿Por qué todas las personas deberíamos aprender ciberseguridad?",
   );
+  expect(script).toContain("¿Podrás liberar a todo el pueblo?");
+  await film.evaluate((el: HTMLVideoElement) => el.pause());
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(film).toHaveAttribute("src", /\/demo\.mp4/);
+  await expect(film).toHaveJSProperty("paused", true);
+  await expect(
+    page.getByRole("button", { name: /1:17.*Mordibyte/ }),
+  ).toHaveAttribute("aria-current", "time");
+  await page.getByRole("button", { name: "Español" }).click();
+  await page.reload();
+  await expect(page.locator(".landing-length")).toHaveText("2:36");
+  await expect(film).not.toHaveAttribute("src", /.+/);
+  await page.getByRole("button", { name: /0:00.*ciberseguridad/ }).click();
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4$/);
+  await expect(film).toHaveJSProperty("paused", false);
 });
 
 test("the eight threads can be explored with a pointer and keyboard", async ({

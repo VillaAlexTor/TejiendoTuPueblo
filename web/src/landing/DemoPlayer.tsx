@@ -1,24 +1,69 @@
 import {
+  useCallback,
   useEffect,
   useImperativeHandle,
   useRef,
   useState,
   type Ref,
 } from "react";
-import scriptUrl from "../../../videos/genhacks-demo/guion.es.md?url";
+import originalScript from "../../../videos/genhacks-demo/guion.es.md?url";
+import spanishScript from "../../../videos/genhacks-demo/guion-narrado.es.md?url";
 import { publicAsset } from "../game/assets";
-import { t, type Language } from "../i18n/translate";
+import { t, type Language, type TranslationKey } from "../i18n/translate";
 import { useAppStore } from "../store/useAppStore";
 import { Arrow, PlayIcon } from "./Icons";
 
 const media = publicAsset("assets/landing/");
-const demoUrl = media + "demo.mp4?cut=gameplay";
-const chapters = [
-  { start: 0, time: "0:00", key: "landing.chapter1" },
-  { start: 22, time: "0:22", key: "landing.chapter2" },
-  { start: 61.4, time: "1:01", key: "landing.chapterVillage" },
-  { start: 77, time: "1:17", key: "landing.chapter3" },
-] as const;
+type Chapter = { start: number; key: TranslationKey };
+const films = {
+  en: {
+    url: media + "demo.mp4?cut=gameplay",
+    duration: 99,
+    script: originalScript,
+    captions: media,
+    chapters: [
+      { start: 0, key: "landing.chapter1" },
+      { start: 22, key: "landing.chapter2" },
+      { start: 61.4, key: "landing.chapterVillage" },
+      { start: 77, key: "landing.chapter3" },
+    ],
+  },
+  es: {
+    url: media + "demo-es.mp4",
+    duration: 156,
+    script: spanishScript,
+    captions: media + "demo-es.",
+    chapters: [
+      { start: 0, key: "landing.chapterIntro" },
+      { start: 38.4, key: "landing.chapter1" },
+      { start: 61.7, key: "landing.chapter2" },
+      { start: 94.7, key: "landing.chapterVillage" },
+      { start: 134.6, key: "landing.chapter3" },
+    ],
+  },
+} satisfies Record<
+  Language,
+  {
+    url: string;
+    duration: number;
+    script: string;
+    captions: string;
+    chapters: Chapter[];
+  }
+>;
+
+function chapterAt(chapters: readonly Chapter[], seconds: number) {
+  const next = chapters.findIndex((item) => item.start > seconds);
+  return next < 0 ? chapters.length - 1 : Math.max(0, next - 1);
+}
+
+function clock(seconds: number) {
+  return (
+    Math.floor(seconds / 60) +
+    ":" +
+    String(Math.floor(seconds % 60)).padStart(2, "0")
+  );
+}
 
 function showCaptions(video: HTMLVideoElement, language: Language) {
   for (const track of Array.from(video.textTracks)) {
@@ -36,18 +81,37 @@ export function DemoPlayer({
   ref: Ref<DemoControls>;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const loadedLanguage = useRef(language);
   const pendingSeek = useRef<number | null>(null);
   const [opened, setOpened] = useState(false);
   const [chapter, setChapter] = useState(0);
   const [status, setStatus] = useState<"ready" | "blocked" | "failed">("ready");
   const muted = useAppStore((state) => state.muted);
+  const film = films[language];
+  const playVideo = useCallback((video: HTMLVideoElement) => {
+    const source = video.src;
+    void video.play().catch((error: unknown) => {
+      if (
+        video.src === source &&
+        !(error instanceof DOMException && error.name === "AbortError")
+      )
+        setStatus(video.error ? "failed" : "blocked");
+    });
+  }, []);
 
   function playFrom(seconds: number) {
     const video = videoRef.current;
     if (!video) return;
     setStatus("ready");
     setOpened(true);
-    if (!video.hasAttribute("src") || video.error) video.src = demoUrl;
+    if (
+      loadedLanguage.current !== language ||
+      !video.hasAttribute("src") ||
+      video.error
+    ) {
+      loadedLanguage.current = language;
+      video.src = film.url;
+    }
     if (video.readyState >= 1) {
       pendingSeek.current = null;
       video.currentTime = seconds;
@@ -55,16 +119,29 @@ export function DemoPlayer({
       pendingSeek.current = seconds;
     }
     // Start in the original tap so browsers that require a gesture can play audio.
-    void video.play().catch((error: unknown) => {
-      if (!(error instanceof DOMException) || error.name !== "AbortError") {
-        setStatus(video.error ? "failed" : "blocked");
-      }
-    });
+    playVideo(video);
   }
   useImperativeHandle(ref, () => ({ playFrom }));
   useEffect(() => {
-    if (opened && videoRef.current) showCaptions(videoRef.current, language);
-  }, [language, opened]);
+    const video = videoRef.current;
+    if (!opened || !video || loadedLanguage.current === language) return;
+    const prior = films[loadedLanguage.current];
+    const previous =
+      prior.chapters[
+        chapterAt(prior.chapters, pendingSeek.current ?? video.currentTime)
+      ];
+    const index = Math.max(
+      0,
+      film.chapters.findIndex((item) => item.key === previous.key),
+    );
+    const resume = !video.paused && !video.ended;
+    loadedLanguage.current = language;
+    pendingSeek.current = film.chapters[index].start;
+    setChapter(index);
+    setStatus("ready");
+    video.src = film.url;
+    if (resume) playVideo(video);
+  }, [film, language, opened, playVideo]);
   useEffect(() => {
     const video = videoRef.current;
     return () => video?.pause();
@@ -78,7 +155,7 @@ export function DemoPlayer({
           <p>{t(language, "landing.demoBody")}</p>
           <a
             className="landing-script-link"
-            href={scriptUrl}
+            href={film.script}
             download="Tejiendo-tu-Pueblo-guion.es.md"
           >
             <svg
@@ -101,7 +178,7 @@ export function DemoPlayer({
               ref={videoRef}
               controls={opened}
               playsInline
-              preload="none"
+              preload={opened ? "metadata" : "none"}
               muted={muted}
               aria-label={t(language, "landing.videoLabel")}
               tabIndex={opened ? 0 : -1}
@@ -121,26 +198,26 @@ export function DemoPlayer({
                   store.toggleMuted();
               }}
               onTimeUpdate={(event) => {
-                const time = event.currentTarget.currentTime;
-                let current = 0;
-                for (
-                  let i = 1;
-                  i < chapters.length && time >= chapters[i].start;
-                  i++
+                if (
+                  loadedLanguage.current === language &&
+                  pendingSeek.current === null
                 )
-                  current = i;
-                setChapter(current);
+                  setChapter(
+                    chapterAt(film.chapters, event.currentTarget.currentTime),
+                  );
               }}
             >
               <track
                 kind="captions"
-                src={media + "en.vtt"}
+                key={film.captions + "en"}
+                src={film.captions + "en.vtt"}
                 srcLang="en"
                 label={t("en", "landing.english")}
               />
               <track
                 kind="captions"
-                src={media + "es.vtt"}
+                key={film.captions + "es"}
+                src={film.captions + "es.vtt"}
                 srcLang="es"
                 label={t("es", "landing.spanish")}
               />
@@ -162,7 +239,7 @@ export function DemoPlayer({
                 <span className="landing-poster-play">
                   <PlayIcon />
                 </span>
-                <span className="landing-length">1:39</span>
+                <span className="landing-length">{clock(film.duration)}</span>
               </button>
             )}
           </div>
@@ -175,7 +252,7 @@ export function DemoPlayer({
                   : "landing.pressPlay",
               )}{" "}
               {status === "failed" && (
-                <a href={demoUrl}>
+                <a href={film.url}>
                   {t(language, "landing.videoOpen")} <Arrow />
                 </a>
               )}
@@ -186,14 +263,16 @@ export function DemoPlayer({
             role="group"
             aria-label={t(language, "landing.chapters")}
           >
-            {chapters.map((item, index) => (
+            {film.chapters.map((item, index) => (
               <button
                 type="button"
                 key={item.key}
                 aria-current={opened && index === chapter ? "time" : undefined}
                 onClick={() => playFrom(item.start)}
               >
-                <span className="landing-chapter-time">{item.time}</span>
+                <span className="landing-chapter-time">
+                  {clock(item.start)}
+                </span>
                 <span>{t(language, item.key)}</span>
               </button>
             ))}

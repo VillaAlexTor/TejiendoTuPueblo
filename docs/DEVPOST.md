@@ -41,7 +41,7 @@ The guide also passed a bilingual behavior check across the plaza and all 13 inv
 ## Links for the project page
 
 - [Visit the project and watch the demo](https://villaalextor.github.io/TejiendoTuPueblo/) · [Play the game directly](https://villaalextor.github.io/TejiendoTuPueblo/?play)
-- [Watch the recorded gameplay](https://villaalextor.github.io/TejiendoTuPueblo/#demo). The four chapters cover Mara's payment request, the AI guide, the village challenges and Mordibyte.
+- [Watch the recorded gameplay](https://villaalextor.github.io/TejiendoTuPueblo/#demo). English opens with Mara’s request. Spanish opens with the information we keep on a phone, shows why independent verification matters and introduces the GenHacks track. Both end at Mordibyte’s arena.
 - [Public source code](https://github.com/VillaAlexTor/TejiendoTuPueblo)
 
 ---
@@ -50,6 +50,6 @@ The guide also passed a bilingual behavior check across the plaza and all 13 inv
 
 The text above is ready for the project page. The deadline is December 26, 2026 at 6:00 p.m. in Bolivia (5:00 p.m. Eastern). [GenHacks submission requirements](https://genhacks-open.devpost.com/) · [Official rules](https://genhacks-open.devpost.com/rules)
 
-- Upload the [99-second demo](../videos/genhacks-demo/weave-your-village.mp4) to YouTube or Vimeo, allow embedding and paste the hosted video URL into Devpost. The [English captions](../videos/genhacks-demo/weave-your-village.en.srt) and [Spanish captions](../videos/genhacks-demo/weave-your-village.es.srt) are ready to import. A [timed Spanish recording script](../videos/genhacks-demo/guion.es.md) accompanies the English narration. Check playback in the embedded Devpost preview.
+- Choose the [Spanish narrated film, 2:36](../videos/genhacks-demo/tejiendo-tu-pueblo.mp4) or the [original English film, 1:39](../videos/genhacks-demo/weave-your-village.mp4). Upload the chosen film to YouTube or Vimeo, allow embedding and paste that URL into Devpost. Import the subtitle files with the same film name. The Spanish edit includes a [timed script](../videos/genhacks-demo/guion-narrado.es.md), [Spanish captions](../videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) and [English captions](../videos/genhacks-demo/tejiendo-tu-pueblo.en.srt). Check playback in the embedded preview.
 - Select the track above, add every participant from their own Devpost account and submit the entry. A published Devpost entry and its final video URL have yet to be confirmed.
 - First-time player observations and a physical Android check remain open in the [internal playtest record](playtests.md). The mobile evidence above comes from browser emulation.
