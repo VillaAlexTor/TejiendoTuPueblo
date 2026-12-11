@@ -14,6 +14,7 @@ import { useAppStore } from "../store/useAppStore";
 import { Arrow, PlayIcon } from "./Icons";
 
 const media = publicAsset("assets/landing/");
+const spanishCut = "?cut=jugable";
 type Chapter = { start: number; key: TranslationKey };
 const films = {
   en: {
@@ -29,16 +30,16 @@ const films = {
     ],
   },
   es: {
-    url: media + "demo-es.mp4",
-    duration: 156,
+    url: media + "demo-es.mp4" + spanishCut,
+    duration: 147,
     script: spanishScript,
     captions: media + "demo-es.",
     chapters: [
       { start: 0, key: "landing.chapterIntro" },
-      { start: 38.4, key: "landing.chapter1" },
-      { start: 61.7, key: "landing.chapter2" },
-      { start: 94.7, key: "landing.chapterVillage" },
-      { start: 134.6, key: "landing.chapter3" },
+      { start: 37.167, key: "landing.chapter1" },
+      { start: 61.733, key: "landing.chapter2" },
+      { start: 102.7, key: "landing.chapterVillage" },
+      { start: 126.4, key: "landing.chapter3" },
     ],
   },
 } satisfies Record<
@@ -88,6 +89,7 @@ export function DemoPlayer({
   const [status, setStatus] = useState<"ready" | "blocked" | "failed">("ready");
   const muted = useAppStore((state) => state.muted);
   const film = films[language];
+  const captionRevision = language === "es" ? spanishCut : "";
   const playVideo = useCallback((video: HTMLVideoElement) => {
     const source = video.src;
     void video.play().catch((error: unknown) => {
@@ -210,14 +212,14 @@ export function DemoPlayer({
               <track
                 kind="captions"
                 key={film.captions + "en"}
-                src={film.captions + "en.vtt"}
+                src={film.captions + "en.vtt" + captionRevision}
                 srcLang="en"
                 label={t("en", "landing.english")}
               />
               <track
                 kind="captions"
                 key={film.captions + "es"}
-                src={film.captions + "es.vtt"}
+                src={film.captions + "es.vtt" + captionRevision}
                 srcLang="es"
                 label={t("es", "landing.spanish")}
               />

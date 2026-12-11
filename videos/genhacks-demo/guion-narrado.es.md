@@ -1,89 +1,97 @@
 # Tejiendo tu Pueblo · Guion de la demo narrada en español
 
-GenHacks 2026 · 2 min 36 s.
+GenHacks 2026 · 2 min 27 s.
 
-## 0:00 · Por qué aprender ciberseguridad
+## 0:00 · Un juego de ciberseguridad
 
 **0:00 · Narración**
 
-¿Por qué todas las personas deberíamos aprender ciberseguridad?
+Tejiendo tu Pueblo es un juego de ciberseguridad. Tú eres quien protege a los vecinos.
 
-**0:04 · Narración**
+**0:05 · Narración**
 
-Piensa en lo que guardas en tu teléfono. Ahí están las fotos que no quieres perder, las conversaciones con tu familia y el dinero que usas cada día.
+¿Por qué importa la ciberseguridad? Porque en tu teléfono conviven tus fotos, tus conversaciones y tu dinero. Una decisión del juego podría tocarte mañana.
 
-**0:13 · Narración**
+**0:14 · Narración**
 
-Si alguien te escribe desde la cuenta de una amiga para pedirte dinero, ¿cómo sabes quién está al otro lado?
+Mordibyte ha cerrado el pueblo con un candado digital. Tu misión es recuperar los ocho hilos que lo mantienen unido.
 
-## 0:20 · El juego
+**0:21 · Narración**
 
-**0:20 · Narración**
+Empiezas en la plaza. Mueve al personaje con las flechas, sigue el hilo verde y toca la puerta. Ahí se abre tu primer reto.
 
-De esa pregunta nació Tejiendo tu Pueblo, una aventura de seguridad digital que puedes jugar en tu navegador.
+**0:28 · Narración**
 
-**0:27 · Narración**
+En cada parada investigas una pista y tomas una decisión. Si te equivocas, baja la confianza del pueblo. Puedes volver a intentarlo.
 
-Mordibyte encerró al pueblo con un candado digital. Para abrirlo, recorres sus calles y vuelves a unir ocho hilos. Cada hilo te pone frente a una decisión.
+## 0:37 · La farmacia y tu decisión
 
-## 0:38 · El mensaje de Mara
+**0:37 · Narración**
 
-**0:38 · Narración**
+Probemos un reto. Estás en la farmacia. Te escribe Mara, una vecina que conoces.
 
-Una de ellas empieza en la farmacia. A Mara la conoces de antes. Entonces te llega este mensaje.
-
-**0:45 · Mensaje de la cuenta de Mara**
+**0:42 · Mensaje de la cuenta de Mara**
 
 ¿Puedes cubrir cuarenta y ocho bolivianos con la tarjeta del Archivo? Te lo devuelvo cuando cierre la farmacia.
 
-**0:52 · Narración**
+**0:49 · Narración**
 
-El nombre coincide y el pedido de medicinas tiene sentido. Puedes revisar el contacto y el destino del pago. Aun así, te falta una prueba.
+Mira el nombre. Mira el pedido de medicinas. Todo encaja. Ahora te toca elegir.
 
-## 1:01 · La guía y la llamada
+**0:53 · Narración**
+
+¿Enviarías el dinero o llamarías primero al número que ya tenías guardado? Piénsalo.
+
+*La narración deja casi tres segundos para que el público elija si enviaría el dinero o llamaría a Mara.*
+
+## 1:01 · La IA y la llamada
 
 **1:01 · Narración**
 
-Aquí entra la guía de inteligencia artificial. Le preguntas qué puedes comprobar fuera de esa conversación.
+Antes de decidir, puedes pedirle ayuda a la inteligencia artificial. Le escribimos una pregunta sobre esta misma compra.
 
 **1:08 · Narración**
 
-La pista te hace mirar un detalle distinto. Quien tenga acceso a esa cuenta también puede leer los mensajes de ayer. ¿Qué contacto tenías guardado desde antes?
+La guía sugiere buscar un contacto anterior al mensaje. ¿Por qué? Si alguien controla la cuenta de Mara, también puede leer lo que hablaron ayer.
 
-**1:19 · Narración**
+**1:17 · Narración**
 
-Llamas al número que ya tenías. Mara te contesta desde la farmacia. Ella no pidió dinero.
+Probemos la llamada. Marcas el número de tu agenda. Mara contesta desde la farmacia. Ella no pidió dinero.
 
-**1:25 · Narración**
+**1:23 · Narración**
 
-Detienes el pago, avisas a tu amiga y recuperas el hilo. Esa misma llamada te puede servir mañana, fuera del juego.
+Detienes el pago, avisas a Mara y recuperas el hilo. Hay algo que puedes llevarte del juego. Para confirmar quién te escribe, usa otra vía que ya conocías.
 
-## 1:34 · El proyecto para GenHacks
+## 1:33 · Un segundo reto
 
-**1:34 · Narración**
+**1:33 · Narración**
 
-Para GenHacks unimos inteligencia artificial y ciberseguridad en un juego para cualquier persona. En la plaza puedes preguntar en español o en inglés. Durante cada misión, la guía toma en cuenta lo que ya investigaste.
+En el siguiente ejemplo te toca revisar un correo. Abre el mensaje y fíjate en la dirección completa del remitente. ¿Coincide con el servicio que dice escribirte?
 
-**1:48 · Narración**
+## 1:42 · El proyecto para GenHacks
 
-Si el servicio de inteligencia artificial se desconecta, la guía integrada sigue dando pistas. Tu avance queda guardado en este navegador.
+**1:42 · Narración**
 
-## 1:57 · El puente y Mordibyte
+Para GenHacks unimos el mapa y los retos con inteligencia artificial. En la plaza puedes preguntar por seguridad en general. Dentro de una misión, la guía usa las pistas que ya viste.
 
-**1:57 · Narración**
+**1:52 · Narración**
 
-También abres correos, revisas quién los envió y decides cuáles son de confianza. Los ocho hilos y las ocho piezas del rompecabezas te llevan de vuelta a la plaza.
+Puedes jugar en español o en inglés. Si el servicio se queda sin conexión, te ayuda la guía integrada. El navegador guarda tu avance.
 
-**2:08 · Narración**
+## 2:00 · El puente y el duelo
 
-Allí armas el martillo y tejes un puente sobre el agua. Del otro lado te espera Mordibyte.
+**2:00 · Narración**
 
-*Se oye el salto de Mordibyte y su aterrizaje antes de la pregunta del duelo.*
+Con las ocho piezas armas un martillo. Con el martillo y los hilos construyes un puente. Crúzalo.
+
+**2:06 · Narración**
+
+Al otro lado está Mordibyte. Tres corazones para ti. Tres para él.
+
+**2:13 · Narración**
+
+Llega su ataque. Un mensaje te pide un código de un solo uso para cancelar un acceso que no iniciaste. ¿Qué harías con ese código?
 
 **2:20 · Narración**
 
-En el duelo, cada corazón cuenta. Si alguien te pide un código de un solo uso para detener un acceso que no reconoces, ¿qué harías?
-
-**2:29 · Narración**
-
-Tú eliges cómo defenderte. ¿Podrás liberar a todo el pueblo?
+Esa defensa te toca a ti. Entra al juego y libera a tu pueblo.

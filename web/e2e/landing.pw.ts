@@ -135,8 +135,8 @@ test("changing language selects the narrated cut, its chapters, captions and scr
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
     .toBeGreaterThanOrEqual(22);
   await page.getByRole("button", { name: "Español" }).click();
-  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4$/);
-  await expect(film).toHaveJSProperty("duration", 156);
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=jugable$/);
+  await expect(film).toHaveJSProperty("duration", 147);
   await expect(film).toHaveJSProperty("paused", false);
   await expect(page.getByRole("button", { name: /1:01.*IA/ })).toHaveAttribute(
     "aria-current",
@@ -157,15 +157,15 @@ test("changing language selects the narrated cut, its chapters, captions and scr
       }),
     )
     .toBe(true);
-  const mordibyte = page.getByRole("button", { name: /2:14.*Mordibyte/ });
-  const village = page.getByRole("button", { name: /1:34.*retos/ });
+  const mordibyte = page.getByRole("button", { name: /2:06.*Mordibyte/ });
+  const village = page.getByRole("button", { name: /1:42.*retos/ });
   await village.click();
   await expect(village).toHaveAttribute("aria-current", "time");
   await mordibyte.click();
   await expect(mordibyte).toHaveAttribute("aria-current", "time");
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
-    .toBeGreaterThanOrEqual(134.6);
+    .toBeGreaterThanOrEqual(126.4);
   await page.locator(".landing-sound").click();
   await expect(film).toHaveJSProperty("muted", true);
   await film.evaluate((el: HTMLVideoElement) => {
@@ -182,9 +182,9 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   const path = await file.path();
   const script = await readFile(path!, "utf8");
   expect(script).toContain(
-    "¿Por qué todas las personas deberíamos aprender ciberseguridad?",
+    "Tejiendo tu Pueblo es un juego de ciberseguridad.",
   );
-  expect(script).toContain("¿Podrás liberar a todo el pueblo?");
+  expect(script).toContain("Entra al juego y libera a tu pueblo.");
   await film.evaluate((el: HTMLVideoElement) => el.pause());
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(film).toHaveAttribute("src", /\/demo\.mp4/);
@@ -194,10 +194,10 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   ).toHaveAttribute("aria-current", "time");
   await page.getByRole("button", { name: "Español" }).click();
   await page.reload();
-  await expect(page.locator(".landing-length")).toHaveText("2:36");
+  await expect(page.locator(".landing-length")).toHaveText("2:27");
   await expect(film).not.toHaveAttribute("src", /.+/);
   await page.getByRole("button", { name: /0:00.*ciberseguridad/ }).click();
-  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4$/);
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=jugable$/);
   await expect(film).toHaveJSProperty("paused", false);
 });
 
