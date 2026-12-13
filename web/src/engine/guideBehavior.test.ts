@@ -107,6 +107,34 @@ describe("guide behavior in the plaza and every investigation", () => {
     expect(unsupportedGuideClaim(answer)).toBe(blocked);
   });
 
+  it("uses the situation and preserves its meaning during an outage", () => {
+    const answer = (
+      question: string,
+      history: { question: string; answer: string }[] = [],
+    ) =>
+      offlineGuideAnswer({
+        mission: VILLAGE_GUIDE_ID,
+        language: "es",
+        stage: "plaza",
+        hints: [],
+        generalHint: "",
+        question,
+        history,
+      });
+    const question =
+      "¿Cómo compruebo si una amiga me mandó esa solicitud de dinero?";
+    const reply = answer(question);
+    expect(reply).toContain("guardado");
+    expect(
+      answer("¿Cómo lo verifico?", [{ question, answer: reply }]),
+    ).toContain("agenda");
+    expect(answer("¿Pueden ver mis fotos?")).toMatch(/permiso|privacidad/i);
+    expect(answer("Mi compu se congela")).toContain("equipo");
+    expect(answer("Mi prima quiere un regalo de cumpleaños")).not.toContain(
+      "guardado",
+    );
+  });
+
   for (const language of languages) {
     it.each(cases)("$group / $id (" + language + ")", async (sample) => {
       const hosted = "This is a computing question.";

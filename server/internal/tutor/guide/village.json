@@ -20,6 +20,41 @@
   },
   "topics": [
     {
+      "id": "billing",
+      "words": [],
+      "en": "Check your activity in the official app you normally use. If a charge looks unfamiliar, contact the payment provider through its official help channel before following any instructions in a message.",
+      "es": "Revisa los movimientos en la aplicación oficial que usas habitualmente. Si un cobro te resulta extraño, consulta al servicio de pagos por su canal oficial antes de seguir instrucciones de un mensaje.",
+      "example": {"en":"A text mentions a purchase. Open the payment app yourself to see whether that charge is there.","es":"Un mensaje menciona una compra. Abre tú la aplicación de pagos y comprueba si aparece ese cargo."}
+    },
+    {
+      "id": "unexpected-code",
+      "words": [],
+      "en": "Keep a sign-in code to yourself. A caller could use it to access your account. If you did not start the sign-in, check your account activity through the official app.",
+      "es": "Guarda el código de acceso para ti. Quien te lo pide podría usarlo para entrar a tu cuenta. Si no iniciaste el acceso, revisa la actividad desde la aplicación oficial.",
+      "example": {"en":"A caller asks you to read a code to cancel a sign-in. End the call and check through your usual app.","es":"Te llaman para que dictes un código para cancelar un acceso. Cuelga y comprueba la actividad desde tu aplicación habitual."}
+    },
+    {
+      "id": "verification",
+      "words": [],
+      "en": "Pause before sending money or sharing information. Call the person on a number you already had or speak in person. Someone who controls the account can also read the chat and answer questions about it.",
+      "es": "Antes de enviar dinero o datos, haz una pausa. Llama a un número que ya tenías guardado o habla en persona. Quien controla la cuenta también puede leer el chat y responder sobre lo que hablaron.",
+      "example": {"en":"A friend messages from a new number about a payment. A call to their previously saved number lets you check the story outside the chat.","es":"Una amiga escribe desde un número nuevo por un pago. Una llamada al número guardado en tu agenda te permite comprobar la historia fuera del chat."}
+    },
+    {
+      "id": "recovery",
+      "words": ["account recovery", "recuperar mi cuenta"],
+      "en": "Open the service yourself and check recent sign-ins. For unfamiliar activity, follow the official account recovery steps, change the password and sign out of other sessions. Check your recovery details and enable two-step verification.",
+      "es": "Entra al servicio por tu cuenta y revisa los accesos recientes. Si ves actividad desconocida, sigue la recuperación oficial, cambia la contraseña y cierra las demás sesiones. Revisa tus datos de recuperación y activa la verificación en dos pasos.",
+      "example": {"en":"An alert says someone logged in. Open your usual app directly to check recent activity without following the alert’s link.","es":"Una alerta anuncia un acceso. Abre tu aplicación habitual para revisar la actividad sin seguir el enlace de la alerta."}
+    },
+    {
+      "id": "troubleshooting",
+      "words": [],
+      "en": "Is it one app or the whole device? Check power and connections, then note what changed just before the problem. If you can, save your work before restarting. What do you see on the screen?",
+      "es": "¿Falla una aplicación o todo el equipo? Revisa la alimentación y las conexiones. Piensa qué cambió justo antes del fallo. Si puedes, guarda tu trabajo antes de reiniciar. ¿Qué ves en pantalla?",
+      "example": {"en":"If only one app freezes, try another app before restarting the whole computer. That helps narrow down the cause.","es":"Si una aplicación se congela, prueba otra antes de reiniciar toda la computadora. Así puedes acotar la causa."}
+    },
+    {
       "id": "base64",
       "words": ["Base64", "Base 64"],
       "en": "Base64 represents bytes as text. Anyone who has that text can decode it without a key.",

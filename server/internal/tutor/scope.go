@@ -12,13 +12,19 @@ import (
 var scopeFile []byte
 
 var scope struct {
-	Technical, Investigation, Context       []string
-	Greeting, Identity, Repair              string
-	Redirects                               []localized
-	GreetingReply, RepairReply, RepeatReply localized
+	Situations []struct {
+		Topic    string
+		All      []string
+		patterns []*regexp.Regexp
+	}
+	Technical, Investigation, Context           []string
+	Greeting, Identity, Repair, RelatedFollowUp string
+	Redirects                                   []localized
+	GreetingReply, RepairReply, RepeatReply     localized
 }
 
 var technical, investigation, contextPattern, greeting, identity, repair *regexp.Regexp
+var relatedFollowUp *regexp.Regexp
 
 func init() {
 	if err := json.Unmarshal(scopeFile, &scope); err != nil {
@@ -28,13 +34,34 @@ func init() {
 		return regexp.MustCompile("\\b(" + strings.Join(words, "|") + ")\\b")
 	}
 	technical, investigation, contextPattern = compile(scope.Technical), compile(scope.Investigation), compile(scope.Context)
+	for i := range scope.Situations {
+		rule := &scope.Situations[i]
+		for _, signal := range rule.All {
+			rule.patterns = append(rule.patterns, compile([]string{signal}))
+		}
+	}
 	greeting, identity, repair = regexp.MustCompile(scope.Greeting), regexp.MustCompile(scope.Identity), regexp.MustCompile(scope.Repair)
+	relatedFollowUp = regexp.MustCompile(scope.RelatedFollowUp)
+}
+
+// Pair a subject with an action or risk, in either order, even without technical vocabulary.
+func situationTopic(text string) string {
+rules:
+	for _, rule := range scope.Situations {
+		for _, pattern := range rule.patterns {
+			if !pattern.MatchString(text) {
+				continue rules
+			}
+		}
+		return rule.Topic
+	}
+	return ""
 }
 
 // Only the current investigation widens the vocabulary beyond computing and digital safety.
 func guideSubject(mission, value string) bool {
 	text := foldWords(value)
-	if technical.MatchString(text) {
+	if technical.MatchString(text) || situationTopic(text) != "" {
 		return true
 	}
 	if mission == VillageGuideID {

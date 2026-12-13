@@ -99,6 +99,9 @@ func anyPhrase(folded string, phrases []string) bool {
 	return false
 }
 func matchesFollowUp(text string) bool {
+	if relatedFollowUp.MatchString(text) {
+		return true
+	}
 	text = strings.TrimSuffix(strings.TrimSuffix(text, " please"), " por favor")
 	for _, phrase := range intents.Follow {
 		if text == phrase {
@@ -172,6 +175,15 @@ func workedExample(topic *guideEntry, request Request) string {
 }
 
 func topicFor(mission, text string) *guideEntry {
+	if mission == VillageGuideID {
+		if id := situationTopic(text); id != "" {
+			for i := range guideEntries {
+				if guideEntries[i].Mission == mission && guideEntries[i].ID == id {
+					return &guideEntries[i]
+				}
+			}
+		}
+	}
 	var best *guideEntry
 	score := 0
 	for i := range guideEntries {

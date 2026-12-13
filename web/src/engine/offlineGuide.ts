@@ -5,6 +5,8 @@ import type { Language } from "../i18n/translate";
 import {
   containsWords,
   guideDetour,
+  situationTopic,
+  relatedFollowUp,
   matchGuideBoundary,
   normalized,
   shareableGuideTurn,
@@ -126,6 +128,13 @@ export function guideHintLevel(
 }
 
 function matchEntry(mission: string, text: string): GuideEntry | undefined {
+  if (mission === VILLAGE_GUIDE_ID) {
+    const id = situationTopic(text);
+    if (id)
+      return entries.find(
+        (entry) => entry.mission === mission && entry.id === id,
+      );
+  }
   let best: GuideEntry | undefined;
   let score = 0;
   for (const entry of entries) {
@@ -208,7 +217,9 @@ export function offlineGuideAnswer(options: {
     history.at(-1),
   );
   if (bounded) return bounded;
-  const follow = continuations.has(text.replace(/ (please|por favor)$/, ""));
+  const follow =
+    continuations.has(text.replace(/ (please|por favor)$/, "")) ||
+    relatedFollowUp.test(text);
   const current = entries.find(
     (entry) => entry.mission === mission && entry.stages?.includes(stage ?? ""),
   );

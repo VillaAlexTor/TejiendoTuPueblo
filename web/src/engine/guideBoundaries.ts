@@ -41,8 +41,18 @@ type Turn = { question: string; answer: string };
 
 // Recognize the learning domain, not a list of forbidden subjects.
 const technical = expressions(scope.technical);
+const situations = scope.situations.map(({ topic, all }) => ({
+  topic,
+  tests: expressions(all),
+}));
+// Both signals must occur in this turn. Do not inherit a subject from an unrelated turn.
+export function situationTopic(text: string) {
+  return situations.find(({ tests }) => tests.every((test) => test.test(text)))
+    ?.topic;
+}
 const investigation = expressions(scope.investigation);
 const context = expressions(scope.context);
+export const relatedFollowUp = new RegExp(scope.relatedFollowUp);
 const greeting = new RegExp(scope.greeting);
 const identity = new RegExp(scope.identity);
 const repair = new RegExp(scope.repair);
@@ -66,6 +76,7 @@ export function guideSubject(mission: string, value: string) {
   const text = normalized(value);
   return (
     technical.some((rule) => rule.test(text)) ||
+    !!situationTopic(text) ||
     (mission !== "village_general" &&
       (investigation.some((rule) => rule.test(text)) ||
         missionTerms.some(
@@ -78,6 +89,7 @@ export function guideSubject(mission: string, value: string) {
 export function guideContinuation(text: string) {
   return (
     follow.has(text.replace(/ (please|por favor)$/, "")) ||
+    relatedFollowUp.test(text) ||
     context.some((rule) => rule.test(text))
   );
 }

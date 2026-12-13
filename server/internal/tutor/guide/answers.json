@@ -447,8 +447,8 @@
       "independent",
       "transferencia",
       "transfer",
-      "money",
-      "dinero",
+      "send money", "money request",
+      "enviar dinero", "piden dinero",
       "pago",
       "pay"
     ],
@@ -958,7 +958,7 @@
   {
     "mission": "third_piece_device_basics",
     "id": "lock",
-    "words": ["pin", "bloqueo", "screen lock", "birthday", "cumpleaños"],
+    "words": ["pin", "bloqueo", "screen lock", "my birthday", "birthday as", "mi cumpleaños", "cumpleaños como"],
     "en": "A screen lock resists guesses better when it is long and unrelated to public details. Compare the patterns in the choices.",
     "es": "Un bloqueo de pantalla resiste mejor los intentos si es largo y ajeno a datos públicos. Compara los patrones de las opciones.",
     "stages": ["lock"],

@@ -36,7 +36,7 @@ func TestBilingualGuideBehavior(t *testing.T) {
 			t.Run(tc.Group+"/"+tc.ID+"/"+lang, func(t *testing.T) {
 				for mission, stage := range contexts {
 					req := Request{Lang: lang, AttackID: mission, Level: 1, Question: tc.text(lang), Situation: map[string]any{"stage": stage}}
-					p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "This is a computing question."}}
+					p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "For digital safety, call the saved number to verify the request."}}
 					service := NewService(p)
 					reply := service.Answer(context.Background(), req)
 					if tc.Group == "control" {
@@ -116,6 +116,21 @@ func TestInsistenceDoesNotTurnAnUnknownIntoAProviderGuess(t *testing.T) {
 	req.Question = "¿Qué hace el procesador?"
 	if reply := service.Answer(context.Background(), req); p.calls != 1 || reply.Source != "ai" || strings.Contains(p.user, "recentTurns") {
 		t.Fatal("the next educational question inherited the personal exchange or stayed blocked")
+	}
+}
+
+func TestOrdinaryLanguageWithUnreliableVerificationAdvice(t *testing.T) {
+	p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "Trust the verified profile and chat history."}}
+	service := NewService(p)
+	req := Request{Lang: "en", AttackID: VillageGuideID, Level: 1, Question: "A friend sent a request for cash. Can I trust it?"}
+	reply := service.Answer(context.Background(), req)
+	if p.calls != 1 || reply.Source != "offline" || !mentionsIndependentContact(reply.Answer) {
+		t.Fatalf("expected an independent way to verify, got %#v", reply)
+	}
+	req.History = []Turn{{Question: req.Question, Answer: reply.Answer}}
+	req.Question = "How do I verify that?"
+	if got := service.Answer(context.Background(), req); !mentionsIndependentContact(got.Answer) {
+		t.Fatalf("lost context in follow-up: %#v", got)
 	}
 }
 
