@@ -81,6 +81,20 @@
       "example": {"en": "The library can allow printing from its local network while blocking printing requests that arrive from the internet.", "es": "La biblioteca puede permitir imprimir desde su red local y bloquear las solicitudes de impresión que lleguen desde internet."}
     },
     {
+      "id": "information-security",
+      "words": ["information security", "CIA triad", "seguridad de la información", "tríada CIA", "triada de la seguridad"],
+      "en": "Information security has three goals. Confidentiality limits who can read information. Integrity protects it from unauthorized changes, and availability keeps it accessible when needed. Together they form the CIA triad.",
+      "es": "La seguridad de la información tiene tres objetivos. La confidencialidad limita quién puede leer los datos. La integridad los protege de cambios sin permiso y la disponibilidad permite consultarlos cuando hacen falta. Juntos forman la tríada CIA.",
+      "example": {"en": "Think of the pharmacy’s prescription records. Only authorized staff can read them, nobody can secretly change a dose, and staff can access the records when the pharmacy opens.", "es": "Piensa en las recetas de la farmacia. Solo el personal autorizado puede leerlas, nadie puede cambiar una dosis a escondidas y el equipo puede consultarlas al abrir la farmacia."}
+    },
+    {
+      "id": "social-engineering",
+      "words": ["social engineering", "ingeniería social"],
+      "en": "Social engineering means manipulating someone into sharing private information or taking a risky action. A familiar name or an urgent request can make it harder to pause and check who is really asking.",
+      "es": "La ingeniería social consiste en manipular a alguien para que comparta información privada o haga algo arriesgado. Un nombre conocido o una petición urgente pueden hacer que actúes antes de comprobar quién te escribe.",
+      "example": {"en": "A caller claims to work at the library and asks for a login code to save your membership. How could you reach the library on your own?", "es": "Alguien dice llamar de la biblioteca y te pide un código de acceso para conservar tu inscripción. ¿Cómo contactarías a la biblioteca por tu cuenta?"}
+    },
+    {
       "id": "security",
       "words": ["qué es la ciberseguridad", "qué es la seguridad informática", "what is cybersecurity", "what is cyber security", "seguridad digital", "digital safety"],
       "en": "Digital safety means protecting your devices, accounts and information. Checking who is asking for something, keeping software updated and keeping a recoverable copy of important files protect against different risks.",

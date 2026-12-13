@@ -86,6 +86,8 @@ describe("guide behavior in the plaza and every investigation", () => {
       answer("¿Y qué tiene que ver un perro con la seguridad informática?"),
     ).toContain("Se nos fue el tema");
     expect(answer("ola")).toContain("Buenas");
+    expect(answer("¿Qué es la ingeniería social?")).toContain("manipular");
+    expect(answer("¿Para qué sirve la tríada CIA?")).toContain("integridad");
   });
   it.each([
     "How can I stop apps from finding out where I live?",
