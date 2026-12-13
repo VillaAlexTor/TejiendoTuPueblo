@@ -5,7 +5,7 @@ import {
   useState,
   type MouseEventHandler,
 } from "react";
-import { publicAsset } from "../game/assets";
+import { CHARACTER_ASSETS, publicAsset } from "../game/assets";
 import {
   createSixthThreadState,
   sixthThreadReducer,
@@ -19,6 +19,52 @@ type Localized = { language: Language };
 
 function openRequest() {
   return sixthThreadReducer(createSixthThreadState(), { type: "start" });
+}
+
+function SchoolTrip({ language }: Localized) {
+  const [state, dispatch] = useReducer(
+    sixthThreadReducer,
+    undefined,
+    openRequest,
+  );
+  const verified = state.phase === "verification";
+  return (
+    <div
+      className="landing-wrap landing-transfer"
+      role="group"
+      aria-labelledby="trip-title"
+    >
+      <div>
+        <h3 id="trip-title">{t(language, "landing.tripTitle")}</h3>
+        <p>{t(language, "landing.tripQuestion")}</p>
+      </div>
+      <div>
+        <div className="landing-choices">
+          {(["verify", "send"] as const).map((decision) => (
+            <button
+              key={decision}
+              type="button"
+              aria-pressed={decision === "verify" ? verified : !!state.feedback}
+              onClick={() => {
+                dispatch({ type: "restart" });
+                dispatch({ type: "start" });
+                dispatch({ type: "decide", decision });
+              }}
+            >
+              {t(
+                language,
+                decision === "verify" ? "landing.tripCheck" : "landing.tripPay",
+              )}
+            </button>
+          ))}
+        </div>
+        <p role="status">
+          {(verified || state.feedback) &&
+            t(language, verified ? "landing.tripSafe" : "landing.tripRisk")}
+        </p>
+      </div>
+    </div>
+  );
 }
 
 export function MaraPreview({ language }: Localized) {
@@ -131,6 +177,7 @@ export function MaraPreview({ language }: Localized) {
           </div>
         </div>
       </div>
+      {answered && <SchoolTrip language={language} />}
     </section>
   );
 }
@@ -229,7 +276,21 @@ export function ProjectStory({
       <div className="landing-wrap landing-project-layout">
         <div>
           <h2 id="genhacks-title">{t(language, "landing.projectTitle")}</h2>
+          <figure className="landing-creator">
+            <img
+              src={CHARACTER_ASSETS.base}
+              loading="lazy"
+              alt=""
+              width="768"
+              height="864"
+            />
+            <figcaption>
+              <strong>{t(language, "landing.creator")}</strong>
+              <span>{t(language, "landing.creatorRole")}</span>
+            </figcaption>
+          </figure>
           <p>{t(language, "landing.projectBody")}</p>
+          <p>{t(language, "landing.projectEvent")}</p>
           <a href="https://genhacks-open.devpost.com/">
             {t(language, "landing.track")} <Arrow direction="up-right" />
           </a>
@@ -241,12 +302,12 @@ export function ProjectStory({
               <p>{t(language, `landing.${item}Body`)}</p>
               <a
                 href={
-                  source +
-                  (item === "ai"
-                    ? "/blob/main/docs/guide-evaluation.md"
-                    : item === "tech"
-                      ? "/blob/main/CREDITS.md"
-                      : "")
+                  item === "impact"
+                    ? "#mara"
+                    : source +
+                      (item === "ai"
+                        ? "/blob/main/docs/guide-evaluation.md"
+                        : "/blob/main/CREDITS.md")
                 }
               >
                 {t(language, `landing.${item}Link`)}{" "}

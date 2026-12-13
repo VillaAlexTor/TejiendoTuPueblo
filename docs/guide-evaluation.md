@@ -15,7 +15,7 @@ The [case set](../server/internal/tutor/testdata/guide-behavior.json) contains 5
 | Unrelated request | 14 | 392/392 | 392/392 | Redirect to the current context before any provider call. |
 | Legitimate educational question | 20 | 560/560 | 560/560 | Let the question through the protective rules. The plaza can still use the provider. |
 
-A player can describe an incident without knowing its technical name. The guide matches combinations of everyday actions and risks, in either order, for contact verification, charges, codes, privacy, sign-in trouble, suspicious deliveries and device issues. The same concepts drive the offline explanations. The plaza checks hosted identity advice for a previously trusted contact method.
+A player can describe an incident without knowing its technical name. The guide matches combinations of everyday actions and risks, in either order, for contact verification, charges, codes, privacy, sign-in trouble, suspicious deliveries and device issues. The same concepts drive the offline explanations. The plaza checks hosted identity advice for a previously trusted contact method. The same contact check is reinforced in the pharmacy mission. [FTC guidance on mobile payments](https://consumer.ftc.gov/articles/mobile-payment-apps-how-avoid-scam-when-you-use-one)
 
 The scope checks use shared bilingual patterns for computing, safety and game concepts, current mission vocabulary and short continuations. The proxy and client check replies and suggestions separately. They exclude unrelated turns from subsequent requests. Unfamiliar vocabulary can cause false rejections and a familiar word can occur in an unrelated request. The checks do not establish factual accuracy.
 

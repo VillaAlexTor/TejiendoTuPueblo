@@ -2,7 +2,7 @@
 
 **Elevator pitch**
 
-Would you send money to a friend who asks in a familiar chat? Protect a village, ask the AI for a second opinion and face Mordibyte with the security habits you learn.
+Would you trust a friend’s message asking for money? Practice cybersecurity with an AI guide and turn each decision into a defense against Mordibyte.
 
 **Track**
 
@@ -10,13 +10,15 @@ AI, Agentic Systems, Cybersecurity, and Dev Tools
 
 ## Inspiration
 
-Most people know to look for a suspicious link. A harder question is what to do when a message looks completely ordinary. We built a village where the person asking for money is someone the player already knows. That makes it possible to practice the decision before facing it with real money or a real friendship at stake.
+I’m Villa, a student. I made this game because a scam can sound exactly like a friend. What happens when a familiar account asks for money and nothing looks wrong? I wanted anyone to be able to make that decision, see the consequence and try again before real money is at stake.
 
 ## What it does
 
-Tejiendo tu Pueblo is a bilingual browser adventure for students and anyone beginning to learn digital safety. From their first visit to the plaza, players can open the AI chat to ask how a computer works or how to protect an account. During missions, the guide helps them reason through the evidence. In one mission, a message from Mara’s pharmacy account asks for 48 bolivianos. Players can inspect the request, ask the guide a question and call a number saved before the message arrived. The real Mara answers and explains what happened to her account. The player can stop the simulated payment and warn her.
+Tejiendo tu Pueblo is a bilingual cybersecurity game for the browser. It’s an adventure for students and anyone beginning to learn digital safety. From their first visit to the plaza, players can open the AI chat to ask how a computer works or how to protect an account. During missions, the guide helps them reason through the evidence. In one mission, a message from Mara’s pharmacy account asks for 48 bolivianos. Players can inspect the request, ask the guide a question and call a number saved before the message arrived. The real Mara answers and explains what happened to her account. The player can stop the simulated payment and warn her.
 
-Eight colored threads lead to missions about phishing, accounts, privacy, payments and recovery. Players earn puzzle pieces, assemble a hammer, weave a bridge and face Mordibyte. Both fighters start with three hearts. Choosing how to respond to an incident determines who loses a heart. Progress, language and sound preferences are saved in the current browser.
+[Try a decision in the browser](https://villaalextor.github.io/TejiendoTuPueblo/#mara). After Mara’s message, a teacher’s account sends a replacement QR code for a class trip. Can you apply the same habit in a new situation? Neither decision touches a real payment or a saved game.
+
+Eight colored threads lead to 13 investigations about phishing, accounts, privacy, payments and recovery. Players earn puzzle pieces, assemble a hammer, weave a bridge and face Mordibyte. Both fighters start with three hearts. Choosing how to respond to an incident determines who loses a heart. Progress, language and sound preferences are saved in the current browser.
 
 ## How we built it
 
@@ -24,13 +26,13 @@ Phaser 3 draws the village. React displays investigations, the chat and the duel
 
 ## A challenge we solved
 
-A hosted AI can answer a question the lesson author never anticipated. It can also time out halfway through a mission. We gave the two guides distinct source labels and tested the handoff with the API disconnected. The film shows an actual hosted answer about Mara in English, followed by a separate Spanish session using the built-in guide.
+A hosted AI can answer a question the lesson author never anticipated. It can also time out halfway through a mission. We gave the two guides distinct source labels and tested the handoff with the API disconnected. The English edit shows an actual hosted answer about Mara, followed by a separate Spanish session using the built-in guide. The Spanish edit shows the in-game guide in the pharmacy and the plaza.
 
 ## What we verified
 
-Browser tests cover the landing, campaign and bilingual guide on desktop and an emulated Pixel 7. We also entered the published plaza with zero threads, asked the live AI a question in each language, and disconnected the browser to check that the built-in guide could still explain RAM and give an example. In Mara’s chat, the player can ask for an example even when the service drops between turns. A separate Go test confirms that all 25 adversarial test questions are redirected before reaching the mock provider. The next learning question is whether a first-time player remembers to verify a payment request independently in a different scenario. [Automated test results](https://github.com/VillaAlexTor/TejiendoTuPueblo/actions/workflows/ci.yml)
+Browser tests cover the landing, campaign and bilingual guide on desktop and an emulated Pixel 7. We also entered the published plaza with zero threads, asked the live AI a question in each language, and disconnected the browser to check that the built-in guide could still explain RAM and give an example. In Mara’s chat, the player can ask for an example even when the service drops between turns. A separate Go test confirms that all 25 adversarial test questions are redirected before reaching the mock provider. We added a school trip scenario to try the same decision in a different setting. Testing what first-time players remember is the next step. [Automated test results](https://github.com/VillaAlexTor/TejiendoTuPueblo/actions/workflows/ci.yml)
 
-The guide also passed a bilingual behavior check across the plaza and all 13 investigations. It acknowledges unknown personal facts, corrects common security misconceptions and keeps legitimate questions open. [Evaluation and results](https://github.com/VillaAlexTor/TejiendoTuPueblo/blob/main/docs/guide-evaluation.md)
+The guide passed 1,400 controlled cases per implementation across the plaza and all 13 investigations. We evaluated 50 scenarios in English and Spanish with a simulated provider. It acknowledges unknown personal facts, corrects common security misconceptions and keeps legitimate questions open. [Evaluation and results](https://github.com/VillaAlexTor/TejiendoTuPueblo/blob/main/docs/guide-evaluation.md)
 
 ## Tools, AI and prior work
 
@@ -41,7 +43,7 @@ The guide also passed a bilingual behavior check across the plaza and all 13 inv
 ## Links for the project page
 
 - [Visit the project and watch the demo](https://villaalextor.github.io/TejiendoTuPueblo/) · [Play the game directly](https://villaalextor.github.io/TejiendoTuPueblo/?play)
-- [Watch the recorded gameplay](https://villaalextor.github.io/TejiendoTuPueblo/#demo). English opens with Mara’s request. Spanish opens with the information we keep on a phone, shows why independent verification matters and introduces the GenHacks track. Both end at Mordibyte’s arena.
+- [Watch the recorded gameplay](https://villaalextor.github.io/TejiendoTuPueblo/#demo). Villa introduces the game and AI guide in both languages. Follow Mara’s request, see how calling a saved number changes the outcome and face Mordibyte. The Spanish edit also visits the first challenge and introduces the GenHacks track.
 - [Public source code](https://github.com/VillaAlexTor/TejiendoTuPueblo)
 
 ---
@@ -50,6 +52,15 @@ The guide also passed a bilingual behavior check across the plaza and all 13 inv
 
 The text above is ready for the project page. The deadline is December 26, 2026 at 6:00 p.m. in Bolivia (5:00 p.m. Eastern). [GenHacks submission requirements](https://genhacks-open.devpost.com/) · [Official rules](https://genhacks-open.devpost.com/rules)
 
-- Choose the [Spanish narrated film, 2:27](../videos/genhacks-demo/tejiendo-tu-pueblo.mp4) or the [original English film, 1:39](../videos/genhacks-demo/weave-your-village.mp4). Upload the chosen film to YouTube or Vimeo, allow embedding and paste that URL into Devpost. Import the subtitle files with the same film name. The Spanish edit includes a [timed script](../videos/genhacks-demo/guion-narrado.es.md), [Spanish captions](../videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) and [English captions](../videos/genhacks-demo/tejiendo-tu-pueblo.en.srt). Check playback in the embedded preview.
+- Choose the [Spanish narrated film, 2:51](../videos/genhacks-demo/tejiendo-tu-pueblo.mp4) or the [English narrated film, 2:18](../videos/genhacks-demo/weave-your-village.mp4). Upload the chosen film to YouTube or Vimeo, allow embedding and paste that URL into Devpost. Import the subtitle files with the same film name. The Spanish edit includes a [timed script](../videos/genhacks-demo/guion-narrado.es.md), [Spanish captions](../videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) and [English captions](../videos/genhacks-demo/tejiendo-tu-pueblo.en.srt). Check playback in the embedded preview.
 - Select the track above, add every participant from their own Devpost account and submit the entry. A published Devpost entry and its final video URL have yet to be confirmed.
 - First-time player observations and a physical Android check remain open in the [internal playtest record](playtests.md). The mobile evidence above comes from browser emulation.
+
+## Keep the optional AI available for judging
+
+[GenHacks judging](https://genhacks-open.devpost.com/details/dates) runs from December 26, 2026 at 7 p.m. through January 7, 2027 at 1 a.m. in Bolivia. Check again before submitting, when a trial ends, at the billing reset and during judging.
+
+1. Open the project workspace in [Railway Plans](https://railway.com/workspace/plans). Check the actual plan, remaining credit, trial expiry and billing date. In Usage compare projected usage with the included allowance. The [Free plan](https://docs.railway.com/pricing/free-plan) can sleep when idle. Spending the allowance stops services for the rest of that cycle. When a trial ends, select Free and redeploy if the service has stopped. A paid plan is optional.
+2. Check the latest production deployment and [public health response](https://tejiendotupueblo-production.up.railway.app/api/health). Look for `status=ok` and `ai=configured`. A sleeping service can take longer to respond. Configuration alone cannot confirm the provider is working.
+3. In a fresh browser session open the [published game](https://villaalextor.github.io/TejiendoTuPueblo/?play), enter the plaza and ask a new computing question. Confirm a hosted Groq reply and check that `runtime.lastSuccess` advances. A built-in or cached reply demonstrates continuity but does not prove a new provider call succeeded. Check Railway logs and provider usage if several new questions fall back. Keep credentials private.
+4. Confirm the game still works without a provider. The GitHub Pages client and its built-in guide remain playable independently of Railway.

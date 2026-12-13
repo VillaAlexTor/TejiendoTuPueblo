@@ -114,8 +114,8 @@ test("changing language selects the narrated cut, its chapters, captions and scr
 }) => {
   await page.goto("./");
   const film = page.locator(".landing-player video");
-  await expect(page.locator(".landing-length")).toHaveText("1:39");
-  await expect(page.locator(".landing-watch small")).toHaveText("1:39");
+  await expect(page.locator(".landing-length")).toHaveText("2:18");
+  await expect(page.locator(".landing-watch small")).toHaveText("2:18");
   await page.getByRole("link", { name: /Watch the demo/ }).click();
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
@@ -131,15 +131,15 @@ test("changing language selects the narrated cut, its chapters, captions and scr
       ),
     )
     .toBe("en");
-  await page.getByRole("button", { name: /0:22.*AI/ }).click();
+  await page.getByRole("button", { name: /1:01.*AI/ }).click();
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
-    .toBeGreaterThanOrEqual(22);
+    .toBeGreaterThanOrEqual(61);
   await page.getByRole("button", { name: "Español" }).click();
-  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=jugable$/);
-  await expect(film).toHaveJSProperty("duration", 147);
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa$/);
+  await expect(film).toHaveJSProperty("duration", 171);
   await expect(film).toHaveJSProperty("paused", false);
-  await expect(page.getByRole("button", { name: /1:01.*IA/ })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: /1:25.*IA/ })).toHaveAttribute(
     "aria-current",
     "time",
   );
@@ -151,22 +151,20 @@ test("changing language selects the narrated cut, its chapters, captions and scr
         );
         return (
           track?.language === "es" &&
-          (track.cues?.[0] as VTTCue | undefined)?.text.includes(
-            "ciberseguridad",
-          )
+          (track.cues?.[0] as VTTCue | undefined)?.text.includes("estafa")
         );
       }),
     )
     .toBe(true);
-  const mordibyte = page.getByRole("button", { name: /2:06.*Mordibyte/ });
-  const village = page.getByRole("button", { name: /1:42.*retos/ });
+  const mordibyte = page.getByRole("button", { name: /2:30.*Mordibyte/ });
+  const village = page.getByRole("button", { name: /2:06.*retos/ });
   await village.click();
   await expect(village).toHaveAttribute("aria-current", "time");
   await mordibyte.click();
   await expect(mordibyte).toHaveAttribute("aria-current", "time");
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
-    .toBeGreaterThanOrEqual(126.4);
+    .toBeGreaterThanOrEqual(150.4);
   await page.locator(".landing-sound").click();
   await expect(film).toHaveJSProperty("muted", true);
   await film.evaluate((el: HTMLVideoElement) => {
@@ -182,22 +180,24 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   expect(file.suggestedFilename()).toMatch(/\.es\.md$/);
   const path = await file.path();
   const script = await readFile(path!, "utf8");
-  expect(script).toContain("Tejiendo tu Pueblo es un juego de ciberseguridad.");
+  expect(script).toContain(
+    "Soy Villa, estudiante y creador de Tejiendo tu Pueblo.",
+  );
   expect(script).toContain("Entra al juego y libera a tu pueblo.");
   await film.evaluate((el: HTMLVideoElement) => el.pause());
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(film).toHaveAttribute("src", /\/demo\.mp4/);
   await expect(film).toHaveJSProperty("paused", true);
   await expect(
-    page.getByRole("button", { name: /1:17.*Mordibyte/ }),
+    page.getByRole("button", { name: /1:56.*Mordibyte/ }),
   ).toHaveAttribute("aria-current", "time");
   await page.getByRole("button", { name: "Español" }).click();
   await page.reload();
-  await expect(page.locator(".landing-length")).toHaveText("2:27");
-  await expect(page.locator(".landing-watch small")).toHaveText("2:27");
+  await expect(page.locator(".landing-length")).toHaveText("2:51");
+  await expect(page.locator(".landing-watch small")).toHaveText("2:51");
   await expect(film).not.toHaveAttribute("src", /.+/);
   await page.getByRole("button", { name: /0:00.*ciberseguridad/ }).click();
-  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=jugable$/);
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa$/);
   await expect(film).toHaveJSProperty("paused", false);
 });
 
@@ -239,20 +239,31 @@ test("Mara's practice, GenHacks and the duel preview leave progress untouched", 
   await preview.locator(".landing-clue").press("Enter");
   await expect(preview.locator("#mara-clue")).toBeVisible();
   await preview.locator(".landing-choices button").first().press("Enter");
-  await expect(preview.getByRole("heading", { level: 3 })).toContainText(
-    "impostor",
-  );
+  await expect(
+    preview.locator(".landing-chat").getByRole("heading", { level: 3 }),
+  ).toContainText("impostor");
+  const trip = preview.getByRole("group", { name: /teacher tomorrow/ });
+  await trip.getByRole("button", { name: /Pay if/ }).press("Enter");
+  await expect(trip.getByRole("status")).toContainText("another account");
+  await trip.getByRole("button", { name: /Call the school/ }).press("Enter");
+  await expect(trip.getByRole("status")).toContainText("before paying");
   await preview.locator(".landing-again").press("Enter");
+  await expect(trip).toHaveCount(0);
   await expect(preview.locator("#mara-clue")).toBeHidden();
   await preview.locator(".landing-choices button").last().click();
-  await expect(preview.getByRole("heading", { level: 3 })).toContainText(
-    "never asked",
-  );
+  await expect(
+    preview.locator(".landing-chat").getByRole("heading", { level: 3 }),
+  ).toContainText("never asked");
   await page.getByRole("button", { name: "Español" }).click();
-  await expect(preview.getByRole("heading", { level: 3 })).toContainText(
-    "no te pidió",
-  );
+  await expect(
+    preview.locator(".landing-chat").getByRole("heading", { level: 3 }),
+  ).toContainText("no te pidió");
+  await preview.getByRole("button", { name: /Llamar al colegio/ }).click();
+  await expect(preview.getByRole("status")).toContainText("otro canal");
   await expect(page.locator("#genhacks")).toContainText("Groq");
+  await expect(page.locator(".landing-creator")).toContainText(
+    "Estudiante y creador",
+  );
   await page.locator("#genhacks summary").nth(1).press("Enter");
   await expect(
     page.locator("#genhacks p").filter({ hasText: "Phaser" }),

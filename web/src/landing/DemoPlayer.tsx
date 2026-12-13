@@ -8,7 +8,7 @@ import {
 } from "react";
 import {
   media,
-  spanishCut,
+  filmRevision,
   films,
   clock,
   chapterAt,
@@ -41,7 +41,6 @@ export function DemoPlayer({
   const [status, setStatus] = useState<"ready" | "blocked" | "failed">("ready");
   const muted = useAppStore((state) => state.muted);
   const film = films[language];
-  const captionRevision = language === "es" ? spanishCut : "";
   const playVideo = useCallback((video: HTMLVideoElement) => {
     const source = video.src;
     void video.play().catch((error: unknown) => {
@@ -164,14 +163,14 @@ export function DemoPlayer({
               <track
                 kind="captions"
                 key={film.captions + "en"}
-                src={film.captions + "en.vtt" + captionRevision}
+                src={film.captions + "en.vtt" + filmRevision}
                 srcLang="en"
                 label={t("en", "landing.english")}
               />
               <track
                 kind="captions"
                 key={film.captions + "es"}
-                src={film.captions + "es.vtt" + captionRevision}
+                src={film.captions + "es.vtt" + filmRevision}
                 srcLang="es"
                 label={t("es", "landing.spanish")}
               />

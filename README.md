@@ -1,10 +1,12 @@
 # Tejiendo tu Pueblo / Weave Your Village
 
+Would you send money to a friend if their account looked familiar? Villa, a student, built this bilingual cybersecurity game to let anyone practice that decision without risking money. The AI guide helps players work through the evidence.
+
 Mordibyte has locked the village away. Follow eight colored threads across a top-down village, help its residents make security decisions and recover eight puzzle pieces. Assemble the hammer in the plaza, weave a bridge and face Mordibyte in a three-round duel. Each side starts with three hearts. Winning returns the player to the village for the celebration.
 
 [Visit the village cover](https://villaalextor.github.io/TejiendoTuPueblo/) · [Enter the game directly](https://villaalextor.github.io/TejiendoTuPueblo/?play)
 
-On the cover, try Mara's payment request (`#mara`) without changing a saved game. Compare the two outcomes, explore the eight filmed routes (`#threads`), or see how the AI guide fits the GenHacks entry (`#genhacks`). The scene previews are silent and wait for manual playback when reduced motion is enabled.
+On the cover, try Mara's payment request (`#mara`) without changing a saved game. Apply the same idea to a new QR code for a school trip. Compare both outcomes, explore the eight filmed routes (`#threads`), or see how the AI guide fits the GenHacks entry (`#genhacks`). The scene previews are silent and wait for manual playback when reduced motion is enabled.
 
 ## How to play
 
@@ -78,7 +80,7 @@ The cover keeps **Enter game** in the upper-right corner. Scroll down to follow 
 
 The cover plays the edit narrated in the selected language. Both editions have English and Spanish captions. [Watch the demo](https://villaalextor.github.io/TejiendoTuPueblo/#demo)
 
-- **Spanish · 2:27.** Walk to the first house and investigate a clue. Choose whether to pay the 48 bolivianos requested by Mara’s account, then see what the AI suggests and what a call to Mara reveals. The film ends with a one-time-code decision in the duel against Mordibyte. [1080p film](videos/genhacks-demo/tejiendo-tu-pueblo.mp4) · [Spanish script](videos/genhacks-demo/guion-narrado.es.md) · [Spanish captions](videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) · [English captions](videos/genhacks-demo/tejiendo-tu-pueblo.en.srt)
-- **English · 1:39.** The original four-chapter edit opens in Mara’s chat, follows the player’s decision and closes at Mordibyte’s arena. [1080p film](videos/genhacks-demo/weave-your-village.mp4) · [Spanish translation of the script](videos/genhacks-demo/guion.es.md) · [English captions](videos/genhacks-demo/weave-your-village.en.srt) · [Spanish captions](videos/genhacks-demo/weave-your-village.es.srt)
+- **Spanish · 2:51.** Meet Villa and see why the game exists. Walk to the first house and investigate a clue. Choose whether to pay the 48 bolivianos requested by Mara’s account, then see what the AI suggests and what a call to Mara reveals. The film ends with a one-time-code decision in the duel against Mordibyte. [1080p film](videos/genhacks-demo/tejiendo-tu-pueblo.mp4) · [Spanish script](videos/genhacks-demo/guion-narrado.es.md) · [Spanish captions](videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) · [English captions](videos/genhacks-demo/tejiendo-tu-pueblo.en.srt)
+- **English · 2:18.** Villa introduces the game and AI guide. The film follows a request for 48 bolivianos from Mara’s account through to an independent check, then closes at Mordibyte’s arena. [1080p film](videos/genhacks-demo/weave-your-village.mp4) · [Spanish translation of the script](videos/genhacks-demo/guion.es.md) · [English captions](videos/genhacks-demo/weave-your-village.en.srt) · [Spanish captions](videos/genhacks-demo/weave-your-village.es.srt)
 
 The submission text, chosen track, verified test results and remaining publishing steps are collected in the [Devpost handoff](docs/DEVPOST.md). First-time player observations and a physical Android check remain pending.

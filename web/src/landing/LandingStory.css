@@ -39,6 +39,7 @@
   color: #fffbee;
 }
 .landing-decision,
+.landing-transfer,
 .landing-project-layout,
 .landing-finale-frame {
   display: grid;
@@ -232,6 +233,76 @@
 .landing-project-layout {
   align-items: start;
 }
+.landing-creator {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 25px 0 0;
+}
+.landing-creator img {
+  width: clamp(80px, 7vw, 110px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 0 0 6px var(--teal);
+}
+.landing-creator strong {
+  display: block;
+  font: 1.9rem/1.15 var(--font-display);
+  color: var(--teal);
+}
+.landing-creator span {
+  display: block;
+  max-width: 26ch;
+  margin-top: 3px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+.landing-transfer {
+  padding-block: clamp(32px, 4.2vw, 70px);
+  border-bottom: 1px solid #49716c;
+}
+.landing-transfer h3 {
+  margin: 0;
+  font: clamp(1.7rem, 3vw, 2.75rem)/1.04 var(--font-display);
+  color: var(--mint);
+  text-wrap: balance;
+}
+.landing-page .landing-transfer p {
+  font-size: 1.11rem;
+  line-height: 1.46;
+  margin: 14px 0 0;
+  text-wrap: pretty;
+}
+.landing-transfer .landing-choices {
+  display: grid;
+  margin: 0;
+}
+.landing-transfer .landing-choices button {
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+}
+.landing-transfer button:hover {
+  background: var(--mint);
+}
+.landing-page .landing-transfer button:focus-visible {
+  outline-color: var(--gold);
+}
+.landing-transfer button[aria-pressed="true"] {
+  background: var(--gold);
+  box-shadow: inset 6px 0 var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.landing-page .landing-transfer [role="status"]:empty {
+  margin: 0;
+}
 .landing-project a {
   display: inline-flex;
   align-items: center;
@@ -416,6 +487,7 @@
     font-size: 0.925rem;
   }
   .landing-decision,
+  .landing-transfer,
   .landing-project-layout {
     gap: 34px;
   }
@@ -430,6 +502,7 @@
 }
 @media (max-width: 760px) {
   .landing-decision,
+  .landing-transfer,
   .landing-project-layout,
   .landing-finale-frame,
   .landing-thread-detail:not([hidden]) {
