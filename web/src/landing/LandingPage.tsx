@@ -11,10 +11,18 @@ import { THREAD_COLORS } from "../game/threadColors";
 import { t, type Language } from "../i18n/translate";
 import { useAppStore } from "../store/useAppStore";
 import { SoundIcon } from "../ui/SoundIcon";
+import { demoLength } from "./demoFilms";
 import { DemoPlayer, type DemoControls } from "./DemoPlayer";
+import {
+  MaraPreview,
+  ProjectStory,
+  ScenePreview,
+  FinalInvite,
+} from "./LandingStory";
 import { VillageJourney } from "./VillageJourney";
 import { Arrow, PlayIcon } from "./Icons";
 import "./LandingPage.css";
+import "./LandingStory.css";
 
 const threadNumbers = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 const logoUrl = publicAsset("favicon.svg");
@@ -97,8 +105,13 @@ function ThreadIndex({ language }: { language: Language }) {
             hidden={number !== n}
             className="landing-thread-detail"
           >
-            <h3>{t(language, `landing.thread${n}`)}</h3>
-            <p>{t(language, `landing.thread${n}Body`)}</p>
+            <div>
+              <h3>{t(language, `landing.thread${n}`)}</h3>
+              <p>{t(language, `landing.thread${n}Body`)}</p>
+            </div>
+            {number === n && (
+              <ScenePreview path={`landing/thread-${n}`} language={language} />
+            )}
           </div>
         ))}
       </div>
@@ -116,6 +129,7 @@ export function LandingPage({
   const muted = useAppStore((state) => state.muted);
   const toggleMuted = useAppStore((state) => state.toggleMuted);
   const demo = useRef<DemoControls>(null);
+  const hero = useRef<HTMLElement>(null);
   const title = t(language, "app.title");
   useEffect(() => {
     // Static hosting serves one HTML shell. Its section IDs exist after React mounts.
@@ -141,6 +155,7 @@ export function LandingPage({
             <a href="#journey">{t(language, "landing.tour")}</a>
             <a href="#demo">{t(language, "landing.navDemo")}</a>
             <a href="#threads">{t(language, "landing.navThreads")}</a>
+            <a href="#genhacks">{t(language, "landing.event")}</a>
           </nav>
           <div className="landing-actions">
             <div
@@ -182,12 +197,21 @@ export function LandingPage({
       <main id="main-content" tabIndex={-1}>
         <section
           className="landing-hero"
+          ref={hero}
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse") return;
+            const node = hero.current!;
+            const offset = (event.clientX / node.clientWidth - 0.5) * 2;
+            node.style.setProperty("--breeze", offset.toFixed(2));
+          }}
+          onPointerLeave={() => hero.current?.style.removeProperty("--breeze")}
           aria-labelledby="cover-title"
           style={
             { "--cover-sky": `url("${BRAND_ASSETS.sky}")` } as CSSProperties
           }
         >
           <div className="landing-atmosphere" aria-hidden="true" />
+          <span className="landing-shadow" aria-hidden="true" />
           <div className="landing-wrap landing-hero-grid">
             <div className="landing-hero-copy">
               <h1 id="cover-title">
@@ -211,10 +235,10 @@ export function LandingPage({
                 >
                   <PlayIcon />
                   <span>{t(language, "landing.watch")}</span>
-                  <small>1:39</small>
+                  <small>{demoLength(language)}</small>
                 </a>
-                <a className="landing-explore" href="#journey">
-                  {t(language, "landing.tour")} <Arrow direction="down" />
+                <a className="landing-explore" href="#mara">
+                  {t(language, "landing.try")} <Arrow direction="down" />
                 </a>
               </div>
             </div>
@@ -239,6 +263,7 @@ export function LandingPage({
                   height="771"
                   alt=""
                 />
+                <span className="landing-lock-glint" aria-hidden="true" />
               </span>
               <span className="landing-island-caption">
                 {t(language, "landing.islandLabel")}{" "}
@@ -267,9 +292,12 @@ export function LandingPage({
             />
           </svg>
         </section>
+        <MaraPreview language={language} />
         <VillageJourney language={language} />
-        <DemoPlayer ref={demo} language={language} />
         <ThreadIndex language={language} />
+        <DemoPlayer ref={demo} language={language} />
+        <ProjectStory language={language} source={sourceUrl} />
+        <FinalInvite language={language} onEnter={onEnter} />
       </main>
       <footer className="landing-footer">
         <div className="landing-wrap landing-footer-inner">

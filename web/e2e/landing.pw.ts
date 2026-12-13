@@ -115,6 +115,7 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   await page.goto("./");
   const film = page.locator(".landing-player video");
   await expect(page.locator(".landing-length")).toHaveText("1:39");
+  await expect(page.locator(".landing-watch small")).toHaveText("1:39");
   await page.getByRole("link", { name: /Watch the demo/ }).click();
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
@@ -181,9 +182,7 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   expect(file.suggestedFilename()).toMatch(/\.es\.md$/);
   const path = await file.path();
   const script = await readFile(path!, "utf8");
-  expect(script).toContain(
-    "Tejiendo tu Pueblo es un juego de ciberseguridad.",
-  );
+  expect(script).toContain("Tejiendo tu Pueblo es un juego de ciberseguridad.");
   expect(script).toContain("Entra al juego y libera a tu pueblo.");
   await film.evaluate((el: HTMLVideoElement) => el.pause());
   await page.getByRole("button", { name: "English", exact: true }).click();
@@ -195,6 +194,7 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   await page.getByRole("button", { name: "Español" }).click();
   await page.reload();
   await expect(page.locator(".landing-length")).toHaveText("2:27");
+  await expect(page.locator(".landing-watch small")).toHaveText("2:27");
   await expect(film).not.toHaveAttribute("src", /.+/);
   await page.getByRole("button", { name: /0:00.*ciberseguridad/ }).click();
   await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=jugable$/);
@@ -211,6 +211,10 @@ test("the eight threads can be explored with a pointer and keyboard", async ({
   const sixth = page.getByRole("tab", { name: /^Thread 6 / });
   await sixth.click();
   await expect(page.getByRole("tabpanel")).toContainText("Mara");
+  await expect(page.getByRole("tabpanel").locator("video")).toHaveAttribute(
+    "src",
+    /thread-6\.mp4/,
+  );
   await sixth.press("End");
   await expect(page.getByRole("tabpanel")).toContainText("backup");
   await page.getByRole("tab", { selected: true }).press("ArrowRight");
@@ -220,4 +224,52 @@ test("the eight threads can be explored with a pointer and keyboard", async ({
       .locator("html")
       .evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).toBe(true);
+});
+
+test("Mara's practice, GenHacks and the duel preview leave progress untouched", async ({
+  page,
+}) => {
+  await page.goto("./#mara");
+  const preview = page.locator("#mara");
+  const storageKey = "tejiendo-tu-pueblo:sixth-thread:v1";
+  await page.evaluate(
+    (key) => localStorage.setItem(key, "existing-save"),
+    storageKey,
+  );
+  await preview.locator(".landing-clue").press("Enter");
+  await expect(preview.locator("#mara-clue")).toBeVisible();
+  await preview.locator(".landing-choices button").first().press("Enter");
+  await expect(preview.getByRole("heading", { level: 3 })).toContainText(
+    "impostor",
+  );
+  await preview.locator(".landing-again").press("Enter");
+  await expect(preview.locator("#mara-clue")).toBeHidden();
+  await preview.locator(".landing-choices button").last().click();
+  await expect(preview.getByRole("heading", { level: 3 })).toContainText(
+    "never asked",
+  );
+  await page.getByRole("button", { name: "Español" }).click();
+  await expect(preview.getByRole("heading", { level: 3 })).toContainText(
+    "no te pidió",
+  );
+  await expect(page.locator("#genhacks")).toContainText("Groq");
+  await page.locator("#genhacks summary").nth(1).press("Enter");
+  await expect(
+    page.locator("#genhacks p").filter({ hasText: "Phaser" }),
+  ).toBeVisible();
+  const scene = page.locator(".landing-finale video");
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene).toHaveJSProperty("paused", true);
+  await page.locator(".landing-finale button").click();
+  await expect(scene).toHaveJSProperty("paused", false);
+  await page.locator(".landing-finale button").click();
+  await expect(scene).toHaveJSProperty("paused", true);
+  await expect(page.locator(".landing-start")).toHaveAttribute("href", "?play");
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  expect(
+    await page.evaluate((key) => localStorage.getItem(key), storageKey),
+  ).toBe("existing-save");
 });

@@ -4,6 +4,8 @@ Mordibyte has locked the village away. Follow eight colored threads across a top
 
 [Visit the village cover](https://villaalextor.github.io/TejiendoTuPueblo/) · [Enter the game directly](https://villaalextor.github.io/TejiendoTuPueblo/?play)
 
+On the cover, try Mara's payment request (`#mara`) without changing a saved game. Compare the two outcomes, explore the eight filmed routes (`#threads`), or see how the AI guide fits the GenHacks entry (`#genhacks`). The scene previews are silent and wait for manual playback when reduced motion is enabled.
+
 ## How to play
 
 Open the house door. On your first visit, walk through the introduction and enter the plaza. Move with the arrow keys or WASD, or tap the map to walk. Follow the green thread and touch the door of the house by the water. Later challenges cover phishing, payments, account recovery, privacy and backups.

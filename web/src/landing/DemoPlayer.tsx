@@ -6,65 +6,17 @@ import {
   useState,
   type Ref,
 } from "react";
-import originalScript from "../../../videos/genhacks-demo/guion.es.md?url";
-import spanishScript from "../../../videos/genhacks-demo/guion-narrado.es.md?url";
-import { publicAsset } from "../game/assets";
-import { t, type Language, type TranslationKey } from "../i18n/translate";
+import {
+  media,
+  spanishCut,
+  films,
+  clock,
+  chapterAt,
+  demoLength,
+} from "./demoFilms";
+import { t, type Language } from "../i18n/translate";
 import { useAppStore } from "../store/useAppStore";
 import { Arrow, PlayIcon } from "./Icons";
-
-const media = publicAsset("assets/landing/");
-const spanishCut = "?cut=jugable";
-type Chapter = { start: number; key: TranslationKey };
-const films = {
-  en: {
-    url: media + "demo.mp4?cut=gameplay",
-    duration: 99,
-    script: originalScript,
-    captions: media,
-    chapters: [
-      { start: 0, key: "landing.chapter1" },
-      { start: 22, key: "landing.chapter2" },
-      { start: 61.4, key: "landing.chapterVillage" },
-      { start: 77, key: "landing.chapter3" },
-    ],
-  },
-  es: {
-    url: media + "demo-es.mp4" + spanishCut,
-    duration: 147,
-    script: spanishScript,
-    captions: media + "demo-es.",
-    chapters: [
-      { start: 0, key: "landing.chapterIntro" },
-      { start: 37.167, key: "landing.chapter1" },
-      { start: 61.733, key: "landing.chapter2" },
-      { start: 102.7, key: "landing.chapterVillage" },
-      { start: 126.4, key: "landing.chapter3" },
-    ],
-  },
-} satisfies Record<
-  Language,
-  {
-    url: string;
-    duration: number;
-    script: string;
-    captions: string;
-    chapters: Chapter[];
-  }
->;
-
-function chapterAt(chapters: readonly Chapter[], seconds: number) {
-  const next = chapters.findIndex((item) => item.start > seconds);
-  return next < 0 ? chapters.length - 1 : Math.max(0, next - 1);
-}
-
-function clock(seconds: number) {
-  return (
-    Math.floor(seconds / 60) +
-    ":" +
-    String(Math.floor(seconds % 60)).padStart(2, "0")
-  );
-}
 
 function showCaptions(video: HTMLVideoElement, language: Language) {
   for (const track of Array.from(video.textTracks)) {
@@ -241,7 +193,7 @@ export function DemoPlayer({
                 <span className="landing-poster-play">
                   <PlayIcon />
                 </span>
-                <span className="landing-length">{clock(film.duration)}</span>
+                <span className="landing-length">{demoLength(language)}</span>
               </button>
             )}
           </div>

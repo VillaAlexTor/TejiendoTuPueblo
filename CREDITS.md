@@ -1,5 +1,9 @@
 # Credits
 
+## Playable cover
+
+The eight silent `thread-1` through `thread-8` films and their WebP posters in `web/public/assets/landing` show the game's own Phaser village. We captured them in isolated browser sessions with Playwright, Edge and MediaRecorder and encoded them with FFmpeg. See [the recording script](web/scripts/capture-thread-previews.mjs). The cover also reuses the original Mordibyte combat artwork and the Archive shield decision loop credited below.
+
 ## Generated visual assets
 
 The playable media ships in `web/public`. Some paths under `videos/mordibyte-fight/clip-01/assets` and `clip-01/renders` refer to the local production archive. The public repository includes the [entrance film](web/public/assets/video/mordibyte-arrival.mp4) and [art direction and prompts](videos/mordibyte-fight/clip-01/ASSET_PROMPTS.md).
