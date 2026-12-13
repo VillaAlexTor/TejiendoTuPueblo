@@ -23,7 +23,7 @@
       id="duel"
       data-composition-id="duel"
       data-start="0"
-      data-duration="53.8"
+      data-duration="71.8"
       data-width="1920"
       data-height="1080"
     >
@@ -33,7 +33,7 @@
         height="1080"
         class="clip"
         data-start="0"
-        data-duration="53.8"
+        data-duration="71.8"
         data-track-index="0"
         data-layout-allow-overflow
       ></canvas>
@@ -78,9 +78,11 @@
     <script src="archive-recovery/sequence.js"></script>
     <script src="village-finale/acting.js"></script>
     <script src="village-finale/sequence.js"></script>
+    <script src="performance.js"></script>
+    <script src="decisions.js"></script>
     <script>
       const portraitEnding = new URLSearchParams(location.search).get("framing") === "portrait";
-      const duration = portraitEnding ? 6.4 : 53.8;
+      const duration = portraitEnding ? 6.4 : 71.8;
       if (portraitEnding) {
         const composition = document.getElementById("duel");
         canvas.width = 1080;
@@ -100,7 +102,10 @@
         else if (time < 37.4) shot(time - 29.8, "eclipse");
         else if (time < 43.2) shot(time - 37.4, "restore");
         else if (time < 47.4) shot(time - 43.2, "overwrite");
-        else shot(time - 47.4, "unlock");
+        else if (time < 53.8) shot(time - 47.4, "unlock");
+        else if (time < 59.8) shot(time - 53.8, "attack-hold");
+        else if (time < 65.8) shot(time - 59.8, "shield-hold");
+        else shot(time - 65.8, "eclipse-hold");
       }
       let cursor = 0;
       window.__timelines = {

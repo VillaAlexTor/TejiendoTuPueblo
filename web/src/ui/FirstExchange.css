@@ -95,6 +95,27 @@
   gap: 0.5rem;
   align-items: center;
 }
+.duel .duel__motion {
+  position: absolute;
+  right: clamp(0.5rem, 2vw, 1.25rem);
+  bottom: clamp(0.35rem, 1.5vh, 1rem);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border-color: #ada8c485;
+  background: #101021d6;
+}
+.duel__motion svg {
+  width: 1.1rem;
+  fill: currentColor;
+}
+.duel .duel__motion:focus-visible {
+  outline: 3px solid #fff3a6;
+  outline-offset: 2px;
+}
 .duel__reading {
   position: absolute;
   top: clamp(0.45rem, 3vh, 2rem);
@@ -222,5 +243,44 @@
   }
   .duel__decision {
     padding: 0.8rem 1rem;
+  }
+  .duel .duel__motion {
+    position: fixed;
+    top: max(0.5rem, env(safe-area-inset-top));
+    left: max(0.75rem, env(safe-area-inset-left));
+    bottom: auto;
+  }
+  /* Reserve a row for the clue so it never masks the caster or the rift. */
+  .duel__stage:has(.duel__reading) {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .duel__stage:has(.duel__reading) :is(video, img) {
+    grid-area: 2 / 1;
+  }
+  .duel__reading {
+    position: static;
+    grid-area: 1 / 1;
+    width: 100%;
+    gap: 0.4rem;
+    padding: 0.36rem 0.6rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .duel__reading svg {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 660px) and (max-height: 740px) {
+  .duel__decision {
+    padding: 0.65rem 0.75rem;
+  }
+  .duel__decision h3 {
+    font-size: 1.1rem;
+  }
+  .duel__options {
+    margin-top: 0.55rem;
+  }
+  .duel__options button {
+    padding: 0.42rem 0.65rem;
   }
 }

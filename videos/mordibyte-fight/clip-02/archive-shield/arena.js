@@ -202,6 +202,9 @@ function slackCurve(s,u) {
       u * u * u * end[i],
   );
   p[1] += Math.sin(u * 11 - s.time * 3) * 4 * Math.sin(u * Math.PI);
+  // Lift the braid clear of the silhouette for the player's reading.
+  // Both endpoints stay fixed. Put the crest behind the leading fist.
+  p[1] += 235 * s.highTrace * u * (1-u) * (2.72 - 2.42*u);
   return p;
 }
 
@@ -283,7 +286,7 @@ function enqueueTether(objects, cam, s) {
     });
   }
   for (let k = 0; k < 7; k++) {
-    const u = (k / 7 + s.time * 0.32) % 1;
+    const u = (k / 7 + (s.packetTime ?? s.time) * 0.32) % 1;
     if (u > limit || s.sever > 0.2) continue;
     const v = tetherPoint(s, u),
       p = cam.point(v);

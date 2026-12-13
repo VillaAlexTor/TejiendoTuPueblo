@@ -80,6 +80,7 @@ function shieldSetup(t) {
     orbit: ease(t, 1.54, 3.58) * (t - 1.54),
     shell: ease(t, 1.32, 3.1),
     feed: ease(t, 2.12, 3.44),
+    highTrace: ease(t, 5.65, 6.68),
     ripple: ease(t, 1.82, 2.65),
     broken: 0,
     sever: 0,
@@ -89,6 +90,8 @@ function shieldSetup(t) {
     gripU: 0.31,
     grip: 0,
   };
+  windUp(hero, t, false);
+  windUp(boss, t, false);
   return { hero, boss, s };
 }
 
@@ -199,6 +202,7 @@ function shieldOutcome(t, success) {
   if (t <= 0.3) {
     const { hero, boss, s } = shieldSetup(shieldDecision + t);
     const cam = readLens(shieldDecision);
+    s.highTrace = 1 - ease(t, 0, .3);
     if(success) s.grip=.42*ease(t,.08,.30);
     archiveWorld(cam, s, hero, boss);
     if (t > 0) {
@@ -213,7 +217,7 @@ function shieldOutcome(t, success) {
   }
   const base = shieldSetup(shieldDecision);
   const clock = shieldDecision + t;
-  const s = { ...base.s, time: clock, orbit: base.s.orbit + t };
+  const s = { ...base.s, time: clock, orbit: base.s.orbit + t, highTrace: 0 };
   let hero, boss, cam;
   if (success) {
     const run = ease(t, 0.34, 1.62),

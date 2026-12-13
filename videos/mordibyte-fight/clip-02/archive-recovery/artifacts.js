@@ -195,7 +195,7 @@ function tearEdge(u, opening, t, upper) {
   ];
 }
 
-function skyTear(cam, t, opening, mending) {
+function skyTear(cam, t, opening, mending, vortexTime = t) {
   if (opening <= 0.002) return;
   const center = cam.point(riftCenter);
   if (center.depth < 32) return;
@@ -243,7 +243,7 @@ function skyTear(cam, t, opening, mending) {
   ctx.fillStyle = depthPaint;
   ctx.fillRect(-100, -100, 1160, 740);
   for (let i = 0; i < 7; i++) {
-    const u = (i / 7 + t * 0.14) % 1;
+    const u = (i / 7 + vortexTime * 0.14) % 1;
     const radius = 11 + (1 - u) ** 2 * 150;
     const curve = [];
     for (let n = 0; n <= 38; n++) {

@@ -208,6 +208,8 @@
   "battle.lives.count": "{count} de 3 corazones",
   "battle.boss": "Vidas de Mordibyte",
   "battle.play": "Reproducir clip",
+  "battle.pauseMotion": "Pausar la animación de la batalla",
+  "battle.resumeMotion": "Reanudar la animación de la batalla",
   "battle.skip": "Saltar clip",
   "battle.continue": "Continuar",
   "battle.clip.attack": "Mordibyte salta hacia atrás, carga una esfera roja y dispara un rayo que levanta piedras a su paso. Cuando llega hasta ti, ves un sello falso del Archivo en su núcleo.",

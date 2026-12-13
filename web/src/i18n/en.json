@@ -208,6 +208,8 @@
   "battle.lives.count": "{count} of 3 hearts",
   "battle.boss": "Mordibyte’s lives",
   "battle.play": "Play clip",
+  "battle.pauseMotion": "Pause battle animation",
+  "battle.resumeMotion": "Resume battle animation",
   "battle.skip": "Skip clip",
   "battle.continue": "Continue",
   "battle.clip.attack": "Mordibyte leaps back, charges a red sphere and fires a beam that lifts stones from the arena floor. As it reaches you, a forged Archive seal appears at its core.",

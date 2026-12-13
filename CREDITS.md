@@ -35,6 +35,8 @@ The three first-exchange films (`web/public/assets/video/duel-*.mp4`) use the cr
 
 The attack, fall and counterattack were animated locally by matching joints across the painted poses and rendering intermediate frames. Both outcomes start on the decision frame. The energy effects and dust wakes were drawn on the original arena artwork in the HyperFrames composition. FFmpeg synthesized the synchronized sound cues and encoded the three films.
 
+The three six-second decision animations (`duel-attack-hold.mp4`, `duel-shield-hold.mp4`, `duel-eclipse-hold.mp4`) reuse those credited paintings. The revised leap, joint constraints, eyelid animation, orbiting light, wind, gravity and camera motion were authored in the same local composition. Playwright and FFmpeg rendered the loops without audio. No new footage, generative video service or runtime library was used for these revisions.
+
 The arena still at `web/public/assets/video/mordibyte-faceoff.webp` is a frame from the credited Mordibyte entrance clip.
 
 - `web/public/audio/runner-corp.mp3` — **Runner Corp** by DSTechnician, downloaded from [Pixabay](https://pixabay.com/music/ambient-runner-corp-110851/) under the Pixabay Content License. Re-encoded from 256 kbps to 96 kbps MP3 for web delivery; the composition is otherwise unchanged.

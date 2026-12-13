@@ -23,6 +23,94 @@ type Props = {
 
 type EvidenceFilm = "shield" | "eclipse";
 const evidenceAt = { shield: 5.6, eclipse: 4.9 } as const;
+type DecisionFilm = "attack" | EvidenceFilm;
+
+const branchPoster: Partial<Record<DuelFilm | "unlock", DuelFilm>> = {
+  hit: "attack",
+  counter: "attack",
+  shatter: "shield",
+  backlash: "shield",
+  restore: "eclipse",
+  overwrite: "eclipse",
+  unlock: "restore",
+};
+
+function posterFor(film: DuelFilm) {
+  return publicAsset(`assets/video/duel-${film}.webp`);
+}
+
+// Silent, decorative action behind a decision. No playback event advances
+// the encounter. Players can answer even if media decoding never starts.
+function DecisionScene({
+  film,
+  language,
+}: {
+  film: DecisionFilm;
+  language: Language;
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [reduced, setReduced] = useState(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [failed, setFailed] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => setReduced(preference.matches);
+    preference.addEventListener("change", change);
+    return () => preference.removeEventListener("change", change);
+  }, []);
+
+  const label = t(
+    language,
+    playing ? "battle.pauseMotion" : "battle.resumeMotion",
+  );
+  function toggle() {
+    const player = video.current;
+    if (!player) return;
+    if (player.paused) void player.play().catch(() => setFailed(true));
+    else player.pause();
+  }
+
+  return (
+    <>
+      {reduced || failed ? (
+        <img src={posterFor(film)} alt="" />
+      ) : (
+        <>
+          <video
+            ref={video}
+            className="duel__loop"
+            src={publicAsset(`assets/video/duel-${film}-hold.mp4`)}
+            poster={posterFor(film)}
+            muted
+            autoPlay
+            loop
+            playsInline
+            aria-hidden="true"
+            onPlaying={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => setFailed(true)}
+          />
+          <button
+            className="duel__motion"
+            type="button"
+            aria-label={label}
+            title={label}
+            onClick={toggle}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d={playing ? "M5 4h5v16H5zM14 4h5v16h-5z" : "M6 3v18l15-9z"}
+              />
+            </svg>
+          </button>
+        </>
+      )}
+      {film !== "attack" && <ArchiveReading language={language} film={film} />}
+    </>
+  );
+}
 
 function ArchiveReading({
   language,
@@ -66,6 +154,7 @@ export function DuelClip({
   const landscapeFallback = useRef(false);
   const resume = useRef<{ seconds: number; playing: boolean } | null>(null);
   const film = portrait ? "unlock-portrait" : kind;
+  const poster = branchPoster[kind];
   const evidence = kind === "shield" || kind === "eclipse" ? kind : null;
   const label = t(language, `battle.clip.${kind}`);
   function play() {
@@ -103,8 +192,8 @@ export function DuelClip({
         poster={
           portrait
             ? publicAsset("assets/video/duel-unlock-portrait-start.webp")
-            : kind === "unlock"
-              ? publicAsset("assets/video/duel-restore.webp")
+            : poster
+              ? posterFor(poster)
               : undefined
         }
         playsInline
@@ -271,7 +360,6 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
       ? choices[beat]
       : undefined;
   const result = defeated ? undefined : resultView(exchange);
-  const still = choice?.film ?? result?.film;
   const next = resultAction(exchange);
   const nextLabel = {
     "take-initiative": "battle.shield.start",
@@ -320,13 +408,14 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
               language={language}
               onDone={() => onAction({ type: "clip-ended", clip })}
             />
-          ) : still ? (
-            <>
-              <img src={publicAsset(`assets/video/duel-${still}.webp`)} alt="" />
-              {choice && choice.film !== "attack" && (
-                <ArchiveReading language={language} film={choice.film} />
-              )}
-            </>
+          ) : choice ? (
+            <DecisionScene
+              key={choice.film}
+              film={choice.film}
+              language={language}
+            />
+          ) : result ? (
+            <img src={posterFor(result.film)} alt="" />
           ) : null}
         </div>
       )}

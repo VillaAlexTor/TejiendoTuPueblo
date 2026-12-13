@@ -1,3 +1,16 @@
+# Playable decision animation
+
+The [storyboard](STORYBOARD.md) maps the three opening films and decision loops to the seekable timeline. The gallery of action shots ends at 53.8 seconds. The next 18 seconds preview the three looping scenes. In play, each runs independently until the player answers.
+
+- The jump used to blend two leg silhouettes in midair. A ballistic arc and a single exposure through the tuck keep the planted and airborne poses distinct.
+- At 55.2 seconds the lower fingers kinked near the sphere. The revised guard turns at the wrist with anchors at each knuckle and fingertip. The eyelids follow the tilt of the face.
+- At phone size the gold thread crossed the guardian’s waist. The braid rises clear of the fighter during the decision and drops back to hand height over the first 0.3 seconds of either outcome.
+- The wide third shot is the subtlest performance on a phone. The wake around the palms helps show the pressure without concealing a case or favoring an answer.
+
+The three silent 1280 × 720 H.264 loops contain 180 frames each at 30 fps. FFmpeg measured SSIM between the last incoming frame scaled to 720p and the first decision frame at 0.988, 0.986 and 0.988. This measures the cut into each loop. The player can choose at any phase, so the next action can start at a different position in the gesture. The branching films keep their original sound cues. The HyperFrames timeline is silent because the render script mixes the audio for the action clips. Audio was not reviewed by ear in this pass.
+
+To reproduce the changed exports from this directory, run `node render.mjs attack shield eclipse shatter backlash attack-hold shield-hold eclipse-hold`. With the development server on port 5173, run `node scripts/check-duel-motion.mjs` and `node scripts/check-duel-defeat.mjs` from `web`. Use `?preview=beast-ready` for a practice run without changing the saved encounter.
+
 # Clip 3 · The Archive shield
 
 Mordibyte raises the rock with one claw. The guardian needs their whole body to oppose the pull. A low-angle close-up establishes that difference in scale before the camera travels back along the gold cable to the Archive. The player can study the last frame for as long as they need.

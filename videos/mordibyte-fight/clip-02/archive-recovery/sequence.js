@@ -74,8 +74,8 @@ function backupScene(t) {
   );
   return {
     t,
-    hero,
-    boss,
+    hero: windUp(hero, t, true),
+    boss: windUp(boss, t, true),
     tear: ease(t, 0.77, 2.62),
     missing: ease(t, 3.33, 4.82),
     showCases: ease(t, 4.42, 5.63),
@@ -89,7 +89,8 @@ function backupScene(t) {
 function backupFallout(cam, state) {
   const { t, blast, stitch } = state;
   for (let i = 0; i < 29; i++) {
-    const phase = (i * 0.1173 + t * (0.13 + (i % 3) * 0.025)) % 1;
+    const phase = (i * 0.1173 + (state.falloutCycle === undefined ? t : eclipseDecision) *
+      (0.13 + (i % 3) * 0.025) + (state.falloutCycle ?? 0)) % 1;
     const start = [
       memoryModel[0] + Math.sin(i * 2.19) * 65,
       65 + ((i * 37) % 112),
@@ -228,7 +229,7 @@ function recoveryStage(cam, s) {
     }
     traceWorld(cam, pts, "rgba(178,122,158,.32)", 1);
   }
-  skyTear(cam, s.t, s.tear, s.stitch);
+  skyTear(cam, s.t, s.tear, s.stitch, s.vortexTime);
   for (const actor of [s.hero, s.boss]) {
     const foot = cam.point([actor.foot[0], 0.7, actor.foot[2]]);
     if (foot.depth > 25)
@@ -266,7 +267,7 @@ function recoveryStage(cam, s) {
       if (lift < 0.01) continue;
       const initial = [
         -94 + i * 70,
-        21 + 45 * lift + Math.sin(s.t * 2 + i) * 2,
+        21 + 45 * lift + Math.sin(s.t * 2 + i) * 2 + (s.swell ?? 0) * Math.sin(i + s.t*2)*6,
         63 + Math.sin((i * Math.PI) / 2) * 13,
       ];
       const selected = s.correctBackup && i === 0;

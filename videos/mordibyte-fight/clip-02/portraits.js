@@ -76,7 +76,7 @@ function exposePortrait(art, poses, pins, u, exposures = [0, 1]) {
   art.c.putImageData(art.output, 0, 0);
 }
 
-function portraitCel(id, poses, u, time, light, reaction = 0) {
+function portraitCel(id, poses, u, time, light, reaction = 0, motion) {
   const boss = id === "boss-close";
   const [a, b] = poses;
   const art = paintings(id);
@@ -89,6 +89,14 @@ function portraitCel(id, poses, u, time, light, reaction = 0) {
       if (i < 6) { px -= curl * 12; py += breath + 7 * curl; }
       if (i >= 12 && i <= 18) { px += 15 * curl; py -= 18 * curl; }
       if (i >= 22 && i <= 24) py += Math.sin(time * 5.5 + i) * 9;
+      // Draw the elbows back first. The claws snap in around the core,
+      // then the hood recoils as it reaches critical compression.
+      const gather = pulse(time,1.11,1.71,2.33);
+      const recoil = pulse(time,1.92,2.24,2.49);
+      if (i < 6) { px -= 16*gather; py += 14*gather-19*recoil; }
+      if (i >= 7 && i <= 10) px -= 16*gather - 9*recoil;
+      if (i >= 13 && i <= 18) px += 21*gather - 14*recoil;
+      if (i >= 22 && i <= 24) py += 18*Math.sin(time*6-i*.8);
     } else {
       if (i < 8) { px -= 5 * curl + 12 * reaction; py += breath + 4 * reaction; }
       if (i >= 16 && i <= 22) { px += 36 * curl; py -= 19 * curl; }
@@ -96,11 +104,22 @@ function portraitCel(id, poses, u, time, light, reaction = 0) {
     }
     return [px, py];
   });
+  if (motion) {
+    // These four fingertips only appear together in the held exposure.
+    // Anchor their joints as well as the tips during wrist rotation.
+    const fingers = [[655,391],[619,403],[686,429],[634,433],
+                     [684,492],[618,502],[669,585],[615,580]];
+    const last = pts.pop();
+    pts.push(...fingers,last);
+    poses = poses.map((pose) => [...pose.slice(0,-1), ...fingers, pose.at(-1)]);
+    guardPerformance(pts,motion);
+  }
   exposePortrait(art, poses, pts, u);
   const c = art.c;
   c.save();
   c.translate(art.celPad, art.celPad);
   c.globalCompositeOperation = "source-atop";
+  if (motion) guardBlink(c,pts,motion);
   const [lx, ly] = boss ? pts.at(-1) : [733,353];
   const warmth = c.createRadialGradient(lx, ly, 5, lx, ly, boss ? 464 : 576);
   warmth.addColorStop(0, "rgba(255,148,95," + 0.70 * light + ")");
@@ -114,7 +133,7 @@ function portraitCel(id, poses, u, time, light, reaction = 0) {
     const f = 0.20 + light * 0.47;
     const gx = boss ? lerp(pts[0][0], pts[1][0], f + i * 0.04) : pts[i][0] + 3;
     const gy = boss ? lerp(pts[0][1], pts[1][1], f + i * 0.04) + 4 : pts[i][1] - 2;
-    c.fillStyle = "rgba(255,156,130," + light * 0.92 + ")";
+    c.fillStyle = "rgba(255,156,130," + light * 0.92 * (1-(motion?.blink ?? 0)) + ")";
     c.beginPath();
     c.arc(gx, gy, boss ? 3.4 : 2.8, 0, tau);
     c.fill();
@@ -124,8 +143,8 @@ function portraitCel(id, poses, u, time, light, reaction = 0) {
   return pts.at(-1);
 }
 
-function coreDetail(x, y, radius, t) {
-  redCore(x, y, radius, t);
+function coreDetail(x, y, radius, t, cycle) {
+  redCore(x, y, radius, t, cycle);
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(radius, radius);
@@ -136,8 +155,8 @@ function coreDetail(x, y, radius, t) {
   // along its shell, leaving the center clear for the forged seal.
   for (let i = 0; i < 6; i++) {
     ctx.save();
-    ctx.rotate(i * 2.40 + t * (i % 2 ? -0.79 : 1.05));
-    const bend = 0.095 * Math.sin(4 * t + i);
+    ctx.rotate(i * 2.40 + orbitPhase(t, i % 2 ? -0.79 : 1.05, cycle));
+    const bend = 0.095 * Math.sin(orbitPhase(t,4,cycle) + i);
     ctx.beginPath();
     ctx.moveTo(0.28, -0.79);
     ctx.bezierCurveTo(0.59, -0.69, 0.98 + bend, -0.26, 0.77, 0.19);
@@ -161,6 +180,8 @@ function chargeClose(t) {
   ctx.scale(0.90 + 0.14 * push, 0.90 + 0.14 * push);
   ctx.rotate(-0.035 + 0.046 * push);
   const [x, y] = portraitCel("boss-close", visorPoses, hands, t, light);
+  const force = pulse(t,1.12,2.04,2.49);
+  ionFlow(x,y,52,t/2,force);
   gatheringVortex(x, y, t, 0.55 * pulse(t, 1.05, 1.92, 2.54));
   const radius = 7 + 39 * ease(t, 1.12, 1.97) - 9 * ease(t, 2.06, 2.42);
   coreDetail(x, y, radius, t);
@@ -181,28 +202,29 @@ function glanceClose(t) {
   ctx.restore();
 }
 
-function guardClose(t, outcome) {
+function guardClose(t, outcome, motion) {
   const push = ease(t, cuts.eyes, 4.93);
   const brace = 0.975 + 0.025 * ease(t, cuts.guard, 4.79);
   const after = Math.max(0, t - decisionTime);
   const approach = ease(after, 0.015, outcome === "counter" ? 0.33 : 0.50);
   const parry = outcome === "counter" ? ease(after, 0.17, 0.51) : 0;
-  const light = 0.52 + 0.46 * push;
+  const light = 0.52 + 0.46 * push + (motion?.light ?? 0);
   portraitBackdrop(t, -99 * push, 408);
   ctx.save();
   ctx.translate(-45 - 116 * push - 11 * approach, -166 - 67 * push + 4 * approach);
   ctx.scale(1.15 + 0.135 * push, 1.15 + 0.135 * push);
-  portraitCel("hero-close", guardPoses, brace, t, light * (1 - 0.55 * parry), approach);
+  portraitCel("hero-close", guardPoses, brace, t, light * (1 - 0.55 * parry), approach, motion);
   ctx.restore();
 
   // The camera is now on the threat's end of the line. The near sphere
   // travels left across the foreground while both eyes remain discernible.
-  const gx = 1031 - 178 * push - 248 * approach + 48 * parry;
-  const gy = 326 - 27 * push - 39 * approach;
-  const radius = (60 + 11 * push + 7 * approach) * (1 - 0.74 * parry);
+  const gx = 1031 - 178 * push - 248 * approach + 48 * parry + (motion?.x ?? 0);
+  const gy = 326 - 27 * push - 39 * approach + (motion?.y ?? 0);
+  const radius = (60 + 11 * push + 7 * approach + (motion?.radius ?? 0)) * (1 - 0.74 * parry);
   const tail = { x: 1216 + 96 * push, y: 160 - 20 * push };
-  blastTrail(gx, gy, tail, radius, t);
-  coreDetail(gx, gy, radius, t);
+  blastTrail(gx, gy, tail, radius, t, motion?.cycle);
+  if (motion) ionFlow(gx,gy,radius,motion.time/6,motion.weight*(.51+.42*motion.strain));
+  coreDetail(gx, gy, radius, t, motion?.cycle);
   ctx.save();
   ctx.translate(gx, gy);
   ctx.rotate(-0.14);
@@ -210,6 +232,7 @@ function guardClose(t, outcome) {
   ctx.globalAlpha = ease(t, 3.90, 4.76) * (1 - approach);
   drawMessageSeal(0, 0);
   ctx.restore();
+  if (motion) slipstream(gx, gy, motion);
   if (parry > 0) {
     ctx.save();
     ctx.translate(gx - radius - 13, gy + 5);

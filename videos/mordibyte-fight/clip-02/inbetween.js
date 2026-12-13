@@ -209,8 +209,26 @@ function fighterPose(boss, t, direction) {
   let index = 0;
   while (index < action.length - 2 && t > action[index + 1][0]) index++;
   const [begin, a] = action[index], [end, b] = action[index + 1];
-  const mix = a === b ? 0 : ease(t, begin, end);
+  let mix = a === b ? 0 : ease(t, begin, end);
+  // Keep one solid silhouette during the leap. The tuck and extension
+  // replace each other on the quickest passages of the arc.
+  const spring = boss && !direction && t<1.1;
+  if (spring && a !== b) {
+    mix = mix < .5 ? mix*.57 : 1-(1-mix)*.57;
+  }
   const pins = actingPins(boss, direction ? t + decisionTime : t, cels[a], cels[b], mix, direction?.wind ?? 1);
+  if (spring) {
+    const tuck = pulse(t,.32,.56,.83);
+    const land = pulse(t,.85,.945,1.12);
+    for (const [i,pin] of pins.entries()) {
+      if (i<=7 || i===15) pin[1] += 14*land;
+      if (i>=9 && i<=11) { pin[0]-=23*tuck; pin[1]-=19*tuck; }
+      if (i===12) { pin[0]-=16*tuck; pin[1]-=8*tuck; }
+      if (i===13 || i===14) pin[0]+=12*tuck;
+      if (i===16 || i===17) pin[1]-=19*land;
+    }
+    mix = Math.round(mix);
+  }
   return { cels, a, b, mix, pins };
 }
 

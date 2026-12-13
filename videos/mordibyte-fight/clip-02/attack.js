@@ -46,7 +46,13 @@ function dustWake(x, t, scale) {
   ctx.restore();
 }
 
-function redCore(x, y, radius, t) {
+// Quantize each oscillator to whole revolutions over the six-second
+// cycle, preserving the phase of the attack and both branching films.
+function orbitPhase(t, rate, cycle = 0, period = tau) {
+  return t*rate + period*Math.round(6*rate/period)*cycle;
+}
+
+function redCore(x, y, radius, t, cycle) {
   if (radius < 0.1) return;
   ctx.save();
   ctx.translate(x, y);
@@ -72,7 +78,7 @@ function redCore(x, y, radius, t) {
       0,
       radius * 1.26,
       radius * 0.64,
-      t * 2.9 + (i * Math.PI) / 2,
+      orbitPhase(t,2.9,cycle) + (i * Math.PI) / 2,
       0.35,
       4.8,
     );
@@ -83,7 +89,7 @@ function redCore(x, y, radius, t) {
   ctx.restore();
 }
 
-function blastTrail(x, y, source, radius, t) {
+function blastTrail(x, y, source, radius, t, cycle) {
   const length = Math.hypot(source.x - x, source.y - y);
   if (length < 1) return;
   ctx.save();
@@ -91,7 +97,7 @@ function blastTrail(x, y, source, radius, t) {
   ctx.rotate(Math.atan2(source.y - y, source.x - x));
   // Shock fronts travel down the beam, each opening into a broken crescent.
   for (let i = 0; i < 4; i++) {
-    const phase = (i / 4 + t * 0.84) % 1;
+    const phase = (i / 4 + orbitPhase(t,.84,cycle,1)) % 1;
     const size = radius * (0.64 + phase * 0.99);
     ctx.save();
     ctx.globalAlpha = Math.min(1, length / 100) * Math.sin(phase * Math.PI);
@@ -119,14 +125,14 @@ function blastTrail(x, y, source, radius, t) {
       for (let j = 0; j <= 64; j++) {
         const u = side < 0 ? j / 64 : 1 - j / 64;
         const wave =
-          Math.sin(u * 20 + t * 16) + 0.5 * Math.sin(u * 51 + t * 21 + side);
+          Math.sin(u * 20 + orbitPhase(t,16,cycle)) + 0.5 * Math.sin(u * 51 + orbitPhase(t,21,cycle) + side);
         const w =
           radius *
           width *
           (0.85 - 0.44 * u + 0.17 * Math.cos(u * 8)) *
           (1 + wave * 0.12);
         const py =
-          Math.sin(u * Math.PI) * Math.sin(u * 7 + t * 5) * 3 + side * w;
+          Math.sin(u * Math.PI) * Math.sin(u * 7 + orbitPhase(t,5,cycle)) * 3 + side * w;
         if (side === -1 && j === 0) ctx.moveTo(0, py);
         else ctx.lineTo(u * length, py);
       }
@@ -138,7 +144,7 @@ function blastTrail(x, y, source, radius, t) {
   // Unequal lengths and separate phases break up the outline like inked
   // speed strokes. The core stays continuous as these wisps peel away.
   for (let i = 0; i < 7; i++) {
-    const phase = (i * 0.618 + t * (0.57 + (i % 3) * 0.07)) % 1;
+    const phase = (i * 0.618 + orbitPhase(t,.57+(i%3)*.07,cycle,1)) % 1;
     const start = 1.05 - phase * 1.32;
     const span = 0.09 + (i % 4) * 0.043;
     const side = i % 2 ? -1 : 1;
@@ -150,7 +156,7 @@ function blastTrail(x, y, source, radius, t) {
         const v = edge === 0 ? j / 12 : 1 - j / 12;
         const u = clamp(start + v * span);
         const arch = Math.sin(Math.PI * v);
-        const distance = 0.64 + 0.16 * Math.sin(15 * u + i - t * 5) + arch * (0.23 + i * 0.046);
+        const distance = 0.64 + 0.16 * Math.sin(15 * u + i - orbitPhase(t,5,cycle)) + arch * (0.23 + i * 0.046);
         const py = side * radius * (1.2 - 0.43 * u) * distance + edge * 2.4 * arch;
         if (edge === 0 && j === 0) ctx.moveTo(length * u, py);
         else ctx.lineTo(length * u, py);
@@ -273,9 +279,11 @@ function drawMessageSeal(x, y) {
 }
 
 function attackAction(t) {
-  const jump = ease(t, 0.23, 0.91);
-  const airborne = Math.sin(Math.PI * jump);
-  const lift = 130 * airborne;
+  // Constant horizontal velocity after take-off and ballistic vertical
+  // motion. The camera follows the arc without cancelling its height.
+  const jump = clamp((t - .23)/.68);
+  const airborne = 4*jump*(1-jump);
+  const lift = 119 * airborne;
   const lunge = ease(t, 2.36, 2.68);
   const recoil = pulse(t, 2.67, 2.92, 3.66);
   const charge = ease(t, 0.99, 2.29);
@@ -283,7 +291,8 @@ function attackAction(t) {
   // The burst crosses most of the gap in its first half-second. Time stretches
   // at the guard, where the player takes over before either fighter is hit.
   const flight = 0.8 * ease(t, 2.54, 3.11) + 0.2 * ease(t, 3.11, 4.72);
-  const bossX = 633 + jump * 147 - lunge * 35 + recoil * 19;
+  const bossX = 633 + jump * 147 - lunge * 35 + recoil * 19
+    - 7*pulse(t,.08,.2,.35) + 9*pulse(t,.88,.98,1.21);
   const bossScale = 0.83 + (1 - jump) * 0.34;
   const backstep = ease(t, 2.69, 3.23);
   const heroX = 209 + 12 * ease(t, 0.85, 1.24) - 57 * backstep;
@@ -327,6 +336,7 @@ function wideAttack(t) {
   debris(766, 421, t - 0.91, "#8c778c");
   const guard = drawFighter(false, t, heroX, 421 - heroLift, 0.424, 0.75 * flight);
   const hand = drawFighter(true, t, bossX, 420 - lift, bossScale, 0.72 * charge);
+  if (t>.22 && t<1.1) leapWake(t,airborne,bossX,lift);
   const { x, y } = projectilePosition(action, hand, guard);
 
   gatheringVortex(x, y, t, 0.75 * pulse(t, 1.03, 1.98, 2.53));

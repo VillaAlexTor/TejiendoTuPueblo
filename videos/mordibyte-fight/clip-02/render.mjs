@@ -93,7 +93,11 @@ try {
     ["overwrite", 4.2, null],
     ["unlock", 6.4, null],
     ["unlock-portrait", 6.4, null],
+    ["attack-hold", 6, null],
+    ["shield-hold", 6, null],
+    ["eclipse-hold", 6, null],
   ]) {
+    const hold = kind.endsWith("-hold");
     const portrait = kind === "unlock-portrait";
     const scoreKind = portrait ? "unlock" : kind;
     if (requested.length && !requested.includes(kind) && !requested.includes(scoreKind)) continue;
@@ -115,7 +119,7 @@ try {
         "30",
         "-i",
         "pipe:0",
-        ...(sound
+        ...(hold ? ["-an"] : sound
           ? ["-f", "lavfi", "-i", `aevalsrc=exprs='0.52*(${sound.join("+")})':s=48000:d=${length}`]
           : ["-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "pipe:3"]),
         "-c:v",
@@ -123,22 +127,21 @@ try {
         "-preset",
         "veryfast",
         "-crf",
-        "19",
+        hold ? "22" : "19",
         "-pix_fmt",
         "yuv420p",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "128k",
+        ...(hold
+          ? ["-vf", "scale=1280:720:flags=lanczos", "-g", "90"]
+          : ["-c:a", "aac", "-b:a", "128k"]),
         "-movflags",
         "+faststart",
         "-shortest",
         output,
       ],
-      { stdio: ["pipe", "ignore", "inherit", sound ? "ignore" : "pipe"] },
+      { stdio: ["pipe", "ignore", "inherit", sound || hold ? "ignore" : "pipe"] },
     );
     const closed = once(ff, "close");
-    if (!sound) ff.stdio[3].end(archiveAudio(scoreKind, length));
+    if (!sound && !hold) ff.stdio[3].end(archiveAudio(scoreKind, length));
     for (let i = 0; i < Math.round(length * 30); i++) {
       const frame = await page.evaluate(
         ([k, t]) => {
@@ -153,6 +156,7 @@ try {
     ff.stdin.end();
     if ((await closed)[0] !== 0) throw Error("Failed to encode " + kind);
     console.log(kind, output);
+    if (hold) continue;
     if (kind === "unlock") {
       const score = new URL("../../../web/public/audio/plaza-reunion.m4a", base);
       execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "s16le", "-ar", "48000",

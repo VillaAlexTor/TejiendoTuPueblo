@@ -61,10 +61,14 @@ function recoveryPortrait(id, poses, time, mix) {
     const drag =
       (i > 19 ? -0.047 : i < 7 ? 0.028 : -0.014) * Math.sin(Math.PI * mix);
     const amount = mix + drag;
+    const tension = pulse(time,.71,.99,1.48);
+    const recoil = pulse(time,1.42,1.8,2.14);
+    const side = i>=8 && i<=11 ? -1 : i>=14 && i<=18 ? 1 : 0;
+    const settle = i<6 ? 16*tension-10*recoil : i>=20 ? recoil*17*Math.sin(i) : 0;
     return [
-      lerp(x, poses[1][i][0], amount) +
+      lerp(x, poses[1][i][0], amount) + side*(21*recoil-8*tension) +
         Math.sin(time * 2.4 + i * 0.18) * (i > 19 ? 4.9 : 1.2),
-      lerp(y, poses[1][i][1], amount) +
+      lerp(y, poses[1][i][1], amount) + settle - side*recoil*15 +
         Math.sin(time * 3.2 + i * 0.11) * (i > 19 ? 3.5 : 1.4),
     ];
   });

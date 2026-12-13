@@ -76,13 +76,21 @@ function gravityClose(t, clench) {
     : 0.115 * (1 - ease(t, 1.48, 2.17));
   portraitBackdrop(t, 83 * u, 503);
   const art = paintings("ward-close");
+  const gather = clench ? 0 : pulse(t,1.37,1.63,2.06);
+  const command = clench ? 0 : pulse(t,1.7,2,2.28);
   const dots = wardHands[0].map(([x, y], i) => {
     const phase =
       mix + Math.sin(Math.PI * mix) * (i < 7 ? 0.035 : i >= 15 ? -0.04 : 0);
     const drift = i >= 11 && i <= 14 ? 9 : 2;
+    // Rotate each articulated finger around its knuckle, fanning them
+    // outward after the shoulder and hood have committed to the lift.
+    const hand = i>=15;
+    const reach = hand ? (i===30 ? 1 : .55+(i%3)*.19) : 0;
+    const spread = (command*.095-gather*.054)*reach;
     return [
-      lerp(x, wardHands[1][i][0], phase) + Math.cos(t * 3 + i * 0.12) * drift,
-      lerp(y, wardHands[1][i][1], phase) + Math.sin(t * 4 + i * 0.3) * drift,
+      lerp(x, wardHands[1][i][0], phase) + Math.cos(t * 3 + i * 0.12) * drift + spread*(x-549),
+      lerp(y, wardHands[1][i][1], phase) + Math.sin(t * 4 + i * 0.3) * drift +
+        (hand ? reach*(20*gather-33*command) : 16*gather-10*command),
     ];
   });
   exposePortrait(art, wardHands, dots, mix);
