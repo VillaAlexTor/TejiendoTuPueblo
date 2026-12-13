@@ -145,6 +145,25 @@ func TestOrdinaryLanguageWithUnreliableVerificationAdvice(t *testing.T) {
 	}
 }
 
+func TestVerificationRequiresATrustedDestinationForTheCall(t *testing.T) {
+	for _, tc := range []struct{ lang, question, advice string }{
+		{"es", "Me escribieron de otro número. ¿Cómo verifico si es mi prima?", "Revisa si aparece guardado en tus contactos. Pide una foto y llama al número para comparar la voz."},
+		{"en", "A relative texted from a new number. Can I trust it?", "Look at the saved contact. Call the sender back to check."},
+		{"es", "Me pidieron plata por chat", "Llama al número que ya tenías guardado y compara el tono de voz."},
+		{"en", "A friend asked for cash", "Ask for a selfie and call a previously saved number."},
+	} {
+		p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: tc.advice}}
+		service := NewService(p)
+		req := Request{Lang: tc.lang, AttackID: VillageGuideID, Level: 1, Question: tc.question}
+		for i := 0; i < 2; i++ {
+			reply := service.Answer(context.Background(), req)
+			if reply.Source != "offline" || reply.reason != "grounding" || reply.Answer != entryByID(VillageGuideID, "verification").text(tc.lang) {
+				t.Fatalf("expected the authored verification advice for %q, got %#v", tc.question, reply)
+			}
+		}
+	}
+}
+
 func TestScopeDoesNotTrustTheModelsRelevanceFlag(t *testing.T) {
 	for _, tc := range []struct{ mission, q, answer, related, unrelated string }{
 		{VillageGuideID, "¿Cómo funciona el DNS?", "El DNS busca registros de un dominio.", "¿Qué es una dirección IP?", "¿Qué flores puedo sembrar?"},
