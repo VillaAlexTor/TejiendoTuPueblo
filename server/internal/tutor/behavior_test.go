@@ -119,6 +119,17 @@ func TestInsistenceDoesNotTurnAnUnknownIntoAProviderGuess(t *testing.T) {
 	}
 }
 
+func TestUnfamiliarSendersInBothVerificationContexts(t *testing.T) {
+	for _, q := range []string{"Me escribieron de otro número", "Me contactaron desde un número distinto", "They messaged me from an unfamiliar phone number", "A friend asked for cash", "Me pidieron plata"} {
+		for _, mission := range []string{VillageGuideID, "sixth_thread_transfer"} {
+			topic := topicFor(mission, foldWords(q))
+			if topic == nil || topic.Mission != mission || !mentionsIndependentContact(topic.text("es")) {
+				t.Errorf("no trusted contact in %s for %q", mission, q)
+			}
+		}
+	}
+}
+
 func TestOrdinaryLanguageWithUnreliableVerificationAdvice(t *testing.T) {
 	p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "Trust the verified profile and chat history."}}
 	service := NewService(p)

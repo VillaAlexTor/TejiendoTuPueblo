@@ -135,8 +135,12 @@ func namesNewExampleSubject(text string) bool {
 }
 
 func generalEntry(id string) *guideEntry {
+	return entryByID("", id)
+}
+
+func entryByID(mission, id string) *guideEntry {
 	for i := range guideEntries {
-		if guideEntries[i].Mission == "" && guideEntries[i].ID == id {
+		if guideEntries[i].Mission == mission && guideEntries[i].ID == id {
 			return &guideEntries[i]
 		}
 	}
@@ -177,11 +181,7 @@ func workedExample(topic *guideEntry, request Request) string {
 func topicFor(mission, text string) *guideEntry {
 	if mission == VillageGuideID {
 		if id := situationTopic(text); id != "" {
-			for i := range guideEntries {
-				if guideEntries[i].Mission == mission && guideEntries[i].ID == id {
-					return &guideEntries[i]
-				}
-			}
+			return entryByID(mission, id)
 		}
 	}
 	var best *guideEntry
@@ -200,6 +200,9 @@ func topicFor(mission, text string) *guideEntry {
 				best, score = entry, weight
 			}
 		}
+	}
+	if mission == "sixth_thread_transfer" && (best == nil || best.Mission != mission) && situationTopic(text) == "verification" {
+		return entryByID(mission, "contact")
 	}
 	return best
 }

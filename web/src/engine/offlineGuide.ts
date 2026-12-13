@@ -147,6 +147,15 @@ function matchEntry(mission: string, text: string): GuideEntry | undefined {
       }
     }
   }
+  if (
+    mission === "sixth_thread_transfer" &&
+    best?.mission !== mission &&
+    situationTopic(text) === "verification"
+  ) {
+    return entries.find(
+      (entry) => entry.mission === mission && entry.id === "contact",
+    );
+  }
   return best;
 }
 

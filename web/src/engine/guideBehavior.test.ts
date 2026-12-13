@@ -107,6 +107,29 @@ describe("guide behavior in the plaza and every investigation", () => {
     expect(unsupportedGuideClaim(answer)).toBe(blocked);
   });
 
+  it.each([
+    "Me escribieron de otro número",
+    "Me contactaron desde un número distinto",
+    "They messaged me from an unfamiliar phone number",
+    "A friend asked for cash",
+    "Me pidieron plata",
+  ])(
+    "explains contact verification in both relevant places: %s",
+    (question) => {
+      for (const mission of [VILLAGE_GUIDE_ID, "sixth_thread_transfer"]) {
+        const reply = offlineGuideAnswer({
+          mission,
+          question,
+          language: "es",
+          stage: mission === VILLAGE_GUIDE_ID ? "plaza" : "request",
+          hints: [],
+          generalHint: "",
+        });
+        expect(reply, mission).toContain("guardado");
+      }
+    },
+  );
+
   it("uses the situation and preserves its meaning during an outage", () => {
     const answer = (
       question: string,
