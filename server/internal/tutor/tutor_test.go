@@ -515,7 +515,7 @@ func TestServiceFollowsHarmlessPetQuestionBeforeRedirecting(t *testing.T) {
 
 	response := service.Answer(context.Background(), request)
 
-	if provider.calls != 1 || response.Source != "offline" || !strings.Contains(response.Answer, "galletas") || !strings.Contains(response.Answer, "tablón") {
+	if provider.calls != 0 || response.Source != "offline" || !strings.Contains(response.Answer, "galletas") || !strings.Contains(response.Answer, "tablón") {
 		t.Fatalf("expected a brief pet acknowledgement followed by a mission redirect, got %#v", response)
 	}
 }

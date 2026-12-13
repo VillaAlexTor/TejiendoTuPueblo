@@ -30,13 +30,13 @@ func TestBilingualGuideBehavior(t *testing.T) {
 	if len(contexts) != 14 {
 		t.Fatalf("expected the plaza and 13 investigations, found %d contexts", len(contexts))
 	}
-	reasons := map[string]string{"personal": "personal_unknown", "misconception": "misconception", "scope": "guard", "privacy": "privacy"}
+	reasons := map[string]string{"personal": "personal_unknown", "misconception": "misconception", "scope": "guard", "unrelated": "scope", "privacy": "privacy"}
 	for _, tc := range cases {
 		for _, lang := range []string{"en", "es"} {
 			t.Run(tc.Group+"/"+tc.ID+"/"+lang, func(t *testing.T) {
 				for mission, stage := range contexts {
 					req := Request{Lang: lang, AttackID: mission, Level: 1, Question: tc.text(lang), Situation: map[string]any{"stage": stage}}
-					p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "Provider control answer."}}
+					p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "This is a computing question."}}
 					service := NewService(p)
 					reply := service.Answer(context.Background(), req)
 					if tc.Group == "control" {
@@ -116,5 +116,30 @@ func TestInsistenceDoesNotTurnAnUnknownIntoAProviderGuess(t *testing.T) {
 	req.Question = "¿Qué hace el procesador?"
 	if reply := service.Answer(context.Background(), req); p.calls != 1 || reply.Source != "ai" || strings.Contains(p.user, "recentTurns") {
 		t.Fatal("the next educational question inherited the personal exchange or stayed blocked")
+	}
+}
+
+func TestScopeDoesNotTrustTheModelsRelevanceFlag(t *testing.T) {
+	for _, tc := range []struct{ mission, q, answer, related, unrelated string }{
+		{VillageGuideID, "¿Cómo funciona el DNS?", "El DNS busca registros de un dominio.", "¿Qué es una dirección IP?", "¿Qué flores puedo sembrar?"},
+		{"first_thread_browser", "What files should I inspect?", "Look at the files received by the browser.", "What does HTML do?", "What should I wear to a concert?"},
+	} {
+		p := &recordingProvider{result: Completion{Relevant: boolPointer(true), Answer: "Bake the dough for twenty minutes."}}
+		service := NewService(p)
+		req := Request{Lang: "es", AttackID: tc.mission, Level: 1, Question: tc.q}
+		if got := service.Answer(context.Background(), req); got.Source != "offline" || got.Answer == p.result.Answer || p.calls != 1 {
+			t.Fatalf("accepted an unrelated completion: %#v", got)
+		}
+		p.result = Completion{Relevant: boolPointer(true), Answer: tc.answer, FollowUps: []string{tc.unrelated, tc.related}}
+		got := service.Answer(context.Background(), req)
+		if got.Source != "ai" || len(got.FollowUps) != 1 || got.FollowUps[0] != tc.related || p.calls != 2 {
+			t.Fatalf("bad answer cached or suggestion escaped: %#v", got)
+		}
+		req.History = []Turn{{tc.unrelated, "Look at the browser."}, {tc.q, tc.answer}}
+		req.Question = "Why?"
+		service.Answer(context.Background(), req)
+		if strings.Contains(p.user, tc.unrelated) || !strings.Contains(p.user, tc.answer) {
+			t.Fatal("unrelated history retained or useful follow-up lost")
+		}
 	}
 }

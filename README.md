@@ -37,7 +37,7 @@ Vite proxies `/api` to the local server. A static deployment can set `VITE_API_B
 
 Players may keep asking questions in all 13 investigations, including when the service is unavailable. The guide uses the current stage and up to two recent exchanges in the selected language. A different email, mission or language starts a fresh context. Requests for a hint increase its detail. The browser has its own bilingual lessons and examples.
 
-The village chat accepts general educational questions independently of mission progress. The hosted service can explain new topics, and the built-in guide covers common subjects such as RAM, Wi-Fi, phishing and backups in English and Spanish.
+The village chat accepts general computing and defensive security questions independently of mission progress. The browser and server share [scope rules](server/internal/tutor/guide/scope.json) to redirect unrelated questions locally and check model replies, suggestions and recent context. The hosted service can explain new topics, and the built-in guide covers common subjects such as RAM, Wi-Fi, phishing and backups in English and Spanish.
 
 The browser keeps messages with recognizable private details, such as declared passwords, card numbers and recovery codes, on the device and omits them from later requests. Other questions, recent context and game observations may reach Groq. The proxy checks incoming text again. The game does not persist chat transcripts.
 

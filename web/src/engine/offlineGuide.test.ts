@@ -32,7 +32,7 @@ describe("offline conversations", () => {
   it("answers conversation and examples without inventing clues", () => {
     expect(answer("heee hi")).toContain("Buenas");
     expect(answer("sos una IA?")).toContain("soy la IA");
-    expect(answer("how do I buy a dog?")).toContain("refugio");
+    expect(answer("how do I buy a dog?")).toContain("galletas");
     expect(answer("¿Un ejemplo?", "¿Qué es JSON?")).toContain(
       '{"color":"verde"}',
     );
@@ -304,7 +304,7 @@ describe("campaign prompts and conversational detours", () => {
         question: "¿Me das un ejemplo de una receta de pan?",
         history: [first],
       }),
-    ).toContain("harina");
+    ).toContain("contacto que ya tenías");
     expect(
       offlineGuideAnswer({
         ...base,

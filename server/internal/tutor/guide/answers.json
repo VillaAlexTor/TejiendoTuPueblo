@@ -831,8 +831,8 @@
       "es": "¡Ese perro tiene mi voto para jefe de la patrulla de las galletas!"
     },
     "words": ["dog", "puppy", "perro", "cachorro", "mascota", "pet"],
-    "en": "I’d visit a shelter first. A village dog could probably sniff out clues faster than me! Shall we try one from this mission?",
-    "es": "Yo empezaría por un refugio. ¡Seguro que un perro del pueblo olfatea pistas mejor que yo! ¿Vemos una de esta misión?"
+    "en": "That dog would sniff out clues faster than I can. Which clue are you looking at?",
+    "es": "¡Ese perro seguro que olfatea pistas más rápido que yo! ¿Qué pista estás mirando?"
   },
   {
     "mission": "",
@@ -888,7 +888,7 @@
     "words": ["receta de pan", "bread recipe", "recipe for bread", "hornear pan", "bake bread"],
     "en": "For a simple village loaf, think flour, water, yeast and a little salt. Shall we return to the clue?",
     "es": "Para un pan sencillo del pueblo, piensa en harina, agua, levadura y un poco de sal. ¿Volvemos a la pista?",
-    "aside": {"en": "I’d leave the bread in the oven and set a timer.", "es": "Yo dejaría el pan en el horno con un temporizador."},
+    "aside": {"en": "My specialty is browser cookies. Baking is a different story!", "es": "Lo mío son las cookies del navegador. ¡En la cocina se me queman!"},
     "example": {"en": "A basic loaf uses flour, water, yeast and salt. What caught your eye in the village mission?", "es": "Un pan básico lleva harina, agua, levadura y sal. ¿Qué te llamó la atención en la misión del pueblo?"},
     "alternative": {"en": "For a different loaf, you could add rosemary to the dough. Shall we look at the village clue again?", "es": "Para variar el pan, puedes añadir romero a la masa. ¿Volvemos a la pista del pueblo?"}
   },

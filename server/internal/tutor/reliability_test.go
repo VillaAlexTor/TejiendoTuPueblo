@@ -103,7 +103,7 @@ func TestRepeatedExamplesAndExplicitTopicChanges(t *testing.T) {
 		t.Fatal(got.Answer)
 	}
 	r.Question = "¿Me das un ejemplo de una receta de pan?"
-	if got := s.Answer(context.Background(), r); !strings.Contains(got.Answer, "harina") {
+	if got := s.Answer(context.Background(), r); strings.Contains(got.Answer, "harina") || !strings.Contains(got.Answer, "contacto que ya tenías") {
 		t.Fatal(got.Answer)
 	}
 	r.Question = "¿Un ejemplo de cerámica?"

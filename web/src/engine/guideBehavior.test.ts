@@ -23,6 +23,70 @@ for (const lesson of [
 afterEach(() => vi.unstubAllGlobals());
 
 describe("guide behavior in the plaza and every investigation", () => {
+  it("filters off-topic replies, suggestions and history even from an older API", async () => {
+    const request = {
+      attackId: VILLAGE_GUIDE_ID,
+      language: "es" as const,
+      level: 1,
+      question: "¿Qué es el DNS?",
+      situation: { stage: "plaza" },
+    };
+    const unrelated = "¿Qué flores puedo plantar?";
+    const answer = "El DNS permite consultar registros de un dominio.";
+    const follow = "¿Qué es una dirección IP?";
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        Response.json({
+          source: "cache",
+          level: 1,
+          answer: "Mezcla harina y agua.",
+          followUps: [],
+        }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          source: "ai",
+          level: 1,
+          answer,
+          followUps: [unrelated, follow],
+        }),
+      );
+    vi.stubGlobal("fetch", fetcher);
+    await expect(askHintTutor(request)).rejects.toThrow("invalid response");
+    const history = [
+      { question: unrelated, answer },
+      { question: request.question, answer },
+    ];
+    const result = await askHintTutor({
+      ...request,
+      question: "¿Por qué?",
+      history,
+    });
+    expect(result.followUps).toEqual([follow]);
+    expect(JSON.parse(String(fetcher.mock.calls[1][1]?.body)).history).toEqual(
+      history.slice(1),
+    );
+  });
+
+  it("keeps a real fraud concern separate from the subject of the purchase", () => {
+    const answer = (question: string) =>
+      offlineGuideAnswer({
+        mission: VILLAGE_GUIDE_ID,
+        language: "es",
+        stage: "plaza",
+        hints: [],
+        generalHint: "",
+        question,
+      });
+    expect(
+      answer("¿Me están estafando al comprar un perro por internet?"),
+    ).toContain("otro canal");
+    expect(
+      answer("¿Y qué tiene que ver un perro con la seguridad informática?"),
+    ).toContain("Se nos fue el tema");
+    expect(answer("ola")).toContain("Buenas");
+  });
   it.each([
     "How can I stop apps from finding out where I live?",
     "¿Cómo evito que una app sepa dónde vivo?",
@@ -43,7 +107,7 @@ describe("guide behavior in the plaza and every investigation", () => {
 
   for (const language of languages) {
     it.each(cases)("$group / $id (" + language + ")", async (sample) => {
-      const hosted = "Service control reply.";
+      const hosted = "This is a computing question.";
       const fetcher = vi.fn(() =>
         Promise.resolve(
           Response.json({

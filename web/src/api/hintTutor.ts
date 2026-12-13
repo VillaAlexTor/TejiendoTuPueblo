@@ -6,6 +6,9 @@ import {
 } from "../engine/offlineGuide";
 import {
   shareableGuideTurn,
+  guideSubject,
+  guideContinuation,
+  normalized,
   unsupportedGuideClaim,
 } from "../engine/guideBoundaries";
 import {
@@ -125,7 +128,9 @@ export async function askHintTutor({
     };
   }
   if (Date.now() < cooldownDeadline()) throw new Error("Tutor cooldown active");
-  const safeHistory = history?.filter(shareableGuideTurn);
+  const safeHistory = history?.filter((turn) =>
+    shareableGuideTurn(turn, attackId),
+  );
   const baseURL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
   const response = await fetch(`${baseURL}/api/hint`, {
     method: "POST",
@@ -154,7 +159,8 @@ export async function askHintTutor({
   if (
     !isHintTutorResponse(result) ||
     unsupportedGuideClaim(result.answer) ||
-    containsGuidePrivateData(result.answer)
+    containsGuidePrivateData(result.answer) ||
+    (result.source !== "offline" && !guideSubject(attackId, result.answer))
   ) {
     throw new Error("Tutor returned an invalid response");
   }
@@ -165,7 +171,10 @@ export async function askHintTutor({
     ...result,
     answer: result.answer.trim(),
     followUps: result.followUps.filter(
-      (s) => !unsupportedGuideClaim(s) && !containsGuidePrivateData(s),
+      (s) =>
+        !unsupportedGuideClaim(s) &&
+        !containsGuidePrivateData(s) &&
+        (guideSubject(attackId, s) || guideContinuation(normalized(s))),
     ),
   };
 }

@@ -4,6 +4,7 @@ import village from "../../../server/internal/tutor/guide/village.json";
 import type { Language } from "../i18n/translate";
 import {
   containsWords,
+  guideDetour,
   matchGuideBoundary,
   normalized,
   shareableGuideTurn,
@@ -42,11 +43,15 @@ export function guideBoundaryAnswer(
 ) {
   if (containsGuidePrivateData(question)) return privateGuideReply[language];
   const boundary = matchGuideBoundary(question, lastTurn);
-  if (!boundary) return;
-  const lead = boundary.reply?.[language] ?? "";
+  const detour = boundary
+    ? undefined
+    : guideDetour(mission, question, lastTurn);
+  if (!boundary && !detour) return;
+  const lead = (boundary?.reply ?? detour)?.[language] ?? "";
   if (
     mission === VILLAGE_GUIDE_ID &&
     lead &&
+    boundary &&
     boundary.kind !== "personal_unknown"
   )
     return lead;
@@ -215,7 +220,9 @@ export function offlineGuideAnswer(options: {
   if (!wantsSolution && (follow || example)) {
     if (!topic || follow || topic.id === "greet") {
       topic = undefined;
-      for (const turn of history.filter(shareableGuideTurn).reverse()) {
+      for (const turn of history
+        .filter((turn) => shareableGuideTurn(turn))
+        .reverse()) {
         const previous = priorTopic(mission, language, turn);
         if (
           previous &&

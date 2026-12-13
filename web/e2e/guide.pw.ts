@@ -36,6 +36,14 @@ test("the first plaza has an optional bilingual computing chat and pauses walkin
   await input.press("ArrowLeft", { delay: 140 });
   await expect(input).toHaveValue("wasd");
   expect(await position()).toBe(before);
+  await input.fill("Can you plan a ski holiday for me?");
+  await input.press("Enter");
+  await expect(last).toContainText("computers");
+  await input.fill("Another example?");
+  await input.press("Enter");
+  await expect(last).toContainText("different question");
+  await expect(chat.getByRole("button", { name: "What is RAM?" })).toBeVisible();
+  expect(requests).toHaveLength(0);
   await input.fill("How much do I weigh?");
   await input.press("Enter");
   await expect(last).toContainText("I don't know");

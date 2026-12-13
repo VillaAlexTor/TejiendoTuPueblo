@@ -220,7 +220,7 @@
     },
     {
       "id": "phishing",
-      "words": ["phishing", "suspicious email", "fake email", "email scam", "correo falso", "correo sospechoso", "enlace sospechoso", "estafa", "suplantación", "scam"],
+      "words": ["phishing", "suspicious email", "fake email", "email scam", "correo falso", "correo sospechoso", "enlace sospechoso", "estafa", "estafando", "estafan", "estafas", "estafarme", "estafaron", "anticipo", "anuncio falso", "suplantación", "fraude", "scam", "scammers", "scammed", "fake listing", "fraud", "a deposit"],
       "en": "Phishing is a message designed to win your trust and get you to do something, like open a link or send money. If a request is unexpected, open the service yourself or contact the sender another way using details you already trust.",
       "es": "El phishing es un mensaje que busca ganarse tu confianza para que hagas algo, como abrir un enlace o enviar dinero. Ante una petición inesperada, abre el servicio por tu cuenta o confirma por otro canal con un contacto que ya conocías.",
       "example": {
