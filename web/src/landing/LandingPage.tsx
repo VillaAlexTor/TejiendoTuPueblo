@@ -152,10 +152,10 @@ export function LandingPage({
             <span>{title}</span>
           </a>
           <nav aria-label={t(language, "landing.nav")} className="landing-nav">
-            <a href="#journey">{t(language, "landing.tour")}</a>
-            <a href="#demo">{t(language, "landing.navDemo")}</a>
-            <a href="#threads">{t(language, "landing.navThreads")}</a>
             <a href="#genhacks">{t(language, "landing.event")}</a>
+            <a href="#journey">{t(language, "landing.tour")}</a>
+            <a href="#threads">{t(language, "landing.navThreads")}</a>
+            <a href="#demo">{t(language, "landing.navDemo")}</a>
           </nav>
           <div className="landing-actions">
             <div
@@ -292,12 +292,12 @@ export function LandingPage({
             />
           </svg>
         </section>
+        <ProjectStory language={language} source={sourceUrl} />
+        <FinalInvite language={language} onEnter={onEnter} />
         <MaraPreview language={language} />
         <VillageJourney language={language} />
         <ThreadIndex language={language} />
         <DemoPlayer ref={demo} language={language} />
-        <ProjectStory language={language} source={sourceUrl} />
-        <FinalInvite language={language} onEnter={onEnter} />
       </main>
       <footer className="landing-footer">
         <div className="landing-wrap landing-footer-inner">

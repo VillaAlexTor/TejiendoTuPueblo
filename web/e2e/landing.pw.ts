@@ -1,6 +1,17 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
+test("the GenHacks story and play invitation follow the cover", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await expect(
+    page.locator(".landing-hero + #genhacks + .landing-finale .landing-start"),
+  ).toHaveAttribute("href", "?play");
+  await page.locator(".landing-explore").click();
+  await expect(page.locator("#mara-title")).toBeInViewport();
+});
+
 test("scroll uncovers the route in both directions and its stops also work with the keyboard", async ({
   page,
 }) => {
