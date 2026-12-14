@@ -132,7 +132,7 @@ test("changing language selects the narrated cut, its chapters, captions and scr
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
     .toBeGreaterThan(0);
   await expect(film).toHaveJSProperty("paused", false);
-  await expect(film).toHaveAttribute("src", /\/demo\.mp4/);
+  await expect(film).toHaveAttribute("src", /\/demo\.mp4\?cut=villa-motion$/);
   await expect
     .poll(() =>
       film.evaluate(
@@ -147,7 +147,7 @@ test("changing language selects the narrated cut, its chapters, captions and scr
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
     .toBeGreaterThanOrEqual(61);
   await page.getByRole("button", { name: "Español" }).click();
-  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa$/);
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa-motion$/);
   await expect(film).toHaveJSProperty("duration", 171);
   await expect(film).toHaveJSProperty("paused", false);
   await expect(page.getByRole("button", { name: /1:25.*IA/ })).toHaveAttribute(
@@ -197,7 +197,7 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   expect(script).toContain("Entra al juego y libera a tu pueblo.");
   await film.evaluate((el: HTMLVideoElement) => el.pause());
   await page.getByRole("button", { name: "English", exact: true }).click();
-  await expect(film).toHaveAttribute("src", /\/demo\.mp4/);
+  await expect(film).toHaveAttribute("src", /\/demo\.mp4\?cut=villa-motion$/);
   await expect(film).toHaveJSProperty("paused", true);
   await expect(
     page.getByRole("button", { name: /1:56.*Mordibyte/ }),
@@ -208,7 +208,7 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   await expect(page.locator(".landing-watch small")).toHaveText("2:51");
   await expect(film).not.toHaveAttribute("src", /.+/);
   await page.getByRole("button", { name: /0:00.*ciberseguridad/ }).click();
-  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa$/);
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa-motion$/);
   await expect(film).toHaveJSProperty("paused", false);
 });
 

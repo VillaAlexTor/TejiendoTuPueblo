@@ -4,7 +4,7 @@ import { publicAsset } from "../game/assets";
 import type { Language, TranslationKey } from "../i18n/translate";
 
 export const media = publicAsset("assets/landing/");
-export const filmRevision = "?cut=villa";
+export const filmRevision = "?cut=villa-motion";
 type Chapter = { start: number; key: TranslationKey };
 export const films = {
   en: {

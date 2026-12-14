@@ -83,6 +83,8 @@ L3m0nCTF's beginner episodes *Behind the Curtain* and *Cookie Monster's Jar* ins
 
 ## GenHacks submission film
 
+Both editions use [frame-by-frame village captures](web/scripts/capture-demo-walks.mjs) from the game’s Phaser scene. The camera follows scripted routes at 30 frames per second using the original character poses and map. Playwright captured the door and the built-in Spanish guide in isolated browser sessions. FFmpeg combined these shots with the original narration, music, effects, chapters and captions.
+
 The December 13 creator introduction presents Villa with the existing owner-supplied speaker poses, local synthetic narration (Kokoro Alex in Spanish and Michael in English) and original animated thread graphics. The sequence uses the game's village recordings and battle footage, the recorded Groq guide, and Playwright captures of the playable school trip preview. A HyperFrames composition with GSAP and Canvas drove the animation. Playwright sampled it at 30 fps. FFmpeg assembled the 1080p masters, bilingual subtitle tracks, chapters and 720p web copies. The new transitions use original tones, percussion and sweeps made with NumPy and SoundFile over the credited score. The voices are stock voices. No voice cloning was used.
 
 The earlier English edit uses actual browser captures of the English and Spanish game recorded with Playwright. The English exchange came from the hosted Groq guide. The Spanish response was recorded in a separate session with the guide API disconnected. The Mordibyte entrance, attack, face-off artwork, fonts and *Runner Corp* score use the game assets credited above.
