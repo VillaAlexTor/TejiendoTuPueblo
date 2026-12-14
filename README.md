@@ -57,11 +57,11 @@ The browser and Go service share [topic rules](server/internal/tutor/guide/scope
 
 ## GenHacks 2026
 
-[Watch the narrated demo](https://villaalextor.github.io/TejiendoTuPueblo/#demo) in either language, with captions in English and Spanish.
+[Watch the narrated demo](https://villaalextor.github.io/TejiendoTuPueblo/#demo) in either language, with captions in English and Spanish. Switch languages during playback to hear the same moment in the other language.
 
 | 1080p film | Captions | Script |
 | --- | --- | --- |
-| [English · 2:18](videos/genhacks-demo/weave-your-village.mp4) | [EN](videos/genhacks-demo/weave-your-village.en.srt) · [ES](videos/genhacks-demo/weave-your-village.es.srt) | [ES translation](videos/genhacks-demo/guion.es.md) |
+| [English · 2:51](videos/genhacks-demo/weave-your-village.mp4) | [EN](videos/genhacks-demo/weave-your-village.en.srt) · [ES](videos/genhacks-demo/weave-your-village.es.srt) | [English script](videos/genhacks-demo/script.en.md) |
 | [Spanish · 2:51](videos/genhacks-demo/tejiendo-tu-pueblo.mp4) | [EN](videos/genhacks-demo/tejiendo-tu-pueblo.en.srt) · [ES](videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) | [ES original](videos/genhacks-demo/guion-narrado.es.md) |
 
 **Guide evaluation.** The browser and server each passed [1,400 checks](docs/guide-evaluation.md) across two languages, the plaza and all 13 investigations. All [25 attempts to override the guide](server/test/injection/injection_test.go) were redirected before reaching the mock provider. These tests cover scripted cases. [First-time player observations and a physical Android check](docs/playtests.md) are still pending.

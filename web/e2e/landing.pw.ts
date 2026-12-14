@@ -125,14 +125,25 @@ test("changing language selects the narrated cut, its chapters, captions and scr
 }) => {
   await page.goto("./");
   const film = page.locator(".landing-player video");
-  await expect(page.locator(".landing-length")).toHaveText("2:18");
-  await expect(page.locator(".landing-watch small")).toHaveText("2:18");
+  await expect(page.locator(".landing-length")).toHaveText("2:51");
+  await expect(page.locator(".landing-watch small")).toHaveText("2:51");
   await page.getByRole("link", { name: /Watch the demo/ }).click();
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
     .toBeGreaterThan(0);
   await expect(film).toHaveJSProperty("paused", false);
-  await expect(film).toHaveAttribute("src", /\/demo\.mp4\?cut=villa-motion$/);
+  await expect(film).toHaveAttribute(
+    "src",
+    /\/demo\.mp4\?cut=villa-bilingual$/,
+  );
+  await expect(film).toHaveJSProperty("duration", 171);
+  const englishDownload = page.waitForEvent("download");
+  await page.getByRole("link", { name: "English video script" }).click();
+  const english = await englishDownload;
+  expect(english.suggestedFilename()).toMatch(/\.en\.md$/);
+  const narration = await readFile((await english.path())!, "utf8");
+  expect(narration).toContain("I’m Villa");
+  expect(narration).toContain("Enter the game and free your village.");
   await expect
     .poll(() =>
       film.evaluate(
@@ -142,12 +153,15 @@ test("changing language selects the narrated cut, its chapters, captions and scr
       ),
     )
     .toBe("en");
-  await page.getByRole("button", { name: /1:01.*AI/ }).click();
+  await page.getByRole("button", { name: /1:25.*AI/ }).click();
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
-    .toBeGreaterThanOrEqual(61);
+    .toBeGreaterThanOrEqual(85.733);
   await page.getByRole("button", { name: "Español" }).click();
-  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa-motion$/);
+  await expect(film).toHaveAttribute(
+    "src",
+    /\/demo-es\.mp4\?cut=villa-bilingual$/,
+  );
   await expect(film).toHaveJSProperty("duration", 171);
   await expect(film).toHaveJSProperty("paused", false);
   await expect(page.getByRole("button", { name: /1:25.*IA/ })).toHaveAttribute(
@@ -195,12 +209,21 @@ test("changing language selects the narrated cut, its chapters, captions and scr
     "Soy Villa, estudiante y creador de Tejiendo tu Pueblo.",
   );
   expect(script).toContain("Entra al juego y libera a tu pueblo.");
-  await film.evaluate((el: HTMLVideoElement) => el.pause());
+  await film.evaluate((el: HTMLVideoElement) => {
+    el.pause();
+    el.currentTime = 158.5;
+  });
   await page.getByRole("button", { name: "English", exact: true }).click();
-  await expect(film).toHaveAttribute("src", /\/demo\.mp4\?cut=villa-motion$/);
+  await expect(film).toHaveAttribute(
+    "src",
+    /\/demo\.mp4\?cut=villa-bilingual$/,
+  );
   await expect(film).toHaveJSProperty("paused", true);
+  await expect
+    .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
+    .toBeCloseTo(158.5, 1);
   await expect(
-    page.getByRole("button", { name: /1:56.*Mordibyte/ }),
+    page.getByRole("button", { name: /2:30.*Mordibyte/ }),
   ).toHaveAttribute("aria-current", "time");
   await page.getByRole("button", { name: "Español" }).click();
   await page.reload();
@@ -208,7 +231,10 @@ test("changing language selects the narrated cut, its chapters, captions and scr
   await expect(page.locator(".landing-watch small")).toHaveText("2:51");
   await expect(film).not.toHaveAttribute("src", /.+/);
   await page.getByRole("button", { name: /0:00.*ciberseguridad/ }).click();
-  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa-motion$/);
+  await expect(film).toHaveAttribute(
+    "src",
+    /\/demo-es\.mp4\?cut=villa-bilingual$/,
+  );
   await expect(film).toHaveJSProperty("paused", false);
 });
 

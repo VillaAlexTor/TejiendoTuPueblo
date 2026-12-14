@@ -78,19 +78,11 @@ export function DemoPlayer({
   useEffect(() => {
     const video = videoRef.current;
     if (!opened || !video || loadedLanguage.current === language) return;
-    const prior = films[loadedLanguage.current];
-    const previous =
-      prior.chapters[
-        chapterAt(prior.chapters, pendingSeek.current ?? video.currentTime)
-      ];
-    const index = Math.max(
-      0,
-      film.chapters.findIndex((item) => item.key === previous.key),
-    );
+    const seconds = pendingSeek.current ?? video.currentTime;
     const resume = !video.paused && !video.ended;
     loadedLanguage.current = language;
-    pendingSeek.current = film.chapters[index].start;
-    setChapter(index);
+    pendingSeek.current = seconds;
+    setChapter(chapterAt(film.chapters, seconds));
     setStatus("ready");
     video.src = film.url;
     if (resume) playVideo(video);
@@ -109,7 +101,11 @@ export function DemoPlayer({
           <a
             className="landing-script-link"
             href={film.script}
-            download="Tejiendo-tu-Pueblo-guion.es.md"
+            download={
+              language === "es"
+                ? "Tejiendo-tu-Pueblo-guion.es.md"
+                : "Weave-Your-Village-script.en.md"
+            }
           >
             <svg
               aria-hidden="true"

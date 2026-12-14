@@ -37,7 +37,7 @@ The guide passed 1,400 controlled cases per implementation across the plaza and 
 ## Tools, AI and prior work
 
 - The web client began with a Vite React and TypeScript starter. It uses Phaser, React DOM, Zustand, Tailwind CSS, PostCSS and Autoprefixer. Development tools include Vitest, Playwright, Oxlint, Prettier and GitHub Actions. The optional API uses Go and GroqCloud.
-- OpenAI Codex supported implementation, test development, documentation and editing. OpenAI image generation produced the floating house and character artwork. HeyGen Video 1 animated Mordibyte’s entrance. HyperFrames and FFmpeg were used for the cinematics and the submission film. Local Kokoro voices narrate the film. Impeccable guided interface design.
+- OpenAI Codex supported implementation, test development, documentation and editing. OpenAI image generation produced the floating house and character artwork. HeyGen Video 1 animated Mordibyte’s entrance. HyperFrames and FFmpeg were used for the cinematics and the submission film. We generated both narrations locally with Supertonic 3. Impeccable guided interface design.
 - The creator supplied a pre-existing personal avatar. The opening browser and cookie lessons draw inspiration from L3m0nCTF’s beginner series. The village, characters’ scenarios, progression and duel were created for this project. Music, sound and typeface attributions are in the credits. [Full credits](https://github.com/VillaAlexTor/TejiendoTuPueblo/blob/main/CREDITS.md)
 
 ## Links for the project page
@@ -52,7 +52,7 @@ The guide passed 1,400 controlled cases per implementation across the plaza and 
 
 The text above is ready for the project page. The deadline is December 26, 2026 at 6:00 p.m. in Bolivia (5:00 p.m. Eastern). [GenHacks submission requirements](https://genhacks-open.devpost.com/) · [Official rules](https://genhacks-open.devpost.com/rules)
 
-- Choose the [Spanish narrated film, 2:51](../videos/genhacks-demo/tejiendo-tu-pueblo.mp4) or the [English narrated film, 2:18](../videos/genhacks-demo/weave-your-village.mp4). Upload the chosen film to YouTube or Vimeo, allow embedding and paste that URL into Devpost. Import the subtitle files with the same film name. The Spanish edit includes a [timed script](../videos/genhacks-demo/guion-narrado.es.md), [Spanish captions](../videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) and [English captions](../videos/genhacks-demo/tejiendo-tu-pueblo.en.srt). Check playback in the embedded preview.
+- Choose the [Spanish narrated film, 2:51](../videos/genhacks-demo/tejiendo-tu-pueblo.mp4) or the [English narrated film, 2:51](../videos/genhacks-demo/weave-your-village.mp4). Upload the chosen film to YouTube or Vimeo, allow embedding and paste that URL into Devpost. Import the subtitle files with the same film name. The [English script](../videos/genhacks-demo/script.en.md) follows the same scenes as the Spanish [timed script](../videos/genhacks-demo/guion-narrado.es.md). The [film table](../README.md#genhacks-2026) lists both subtitle languages for each upload. Check playback in the embedded preview.
 - Select the track above, add every participant from their own Devpost account and submit the entry. A published Devpost entry and its final video URL have yet to be confirmed.
 - First-time player observations and a physical Android check remain open in the [internal playtest record](playtests.md). The mobile evidence above comes from browser emulation.
 

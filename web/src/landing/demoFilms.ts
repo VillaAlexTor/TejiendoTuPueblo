@@ -1,37 +1,33 @@
-import originalScript from "../../../videos/genhacks-demo/guion.es.md?url";
+import englishScript from "../../../videos/genhacks-demo/script.en.md?url";
 import spanishScript from "../../../videos/genhacks-demo/guion-narrado.es.md?url";
 import { publicAsset } from "../game/assets";
 import type { Language, TranslationKey } from "../i18n/translate";
 
 export const media = publicAsset("assets/landing/");
-export const filmRevision = "?cut=villa-motion";
+export const filmRevision = "?cut=villa-bilingual";
 type Chapter = { start: number; key: TranslationKey };
+const timeline = {
+  duration: 171,
+  chapters: [
+    { start: 0, key: "landing.chapterIntro" },
+    { start: 61.167, key: "landing.chapter1" },
+    { start: 85.733, key: "landing.chapter2" },
+    { start: 126.7, key: "landing.chapterVillage" },
+    { start: 150.4, key: "landing.chapter3" },
+  ] satisfies Chapter[],
+};
 export const films = {
   en: {
+    ...timeline,
     url: media + "demo.mp4" + filmRevision,
-    duration: 138,
-    script: originalScript,
+    script: englishScript,
     captions: media,
-    chapters: [
-      { start: 0, key: "landing.chapterIntro" },
-      { start: 39, key: "landing.chapter1" },
-      { start: 61, key: "landing.chapter2" },
-      { start: 100.4, key: "landing.chapterVillage" },
-      { start: 116, key: "landing.chapter3" },
-    ],
   },
   es: {
+    ...timeline,
     url: media + "demo-es.mp4" + filmRevision,
-    duration: 171,
     script: spanishScript,
     captions: media + "demo-es.",
-    chapters: [
-      { start: 0, key: "landing.chapterIntro" },
-      { start: 61.167, key: "landing.chapter1" },
-      { start: 85.733, key: "landing.chapter2" },
-      { start: 126.7, key: "landing.chapterVillage" },
-      { start: 150.4, key: "landing.chapter3" },
-    ],
   },
 } satisfies Record<
   Language,

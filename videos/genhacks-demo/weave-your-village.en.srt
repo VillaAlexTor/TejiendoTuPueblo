@@ -1,147 +1,238 @@
 1
-00:00:00,100 --> 00:00:04,300
+00:00:00,260 --> 00:00:03,791
 What if you could fall for a scam without
 losing a cent?
 
 2
-00:00:04,550 --> 00:00:08,850
+00:00:04,710 --> 00:00:08,436
 I’m Villa, a student and the creator of
 Weave Your Village.
 
 3
-00:00:09,000 --> 00:00:12,300
+00:00:09,160 --> 00:00:11,614
 It’s a cybersecurity game with an AI
 guide.
 
 4
-00:00:12,430 --> 00:00:16,860
+00:00:12,590 --> 00:00:15,641
 I built it so anyone could practice
 staying safe online.
 
 5
-00:00:17,020 --> 00:00:21,860
+00:00:17,180 --> 00:00:20,504
 If a message feels off, ask the village AI
 to help you think it through.
 
 6
-00:00:22,040 --> 00:00:26,520
+00:00:22,200 --> 00:00:26,191
 The guide points out what to look for. You
 decide and see what happens.
 
 7
-00:00:26,700 --> 00:00:31,450
+00:00:26,847 --> 00:00:31,218
 Eight threads. Thirteen investigations.
 Play in English or Spanish.
 
 8
-00:00:31,700 --> 00:00:35,040
+00:00:31,860 --> 00:00:33,902
 What stays with you after you close the
 game?
 
 9
-00:00:35,270 --> 00:00:38,630
+00:00:35,430 --> 00:00:38,197
 A habit you can use tomorrow. Check before
 you trust.
 
 10
-00:00:39,420 --> 00:00:42,684
-[Mara] Could you cover 48
-Bs with the Archive card?
+00:00:39,040 --> 00:00:42,081
+Mordibyte has put the village
+under a digital lock.
 
 11
-00:00:43,060 --> 00:00:45,321
-I will return it when the pharmacy closes.
+00:00:42,095 --> 00:00:45,038
+Your mission is to recover the eight
+threads that hold it together.
 
 12
-00:00:46,340 --> 00:00:50,863
-That's Mara, the village pharmacist.
-At least, that's the name on the screen.
+00:00:46,007 --> 00:00:48,764
+Start in the plaza.
+Move with the arrow keys,
 
 13
-00:00:51,240 --> 00:00:55,208
-The photo matches. So does the chat
-history. Would you send the money?
+00:00:48,778 --> 00:00:52,347
+follow the green thread and touch the door.
+That opens your first challenge.
 
 14
-00:00:55,960 --> 00:00:59,864
-In Weave Your Village, you play
-the neighbor who has to make that call.
+00:00:53,207 --> 00:00:56,381
+At each stop, investigate a clue
+and make a decision.
 
 15
-00:01:01,300 --> 00:01:04,180
-I ask the Thread Guide,
-“It sounds like Mara.
+00:00:56,395 --> 00:00:59,448
+A mistake costs you the village’s trust.
+You can try again.
 
 16
-00:01:04,180 --> 00:01:06,612
-What could I check outside this chat?”
+00:01:01,407 --> 00:01:03,788
+Let’s try a challenge.
+You’re at the pharmacy.
 
 17
-00:01:09,020 --> 00:01:12,275
-The guide suggests a number
-I already have for her.
+00:01:03,802 --> 00:01:05,682
+Mara, a neighbor you know, messages you.
 
 18
-00:01:12,275 --> 00:01:16,423
-Someone using her account could
-answer me in that very same chat.
+00:01:06,507 --> 00:01:09,739
+Could you cover 48 bolivianos
+with the Archive card?
 
 19
-00:01:19,320 --> 00:01:23,544
-I call the pharmacy. Mara picks up.
-She never asked for money.
+00:01:09,753 --> 00:01:11,656
+I’ll pay you back when the pharmacy closes.
 
 20
-00:01:25,630 --> 00:01:30,067
-I stop the payment and warn her.
-That's how we reconnect the sixth thread.
+00:01:13,307 --> 00:01:15,638
+Look at the name. Check the medicine order.
 
 21
-00:01:32,140 --> 00:01:35,234
-Players can switch between
-English and Spanish.
+00:01:15,652 --> 00:01:17,435
+It all adds up. Time to choose.
 
 22
-00:01:35,234 --> 00:01:39,052
-If the AI service drops,
-the built-in guide still answers.
+00:01:18,107 --> 00:01:20,060
+Would you send the money or first call
 
 23
-00:01:40,980 --> 00:01:45,194
-Across the village, eight threads
-lead to choices about messages,
+00:01:20,074 --> 00:01:22,490
+the number you already had saved?
+Think it over.
 
 24
-00:01:45,194 --> 00:01:47,593
-privacy, and recovering what matters.
+00:01:23,100 --> 00:01:25,350
+[Three beats to choose]
 
 25
-00:01:48,990 --> 00:01:52,215
-The puzzle pieces become
-a hammer. Weave a bridge,
+00:01:25,973 --> 00:01:29,054
+Before choosing, you can ask the AI for help.
 
 26
-00:01:52,215 --> 00:01:54,537
-and you can cross to face Mordibyte.
+00:01:29,068 --> 00:01:30,905
+We ask it about this very purchase.
 
 27
-00:01:55,930 --> 00:01:58,700
-[Wind rises]
+00:01:33,140 --> 00:01:36,300
+The guide suggests finding a contact
+you had before the message. Why?
 
 28
-00:02:00,350 --> 00:02:02,650
-[Mordibyte lands with a thud]
+00:01:36,314 --> 00:01:40,482
+Someone controlling Mara’s account
+can also read yesterday’s conversation.
 
 29
-00:02:04,270 --> 00:02:06,822
-Three hearts each. When the attack comes,
+00:01:41,540 --> 00:01:44,499
+Let’s make the call.
+Dial the number in your contacts.
 
 30
-00:02:06,822 --> 00:02:09,561
-your next security
-decision is your defense.
+00:01:44,513 --> 00:01:47,266
+Mara answers at the pharmacy.
+She didn’t ask for money.
 
 31
-00:02:13,180 --> 00:02:16,231
-You protected Mara.
-Can you free the whole village?
+00:01:48,073 --> 00:01:50,574
+You stop the payment, alert Mara
+and recover the thread.
+
+32
+00:01:50,588 --> 00:01:52,390
+Take this lesson with you.
+
+33
+00:01:53,308 --> 00:01:56,278
+To confirm who’s writing,
+use another channel you already know.
+
+34
+00:01:57,440 --> 00:01:59,942
+In the next example, review an email.
+
+35
+00:01:59,956 --> 00:02:02,834
+Open the message and look at
+the sender’s full address.
+
+36
+00:02:02,848 --> 00:02:05,383
+Does it match the service
+the message claims to come from?
+
+37
+00:02:06,931 --> 00:02:09,620
+For GenHacks, we combined the map
+and the challenges with AI.
+
+38
+00:02:10,270 --> 00:02:12,938
+In the plaza, ask general security questions.
+
+39
+00:02:12,952 --> 00:02:15,618
+During a mission, the guide uses
+clues you’ve already seen.
+
+40
+00:02:16,507 --> 00:02:18,333
+Play in Spanish or English.
+
+41
+00:02:18,347 --> 00:02:21,473
+If the service goes offline,
+the built-in guide will help you.
+
+42
+00:02:21,487 --> 00:02:22,914
+Your browser saves your progress.
+
+43
+00:02:24,407 --> 00:02:26,635
+Assemble a hammer from eight pieces.
+
+44
+00:02:26,649 --> 00:02:29,504
+Use the hammer and threads to build a bridge.
+Cross it.
+
+45
+00:02:31,260 --> 00:02:33,471
+Mordibyte is waiting on the other side.
+
+46
+00:02:33,485 --> 00:02:35,419
+You have three hearts. So does he.
+
+47
+00:02:35,449 --> 00:02:37,110
+[The arena rumbles]
+
+48
+00:02:37,373 --> 00:02:40,105
+He attacks. A message asks you
+for a one-time code
+
+49
+00:02:40,119 --> 00:02:42,049
+to cancel a login you didn’t initiate.
+
+50
+00:02:43,013 --> 00:02:44,335
+What would you do with that code?
+
+51
+00:02:45,207 --> 00:02:47,152
+That defense is up to you.
+
+52
+00:02:47,166 --> 00:02:48,968
+Enter the game and free your village.
