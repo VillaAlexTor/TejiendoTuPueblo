@@ -152,7 +152,7 @@ function coreDetail(x, y, radius, t, cycle) {
   ctx.arc(0, 0, 0.96, 0, tau);
   ctx.clip();
   // Close-lens detail on the existing sphere: bright, unequal eddies slide
-  // along its shell, leaving the center clear for the forged seal.
+  // along its shell, leaving the center clear for the password lock.
   for (let i = 0; i < 6; i++) {
     ctx.save();
     ctx.rotate(i * 2.40 + orbitPhase(t, i % 2 ? -0.79 : 1.05, cycle));
@@ -230,7 +230,7 @@ function guardClose(t, outcome, motion) {
   ctx.rotate(-0.14);
   ctx.scale(radius / 31, radius / 31);
   ctx.globalAlpha = ease(t, 3.90, 4.76) * (1 - approach);
-  drawMessageSeal(0, 0);
+  drawPasswordLock(0, 0);
   ctx.restore();
   if (motion) slipstream(gx, gy, motion);
   if (parry > 0) {

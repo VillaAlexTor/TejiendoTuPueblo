@@ -273,9 +273,25 @@ function arenaWake(t, flight, charge, release) {
   ctx.restore();
 }
 
-function drawMessageSeal(x, y) {
-  line([[x-10,y-6],[x+10,y-6],[x+10,y+6],[x-10,y+6],
-    [x-10,y-6],[x,y+1],[x+10,y-6]], "#80182e", 2);
+function drawPasswordLock(x, y, color = "#80182e") {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = color;
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(-5, -2);
+  ctx.arc(0, -5, 5, Math.PI, Math.PI * 2);
+  ctx.lineTo(5, -2);
+  ctx.stroke();
+  ctx.strokeRect(-9, -2, 18, 12);
+  ctx.fillStyle = color;
+  for (const dot of [-5, 0, 5]) {
+    ctx.beginPath();
+    ctx.arc(dot, 4, 1.45, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
 }
 
 function attackAction(t) {
@@ -354,11 +370,11 @@ function wideAttack(t) {
   dustWake(267, t - 3.15, 0.76);
   dustWake(heroX, t - 3.21, 0.84);
   redCore(x, y, radius, t);
-  // The message seal is diegetic. The game overlays its localized question
+  // The password lock is diegetic. The game overlays its localized question
   // and answers only after the film reaches this exact decision pose.
   ctx.save();
   ctx.globalAlpha = ease(t, 3.88, 4.76);
-  drawMessageSeal(x, y);
+  drawPasswordLock(x, y);
   ctx.restore();
   speed(t, 0.62 * pulse(t, 2.47, 2.72, 3.48), -1);
   ctx.restore();

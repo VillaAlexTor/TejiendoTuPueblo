@@ -124,18 +124,15 @@ test("changing language switches the demo and captions without offering script d
 }) => {
   await page.goto("./");
   const film = page.locator(".landing-player video");
-  await expect(page.locator(".landing-length")).toHaveText("2:51");
-  await expect(page.locator(".landing-watch small")).toHaveText("2:51");
+  await expect(page.locator(".landing-length")).toHaveText("2:58");
+  await expect(page.locator(".landing-watch small")).toHaveText("2:58");
   await page.getByRole("link", { name: /Watch the demo/ }).click();
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
     .toBeGreaterThan(0);
   await expect(film).toHaveJSProperty("paused", false);
-  await expect(film).toHaveAttribute(
-    "src",
-    /\/demo\.mp4\?cut=villa-bilingual$/,
-  );
-  await expect(film).toHaveJSProperty("duration", 171);
+  await expect(film).toHaveAttribute("src", /\/demo\.mp4\?cut=villa-duel$/);
+  await expect(film).toHaveJSProperty("duration", 178);
   const downloads = page.locator("#demo a[download]");
   await expect(downloads).toHaveCount(0);
   await expect
@@ -152,11 +149,8 @@ test("changing language switches the demo and captions without offering script d
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
     .toBeGreaterThanOrEqual(85.733);
   await page.getByRole("button", { name: "Español" }).click();
-  await expect(film).toHaveAttribute(
-    "src",
-    /\/demo-es\.mp4\?cut=villa-bilingual$/,
-  );
-  await expect(film).toHaveJSProperty("duration", 171);
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa-duel$/);
+  await expect(film).toHaveJSProperty("duration", 178);
   await expect(film).toHaveJSProperty("paused", false);
   await expect(page.getByRole("button", { name: /1:25.*IA/ })).toHaveAttribute(
     "aria-current",
@@ -170,7 +164,17 @@ test("changing language switches the demo and captions without offering script d
         );
         return (
           track?.language === "es" &&
-          (track.cues?.[0] as VTTCue | undefined)?.text.includes("estafa")
+          (track.cues?.[0] as VTTCue | undefined)?.text.includes("estafa") &&
+          [158, 163, 171].every((time, index) =>
+            Array.from(track.cues ?? []).some(
+              (cue) =>
+                cue.startTime <= time &&
+                cue.endTime > time &&
+                (cue as VTTCue).text.includes(
+                  ["contraseña", "virus", "Mordibyte"][index],
+                ),
+            ),
+          )
         );
       }),
     )
@@ -199,10 +203,7 @@ test("changing language switches the demo and captions without offering script d
     el.currentTime = 158.5;
   });
   await page.getByRole("button", { name: "English", exact: true }).click();
-  await expect(film).toHaveAttribute(
-    "src",
-    /\/demo\.mp4\?cut=villa-bilingual$/,
-  );
+  await expect(film).toHaveAttribute("src", /\/demo\.mp4\?cut=villa-duel$/);
   await expect(film).toHaveJSProperty("paused", true);
   await expect
     .poll(() => film.evaluate((el: HTMLVideoElement) => el.currentTime))
@@ -212,14 +213,11 @@ test("changing language switches the demo and captions without offering script d
   ).toHaveAttribute("aria-current", "time");
   await page.getByRole("button", { name: "Español" }).click();
   await page.reload();
-  await expect(page.locator(".landing-length")).toHaveText("2:51");
-  await expect(page.locator(".landing-watch small")).toHaveText("2:51");
+  await expect(page.locator(".landing-length")).toHaveText("2:58");
+  await expect(page.locator(".landing-watch small")).toHaveText("2:58");
   await expect(film).not.toHaveAttribute("src", /.+/);
   await page.getByRole("button", { name: /0:00.*ciberseguridad/ }).click();
-  await expect(film).toHaveAttribute(
-    "src",
-    /\/demo-es\.mp4\?cut=villa-bilingual$/,
-  );
+  await expect(film).toHaveAttribute("src", /\/demo-es\.mp4\?cut=villa-duel$/);
   await expect(film).toHaveJSProperty("paused", false);
 });
 

@@ -155,24 +155,14 @@ function archiveTerminal(cam, power) {
     "#c79d6e",
   );
   const ink = "rgba(255,215,145," + (0.42 + 0.54 * power) + ")";
-  traceWorld(
-    cam,
-    [
-      [x-11,80,front+.1],[x-11,92,front+.1],[x-3,92,front+.1],
-      [x,89,front+.1],[x+10,89,front+.1],[x+10,85,front+.1],
-      [x+13,85,front+.1],[x+10,80,front+.1],[x-11,80,front+.1],
-    ],
-    ink,
-    1.7,
-  );
-  traceWorld(
-    cam,
-    [
-      [x-11,80,front+.2],[x-8,85,front+.2],[x+12,85,front+.2],
-    ],
-    ink,
-    1.5,
-  );
+  // A network relay with two branches, drawn on the terminal's front plane.
+  const wire = points => traceWorld(cam,
+    points.map(([dx, dy]) => [x + dx, 86 + dy, front + .1]), ink, 1.6);
+  wire([[0, 3], [0, 0], [-9, 0], [-9, -3]]);
+  wire([[0, 0], [9, 0], [9, -3]]);
+  for (const [cx, cy] of [[0, 5], [-9, -5], [9, -5]]) {
+    wire([[cx-3,cy-2],[cx-3,cy+2],[cx+3,cy+2],[cx+3,cy-2],[cx-3,cy-2]]);
+  }
   const socket=cam.point(archivePort);
   if (socket.depth>30) {
     ellipse(socket.x,socket.y,3.4*socket.scale,3*socket.scale,"#302a39");

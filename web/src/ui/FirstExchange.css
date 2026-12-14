@@ -123,9 +123,10 @@
 }
 .duel__decision {
   padding: clamp(0.85rem, 2vh, 1.5rem) max(1rem, calc((100% - 72rem) / 2));
-  background: #131122;
-  border-top: 1px solid #50405e;
+  background: linear-gradient(120deg, #211d41, #14152e 75%);
+  border-top: 2px solid #817398;
 }
+.duel__result,
 .duel__challenge {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -153,17 +154,56 @@
   margin-top: 0.45rem;
 }
 .duel__speech {
+  --voice: #ff98c8;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
   font-size: clamp(1rem, 1.35vw, 1.15rem);
 }
 .duel__speech strong {
-  color: #ff98c8;
-  margin-right: 0.35em;
+  display: block;
+  margin-bottom: 0.15em;
+  color: var(--voice);
+  font: 400 1.15em/1.1 var(--font-display);
 }
-.duel__speech--ai strong {
-  color: #8ad3f5;
+.duel__speech--ai {
+  --voice: #8ad3f5;
 }
-.duel__speech--hero strong {
-  color: #82edce;
+.duel__speech--hero {
+  --voice: #82edce;
+}
+.duel__portrait {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--voice);
+  border-radius: 0.6rem;
+  color: var(--voice);
+  background: #0d1130;
+}
+.duel__portrait svg {
+  width: 64%;
+}
+.duel__speech--boss .duel__portrait {
+  background: #291932 url("/assets/video/mordibyte-faceoff.webp") 74% 4% / 312%
+    auto;
+}
+.duel__speech--hero .duel__portrait {
+  background: #193440 url("/assets/video/duel-attack.webp") 33% 25% / 216% auto;
+}
+.duel__result h3 {
+  color: var(--azafran-claro);
+  margin-bottom: 0.7rem;
+}
+.duel__result[data-outcome="miss"] h3 {
+  color: #ffb1bf;
+}
+.duel__lesson {
+  color: #e0e3ff;
+  max-width: 50ch;
+  font-size: 1.04rem;
 }
 .duel__options {
   display: grid;
@@ -175,17 +215,46 @@
   align-items: center;
   text-align: left;
   gap: 0.8rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.42rem 0.8rem 0.42rem 0.5rem;
+  background: #29294d;
+  border: 2px solid #555580;
+  border-radius: 0.65rem;
 }
 .duel__options strong {
-  color: #a0f4dc;
-  font: 400 1.25rem/1 var(--font-display);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.85rem;
+  aspect-ratio: 1;
+  color: #1b1f4b;
+  border-radius: 0.35rem;
+  background: #a0f4dc;
+  font: 400 1.15rem/1 var(--font-display);
 }
-.duel__result button {
-  margin-top: 0.85rem;
+.duel__options button:is(:hover, :focus-visible) {
+  border-color: var(--azafran-claro);
+  background: #363460;
+}
+.duel__options button:is(:hover, :focus-visible) strong {
+  background: var(--azafran-claro);
+}
+.duel__followup button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+  font: 400 1.12rem/1.15 var(--font-display);
+  border-radius: 0.6rem;
   background: #82edce;
   color: #101021;
   border-color: transparent;
+}
+.duel__followup p + button {
+  margin-top: 1rem;
+}
+.duel__followup button svg {
+  width: 1rem;
+  flex: none;
 }
 .duel__result button:is(:hover, :focus-visible) {
   background: #adffe8;
@@ -292,12 +361,32 @@
   color: var(--azafran-claro);
 }
 @media (max-width: 800px) {
+  .duel__result,
   .duel__challenge {
     grid-template-columns: 1fr;
     gap: 0.8rem;
   }
-  .duel__challenge:has(figure) {
-    font-size: 0.92rem;
+  .duel__portrait {
+    width: 2.35rem;
+  }
+  .duel__speech {
+    gap: 0.55rem;
+  }
+  .duel__speech strong {
+    display: inline;
+    margin-right: 0.25em;
+    font-size: 1.08em;
+  }
+  .duel__lesson {
+    font-size: 0.94rem;
+  }
+  .duel__followup button {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .duel__options strong {
+    width: 1.6rem;
+    font-size: 1.05rem;
   }
   .duel__speech,
   .duel__log,

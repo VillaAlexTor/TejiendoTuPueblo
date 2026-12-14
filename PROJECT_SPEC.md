@@ -453,7 +453,7 @@ Dates are targets; **feature freeze Dec 20**, submission **Dec 24**.
 
 - [x] Public source, setup instructions, playable link and optional API configuration in the [README](README.md).
 - [x] Hosted game loads. Browser tests cover the optional API being unavailable.
-- [x] The [171-second demonstration](videos/genhacks-demo/weave-your-village.mp4) shows Mara’s request, both guides and Mordibyte. English and Spanish caption files accompany it.
+- [x] The [178-second demonstration](videos/genhacks-demo/weave-your-village.mp4) shows Mara’s request, both guides and Mordibyte. English and Spanish caption files accompany it.
 - [x] English description, tools, AI disclosure and track prepared in the [Devpost handoff](docs/DEVPOST.md).
 - [x] External assets, creator-supplied artwork, fonts, libraries and AI tools documented in [credits](CREDITS.md).
 - [x] Repository history begins November 30, 2026, during the event. The guide test results are recorded in the README.

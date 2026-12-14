@@ -92,21 +92,8 @@ function seal(x, y, r, t, color, reverse = false) {
   ctx.restore();
   ctx.save();
   ctx.translate(x, y);
-  const w = r * 0.45,
-    h = r * 0.29;
-  line(
-    [
-      [-w, -h],
-      [w, -h],
-      [w, h],
-      [-w, h],
-      [-w, -h],
-      [0, h * 0.3],
-      [w, -h],
-    ],
-    color,
-    2,
-  );
+  ctx.scale(r / 24, r / 24);
+  drawPasswordLock(0, 0, color);
   ctx.restore();
 }
 function speed(t, amount, dir) {

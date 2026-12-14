@@ -1,6 +1,6 @@
 # Tejiendo tu Pueblo · Guion de la demo narrada en español
 
-GenHacks 2026 · 2 min 51 s.
+GenHacks 2026 · 2 min 58 s.
 
 ## 0:00 · Un juego de ciberseguridad
 
@@ -118,8 +118,16 @@ Al otro lado está Mordibyte. Tres corazones para ti. Tres para él.
 
 **2:37 · Narración**
 
-Llega su ataque. Un mensaje te pide un código de un solo uso para cancelar un acceso que no iniciaste. ¿Qué harías con ese código?
+Quiere adivinar tu contraseña. ¿Cómo proteges tu cuenta?
 
-**2:44 · Narración**
+**2:42 · Narración**
 
-Esa defensa te toca a ti. Entra al juego y libera a tu pueblo.
+El virus saltó de la tienda al taller. ¿Qué conexión cortas?
+
+**2:47 · Narración**
+
+Tu guía dice que ya no hay peligro. ¿Qué dato alteró Mordibyte?
+
+**2:52 · Narración**
+
+Entra al juego, une los ocho hilos y libera a tu pueblo.

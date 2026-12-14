@@ -246,7 +246,7 @@ function recoveryStage(cam, s) {
     objects.push({ depth: cam.point(point).depth + offset, draw });
   }
   add(memoryModel, () => {
-    plinth(cam, s.t, s.correctBackup && s.test > 0.2);
+    plinth(cam, s.t, s.correctedRecord && s.test > 0.2);
     drawMemoryHouse(cam, memoryModel, s.t, s.missing, 0.85);
   });
   for (const actor of [s.hero, s.boss])
@@ -270,7 +270,7 @@ function recoveryStage(cam, s) {
         21 + 45 * lift + Math.sin(s.t * 2 + i) * 2 + (s.swell ?? 0) * Math.sin(i + s.t*2)*6,
         63 + Math.sin((i * Math.PI) / 2) * 13,
       ];
-      const selected = s.correctBackup && i === 0;
+      const selected = s.correctedRecord && i === 2;
       const point = selected
         ? mix3(initial, [memoryModel[0], 43, 0], s.test)
         : [initial[0], initial[1] - s.test * 43, initial[2]];
@@ -285,7 +285,7 @@ function recoveryStage(cam, s) {
         -3,
       );
     }
-    if (!s.correctBackup && s.test > 0) {
+    if (!s.correctedRecord && s.test > 0) {
       const back = [memoryModel[0], 29 + 14 * s.test, 0];
       add(
         back,
@@ -358,7 +358,7 @@ function openEclipse(t) {
 
 function resolveEclipse(t, recovered) {
   const s = backupScene(eclipseDecision);
-  s.correctBackup = recovered;
+  s.correctedRecord = recovered;
   const glide = ease(t, 0.17, 0.79);
   s.t = eclipseDecision + t;
   s.test = glide;

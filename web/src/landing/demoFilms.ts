@@ -2,10 +2,10 @@ import { publicAsset } from "../game/assets";
 import type { Language, TranslationKey } from "../i18n/translate";
 
 export const media = publicAsset("assets/landing/");
-export const filmRevision = "?cut=villa-bilingual";
+export const filmRevision = "?cut=villa-duel";
 type Chapter = { start: number; key: TranslationKey };
 const timeline = {
-  duration: 171,
+  duration: 178,
   chapters: [
     { start: 0, key: "landing.chapterIntro" },
     { start: 61.167, key: "landing.chapter1" },

@@ -403,72 +403,91 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
         </section>
       )}
       {next !== "exit" && buttonLabel && (
-        <section className="duel__decision duel__result" aria-live="polite">
-          {beat === "weave" ? (
-            <>
-              <h3 tabIndex={-1} ref={decision}>
-                {t(language, "battle.audit.correct")}
-              </h3>
-              <Speech
-                language={language}
-                speaker="ai"
-                line="battle.audit.correction"
-              />
-              <Speech
-                language={language}
-                speaker="boss"
-                line="battle.audit.reply"
-              />
-              <Speech
-                language={language}
-                speaker="hero"
-                line="battle.audit.hero"
-              />
-              <Speech
-                language={language}
-                speaker="ai"
-                line="battle.audit.ready"
-              />
-            </>
-          ) : (
-            result && (
+        <section
+          className="duel__decision duel__result"
+          aria-live="polite"
+          data-outcome={mistake ? "miss" : "win"}
+        >
+          <div className="duel__lines">
+            {beat === "weave" ? (
               <>
                 <h3 tabIndex={-1} ref={decision}>
-                  {t(language, `${result.prefix}.${mistake ? "hit" : "win"}`)}
+                  {t(language, "battle.audit.correct")}
                 </h3>
-                {!mistake && beat === "result" && (
-                  <Speech
-                    language={language}
-                    speaker="boss"
-                    line="battle.password.reply"
-                  />
-                )}
-                {!mistake && beat === "strike-result" && (
-                  <>
+                <Speech
+                  language={language}
+                  speaker="ai"
+                  line="battle.audit.correction"
+                />
+                <Speech
+                  language={language}
+                  speaker="boss"
+                  line="battle.audit.reply"
+                />
+                <Speech
+                  language={language}
+                  speaker="hero"
+                  line="battle.audit.hero"
+                />
+                <Speech
+                  language={language}
+                  speaker="ai"
+                  line="battle.audit.ready"
+                />
+              </>
+            ) : (
+              result && (
+                <>
+                  <h3 tabIndex={-1} ref={decision}>
+                    {t(language, `${result.prefix}.${mistake ? "hit" : "win"}`)}
+                  </h3>
+                  {!mistake && beat === "result" && (
                     <Speech
                       language={language}
                       speaker="boss"
-                      line="battle.network.reply"
+                      line="battle.password.reply"
                     />
-                    <Speech
-                      language={language}
-                      speaker="hero"
-                      line="battle.network.hero"
-                    />
-                  </>
-                )}
-                <p>
-                  {t(
-                    language,
-                    `${result.prefix}.lesson.${mistake ?? "safe"}` as TranslationKey,
                   )}
-                </p>
-              </>
-            )
-          )}
-          <button type="button" onClick={() => onAction({ type: next })}>
-            {t(language, buttonLabel)}
-          </button>
+                  {!mistake && beat === "strike-result" && (
+                    <>
+                      <Speech
+                        language={language}
+                        speaker="boss"
+                        line="battle.network.reply"
+                      />
+                      <Speech
+                        language={language}
+                        speaker="hero"
+                        line="battle.network.hero"
+                      />
+                    </>
+                  )}
+                </>
+              )
+            )}
+          </div>
+          <div className="duel__followup">
+            {result && (
+              <p className="duel__lesson">
+                {t(
+                  language,
+                  `${result.prefix}.lesson.${mistake ?? "safe"}` as TranslationKey,
+                )}
+              </p>
+            )}
+            <button type="button" onClick={() => onAction({ type: next })}>
+              {t(language, buttonLabel)}
+              <svg
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <path d="m5 3 5 5-5 5" />
+              </svg>
+            </button>
+          </div>
         </section>
       )}
     </div>

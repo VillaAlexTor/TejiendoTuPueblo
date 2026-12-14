@@ -1,6 +1,6 @@
 # Weave Your Village · English demo script
 
-GenHacks 2026 · 2 min 51 s.
+GenHacks 2026 · 2 min 58 s.
 
 ## 0:00 · A cybersecurity game
 
@@ -120,8 +120,16 @@ Mordibyte is waiting on the other side. You have three hearts. So does he.
 
 **2:37 · Villa**
 
-He attacks. A message asks you for a one-time code to cancel a login you didn’t initiate. What would you do with that code?
+He’s trying to guess your password. How will you protect your account?
 
-**2:45 · Villa**
+**2:42 · Villa**
 
-That defense is up to you. Enter the game and free your village.
+The virus spread from the shop to the workshop. Which link will you cut?
+
+**2:47 · Villa**
+
+Your guide says it's safe to reconnect. Which record did Mordibyte change?
+
+**2:52 · Villa**
+
+Join the game, weave the eight threads, and free your village.

@@ -67,7 +67,7 @@ function resolveAttack(t, kind) {
     redCore(x, y, r, worldTime);
     ctx.save();
     ctx.globalAlpha = 1 - travel;
-    drawMessageSeal(x, y);
+    drawPasswordLock(x, y);
     ctx.restore();
   }
   if (hit) {

@@ -12,8 +12,23 @@ export function Speech({
 }) {
   return (
     <p className={`duel__speech duel__speech--${speaker}`}>
-      <strong>{t(language, `battle.speaker.${speaker}`)}</strong>{" "}
-      <q>{t(language, line)}</q>
+      <span className="duel__portrait" aria-hidden="true">
+        {speaker === "ai" && (
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M16 2v6M4 14H1m30 0h-3M9 8h14a5 5 0 0 1 5 5v10H17l-6 5v-5H4V13a5 5 0 0 1 5-5Z" />
+            <path d="M11 13v5m10-5v5" strokeWidth="3" />
+          </svg>
+        )}
+      </span>
+      <span>
+        <strong>{t(language, `battle.speaker.${speaker}`)}</strong>{" "}
+        {t(language, line)}
+      </span>
     </p>
   );
 }

@@ -158,14 +158,15 @@ function cartridge(cam, center, angle, index, light, size = 1) {
         2,
       );
   }
-  for (let k = 0; k <= index; k++) {
-    const dx = (k - index / 2) * 7;
-    traceWorld(
-      cam,
-      [world(dx - 2, 3, 5.8), world(dx + 2, 8, 5.8), world(dx, 13, 5.8)],
-      color,
-      Math.max(1.3, 2.5 * cam.point(center).scale),
-    );
+  // The records share the same A/B/C identifiers as the player's choices.
+  const marks = [
+    [[[-9,-5],[0,16],[9,-5]],[[-6,2],[6,2]]],
+    [[[-7,-5],[-7,16],[4,16],[8,12],[8,8],[4,5],[-7,5]],[[4,5],[9,2],[9,-2],[5,-5],[-7,-5]]],
+    [[[8,13],[4,16],[-4,16],[-9,11],[-9,0],[-4,-5],[4,-5],[8,-2]]],
+  ];
+  for (const stroke of marks[index] ?? []) {
+    traceWorld(cam, stroke.map(([x,y]) => world(x,y,5.8)), color,
+      Math.max(1.3, 2.7 * cam.point(center).scale));
   }
   const led = cam.point(world(15, 24, 6));
   if (led.depth > 30) {

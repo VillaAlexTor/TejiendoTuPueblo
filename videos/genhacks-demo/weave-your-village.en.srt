@@ -217,22 +217,32 @@ You have three hearts. So does he.
 [The arena rumbles]
 
 48
-00:02:37,373 --> 00:02:40,105
-He attacks. A message asks you
-for a one-time code
+00:02:37,360 --> 00:02:39,600
+He’s trying to guess your password.
 
 49
-00:02:40,119 --> 00:02:42,049
-to cancel a login you didn’t initiate.
+00:02:39,780 --> 00:02:41,910
+How will you protect your account?
 
 50
-00:02:43,013 --> 00:02:44,335
-What would you do with that code?
+00:02:42,070 --> 00:02:44,760
+The virus spread from the shop to
+the workshop.
 
 51
-00:02:45,207 --> 00:02:47,152
-That defense is up to you.
+00:02:44,910 --> 00:02:46,950
+Which link will you cut?
 
 52
-00:02:47,166 --> 00:02:48,968
-Enter the game and free your village.
+00:02:47,120 --> 00:02:49,810
+Your guide says it's safe to
+reconnect.
+
+53
+00:02:49,920 --> 00:02:52,190
+Which record did Mordibyte change?
+
+54
+00:02:52,520 --> 00:02:57,080
+Join the game, weave the eight
+threads, and free your village.
