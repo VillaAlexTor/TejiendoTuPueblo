@@ -98,28 +98,6 @@ export function DemoPlayer({
         <div className="landing-demo-intro">
           <h2 id="demo-title">{t(language, "landing.demoTitle")}</h2>
           <p>{t(language, "landing.demoBody")}</p>
-          <a
-            className="landing-script-link"
-            href={film.script}
-            download={
-              language === "es"
-                ? "Tejiendo-tu-Pueblo-guion.es.md"
-                : "Weave-Your-Village-script.en.md"
-            }
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 15h6" />
-            </svg>
-            {t(language, "landing.script")}
-          </a>
         </div>
         <div className="landing-demo-media">
           <div className="landing-player">

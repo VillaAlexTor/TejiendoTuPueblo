@@ -75,7 +75,6 @@
 .landing-watch,
 .landing-explore,
 .landing-island-caption,
-.landing-script-link,
 .landing-footer-inner,
 .landing-footer-inner > div,
 .landing-footer a,
@@ -104,8 +103,7 @@
 }
 .landing-nav a:hover,
 .landing-footer a:hover,
-.landing-explore:hover,
-.landing-script-link:hover {
+.landing-explore:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -326,17 +324,9 @@
   line-height: 1.52;
 }
 .landing-demo-intro p {
-  margin: 20px 0 24px;
+  margin: 20px 0 0;
   max-width: 32ch;
   color: #d9dce5;
-}
-.landing-page .landing-script-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 8px;
-  color: #a5e3d9;
-  font-weight: 700;
 }
 .landing-player {
   position: relative;

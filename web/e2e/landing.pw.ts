@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test("the GenHacks story and play invitation follow the cover", async ({
@@ -120,7 +119,7 @@ test("the cover opens the saved game and keeps language and sound on back and re
   await expect(mute).toHaveAttribute("aria-pressed", "true");
 });
 
-test("changing language selects the narrated cut, its chapters, captions and script", async ({
+test("changing language switches the demo and captions without offering script downloads", async ({
   page,
 }) => {
   await page.goto("./");
@@ -137,13 +136,8 @@ test("changing language selects the narrated cut, its chapters, captions and scr
     /\/demo\.mp4\?cut=villa-bilingual$/,
   );
   await expect(film).toHaveJSProperty("duration", 171);
-  const englishDownload = page.waitForEvent("download");
-  await page.getByRole("link", { name: "English video script" }).click();
-  const english = await englishDownload;
-  expect(english.suggestedFilename()).toMatch(/\.en\.md$/);
-  const narration = await readFile((await english.path())!, "utf8");
-  expect(narration).toContain("I’m Villa");
-  expect(narration).toContain("Enter the game and free your village.");
+  const downloads = page.locator("#demo a[download]");
+  await expect(downloads).toHaveCount(0);
   await expect
     .poll(() =>
       film.evaluate(
@@ -199,16 +193,7 @@ test("changing language selects the narrated cut, its chapters, captions and scr
     "aria-pressed",
     "false",
   );
-  const download = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Guion del video en español" }).click();
-  const file = await download;
-  expect(file.suggestedFilename()).toMatch(/\.es\.md$/);
-  const path = await file.path();
-  const script = await readFile(path!, "utf8");
-  expect(script).toContain(
-    "Soy Villa, estudiante y creador de Tejiendo tu Pueblo.",
-  );
-  expect(script).toContain("Entra al juego y libera a tu pueblo.");
+  await expect(downloads).toHaveCount(0);
   await film.evaluate((el: HTMLVideoElement) => {
     el.pause();
     el.currentTime = 158.5;

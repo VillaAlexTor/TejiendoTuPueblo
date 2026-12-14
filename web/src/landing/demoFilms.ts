@@ -1,5 +1,3 @@
-import englishScript from "../../../videos/genhacks-demo/script.en.md?url";
-import spanishScript from "../../../videos/genhacks-demo/guion-narrado.es.md?url";
 import { publicAsset } from "../game/assets";
 import type { Language, TranslationKey } from "../i18n/translate";
 
@@ -20,13 +18,11 @@ export const films = {
   en: {
     ...timeline,
     url: media + "demo.mp4" + filmRevision,
-    script: englishScript,
     captions: media,
   },
   es: {
     ...timeline,
     url: media + "demo-es.mp4" + filmRevision,
-    script: spanishScript,
     captions: media + "demo-es.",
   },
 } satisfies Record<
@@ -34,7 +30,6 @@ export const films = {
   {
     url: string;
     duration: number;
-    script: string;
     captions: string;
     chapters: Chapter[];
   }
