@@ -152,7 +152,7 @@ function readBeastCollapsePreview(): BeastEncounterState | undefined {
   if (preview === "beast-ending")
     return {
       phase: "arena",
-      exchange: { beat: "backup-result", heroLives: 1, bossLives: 0 },
+      exchange: { beat: "audit-result", heroLives: 1, bossLives: 0 },
     };
   if (preview === "beast-final")
     return {
@@ -162,7 +162,7 @@ function readBeastCollapsePreview(): BeastEncounterState | undefined {
   if (preview === "beast-defeat")
     return {
       phase: "arena",
-      exchange: { beat: "backup-choice", heroLives: 1, bossLives: 1 },
+      exchange: { beat: "audit-choice", heroLives: 1, bossLives: 1 },
     };
   return undefined;
 }

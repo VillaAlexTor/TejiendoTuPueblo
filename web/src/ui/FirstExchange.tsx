@@ -12,6 +12,7 @@ import {
 import { t, type Language, type TranslationKey } from "../i18n/translate";
 import { useAppStore } from "../store/useAppStore";
 import { DuelDefeat } from "./DuelDefeat";
+import { NetworkMap, ProtectedLog, Speech } from "./DuelEvidence";
 import "./FirstExchange.css";
 
 type Props = {
@@ -21,9 +22,7 @@ type Props = {
   onExit: () => void;
 };
 
-type EvidenceFilm = "shield" | "eclipse";
-const evidenceAt = { shield: 5.6, eclipse: 4.9 } as const;
-type DecisionFilm = "attack" | EvidenceFilm;
+type DecisionFilm = "attack" | "shield" | "eclipse";
 
 const branchPoster: Partial<Record<DuelFilm | "unlock", DuelFilm>> = {
   hit: "attack",
@@ -107,28 +106,7 @@ function DecisionScene({
           </button>
         </>
       )}
-      {film !== "attack" && <ArchiveReading language={language} film={film} />}
     </>
-  );
-}
-
-function ArchiveReading({
-  language,
-  film,
-}: {
-  language: Language;
-  film: EvidenceFilm;
-}) {
-  return (
-    <p className="duel__reading">
-      <svg aria-hidden="true" viewBox="0 0 24 24">
-        <path d="M3 4h18v13H3zM8 21h8m-4-4v4" />
-      </svg>
-      {t(
-        language,
-        film === "shield" ? "battle.shield.reading" : "battle.backup.reading",
-      )}
-    </p>
   );
 }
 
@@ -147,7 +125,6 @@ export function DuelClip({
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [failed, setFailed] = useState(false);
-  const [reading, setReading] = useState(false);
   const [portrait, setPortrait] = useState(
     () => kind === "unlock" && matchMedia("(orientation: portrait)").matches,
   );
@@ -155,7 +132,6 @@ export function DuelClip({
   const resume = useRef<{ seconds: number; playing: boolean } | null>(null);
   const film = portrait ? "unlock-portrait" : kind;
   const poster = branchPoster[kind];
-  const evidence = kind === "shield" || kind === "eclipse" ? kind : null;
   const label = t(language, `battle.clip.${kind}`);
   function play() {
     void video.current
@@ -225,18 +201,7 @@ export function DuelClip({
             setPortrait(false);
           } else setFailed(true);
         }}
-        onTimeUpdate={
-          evidence
-            ? (event) =>
-                setReading(
-                  event.currentTarget.currentTime >= evidenceAt[evidence],
-                )
-            : undefined
-        }
       />
-      {reading && evidence && (
-        <ArchiveReading language={language} film={evidence} />
-      )}
       <div className="duel__media-controls">
         {failed && <span role="status">{label}</span>}
         {manual && !failed && (
@@ -287,65 +252,34 @@ function LifeHearts({
   );
 }
 
-function resultView({
-  beat,
-  bossLives,
-  failedPower,
-  failedCopy,
-}: Exchange):
-  | { film: DuelFilm; title: TranslationKey; lesson: TranslationKey }
-  | undefined {
-  if (beat === "backup-result") {
-    if (!failedCopy)
-      return {
-        film: "restore",
-        title: "battle.backup.win",
-        lesson: "battle.backup.lesson.safe",
-      };
-    return {
-      film: "overwrite",
-      title: "battle.backup.hit",
-      lesson: `battle.backup.lesson.${failedCopy}`,
-    };
-  }
-  if (beat === "strike-result") {
-    if (!failedPower)
-      return {
-        film: "shatter",
-        title: "battle.shield.win",
-        lesson: "battle.shield.lesson.safe",
-      };
-    return {
-      film: "backlash",
-      title: "battle.shield.hit",
-      lesson: `battle.shield.lesson.${failedPower}`,
-    };
-  }
-  if (beat === "result") {
-    if (bossLives === 2)
-      return {
-        film: "counter",
-        title: "battle.counter",
-        lesson: "battle.lesson.safe",
-      };
-    return {
-      film: "hit",
-      title: "battle.hit",
-      lesson: "battle.lesson.risk",
-    };
-  }
-}
-
 const choices = {
-  choice: { prefix: "battle", film: "attack" },
-  "strike-choice": { prefix: "battle.shield", film: "shield" },
-  "backup-choice": { prefix: "battle.backup", film: "eclipse" },
+  choice: { prefix: "battle.password", film: "attack" },
+  "strike-choice": { prefix: "battle.network", film: "shield" },
+  "audit-choice": { prefix: "battle.audit", film: "eclipse" },
+} as const;
+
+const outcomes = {
+  result: { prefix: "battle.password", win: "counter", loss: "hit" },
+  "strike-result": {
+    prefix: "battle.network",
+    win: "shatter",
+    loss: "backlash",
+  },
+  "audit-result": { prefix: "battle.audit", win: "restore", loss: "overwrite" },
+} as const;
+
+const nextLabel = {
+  "take-initiative": "battle.network.start",
+  "face-eclipse": "battle.audit.start",
+  "release-weave": "battle.audit.release",
+  "unlock-village": "battle.audit.unlock",
 } as const;
 
 export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
   const language = useAppStore((s) => s.language);
   const heading = useRef<HTMLHeadingElement>(null);
-  const { beat, heroLives, bossLives } = exchange;
+  const { beat, heroLives, bossLives, mistake } = exchange;
+  const arena = useRef<HTMLDivElement>(null);
   const defeated = isExchangeDefeated(exchange);
   const decision = useRef<HTMLHeadingElement>(null);
   const previousLives = useRef(heroLives);
@@ -356,29 +290,30 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
   }, [heroLives, practice, recordMistake]);
   const clip = isDuelFilm(beat) ? beat : null;
   const choice =
-    beat === "choice" || beat === "strike-choice" || beat === "backup-choice"
+    beat === "choice" || beat === "strike-choice" || beat === "audit-choice"
       ? choices[beat]
       : undefined;
-  const result = defeated ? undefined : resultView(exchange);
+  const result =
+    beat === "result" || beat === "strike-result" || beat === "audit-result"
+      ? outcomes[beat]
+      : undefined;
   const next = resultAction(exchange);
-  const nextLabel = {
-    "take-initiative": "battle.shield.start",
-    "face-eclipse": "battle.backup.start",
-    "unlock-village": "battle.backup.unlock",
-    retry:
-      beat === "backup-result"
-        ? "battle.backup.retry"
-        : beat === "strike-result"
-          ? "battle.shield.retry"
-          : "battle.retry",
-  } as const;
+  const buttonLabel =
+    next === "exit"
+      ? undefined
+      : next === "retry"
+        ? result
+          ? (`${result.prefix}.retry` as const)
+          : undefined
+        : nextLabel[next];
   useEffect(() => {
+    arena.current?.scrollTo(0, 0);
     if (!defeated) {
       (decision.current ?? heading.current)?.focus({ preventScroll: true });
     }
   }, [beat, defeated]);
   return (
-    <div className={defeated ? "duel duel--defeated" : "duel"}>
+    <div ref={arena} className={defeated ? "duel duel--defeated" : "duel"}>
       {choice && heroLives === 1 && (
         <link
           rel="preload"
@@ -414,38 +349,125 @@ export function FirstExchange({ exchange, practice, onAction, onExit }: Props) {
               film={choice.film}
               language={language}
             />
+          ) : beat === "weave" ? (
+            <img src={posterFor("eclipse")} alt="" />
           ) : result ? (
-            <img src={posterFor(result.film)} alt="" />
+            <img src={posterFor(mistake ? result.loss : result.win)} alt="" />
           ) : null}
         </div>
       )}
       {choice && (
-        <section className="duel__decision" aria-labelledby="defense-question">
-          <h3 id="defense-question" tabIndex={-1} ref={decision}>
-            {t(language, `${choice.prefix}.question`)}
-          </h3>
-          <div className="duel__options">
-            {(["A", "B", "C"] as const).map((letter) => (
-              <button
-                key={letter}
-                type="button"
-                onClick={() => onAction({ type: "answer", answer: letter })}
-              >
-                <strong>{letter}</strong>
-                {t(language, `${choice.prefix}.option.${letter}`)}
-              </button>
-            ))}
+        <section
+          className="duel__decision duel__challenge"
+          aria-labelledby="defense-question"
+        >
+          <div className="duel__evidence" id="duel-evidence">
+            {beat === "audit-choice" && (
+              <Speech
+                language={language}
+                speaker="ai"
+                line="battle.audit.advice"
+              />
+            )}
+            <Speech
+              language={language}
+              speaker="boss"
+              line={`${choice.prefix}.threat`}
+            />
+            {beat === "strike-choice" && <NetworkMap language={language} />}
+            {beat === "audit-choice" && <ProtectedLog language={language} />}
+          </div>
+          <div>
+            <h3
+              id="defense-question"
+              tabIndex={-1}
+              ref={decision}
+              aria-describedby="duel-evidence"
+            >
+              {t(language, `${choice.prefix}.question`)}
+            </h3>
+            <div className="duel__options">
+              {(["A", "B", "C"] as const).map((letter) => (
+                <button
+                  key={letter}
+                  type="button"
+                  data-option={letter}
+                  onClick={() => onAction({ type: "answer", answer: letter })}
+                >
+                  <strong>{letter}</strong>
+                  {t(language, `${choice.prefix}.option.${letter}`)}
+                </button>
+              ))}
+            </div>
           </div>
         </section>
       )}
-      {result && next !== "exit" && (
-        <section className="duel__decision" aria-live="polite">
-          <h3 tabIndex={-1} ref={decision}>
-            {t(language, result.title)}
-          </h3>
-          <p>{t(language, result.lesson)}</p>
+      {next !== "exit" && buttonLabel && (
+        <section className="duel__decision duel__result" aria-live="polite">
+          {beat === "weave" ? (
+            <>
+              <h3 tabIndex={-1} ref={decision}>
+                {t(language, "battle.audit.correct")}
+              </h3>
+              <Speech
+                language={language}
+                speaker="ai"
+                line="battle.audit.correction"
+              />
+              <Speech
+                language={language}
+                speaker="boss"
+                line="battle.audit.reply"
+              />
+              <Speech
+                language={language}
+                speaker="hero"
+                line="battle.audit.hero"
+              />
+              <Speech
+                language={language}
+                speaker="ai"
+                line="battle.audit.ready"
+              />
+            </>
+          ) : (
+            result && (
+              <>
+                <h3 tabIndex={-1} ref={decision}>
+                  {t(language, `${result.prefix}.${mistake ? "hit" : "win"}`)}
+                </h3>
+                {!mistake && beat === "result" && (
+                  <Speech
+                    language={language}
+                    speaker="boss"
+                    line="battle.password.reply"
+                  />
+                )}
+                {!mistake && beat === "strike-result" && (
+                  <>
+                    <Speech
+                      language={language}
+                      speaker="boss"
+                      line="battle.network.reply"
+                    />
+                    <Speech
+                      language={language}
+                      speaker="hero"
+                      line="battle.network.hero"
+                    />
+                  </>
+                )}
+                <p>
+                  {t(
+                    language,
+                    `${result.prefix}.lesson.${mistake ?? "safe"}` as TranslationKey,
+                  )}
+                </p>
+              </>
+            )
+          )}
           <button type="button" onClick={() => onAction({ type: next })}>
-            {t(language, nextLabel[next])}
+            {t(language, buttonLabel)}
           </button>
         </section>
       )}

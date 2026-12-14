@@ -19,7 +19,12 @@ describe("first exchange", () => {
     "shares a hit for %s and charges it once",
     (answer) => {
       const hit = advanceExchange(choice, { type: "answer", answer });
-      expect(hit).toEqual({ beat: "hit", heroLives: 2, bossLives: 3 });
+      expect(hit).toEqual({
+        beat: "hit",
+        mistake: answer,
+        heroLives: 2,
+        bossLives: 3,
+      });
       expect(advanceExchange(hit, { type: "answer", answer })).toBe(hit);
       expect(
         parseBeastEncounterState(
@@ -55,9 +60,9 @@ describe("the last heart", () => {
     ["choice", "A", 3, "hit", "result"],
     ["choice", "C", 3, "hit", "result"],
     ["strike-choice", "A", 2, "backlash", "strike-result"],
-    ["strike-choice", "B", 2, "backlash", "strike-result"],
-    ["backup-choice", "B", 1, "overwrite", "backup-result"],
-    ["backup-choice", "C", 1, "overwrite", "backup-result"],
+    ["strike-choice", "C", 2, "backlash", "strike-result"],
+    ["audit-choice", "B", 1, "overwrite", "audit-result"],
+    ["audit-choice", "A", 1, "overwrite", "audit-result"],
   ] as const)(
     "ends %s on %s and restores the same defeat from older saves",
     (beat, answer, bossLives, film, result) => {
@@ -78,7 +83,7 @@ describe("the last heart", () => {
   );
 });
 
-describe("the Archive shield", () => {
+describe("the infected village network", () => {
   it("changes round when the player takes the initiative and keeps it through both outcomes", () => {
     expect(exchangeRound("counter")).toBe(1);
     expect(exchangeRound("result")).toBe(1);
@@ -116,7 +121,7 @@ describe("the Archive shield", () => {
     expect(advanceExchange(shield, { type: "take-initiative" })).toBe(shield);
     expect(resume(finish(shield))).toEqual(finish(shield));
   });
-  it.each(["A", "B"] as const)(
+  it.each(["A", "C"] as const)(
     "plays the same backlash for %s, saves the reason and charges one heart",
     (answer) => {
       const failed = advanceExchange(finish(startShieldExchange(3)), {
@@ -125,7 +130,7 @@ describe("the Archive shield", () => {
       });
       expect(failed).toEqual({
         beat: "backlash",
-        failedPower: answer,
+        mistake: answer,
         heroLives: 2,
         bossLives: 2,
       });
@@ -143,7 +148,7 @@ describe("the Archive shield", () => {
   it("lets a player with one heart break the shield exactly once", () => {
     const won = advanceExchange(finish(startShieldExchange(1)), {
       type: "answer",
-      answer: "C",
+      answer: "B",
     });
     expect(won).toEqual({ beat: "shatter", heroLives: 1, bossLives: 1 });
     expect(resume(won)).toEqual(won);
@@ -163,16 +168,14 @@ describe("the Archive shield", () => {
     expect(resume(result)).toEqual(result);
     expect(resultAction(result)).toBe("exit");
     expect(advanceExchange(result, { type: "retry" })).toBe(result);
-    expect(readExchange({ ...result, failedPower: "C" })).toEqual(
-      startExchange(),
-    );
+    expect(readExchange({ ...result, mistake: "B" })).toEqual(startExchange());
     expect(
       readExchange({ beat: "shield", heroLives: 0, bossLives: 2 }),
     ).toEqual(startExchange());
   });
 });
 
-describe("the final Archive recovery", () => {
+describe("the village AI audit", () => {
   const broken: Exchange = {
     beat: "strike-result",
     heroLives: 2,
@@ -205,15 +208,15 @@ describe("the final Archive recovery", () => {
     ).toBe(eclipse);
   });
 
-  it.each(["B", "C"] as const)(
-    "keeps the reason for choosing copy %s and charges exactly one heart",
+  it.each(["A", "B"] as const)(
+    "keeps the reason for choosing record %s and charges exactly one heart",
     (answer) => {
       const hurt = advanceExchange(choice, { type: "answer", answer });
       expect(hurt).toEqual({
         beat: "overwrite",
         heroLives: 1,
         bossLives: 1,
-        failedCopy: answer,
+        mistake: answer,
       });
       expect(advanceExchange(hurt, { type: "answer", answer })).toBe(hurt);
       expect(resume(hurt)).toEqual(hurt);
@@ -239,10 +242,17 @@ describe("the final Archive recovery", () => {
   );
 
   it("recovers from one heart and saves the key before it is used", () => {
-    const restored = advanceExchange(
+    const weave = advanceExchange(
       { ...choice, heroLives: 1 },
-      { type: "answer", answer: "A" },
+      { type: "answer", answer: "C" },
     );
+    expect(weave).toEqual({ beat: "weave", heroLives: 1, bossLives: 1 });
+    expect(resume(weave)).toEqual(weave);
+    expect(exchangeRound(weave.beat)).toBe(3);
+    expect(resultAction(weave)).toBe("release-weave");
+    expect(advanceExchange(weave, { type: "unlock-village" })).toBe(weave);
+    const restored = advanceExchange(weave, { type: "release-weave" });
+    expect(advanceExchange(restored, { type: "release-weave" })).toBe(restored);
     expect(restored).toEqual({ beat: "restore", heroLives: 1, bossLives: 0 });
     expect(resume(restored)).toEqual(restored);
     const result = advanceExchange(restored, {
@@ -263,8 +273,37 @@ describe("the final Archive recovery", () => {
         beat: "overwrite",
         bossLives: 1,
         heroLives: 1,
-        failedCopy: "A",
+        mistake: "C",
       }),
     ).toEqual(startExchange());
   });
+});
+
+describe("version 2 duel saves", () => {
+  it.each([
+    ["hit", 3, 2, "choice"],
+    ["strike-result", 2, 1, "strike-choice"],
+    ["backup-choice", 1, 2, "audit-choice"],
+    ["overwrite", 1, 1, "audit-choice"],
+    ["backup-result", 1, 0, "audit-result"],
+    ["backup-result", 0, 1, "audit-result"],
+  ] as const)(
+    "migrates %s without changing hearts",
+    (beat, bossLives, heroLives, expected) => {
+      const migrated = parseBeastEncounterState(
+        JSON.stringify({
+          version: 2,
+          state: { phase: "arena", exchange: { beat, bossLives, heroLives } },
+        }),
+      );
+      expect(migrated.exchange).toMatchObject({
+        beat: expected,
+        bossLives,
+        heroLives,
+      });
+      expect(
+        parseBeastEncounterState(serializeBeastEncounterState(migrated)),
+      ).toEqual(migrated);
+    },
+  );
 });

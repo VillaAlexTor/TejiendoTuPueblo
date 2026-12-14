@@ -3,11 +3,12 @@ import { chromium, expect } from "@playwright/test";
 const browser = await chromium.launch(
   process.platform === "win32" ? { channel: "msedge" } : {},
 );
-const base = "http://127.0.0.1:5173/?preview=";
+const base =
+  (process.env.DUEL_TEST_URL ?? "http://127.0.0.1:5173/") + "?preview=";
 const rounds = [
   { preview: "beast-ready", damage: "hit", wrong: [0, 2, 0] },
-  { preview: "beast-shield", damage: "backlash", wrong: [1, 0, 1] },
-  { preview: "beast-final", damage: "overwrite", wrong: [2, 1, 2] },
+  { preview: "beast-shield", damage: "backlash", wrong: [2, 0, 2] },
+  { preview: "beast-final", damage: "overwrite", wrong: [0, 1, 0] },
 ];
 const errors = [];
 const watch = (page) =>
@@ -78,7 +79,7 @@ try {
       await route.abort();
     });
     await page.goto(base + "beast-defeat");
-    await page.locator(".duel__options button").last().click();
+    await page.locator(".duel__options button").first().click();
     await expect(page.locator(".duel__defeat-result button")).toBeInViewport();
     await expect(page.locator(".duel__defeat > img")).toHaveJSProperty(
       "naturalWidth",
@@ -95,7 +96,7 @@ try {
   const startPoster = stalled.waitForResponse("**/duel-defeat-start.webp");
   await stalled.goto(base + "beast-defeat");
   expect((await startPoster).ok()).toBe(true);
-  await stalled.locator(".duel__options button").last().click();
+  await stalled.locator(".duel__options button").first().click();
   await expect(stalled.locator(".duel__defeat video")).toHaveAttribute(
     "poster",
     "/assets/video/duel-defeat-start.webp",

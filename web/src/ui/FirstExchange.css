@@ -2,7 +2,10 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: auto minmax(7rem, 1fr) auto;
+  grid-template-rows: auto minmax(8rem, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  overscroll-behavior: contain;
+  overflow-anchor: none;
   overflow: auto;
   background: #030309;
   color: #f7f4ff;
@@ -47,7 +50,9 @@
   stroke-width: 1.6;
   stroke-linejoin: round;
   fill: currentColor;
-  transition: fill 220ms ease-out, color 220ms ease-out;
+  transition:
+    fill 220ms ease-out,
+    color 220ms ease-out;
 }
 .duel__hearts svg[data-full="false"] {
   color: #a09aaf;
@@ -116,54 +121,198 @@
   outline: 3px solid #fff3a6;
   outline-offset: 2px;
 }
-.duel__reading {
-  position: absolute;
-  top: clamp(0.45rem, 3vh, 2rem);
-  left: clamp(0.65rem, 4vw, 3.5rem);
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0.42rem 0.72rem;
-  background: #10121ef2;
-  border-inline-start: 3px solid #f3bf70;
-  color: #fff1d4;
-  font: 700 clamp(0.8rem, 1.5vw, 1.05rem)/1.3 var(--font-body);
-  pointer-events: none;
-}
-.duel__reading svg {
-  width: 1.2em;
-  height: 1.2em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
 .duel__decision {
-  padding: 1.1rem max(1rem, calc((100% - 66rem) / 2)) 1.35rem;
+  padding: clamp(0.85rem, 2vh, 1.5rem) max(1rem, calc((100% - 72rem) / 2));
   background: #131122;
   border-top: 1px solid #50405e;
 }
+.duel__challenge {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+}
 .duel__decision h3 {
   text-wrap: balance;
-  line-height: 1.25;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+.duel__decision h3:focus,
+.duel__hud h2:focus {
+  outline: none;
+}
+.duel button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 .duel__decision p {
-  margin: 0.65rem 0 1rem;
+  margin: 0;
+  line-height: 1.35;
+}
+.duel__decision p + p,
+.duel__result h3 + p {
+  margin-top: 0.45rem;
+}
+.duel__speech {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+}
+.duel__speech strong {
+  color: #ff98c8;
+  margin-right: 0.35em;
+}
+.duel__speech--ai strong {
+  color: #8ad3f5;
+}
+.duel__speech--hero strong {
+  color: #82edce;
 }
 .duel__options {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.65rem;
-  margin-top: 0.9rem;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
 }
 .duel__options button {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   text-align: left;
-  gap: 0.65rem;
+  gap: 0.8rem;
+  padding: 0.5rem 0.75rem;
 }
 .duel__options strong {
   color: #a0f4dc;
+  font: 400 1.25rem/1 var(--font-display);
+}
+.duel__result button {
+  margin-top: 0.85rem;
+  background: #82edce;
+  color: #101021;
+  border-color: transparent;
+}
+.duel__result button:is(:hover, :focus-visible) {
+  background: #adffe8;
+}
+.duel__map,
+.duel__log {
+  margin: 0.8rem 0 0;
+  font-size: 0.95rem;
+}
+.duel__evidence figcaption {
+  color: var(--azafran-claro);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.duel__log ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.duel__log li {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.16rem 0;
+  line-height: 1.25;
+  border-top: 1px solid #37334f;
+}
+.duel__log time {
+  color: #a7def6;
+  font-variant-numeric: tabular-nums;
+}
+.duel__routes {
+  display: grid;
+  grid-template-columns: 1fr 0.65fr 1fr 0.65fr 1fr 0.65fr 1fr;
+  text-align: center;
+  color: #96efd8;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.duel__place {
+  grid-row: 1;
+}
+.duel__place--shop,
+.duel__place--workshop {
+  color: #ff98a9;
+}
+.duel__place svg {
+  display: block;
+  margin: auto;
+  width: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.duel__place--pharmacy {
+  grid-area: 2 / 5;
+}
+.duel__place--pharmacy::before {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 0.8rem;
+  margin: 0.1rem auto 0;
+  background: currentColor;
+}
+.duel__link {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 2rem;
+  color: var(--lana);
+}
+.duel__link--A {
+  grid-area: 1 / 2;
+}
+.duel__link--B {
+  grid-area: 1 / 4;
+}
+.duel__link--C {
+  grid-area: 1 / 6;
+}
+.duel__link::before {
+  content: "";
+  position: absolute;
+  width: 155%;
+  border-top: 2px solid currentColor;
+}
+.duel__link b {
+  position: relative;
+  background: #272340;
+  border: 1px solid currentColor;
+  width: 1.45rem;
+  line-height: 1.35rem;
+  border-radius: 50%;
+}
+.duel__challenge:has([data-option="A"]:is(:hover, :focus-visible))
+  .duel__link--A,
+.duel__challenge:has([data-option="B"]:is(:hover, :focus-visible))
+  .duel__link--B,
+.duel__challenge:has([data-option="C"]:is(:hover, :focus-visible))
+  .duel__link--C {
+  color: var(--azafran-claro);
+}
+@media (max-width: 800px) {
+  .duel__challenge {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .duel__challenge:has(figure) {
+    font-size: 0.92rem;
+  }
+  .duel__speech,
+  .duel__log,
+  .duel__map {
+    font-size: 0.92rem;
+  }
+  .duel__routes {
+    font-size: 0.8rem;
+  }
+  .duel__evidence figure {
+    margin-top: 0.45rem;
+  }
+  .duel__options button {
+    padding: 0.4rem 0.65rem;
+  }
 }
 .duel--defeated {
   grid-template-rows: auto minmax(0, 1fr);
@@ -250,27 +399,17 @@
     left: max(0.75rem, env(safe-area-inset-left));
     bottom: auto;
   }
-  /* Reserve a row for the clue so it never masks the caster or the rift. */
-  .duel__stage:has(.duel__reading) {
-    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
-  }
-  .duel__stage:has(.duel__reading) :is(video, img) {
-    grid-area: 2 / 1;
-  }
-  .duel__reading {
-    position: static;
-    grid-area: 1 / 1;
-    width: 100%;
-    gap: 0.4rem;
-    padding: 0.36rem 0.6rem;
-    line-height: 1.25;
-    text-wrap: balance;
-  }
-  .duel__reading svg {
-    flex-shrink: 0;
-  }
 }
 @media (max-width: 660px) and (max-height: 740px) {
+  .duel:has(.duel__challenge) {
+    grid-template-rows: auto minmax(7rem, 1fr) auto;
+  }
+  .duel__challenge {
+    gap: 0.5rem;
+  }
+  .duel__log li {
+    padding: 0.1rem 0;
+  }
   .duel__decision {
     padding: 0.65rem 0.75rem;
   }

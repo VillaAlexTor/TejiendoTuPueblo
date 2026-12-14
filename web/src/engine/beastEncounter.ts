@@ -2,6 +2,7 @@ import type { Point } from "./navigation";
 import {
   advanceExchange,
   readExchange,
+  migrateExchangeV2,
   resultAction,
   startExchange,
   type Exchange,
@@ -34,7 +35,7 @@ export type BeastEncounterAction = Readonly<
   | { type: "exchange"; action: ExchangeAction }
 >;
 
-const STORAGE_VERSION = 2;
+const STORAGE_VERSION = 3;
 const ENCOUNTER_RADIUS = 44;
 
 export function createBeastEncounterState(): BeastEncounterState {
@@ -118,11 +119,17 @@ export function parseBeastEncounterState(
         ? Object.freeze({ phase: "cinematic" })
         : createBeastEncounterState();
     }
-    if (parsed.version !== STORAGE_VERSION) {
+    if (parsed.version !== 2 && parsed.version !== STORAGE_VERSION) {
       return createBeastEncounterState();
     }
     if (parsed.state.phase === "arena")
-      return { phase: "arena", exchange: readExchange(parsed.state.exchange) };
+      return {
+        phase: "arena",
+        exchange:
+          parsed.version === 2
+            ? migrateExchangeV2(parsed.state.exchange)
+            : readExchange(parsed.state.exchange),
+      };
     if (
       parsed.state.phase === "waiting" ||
       parsed.state.phase === "blackout" ||

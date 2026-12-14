@@ -2,6 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 import checkpoint from "./fixtures/bridge-checkpoint.json" with { type: "json" };
 import en from "../src/data/firstThread/en.json" with { type: "json" };
 import workshop from "../src/data/hammerPuzzle/es.json" with { type: "json" };
+import es from "../src/i18n/es.json" with { type: "json" };
+import english from "../src/i18n/en.json" with { type: "json" };
 
 const positionKey = "tejiendo-tu-pueblo:position:v1";
 const start = { x: 1600, y: 1360 };
@@ -166,7 +168,11 @@ test("the final hammer piece is reachable on a short screen after resuming at 7/
       hammerKey,
       JSON.stringify({
         version,
-        state: { ...state, phase: "assemble", slots: [...state.slots.slice(0, 7), null] },
+        state: {
+          ...state,
+          phase: "assemble",
+          slots: [...state.slots.slice(0, 7), null],
+        },
       }),
     );
     localStorage.setItem("tejiendo-tu-pueblo:open-mission:v1", "hammer-puzzle");
@@ -194,6 +200,102 @@ test("the final hammer piece is reachable on a short screen after resuming at 7/
   }
   await page.getByRole("button", { name: workshop.successAction }).click();
   await expect(page.locator("#game-objective-title")).toBeVisible();
+});
+
+test("a returning player can verify all three challenges offline and resume the final weave", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 360, height: 640 });
+  await page.route("**/api/**", (route) => route.abort());
+  await page.goto("./?play");
+  await page.evaluate((saved) => {
+    for (const [key, value] of Object.entries(saved))
+      localStorage.setItem(key, JSON.stringify(value));
+    localStorage.setItem(
+      "tejiendo-tu-pueblo:beast-encounter:v1",
+      JSON.stringify({
+        version: 2,
+        state: {
+          phase: "arena",
+          exchange: { beat: "choice", heroLives: 3, bossLives: 3 },
+        },
+      }),
+    );
+  }, checkpoint);
+  const resume = async () => {
+    await page.reload();
+    await door(page).press("Enter");
+  };
+  await resume();
+  const arena = page.locator(".beast-collapse");
+  const skip = () =>
+    arena.locator(".duel__media-controls button").last().click();
+  const next = () => arena.locator(".duel__result button").click();
+  const options = arena.locator(".duel__options button");
+  for (const [round, correct] of [
+    ["password", 1],
+    ["network", 1],
+    ["audit", 2],
+  ] as const) {
+    if (round !== "password") await skip();
+    for (const [language, copy] of [
+      ["EN", english],
+      ["ES", es],
+    ] as const) {
+      await arena.getByRole("button", { name: language, exact: true }).click();
+      await expect(arena.locator(".duel__speech--boss")).toContainText(
+        copy[`battle.${round}.threat`],
+      );
+      await expect(options).toHaveCount(3);
+      for (const letter of ["A", "B", "C"] as const)
+        await expect(arena.locator(`[data-option="${letter}"]`)).toContainText(
+          copy[`battle.${round}.option.${letter}`],
+        );
+    }
+    if (round === "network") {
+      await expect(
+        arena.getByRole("img", { name: es["battle.network.map"] }),
+      ).toBeVisible();
+      await options.nth(2).click();
+      await skip();
+      await expect(arena.locator(".duel__result")).toContainText(
+        es["battle.network.lesson.C"],
+      );
+      await next();
+      await skip();
+    }
+    if (round === "audit") {
+      await expect(arena.locator(".duel__log")).toContainText(
+        es["battle.audit.scan"],
+      );
+      await expect(arena.locator(".duel__speech--ai")).toContainText(
+        es["battle.audit.advice"],
+      );
+    }
+    if (isMobile) await options.nth(correct).tap();
+    else await options.nth(correct).press("Enter");
+    if (round !== "audit") {
+      await skip();
+      await next();
+    }
+  }
+  const release = arena.getByRole("button", {
+    name: es["battle.audit.release"],
+  });
+  await expect(release).toBeVisible();
+  await resume();
+  await expect(
+    arena.locator(".duel__lives--hero [data-full=true]"),
+  ).toHaveCount(2);
+  await expect(
+    arena.locator(".duel__lives--boss [data-full=true]"),
+  ).toHaveCount(1);
+  await release.click();
+  await skip();
+  await expect(arena.locator(".duel__result")).toContainText(
+    es["battle.audit.win"],
+  );
 });
 
 test("woven bridge, last heart, retry, unlock and return to the freed village", async ({
@@ -239,9 +341,19 @@ test("woven bridge, last heart, retry, unlock and return to the freed village", 
   await expect(
     page.locator('.duel__lives--hero svg[data-full="true"]'),
   ).toHaveCount(3);
-  for (const correct of [1, 2, 0]) {
+  for (const [round, correct] of [1, 1, 2].entries()) {
     await skip();
+    await expect(page.locator(".duel__options button")).toHaveCount(3);
+    if (round === 1)
+      await expect(page.locator(".duel__map")).toContainText("Workshop");
+    if (round === 2) await expect(page.locator(".duel__log li")).toHaveCount(4);
     await choose(correct);
+    if (round === 2) {
+      await expect(page.locator(".duel__result")).toContainText(
+        "Eight threads connected",
+      );
+      await next();
+    }
     await skip();
     await next();
   }
