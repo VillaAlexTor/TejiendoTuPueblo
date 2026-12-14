@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import checkpoint from "./fixtures/bridge-checkpoint.json" with { type: "json" };
 import en from "../src/data/firstThread/en.json" with { type: "json" };
+import workshop from "../src/data/hammerPuzzle/es.json" with { type: "json" };
 
 const positionKey = "tejiendo-tu-pueblo:position:v1";
 const start = { x: 1600, y: 1360 };
@@ -144,6 +145,55 @@ test("green house, mint house and mid-mission resume with the API offline", asyn
     "true",
   );
   expect(errors).toEqual([]);
+});
+
+test("the final hammer piece is reachable on a short screen after resuming at 7/8", async ({
+  page,
+  isMobile,
+}) => {
+  if (!isMobile) await page.setViewportSize({ width: 1280, height: 615 });
+  await page.goto("./?play");
+  await page.getByRole("button", { name: "ES", exact: true }).click();
+  await page.evaluate((saved) => {
+    const hammerKey = "tejiendo-tu-pueblo:hammer-puzzle:v1";
+    for (const [key, value] of Object.entries(saved)) {
+      if (key === hammerKey || key === "tejiendo-tu-pueblo:village-bridge:v1")
+        continue;
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    const { version, state } = saved[hammerKey];
+    localStorage.setItem(
+      hammerKey,
+      JSON.stringify({
+        version,
+        state: { ...state, phase: "assemble", slots: [...state.slots.slice(0, 7), null] },
+      }),
+    );
+    localStorage.setItem("tejiendo-tu-pueblo:open-mission:v1", "hammer-puzzle");
+  }, checkpoint);
+  await page.reload();
+  await door(page).press("Enter");
+  const piece = page.getByRole("button", { name: workshop.pieceNames.pommel });
+  const slot = page.getByRole("button", {
+    name: workshop.placeAction + " " + workshop.slotNames.pommel,
+  });
+  if (isMobile) {
+    await piece.tap();
+    await slot.tap();
+  } else {
+    await piece.click();
+    await expect(slot).toBeInViewport({ ratio: 1 });
+    // A locator click would scroll even a clipped panel that users cannot scroll.
+    await page.setViewportSize({ width: 1280, height: 460 });
+    await page.mouse.move(400, 300);
+    await page.mouse.wheel(0, 800);
+    await expect(slot).toBeInViewport({ ratio: 1 });
+    const box = await slot.boundingBox();
+    if (!box) throw new Error("Missing handle slot");
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  }
+  await page.getByRole("button", { name: workshop.successAction }).click();
+  await expect(page.locator("#game-objective-title")).toBeVisible();
 });
 
 test("woven bridge, last heart, retry, unlock and return to the freed village", async ({
