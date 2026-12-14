@@ -2,6 +2,8 @@
 
 ## Playable cover
 
+The [README banner](docs/images/village-cover.jpg) is a Playwright capture of a custom HTML layout using the game’s sky, floating house, Lilita One and Atkinson Hyperlegible. The three scenes in the README reuse the plaza, bridge and arena images from the playable cover.
+
 The eight silent `thread-1` through `thread-8` films and their WebP posters in `web/public/assets/landing` show the game's own Phaser village. We captured them in isolated browser sessions with Playwright, Edge and MediaRecorder and encoded them with FFmpeg. See [the recording script](web/scripts/capture-thread-previews.mjs). The cover also reuses the original Mordibyte combat artwork and the Archive shield decision loop credited below.
 
 ## Generated visual assets

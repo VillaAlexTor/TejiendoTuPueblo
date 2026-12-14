@@ -1,24 +1,76 @@
-# Tejiendo tu Pueblo / Weave Your Village
+# [![Tejiendo tu Pueblo · Weave Your Village · GenHacks 2026](docs/images/village-cover.jpg)](https://villaalextor.github.io/TejiendoTuPueblo/)
 
-Would you send money to a friend if their account looked familiar? Villa, a student, built this bilingual cybersecurity game to let anyone practice that decision without risking money. The AI guide helps players work through the evidence.
+<p align="center">
+  <strong>A cybersecurity game in English and Spanish, with an optional AI guide.</strong>
+</p>
 
-Mordibyte has locked the village away. Follow eight colored threads across a top-down village, help its residents make security decisions and recover eight puzzle pieces. Assemble the hammer in the plaza, weave a bridge and face Mordibyte in a three-round duel. Each side starts with three hearts. Winning returns the player to the village for the celebration.
+<p align="center">
+  <a href="https://villaalextor.github.io/TejiendoTuPueblo/?play"><strong>Play now</strong></a> &nbsp;·&nbsp;
+  <a href="https://villaalextor.github.io/TejiendoTuPueblo/#mara"><strong>Meet Mara</strong></a> &nbsp;·&nbsp;
+  <a href="https://villaalextor.github.io/TejiendoTuPueblo/#demo"><strong>Watch demo</strong></a>
+</p>
 
-[Visit the village cover](https://villaalextor.github.io/TejiendoTuPueblo/) · [Enter the game directly](https://villaalextor.github.io/TejiendoTuPueblo/?play)
+## Is that really Mara?
 
-On the cover, try Mara's payment request (`#mara`) without changing a saved game. Apply the same idea to a new QR code for a school trip. Compare both outcomes, explore the eight filmed routes (`#threads`), or see how the AI guide fits the GenHacks entry (`#genhacks`). The scene previews are silent and wait for manual playback when reduced motion is enabled.
+> **Mara · Village pharmacist**
+>
+> Hey, are you still by the plaza? The card reader just went down. Can you cover 48 Bs for Elio’s medicine? I’ll pay you back when I close up.
 
-## How to play
+It’s her usual account. The sender knows your neighbor’s name. **What would you check before sending 48 bolivianos?**
 
-Open the house door. On your first visit, walk through the introduction and enter the plaza. Move with the arrow keys or WASD, or tap the map to walk. Follow the green thread and touch the door of the house by the water. Later challenges cover phishing, payments, account recovery, privacy and backups.
+I’m Villa, a student. I built **Tejiendo tu Pueblo** for [GenHacks 2026](https://villaalextor.github.io/TejiendoTuPueblo/#genhacks) because a scam can sound exactly like a friend. Here you can make a mistake, see what happens and try again before real money is at stake.
 
-Use **AI chat** next to the language and sound controls as soon as you reach the village. Ask about computing or digital safety, then close the chat to keep walking. The conversation stays available when you reopen it while exploring. Inside an investigation, the guide follows that mission’s evidence.
+[Try both outcomes](https://villaalextor.github.io/TejiendoTuPueblo/#mara), then see what you’d do if a teacher posted a replacement QR code for a class trip. Both scenarios are fictional and leave your saved game untouched.
 
-The same door resumes a saved journey, including an unfinished mission or duel. You can also replay the introduction. The game saves progress, language and sound preferences in the current browser. If storage is unavailable, the game can continue in memory for that visit. English is the default. The ES/EN and sound controls are available throughout the adventure.
+## From the plaza to Mordibyte
+
+<p align="center">
+  <img src="web/public/assets/landing/village.webp" width="32%" alt="The player in the pixel-art plaza where the colored threads meet">
+  <img src="web/public/assets/landing/journey-bridge.webp" width="32%" alt="Crossing the woven bridge over open water">
+  <img src="web/public/assets/landing/journey-duel.webp" width="32%" alt="The hero facing Mordibyte in the final arena">
+</p>
+
+Mordibyte has locked the village away. Your neighbors hold the threads you’ll need to set it free.
+
+1. **Find the first house.** Open the door, walk through the introduction and follow the green thread from the plaza to the house by the water. Move with WASD, the arrow keys or a tap on the map.
+2. **Reconnect eight threads.** Across 13 investigations, spot phishing emails, check payments, protect accounts and recover files. Mistakes cost trust. Collect eight puzzle pieces, assemble the hammer and weave a bridge.
+3. **Face Mordibyte.** You each start with three hearts. Your decisions in the three-round duel determine who loses a heart and which scene plays next.
+
+[Preview the eight routes](https://villaalextor.github.io/TejiendoTuPueblo/#threads) · [Tour the village](https://villaalextor.github.io/TejiendoTuPueblo/#journey)
+
+The game starts in English. Switch to Spanish or mute the sound at any time. Open the door again to resume a mission or duel in the same browser. If browser storage is unavailable, progress lasts for the current visit.
+
+## Ask the guide
+
+Open **AI chat** in the plaza to ask about computers or online safety. During an investigation, the guide follows the evidence you’ve uncovered. Try asking *“If someone can read Mara’s chat, what else could they know?”* You can ask follow-up questions and decide for yourself.
+
+**The whole game works without an API key.** When Groq is unavailable, the built-in guide answers from bilingual lessons and examples. A label tells you which guide replied.
+
+<details>
+<summary><strong>What does the guide send or save?</strong></summary>
+
+The browser checks for recognizable private details before sending a question. Keep passwords, recovery codes and personal information out of chat. Groq may receive your question, the current game context and up to two recent exchanges. A new mission, email or language starts a fresh context. The game does not save chat transcripts.
+
+The browser and Go service share [topic rules](server/internal/tutor/guide/scope.json) and check answers and suggested questions. The service limits requests per IP and counts model calls against daily budgets. The [API status page](https://tejiendotupueblo-production.up.railway.app/api/health) reports aggregate service activity. It excludes replies handled entirely on the device.
+
+</details>
+
+## GenHacks 2026
+
+[Watch the narrated demo](https://villaalextor.github.io/TejiendoTuPueblo/#demo) in either language, with captions in English and Spanish.
+
+| 1080p film | Captions | Script |
+| --- | --- | --- |
+| [English · 2:18](videos/genhacks-demo/weave-your-village.mp4) | [EN](videos/genhacks-demo/weave-your-village.en.srt) · [ES](videos/genhacks-demo/weave-your-village.es.srt) | [ES translation](videos/genhacks-demo/guion.es.md) |
+| [Spanish · 2:51](videos/genhacks-demo/tejiendo-tu-pueblo.mp4) | [EN](videos/genhacks-demo/tejiendo-tu-pueblo.en.srt) · [ES](videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) | [ES original](videos/genhacks-demo/guion-narrado.es.md) |
+
+**Guide evaluation.** The browser and server each passed [1,400 checks](docs/guide-evaluation.md) across two languages, the plaza and all 13 investigations. All [25 attempts to override the guide](server/test/injection/injection_test.go) were redirected before reaching the mock provider. These tests cover scripted cases. [First-time player observations and a physical Android check](docs/playtests.md) are still pending.
+
+[Devpost submission notes](docs/DEVPOST.md) · [Credits, artwork and AI tools](CREDITS.md)
 
 ## Run locally
 
-The web client uses Node.js 24+ and npm.
+From the repository root, use **Node.js 24+** and npm.
 
 ```bash
 cd web
@@ -26,33 +78,34 @@ npm ci
 npm run dev
 ```
 
-Open [the local cover](http://localhost:5173/) or [go straight to the game](http://localhost:5173/?play). The campaign works with the optional API unavailable. Local saves belong to the browser and site where the game was played.
+Open the [local homepage](http://localhost:5173/) or [start the game](http://localhost:5173/?play).
 
-## Optional AI guide
+<details>
+<summary><strong>Connect the optional Go service</strong></summary>
 
-The Go server keeps the provider key private. Configure it using `server/.env.example`, then run the server.
+Use **Go 1.22+**. Copy [`server/.env.example`](server/.env.example) to `server/.env` and set `GROQ_API_KEY` and `GROQ_MODEL`. Keep the key on the server. The service reads the process environment. In a second Bash terminal at the repository root, load the variables and start the service.
 
 ```bash
 cd server
+set -a
+source .env
+set +a
 go run ./cmd/server
 ```
 
-Vite proxies `/api` to the local server. A static deployment can set `VITE_API_BASE_URL` to a hosted API. The server accepts the public game origin and any additional exact origins configured in `ALLOWED_ORIGIN`. Production runs the Go API on Railway. Its root redirects to the playable site on GitHub Pages. [API status](https://tejiendotupueblo-production.up.railway.app/api/health)
+Vite proxies `/api` to `http://localhost:8080`. Check [local API status](http://localhost:8080/api/health). For a separate deployment, set `VITE_API_BASE_URL` when building the client and add the exact frontend origin to `ALLOWED_ORIGIN` on the server.
 
-Players may keep asking questions in all 13 investigations, including when the service is unavailable. The guide uses the current stage and up to two recent exchanges in the selected language. A different email, mission or language starts a fresh context. Requests for a hint increase its detail. The browser has its own bilingual lessons and examples.
+</details>
 
-The village chat accepts general computing and defensive security questions independently of mission progress. The browser and server share [scope rules](server/internal/tutor/guide/scope.json) to redirect unrelated questions locally and check model replies, suggestions and recent context. The hosted service can explain new topics, and the built-in guide covers common subjects such as RAM, Wi-Fi, phishing and backups in English and Spanish.
+<details>
+<summary><strong>Explore the code and run the checks</strong></summary>
 
-The browser keeps messages with recognizable private details, such as declared passwords, card numbers and recovery codes, on the device and omits them from later requests. Other questions, recent context and game observations may reach Groq. The proxy checks incoming text again. The game does not persist chat transcripts.
+- [TypeScript engine](web/src/engine) handles deterministic rules, progression and save validation.
+- [Phaser](web/src/game) draws the village. [React](web/src/ui) renders investigations, the guide and cinematics.
+- [Go service](server/internal/tutor) connects to Groq and supplies the bilingual lessons bundled with the client.
+- [Playwright journeys](web/e2e) cover desktop and emulated mobile play, including interrupted missions, defeat, retry and victory.
 
-The proxy limits traffic per IP. Only outgoing model calls, including format retries, consume the daily session and project budgets. The browser honors service cooldowns across reloads. The health endpoint reports the most recent provider outcome, timestamps, and aggregate counts of replies, fallback reasons and response times since the proxy started. Browser-only replies are outside those counts. [API status](https://tejiendotupueblo-production.up.railway.app/api/health)
-
-## Code and verification
-
-- `web/src/engine` contains deterministic game rules, campaign progression and save validation.
-- `web/src/game` renders the village with Phaser. React provides the controls, missions, guide and cinematics.
-- `server/internal/tutor` builds the optional AI responses and contains the bilingual answer data bundled into the client.
-- `web/e2e` exercises real browser controls on desktop and a touch phone profile. The journey covers a new game, the green-to-mint handoff, reloading inside a mission, unavailable storage, a bridge crossing, defeat, retry and returning after victory. The bridge test starts with a versioned save from the engine fixtures.
+Run each block from the repository root after installing the web dependencies. Playwright uses Edge on Windows. On other systems, run `npx playwright install chromium` in `web` before the campaign tests.
 
 ```bash
 cd web
@@ -60,7 +113,6 @@ npm run lint
 npm test
 node scripts/check-i18n.mjs
 npm run build -- --base=/TejiendoTuPueblo/
-npx playwright install chromium
 npm run test:campaign
 ```
 
@@ -70,17 +122,6 @@ go vet ./...
 go test ./...
 ```
 
-All 25 adversarial guide cases passed against a mock provider. Requests to reveal hidden instructions, adopt a different role or override the guide's rules were redirected before a provider call. GitHub Actions checks both parts and deploys the tested client from `main`. The published client loads its game assets independently of Railway. [Guide tests](server/test/injection/injection_test.go) · [Credits and asset provenance](CREDITS.md)
+[GitHub Actions](.github/workflows/ci.yml) checks both projects and publishes the tested client from `main` to GitHub Pages. Railway hosts the optional API independently.
 
-We also checked personal guessing requests, false security premises, private details and legitimate questions in the plaza and all 13 investigations. The evaluation records results in English and Spanish and how to reproduce them. [Guide behavior and metrics](docs/guide-evaluation.md)
-
-## GenHacks 2026
-
-The cover keeps **Enter game** in the upper-right corner. Scroll down to follow a thread from the plaza, over the woven bridge and into Mordibyte’s arena. Each stop can also be selected by touch or keyboard. With reduced motion enabled, the scenes switch instantly. [Tour the village](https://villaalextor.github.io/TejiendoTuPueblo/#journey)
-
-The cover plays the edit narrated in the selected language. Both editions have English and Spanish captions. [Watch the demo](https://villaalextor.github.io/TejiendoTuPueblo/#demo)
-
-- **Spanish · 2:51.** Meet Villa and see why the game exists. Walk to the first house and investigate a clue. Choose whether to pay the 48 bolivianos requested by Mara’s account, then see what the AI suggests and what a call to Mara reveals. The film ends with a one-time-code decision in the duel against Mordibyte. [1080p film](videos/genhacks-demo/tejiendo-tu-pueblo.mp4) · [Spanish script](videos/genhacks-demo/guion-narrado.es.md) · [Spanish captions](videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) · [English captions](videos/genhacks-demo/tejiendo-tu-pueblo.en.srt)
-- **English · 2:18.** Villa introduces the game and AI guide. The film follows a request for 48 bolivianos from Mara’s account through to an independent check, then closes at Mordibyte’s arena. [1080p film](videos/genhacks-demo/weave-your-village.mp4) · [Spanish translation of the script](videos/genhacks-demo/guion.es.md) · [English captions](videos/genhacks-demo/weave-your-village.en.srt) · [Spanish captions](videos/genhacks-demo/weave-your-village.es.srt)
-
-The submission text, chosen track, verified test results and remaining publishing steps are collected in the [Devpost handoff](docs/DEVPOST.md). First-time player observations and a physical Android check remain pending.
+</details>
