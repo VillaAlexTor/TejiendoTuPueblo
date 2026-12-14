@@ -361,7 +361,27 @@ function TitleScreen({ storage, onEnterSound, onStart }: {
           <p className="entry-instruction">
             {savedStop ? t(language, "entry.resume").replace("{place}", place) : t(language, "entry.instruction")}
           </p>
-          {savedStop && <button className="entry-replay" type="button" disabled={entering} onClick={() => enterThroughDoor(true)}>{t(language, "entry.replay")}</button>}
+          {savedStop && (
+            <button
+              className="entry-replay"
+              type="button"
+              disabled={entering}
+              onClick={() => enterThroughDoor(true)}
+            >
+              <svg aria-hidden="true" viewBox="0 0 28 28">
+                <path
+                  d="M4.5 8.5A11 11 0 1 1 3 14M4.5 3v5.5H10"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path d="M11 9.2a.8.8 0 0 1 1.2-.7l7 4.8a.85.85 0 0 1 0 1.4l-7 4.8a.8.8 0 0 1-1.2-.7Z" fill="currentColor" />
+              </svg>
+              {t(language, "entry.replay")}
+            </button>
+          )}
           <SocialLinks />
         </div>
 
