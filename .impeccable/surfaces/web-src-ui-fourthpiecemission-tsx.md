@@ -15,4 +15,4 @@ FIRST VIEWPORT: A locked vault dominates the left half while a concise lesson ma
 
 FORM: A code-led Operate extension uses a persistent four-step vault rail, one focused task stage, and the optional Thread Guide. Progress advances only after each engine-validated decision. seed: none (unavailable).
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+The released investigation follows the [design system](../../DESIGN.md). Its [engine tests](../../web/src/engine/fourthPiece.test.ts) cover the mission rules.

@@ -15,4 +15,4 @@ FIRST VIEWPORT: A large broken packet bridge occupies the left half and demonstr
 
 FORM: A code-led Operate extension uses a persistent three-gate relay rail, one focused evidence stage, and the optional Thread Guide. Each gate requires an exact engine-validated combination rather than a single protocol quiz. seed: none (unavailable).
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+The released investigation follows the [design system](../../DESIGN.md). Its [engine tests](../../web/src/engine/fifthPiece.test.ts) cover the mission rules.

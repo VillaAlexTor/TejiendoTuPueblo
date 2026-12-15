@@ -106,6 +106,8 @@ components:
 
 ## Overview
 
+The GenHacks release spans the [interactive cover](https://villaalextor.github.io/TejiendoTuPueblo/), the door and introduction, eight village routes, 13 investigations, the hammer and bridge, a three-round duel and the reunion. The [campaign specification](PROJECT_SPEC.md#5-game-design) maps the evidence and rewards.
+
 **Creative North Star: "The Woven Sky Village"**
 
 The system places a compact, culturally neutral miniature world inside a wide, believable sky. Its calm realism gives the interface room to breathe; vivid woven strands supply the unmistakable game identity and make connection, risk, and repair tangible without turning the whole scene into decoration.
@@ -121,7 +123,7 @@ The playable village translates that same identity into an original top-down pix
 - Magenta, turquoise, and saffron woven links, anchored by a turquoise lock.
 - Deep-indigo interiors that turn woven paths into walkable wayfinding.
 - A soft 3D creator avatar used as an accessible guide, never as decorative chrome.
-- A full-screen 4200 × 2800 pixel village built from 16px and 32px units.
+- A full-screen 5200 × 4700 pixel village built from 16px and 32px units.
 - Authored braided routes with explicit crossings, knots, locks, and shape-coded status markers.
 - Contained security workstations that move from lesson to source inspection to restored-thread success.
 - A conversational Thread Guide with a persistent composer, localized source labels, and a stitched knot identity.
@@ -197,7 +199,7 @@ At the narrow breakpoint (780px), the composition becomes a centered single colu
 
 The presentation scene keeps the canvas full bleed but moves indoors. Desktop places the walking avatar and the single woven story panel on opposite sides of a perspective corridor; the panel swaps sides after the midpoint so the avatar never disappears behind it. Mobile stacks the story panel in the upper half and keeps the avatar, woven floor path, and touch controls visible below. The five-knot progress path stays separate from the panel so progress remains legible while the character moves.
 
-The playable scene is a continuous 5200 × 2800 top-down world that extends far beyond the camera. A central plaza connects several neighborhoods, two mission homes, and Elio's cave at the remote eastern edge; the first green home sits beside the distant water edge. The canvas fills the viewport and leads; a compact status rail stays at the top, the objective stays at the lower-left, and movement guidance stays at the lower-right. At 780px and below, the HUD becomes a compact grid, the objective and guidance span the lower width, and decorative keycaps disappear while the localized instruction remains. Camera zoom adapts separately for portrait and landscape while keeping pixel rendering crisp.
+The playable scene is a continuous 5200 × 4700 top-down world that extends far beyond the camera. Eight routes connect the plaza to landmarks including the waterfront house, Elio’s cave, the Digital Archive, the pharmacy and the market. The woven bridge crosses the southwest water to Mordibyte. The canvas fills the viewport and leads; a compact status rail stays at the top, the objective stays at the lower-left, and movement guidance stays at the lower-right. At 780px and below, the HUD becomes a compact grid, the objective and guidance span the lower width, and decorative keycaps disappear while the localized instruction remains. Camera zoom adapts separately for portrait and landscape while keeping pixel rendering crisp.
 
 Security challenges open above the paused game as full-screen contained workstations. Wide viewports keep the evidence workspace dominant with mission context and optional help nearby; narrow viewports stack the same hierarchy and retain a persistent exit and utility header. Evidence discovery and mission input remain separate: source files reveal clues, while the mission context owns the labeled answer fields and validation. The covered world is inert, focus remains inside the challenge, completion is announced, and focus returns to the game when the overlay closes.
 
@@ -271,7 +273,7 @@ Browser chrome, file icons, clue diamonds, labeled fragment fields, and restored
 
 ### Pixel Game HUD
 
-The top status rail combines a saffron day/time block with indigo stat cells, including restored threads and the eight-piece puzzle. Lilita One carries the large day and stat values; Atkinson Hyperlegible carries localized labels at 12px or larger. Numerals use tabular alignment. The back, language, sound, objective, and movement surfaces share the same three-pixel outline, 8px radius, and hard lower shadow so the chrome reads as one compact pixel interface.
+The status rail pairs a fixed day and time with trust, threads, hammer pieces and the training card. The key appears after the rescue. Lilita One carries the large values. Atkinson Hyperlegible carries localized labels at 12px or larger. Numerals use tabular alignment. The back, language, sound, objective, and movement surfaces share the same three-pixel outline, 8px radius, and hard lower shadow so the chrome reads as one compact pixel interface.
 
 ### Pixel Village
 
@@ -295,13 +297,21 @@ The third objective travels substantially farther than both homes to Elio's cave
 
 The fourth objective branches north and then travels to the far eastern Digital Archive. Its light-blue route uses an Indigo Night outline, pale highlight, square stitches, and explicit endpoint markers so it never depends on hue alone. Nora's archive mission moves from CIA evidence classification to a defensive SQL trust-boundary repair and a three-case local verification suite. The fixed query and bound values are selected independently; completion awards the fourth restored thread and puzzle piece 2 of 8.
 
+The last four routes lead through inbox review, Mara’s request, the market QR and file recovery. Each investigation pairs its color with an objective, evidence and an explicit outcome. The [route palette](web/src/game/threadColors.ts) defines the eight strand and highlight pairs.
+
+### Hammer, bridge and duel
+
+The workbench keeps the selected piece, matching slot and count visible. A short viewport can scroll to the final slot. The bridge shows four anchor points, eight woven strands and six planks in sequence. Construction progress survives a reload.
+
+The arena pairs each film with localized evidence and three choices. Players can take their time. Hearts, dialogue and the result of each decision remain legible with sound muted. The last round asks the player to check the guide’s advice against the records. The key and opening lock lead back to the plaza, where Elio greets the player. Reduced motion preserves the outcome and the reunion.
+
 ### Guided Walk
 
 The presentation corridor provides four equivalent movement inputs: A/D keys, arrow keys, touch arrow buttons, and direct knot navigation. The full-body avatar moves on the floor-level woven path, flips only when changing direction, and alternates two transparent stride frames so the feet and arms move while traveling. The current knot changes both scale and color, and every navigation target keeps a visible focus ring. Reduced-motion mode removes the entrance reveal and stride cycle while preserving immediate positional updates.
 
 ### Security Challenge Workstation
 
-Full-screen security challenges use a three-stage learning rhythm: a short lesson establishes the principle, the workstation asks the player to inspect and manipulate evidence, and success resolves with a restored-knot signal plus a concise takeaway. Threads 1 and 2 share one simulated Developer Tools shell with localized Elements, Console, Sources, Network, and Application tabs. When closed, the shell renders nothing and consumes no layout space. Shell visibility and active tab are transient: every entry, re-entry, and reload starts from the closed entry state and only an explicit Inspect action opens it, while discovered evidence and mission progress persist independently. After Inspect, the shell docks over the evidence area with a realistic title bar, tab strip, and active panel. Its semantic tablist uses a roving tab stop: Left and Right Arrow move and select with wrapping, while Home and End jump to the first and last tabs. Browser-inspection missions open the shell through equivalent right-click, long-press, and Shift + F10 paths, then preserve a recognizable menu → tab strip → disclosure tree → selected origin or file → labeled evidence hierarchy. A localized X action closes the dock and restores focus to the inspected page. Threads 1 and 2 leave the mission brief exposed while the shortened dock covers the rendered page and Thread Guide on wide layouts; its content scrolls internally so evidence and inputs never fall below the viewport. Stacked layouts contain the dock inside the evidence stage and keep the guide inert. Sources exposes Page → fictional origin → files and an anchored source editor; opening a file with an unresolved fragment scrolls its understated comment into the visible center. The source never offers a one-click collection action. The player reads the exact fragment and enters it in the corresponding labeled mission field while Developer Tools remains open or after closing it; validation requires that its source was discovered and never reveals the answer. Thread 2 uses Application → Storage/Cookies → fictional origin → cookie metadata, then moves the encoded value through a separate offline Base64 Lab before accepting the pasted result back in DevTools. Its Thread Guide uses cookie-specific AI knowledge and a localized offline fallback. Future browser-inspection challenges reuse this shell rather than creating mission-specific DevTools chrome. Thread-specific accents mark recoverable evidence and progress only when a label, shape, or readable state reinforces them.
+Full-screen security challenges use a three-stage learning rhythm: a short lesson establishes the principle, the workstation asks the player to inspect and manipulate evidence, and success resolves with a restored-knot signal plus a concise takeaway. Threads 1 and 2 share one simulated Developer Tools shell with localized Elements, Console, Sources, Network, and Application tabs. When closed, the shell renders nothing and consumes no layout space. Shell visibility and active tab are transient: every entry, re-entry, and reload starts from the closed entry state and only an explicit Inspect action opens it, while discovered evidence and mission progress persist independently. After Inspect, the shell docks over the evidence area with a realistic title bar, tab strip, and active panel. Its semantic tablist uses a roving tab stop: Left and Right Arrow move and select with wrapping, while Home and End jump to the first and last tabs. Browser-inspection missions open the shell through equivalent right-click, long-press, and Shift + F10 paths, then preserve a recognizable menu → tab strip → disclosure tree → selected origin or file → labeled evidence hierarchy. A localized X action closes the dock and restores focus to the inspected page. Threads 1 and 2 leave the mission brief exposed while the shortened dock covers the rendered page and Thread Guide on wide layouts; its content scrolls internally so evidence and inputs never fall below the viewport. Stacked layouts contain the dock inside the evidence stage and keep the guide inert. Sources exposes Page → fictional origin → files and an anchored source editor; opening a file with an unresolved fragment scrolls its understated comment into the visible center. The source never offers a one-click collection action. The player reads the exact fragment and enters it in the corresponding labeled mission field while Developer Tools remains open or after closing it; validation requires that its source was discovered and never reveals the answer. Thread 2 uses Application → Storage/Cookies → fictional origin → cookie metadata, then moves the encoded value through a separate offline Base64 Lab before accepting the pasted result back in DevTools. Its Thread Guide uses cookie-specific AI knowledge and a localized offline fallback. Thread-specific accents mark recoverable evidence and progress only when a label, shape, or readable state reinforces them.
 
 At narrow widths, panels stack without changing their semantic order. Source lines may scroll, but their collect or open action stays adjacent to the relevant line rather than moving into a detached action bar. Sticky mission headers remain isolated above the mission's own scrolling content. Every phase transition moves focus to the new phase heading, and choosing Inspect moves focus into the shared tablist before the mission-specific navigator. Treat the overlay as a modal workstation: contain keyboard focus, keep an explicit exit, inert the covered world, announce completion, and restore focus to the paused game surface when closed.
 
@@ -311,7 +321,7 @@ The workstation's right column is a compact conversation panel identified by a g
 
 Suggested questions use compact horizontal chips above a two-row textarea and square send action. Enter sends, Shift + Enter preserves a line break, and movement keys stop at the textarea so typing never moves the paused game. The send action exposes a clear disabled state until a usable question exists.
 
-When a mission defines a bounded tutor budget, place the localized used/available counter in the guide header with an equivalent accessible label. At the mission-defined limit, remove suggestions, disable both textarea and send action, replace the placeholder, and announce a visible reached-limit message above the disclosure. On compact mobile layouts, raise textarea text to 16px so composition stays readable and avoids browser zoom. The visual system defines these states, not a universal question count.
+Players can keep asking questions when the hosted service reaches a limit. The built-in guide continues the conversation with localized explanations. A narrow layout keeps the disclosure visible and uses a 16px composer to prevent browser zoom.
 
 Every assistant response carries a readable source label for hosted, cached, or offline content. A small diamond stitch reinforces the label; offline uses saffron, but the text remains the authoritative distinction. Changing language remounts the guide so welcome text, suggestions, transcript, and accessible names cannot mix languages.
 
@@ -349,7 +359,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** progress guided security challenges from lesson to hands-on workspace to an announced restored-thread success state.
 - **Do** stage recovered world objects as authored pixel silhouettes at meaningful map landmarks, announce collection accessibly, and persist their own compact HUD count.
 - **Do** separate evidence discovery from answer submission: reveal exact fragments only in source comments, then accept recalled values through labeled mission fields with inline validation.
-- **Do** center pending unresolved evidence in the shared source viewer when its file opens, and keep the full clue visible on desktop, compact, and mobile layouts in both languages.
+- **Do** center the relevant evidence in the shared source viewer when its file opens, and keep the full clue visible on desktop, compact, and mobile layouts in both languages.
 - **Do** preserve the second route's indigo outline, pale mint strand, Wool White highlight, alternating stitch diamonds, and farther southeast destination as one complete wayfinding system.
 - **Do** place the third saffron route farther than both homes, end it at Elio's cave, and show its restored-thread and 1/8 puzzle rewards as distinct labeled outcomes.
 - **Do** explain that password hashes are compared against candidate hashes rather than magically decrypted, and keep the training record fictional, offline, and explicitly authorized.
@@ -361,7 +371,7 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Do** identify hosted, cached, and offline answers with localized source text plus the stitch marker; use saffron as support, never as the only offline signal.
 - **Do** reset conversational UI state when the interface language changes so one transcript never mixes languages.
 - **Do** keep tutor metadata and disclosures at or above the 12px microtype floor and preserve static thinking feedback under reduced motion.
-- **Do** expose mission-defined tutor budgets with a localized header counter and an explicit announced reached-limit state that leaves the disclosure visible.
+- **Do** keep the composer usable during a provider cooldown and label answers supplied by the built-in guide.
 
 ### Don't:
 
@@ -382,5 +392,5 @@ The generated door is the title screen's primary entry control. A semantic trans
 - **Don't** provide a functional SQL injection payload, connect the archive lab to a live database, or let browser-controlled values become database instructions or proof of authorization.
 - **Don't** let transcript growth push the question composer out of reach or make the entire workstation scroll just to send a message.
 - **Don't** let movement shortcuts escape from the tutor textarea or use animated thinking stitches when reduced motion is requested.
-- **Don't** encode one mission's question allowance as a universal Thread Guide limit; budget values belong to mission policy, while the component owns only their presentation and states.
+- **Don't** disable a conversation because the hosted model has reached a quota.
 - **Don't** imitate real payment-card brands or plausible financial data; use fictional village institutions and unmistakably unusable training values.

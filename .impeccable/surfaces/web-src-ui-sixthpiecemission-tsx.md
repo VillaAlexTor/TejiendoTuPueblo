@@ -15,4 +15,4 @@ FIRST VIEWPORT: The photo itself dominates the left side with visible house, bad
 
 FORM: A code-led Operate extension uses a three-stage privacy review, one focused evidence canvas, and the optional Thread Guide. Exact engine-validated combinations prevent both selecting everything as dangerous and trusting a copied profile photo. seed: none (unavailable).
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+The released investigation follows the [design system](../../DESIGN.md). Its [engine tests](../../web/src/engine/sixthPiece.test.ts) cover the mission rules.

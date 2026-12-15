@@ -21,7 +21,7 @@ Visitor mode is Persuade. The main link welcomes first-time players and GenHacks
 
 **FORM.** Extend the approved title composition and GenHacks film into a scrollable game cover. Seed: none (pinned). Chapters seek the actual video.
 
-**FINISH.** Test English and Spanish, mobile and desktop, keyboard focus, reduced motion, film captions, native history and saved campaign entry. Check the deployed link.
+The [published cover](https://villaalextor.github.io/TejiendoTuPueblo/) passed [seven scenarios on each browser profile](../../docs/playtests.md), including language switching, captions, keyboard navigation, reduced motion, browser history and saved campaign entry.
 
 ## Motion
 

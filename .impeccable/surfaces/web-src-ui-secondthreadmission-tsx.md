@@ -33,7 +33,7 @@ An accessible full-screen pixel workstation reached through the mint home at the
 - Entry, re-entry, and reload always begin with DevTools closed and its active tab reset; only a new explicit Inspect action opens the dock. Cookie edits, decoded state, investigation progress, and mission completion persist independently.
 - The pantry browser, DevTools hierarchy, cookie metadata, Base64 Lab, JSON editor, refresh control, tutor, and success knot are fictional in-game instruments. They must not use real personal data, external sites, real company names, or live browser storage. The Base64 Lab is a full in-game page rather than an inline DevTools control, making the evidence-transfer step explicit while preserving complete offline play.
 - Controls unlock in task order. The player manually moves the encoded value between DevTools and the Base64 Lab; the editable state validates structured text inline; saving visibly changes the cookie value; refreshing produces a readable denied or restored result. Color is always reinforced by text, shape, or control state.
-- The Thread Guide AI reuses the established six-question, source-labeled conversation panel with cookie-specific context and independent per-mission storage. Hosted answers use the second-thread knowledge file; provider failure falls back to localized built-in guidance.
+- The Thread Guide uses cookie-specific context and labels each reply. Hosted answers use the second-thread lesson. The built-in guide handles follow-ups when the provider is unavailable.
 
 ### MOTION
 

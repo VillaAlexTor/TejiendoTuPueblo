@@ -9,7 +9,7 @@ related_targets:
   - "web/src/i18n/es.json"
 ---
 
-# Surface brief: playable village preview
+# Playable village
 
 ## Purpose
 
@@ -30,7 +30,7 @@ related_targets:
 ### FORM
 
 - Corroborated surface seed: `5856ef42` (Experience mode). The user-pinned top-down pixel-game reference overrides the dealt structures.
-- One continuous 3200 × 2800 village world, composed on a strict 16/32 px grid around a central plaza, with connected neighborhoods, thirteen solid buildings, a water edge, inhabitants, and scenery forming a navigable place rather than a decorative backdrop.
+- One continuous 5200 × 4700 village world, composed on a strict 16/32 px grid around a central plaza, with connected neighborhoods, solid buildings, a water edge, inhabitants, and scenery forming a navigable place rather than a decorative backdrop.
 - The full-screen game view leads. HUD information hugs the edges and never turns the world into a card layout.
 
 ### COLOR
@@ -73,9 +73,8 @@ related_targets:
 
 ## Constraints
 
-- This is original placeholder art authored with Phaser geometry and must remain swappable through the game rendering layer.
-- No game rules live in the scene. HUD values are illustrative until the deterministic engine supplies state.
-- No copied or externally sourced sprites ship in this slice, so no new art dependency or license is introduced.
+- Phaser renders the original [pixel textures](../../web/src/game/pixelTextures.ts) and the eight routes.
+- The engine owns the game rules and supplies trust, completed threads, puzzle pieces and card status to the HUD.
 - Financial-looking rewards use fictional Banco Marea branding and deliberately unusable values; they never imitate real payment brands or personal financial data.
 - All visible interface copy stays in the two locale files.
 - Buildings and characters remain contemporary and culturally neutral, with no Andean, rural-national, or geographic markers.

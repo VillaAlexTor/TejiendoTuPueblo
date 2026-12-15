@@ -9,11 +9,11 @@ related_targets: ["web/src/ui/VillageBridge.css","web/src/engine/villageBridge.t
 
 THESIS: The recovered weave becomes literal infrastructure: the player does not receive a bridge in a success modal, but constructs the crossing that turns the unreachable final shore into playable ground.
 
-OWN-WORLD: Indigo pixel workbench surfaces frame blocked wood, saffron hammer strikes, and eight individually patterned thread rails in the established magenta, turquoise, saffron, green, mint, blue, coral, and violet progression. Every part has an outlined low-resolution silhouette and a readable state label.
+OWN-WORLD: Indigo pixel workbench surfaces frame blocked wood, saffron hammer strikes, and eight [distinct thread patterns](../../web/src/ui/VillageBridge.css) in green, mint, saffron, blue, magenta, coral, turquoise and violet. Every part has an outlined low-resolution silhouette and a readable state label.
 
 STORY: At the southwest waterfront, the player drives four anchors with the forged hammer, weaves all eight restored threads between them, then secures six deck planks. The completed bridge persists in the village, becomes safe to cross, and reveals Mordibyte waiting on the far bank.
 
-FIRST VIEWPORT: The unfinished bridge spans the dominant center stage from near bank to far bank. A compact three-stage build ledger sits beside it, while the active construction controls remain immediately below the bridge and completion count stays visible without scrolling. Mobile stacks stage, ledger, then actions.
+FIRST VIEWPORT: The bridge under assembly spans the dominant center stage from near bank to far bank. A compact three-stage build ledger sits beside it, while the active construction controls remain immediately below the bridge and completion count stays visible without scrolling. Mobile stacks stage, ledger, then actions.
 
 FORM: A code-led Operate extension uses explicit construction targets instead of drag-only interaction, with keyboard-equivalent buttons and one authored bridge-locking moment. seed: none (pinned): "build a bridge with the hammer and eight threads, then cross toward the beast".
 
