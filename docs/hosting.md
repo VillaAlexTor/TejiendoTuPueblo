@@ -14,13 +14,13 @@ Check [Plans](https://railway.com/workspace/plans) and [Usage](https://railway.c
 | [Free](https://docs.railway.com/pricing/free-plan) | US$5 of usage per billing cycle, one project and up to three services. Check that the game fits before switching. The API sleeps after 5–10 minutes without outbound traffic and wakes on demand. The first question can fall back locally. Exhausting the credit stops services until renewal or upgrade. |
 | [Hobby](https://docs.railway.com/pricing/plans) | US$5 monthly minimum including US$5 of usage. Extra usage is billed separately. For an always-on API, upgrade before the trial expires and leave serverless sleeping off. Confirm that the billing cycle covers the intended dates. |
 
-For one paid cycle, check the end date in [Billing](https://railway.com/workspace/billing). Railway’s [cancellation policy](https://docs.railway.com/pricing/faqs) keeps the plan active through the end of the cycle after cancellation. Check the effective date before confirming. The plan applies to the workspace. A [compute email alert](https://docs.railway.com/pricing/cost-control) warns about spending, while a compute hard limit takes workloads offline.
+For one paid cycle, check the renewal date in [Billing](https://railway.com/workspace/billing). **Keep the subscription active for as long as the API is needed.** Railway’s [cancellation policy](https://docs.railway.com/pricing/faqs) says that cancellation stops all deployments in the workspace even though the plan remains active until the cycle ends. Review the other services before canceling. A [compute email alert](https://docs.railway.com/pricing/cost-control) warns about spending, while a compute hard limit takes workloads offline.
 
 ## Groq
 
 The [server example](../server/.env.example) uses `openai/gpt-oss-20b`. Check the deployed `GROQ_MODEL` against the organization’s [actual limits](https://console.groq.com/settings/limits). Keep `GROQ_API_KEY` private. The [published free limits](https://console.groq.com/docs/rate-limits) for the example model on December 15 were 10 requests and 8,000 tokens per minute, with 100 requests and 200,000 tokens per day. The first limit reached applies across the organization. An HTTP 429 can temporarily switch the guide to local answers.
 
-The [Go defaults](../server/cmd/server/main.go) allow 10 requests per IP per minute. The [in-memory budgets](../server/internal/tutor/runtime.go) count up to 40 hosted attempts per session and 900 overall per process per UTC day by default. Retries count. Cached and local replies avoid a new model call. These limits grant no extra Groq capacity. A restart clears local counters while the provider’s quotas remain in effect.
+The [Go defaults](../server/cmd/server/main.go) allow 10 requests per IP per minute. The [in-memory budgets](../server/internal/tutor/runtime.go) count up to 40 hosted attempts per session and 900 overall per process per UTC day by default. Retries count. Cached and local replies avoid a new model call. A new browser session, service restart or replacement API key leaves Groq’s organization limits in effect.
 
 ## Check the live guide
 
