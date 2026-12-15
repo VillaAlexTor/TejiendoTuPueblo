@@ -20,14 +20,14 @@ The playable media ships in `web/public`. Some paths under `videos/mordibyte-fig
 - OpenAI ImageGen drew the eight Mordibyte poses, eight hero attack poses and eight hero reaction poses in `videos/mordibyte-fight/clip-02/assets/{mordibyte-keys,hero-keys,hero-reactions}.webp`. The references were the approved character artwork and the final frame of the entrance generated with HeyGen Video 1. That frame is also the opening exposure of the attack. The final-heart animation reuses the fall and its original impact sound from this sequence in all three rounds.
 - OpenAI ImageGen drew the two close-up poses of each fighter in `videos/mordibyte-fight/clip-02/assets/boss-close.webp` and `hero-close.webp`, using those combat poses as references. The moving camera, projected arena floor, lighting and shot transitions were rendered locally.
 - OpenAI ImageGen drew four full-body poses per fighter and two low-angle claw poses for the Archive shield sequence. Its atlases are `shield-boss.webp`, `shield-hero.webp` and `ward-close.webp` in the same asset directory. The layered shield, floating slate, camera projection, joint animation and stereo Foley were created locally for the three films `duel-shield.mp4`, `duel-shatter.mp4` and `duel-backlash.mp4`, using the project's existing HyperFrames, Playwright and FFmpeg workflow.
-- OpenAI ImageGen drew the claw and hand close-ups and the woven village key for the final encounter (`eclipse-close.webp`, `keeper-close.webp` and `village-key.webp`). The Archive projection reuses the game's floating-house emblem. The three films `duel-eclipse.mp4`, `duel-restore.mp4` and `duel-overwrite.mp4` combine these paintings with original camera animation, physical backup cartridges, eight animated threads, synthesized stereo music and Foley. They were rendered locally with HyperFrames, Playwright and FFmpeg.
+- OpenAI ImageGen drew the claw and hand close-ups and the woven village key for the final encounter (`eclipse-close.webp`, `keeper-close.webp` and `village-key.webp`). The Archive projection reuses the game's floating-house emblem. The three films `duel-eclipse.mp4`, `duel-restore.mp4` and `duel-overwrite.mp4` combine these paintings with original camera animation, three labeled AI records, eight animated threads, synthesized stereo music and Foley. They were rendered locally with HyperFrames, Playwright and FFmpeg.
 - OpenAI ImageGen painted the keeper from the creator's character reference, with the fingers and woven gold key drawn together in each pose. It also supplied the yarn-wrapped turquoise lock, steel shackle and causeway for `duel-restore.mp4` and `duel-unlock.mp4`. The animated exterior cords, camera, mechanical Foley, stereo score and `plaza-reunion.m4a` fanfare were made locally with HyperFrames, Playwright and FFmpeg. The portrait edit follows the same paintings with a separate camera and shares the widescreen sound mix. Elio's two greeting poses and the neighbors' raised arms were drawn in the game's pixel renderer.
 
 No third-party brand marks or external stock assets are included in these files.
 
 ## Inline social marks
 
-- GitHub, Discord, and TikTok silhouettes are embedded as inline SVG navigation placeholders. Their names and marks remain the property of their respective owners; no personal profile URLs are included yet.
+- The title uses inline SVG silhouettes for GitHub, Discord and TikTok. The marks have accessible names and carry no personal profile links. Their respective owners retain the names and marks.
 
 ## Creator avatar
 
@@ -78,10 +78,12 @@ L3m0nCTF's beginner episodes *Behind the Curtain* and *Cookie Monster's Jar* ins
 
 ## Runtime AI providers
 
-- **GroqCloud** — optional hosted inference for the bilingual Thread Guide through Groq's OpenAI-compatible API. The configured model ID is supplied through `GROQ_MODEL`; no provider credential is included in the repository or client bundle.
+- **GroqCloud** — optional hosted inference for the bilingual Thread Guide through Groq's OpenAI-compatible API. The server reads `GROQ_MODEL` and keeps provider credentials out of the client bundle. A hosted request can include a question, the current game context and up to two recent exchanges.
 - Runtime AI is optional. Curated offline guidance remains available whenever the proxy or provider is unavailable, sleeping, or rate-limited.
 
 ## GenHacks submission film
+
+The [submitted entry](https://devpost.com/software/tejiendo-tu-pueblo-weave-your-village) links the [English demo](https://www.youtube.com/watch?v=tK-llTdEczA) and [Spanish edition](https://www.youtube.com/watch?v=s6x_qYqr97Y). The [film table](README.md#genhacks-2026) includes the masters, scripts and captions.
 
 The two 2:58 editions follow the same script and scene timing. We generated the English and Spanish narration locally with [Supertonic 3](https://github.com/supertone-oss-archive/supertonic) with the M3 preset and [the archived model weights](https://huggingface.co/supertone-oss-archive/supertonic-3) (Open RAIL-M) using [ONNX Runtime](https://github.com/microsoft/onnxruntime). One stock narrator also reads the message from Mara’s account. We did not clone a person’s voice. The production tools run separately from the game.
 

@@ -1,7 +1,8 @@
 # [![Tejiendo tu Pueblo · Weave Your Village · GenHacks 2026](docs/images/village-cover.jpg)](https://villaalextor.github.io/TejiendoTuPueblo/)
 
 <p align="center">
-  <strong>A cybersecurity game in English and Spanish, with an optional AI guide.</strong>
+  <strong>A cybersecurity game in English and Spanish, with an optional AI guide.</strong><br>
+  GenHacks 2026 · <a href="https://devpost.com/software/tejiendo-tu-pueblo-weave-your-village">Submitted on Devpost</a>
 </p>
 
 <p align="center">
@@ -34,7 +35,7 @@ Mordibyte has locked the village away. Your neighbors hold the threads you’ll 
 
 1. **Find the first house.** Open the door, walk through the introduction and follow the green thread from the plaza to the house by the water. Move with WASD, the arrow keys or a tap on the map.
 2. **Reconnect eight threads.** Across 13 investigations, spot phishing emails, check payments, protect accounts and recover files. Mistakes cost trust. Collect eight puzzle pieces, assemble the hammer and weave a bridge.
-3. **Face Mordibyte.** You each start with three hearts. Your decisions in the three-round duel determine who loses a heart and which scene plays next.
+3. **Face Mordibyte.** You each start with three hearts. Protect an account, contain a virus and check the guide’s advice against the village records. Find the altered record to finish the weave and unlock the village.
 
 [Preview the eight routes](https://villaalextor.github.io/TejiendoTuPueblo/#threads) · [Tour the village](https://villaalextor.github.io/TejiendoTuPueblo/#journey)
 
@@ -57,16 +58,18 @@ The browser and Go service share [topic rules](server/internal/tutor/guide/scope
 
 ## GenHacks 2026
 
-[Watch the narrated demo](https://villaalextor.github.io/TejiendoTuPueblo/#demo) in either language, with captions in English and Spanish. Switch languages during playback to hear the same moment in the other language.
+The [GenHacks entry](https://devpost.com/software/tejiendo-tu-pueblo-weave-your-village) includes the [English demo](https://www.youtube.com/watch?v=tK-llTdEczA) and [Spanish edition](https://www.youtube.com/watch?v=s6x_qYqr97Y). In the [game’s video player](https://villaalextor.github.io/TejiendoTuPueblo/#demo), switch languages during playback to hear the same moment in the other language. Both films include English and Spanish captions.
 
 | 1080p film | Captions | Script |
 | --- | --- | --- |
 | [English · 2:58](videos/genhacks-demo/weave-your-village.mp4) | [EN](videos/genhacks-demo/weave-your-village.en.srt) · [ES](videos/genhacks-demo/weave-your-village.es.srt) | [English script](videos/genhacks-demo/script.en.md) |
 | [Spanish · 2:58](videos/genhacks-demo/tejiendo-tu-pueblo.mp4) | [EN](videos/genhacks-demo/tejiendo-tu-pueblo.en.srt) · [ES](videos/genhacks-demo/tejiendo-tu-pueblo.es.srt) | [ES original](videos/genhacks-demo/guion-narrado.es.md) |
 
-**Guide evaluation.** The browser and server each passed [1,400 checks](docs/guide-evaluation.md) across two languages, the plaza and all 13 investigations. All [25 attempts to override the guide](server/test/injection/injection_test.go) were redirected before reaching the mock provider. These tests cover scripted cases. [First-time player observations and a physical Android check](docs/playtests.md) are still pending.
+**Guide evaluation.** The browser and server each passed [1,400 checks](docs/guide-evaluation.md) across two languages, the plaza and all 13 investigations. All [25 attempts to override the guide](server/test/injection/injection_test.go) were redirected before reaching the mock provider.
 
-[Devpost submission notes](docs/DEVPOST.md) · [Credits, artwork and AI tools](CREDITS.md)
+**Campaign verification.** All [30 browser tests](docs/playtests.md) passed across desktop and an emulated Pixel 7. They cover both languages, the built-in guide, saved progress, defeat, retry and the return to the freed village.
+
+[GenHacks submission](docs/DEVPOST.md) · [Credits, artwork and AI tools](CREDITS.md)
 
 ## Run locally
 
@@ -122,6 +125,6 @@ go vet ./...
 go test ./...
 ```
 
-[GitHub Actions](.github/workflows/ci.yml) checks both projects and publishes the tested client from `main` to GitHub Pages. Railway hosts the optional API independently.
+[GitHub Actions](.github/workflows/ci.yml) checks both projects and publishes the tested client from `main` to GitHub Pages. Railway hosts the optional API independently. The [build guide](BUILD.md) covers deployment and the [service guide](docs/hosting.md) explains how to check Railway and Groq during judging.
 
 </details>

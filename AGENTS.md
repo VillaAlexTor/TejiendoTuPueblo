@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Project: **Tejiendo tu Pueblo** (Weave Your Village), a GenHacks 2026 submission.
+Project: **Tejiendo tu Pueblo** (Weave Your Village), released and submitted to GenHacks 2026.
 Full specification: read `PROJECT_SPEC.md` before any task. It is the source of truth.
 
 ## Non-negotiables
@@ -19,9 +19,12 @@ Full specification: read `PROJECT_SPEC.md` before any task. It is the source of 
 - Keep accessibility in every UI change: keyboard access, visible focus, reduced motion, no flashing, not color alone.
 - Do not use real personal data or real company names anywhere.
 
-## Commands (fill in as the repo grows)
-- Web: `cd web && npm install && npm run dev | test | build`
-- Server: `cd server && go run ./cmd/server` and `go test ./...`
+## Commands
 
-## Current focus
-Follow the roadmap in `PROJECT_SPEC.md` section 9. Start with Sprint 0.
+Run from the indicated directory. See [BUILD.md](BUILD.md) for prerequisites and deployment.
+- Web (`web`) — `npm ci`, `npm run dev`, `npm run lint`, `npm test`, `node scripts/check-i18n.mjs`, `npm run build -- --base=/TejiendoTuPueblo/`, `npm run test:campaign`.
+- Server (`server`) — `go run ./cmd/server`, `go vet ./...`, `go test ./...`, `go build ./...`.
+
+## Release maintenance
+
+The GenHacks campaign is complete. Section 9 of `PROJECT_SPEC.md` records the delivered milestones. Preserve the playable release, its local guide and existing saves during maintenance.

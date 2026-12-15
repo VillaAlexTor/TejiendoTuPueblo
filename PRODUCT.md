@@ -4,7 +4,7 @@
 
 ## Platform
 
-web
+Web · **GenHacks 2026 release** · [Play](https://villaalextor.github.io/TejiendoTuPueblo/?play) · [Submitted on Devpost](https://devpost.com/software/tejiendo-tu-pueblo-weave-your-village)
 
 ## Stack
 
@@ -16,7 +16,7 @@ The primary players are students and everyday people aged 13 and older learning 
 
 ## Product Purpose
 
-Tejiendo tu Pueblo is a browser adventure about everyday digital safety. Mordibyte has sealed the village behind the turquoise lock in the logo. Players reconnect eight threads, collect eight puzzle pieces and build a bridge to the final duel. Recovering the key opens the lock and returns the player to the village celebration.
+Tejiendo tu Pueblo is a browser adventure about everyday digital safety. Mordibyte has sealed the village behind the turquoise lock in the logo. Across 13 investigations, players reconnect eight threads, collect eight puzzle pieces, assemble a hammer and weave a bridge to the three-round duel. Recovering the key opens the lock and returns the player to the village celebration.
 
 ## Positioning
 
@@ -24,20 +24,20 @@ Each challenge puts a security decision in the context of a relationship. Mara�
 
 ## Operating Context
 
-The game is played in a browser, must remain fully playable without a backend or AI, and must work during a public hackathon demo even under network or provider failure. The first release defaults to English, supports Spanish, saves progress locally, and targets keyboard, pointer, desktop, and small mobile viewports.
+GitHub Pages serves the game and its media. Once the game has loaded, players can complete the campaign even if the optional guide service is unreachable. The game starts in English, supports Spanish, saves progress locally and supports keyboard, pointer and touch input.
 
 ## Capabilities and Constraints
 
-- Pure, deterministic, seeded TypeScript simulation under `web/src/engine`, separate from React and Phaser rendering.
+- Pure, deterministic TypeScript rules under `web/src/engine`, separate from React and Phaser rendering.
 - Eight color- and symbol-coded thread routes, eight puzzle pieces and a village Trust score that drops on mistakes.
-- CTF-inspired progression with guided introductory challenges, genuinely difficult final challenges, restored threads, a final key, and a monster confrontation that frees the village.
+- The final duel asks players to protect an account, contain a virus and verify the guide’s advice against village records. The last weave reveals the key to the village.
 - Versioned local save and resume that works without an account, backend, or AI.
 - A bilingual AI guide accepts free-form questions. The built-in guide takes over when the hosted service is unavailable.
 - No secrets in the repository or client bundle.
 - Fictional brands only: Banco Marea, TeleNodo, and PagoQR Nudo.
 - Player-facing text lives only in locale or data files.
 - External dependencies, assets, fonts, and AI tools must be declared in `CREDITS.md`.
-- GitHub Pages hosts the client and Railway hosts the optional Go API for Groq. The prepared entry targets the GenHacks AI and cybersecurity track.
+- Railway hosts the optional Go API for Groq. The GenHacks entry covers AI and cybersecurity.
 
 ## Brand Commitments
 
@@ -46,10 +46,10 @@ The confirmed name is **Tejiendo tu Pueblo** / **Weave Your Village**. The ident
 ## Evidence on Hand
 
 - Full product and technical specification: `PROJECT_SPEC.md`.
-- Sprint construction guide and seed data: `BUILD.md`.
+- [Build, test and deployment guide](BUILD.md).
 - Project working rules: `AGENTS.md`.
 - The public build, asset credits, recorded walkthrough and verification commands are linked in the [release guide](README.md).
-- The [submission handoff](docs/DEVPOST.md) lists the official requirements and distinguishes the tested build from pending first-time player observations.
+- The [submitted entry](docs/DEVPOST.md) links both narrated demos. The [browser report](docs/playtests.md) and [guide evaluation](docs/guide-evaluation.md) document the results.
 
 ## Product Principles
 
